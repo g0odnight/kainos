@@ -1,0 +1,5 @@
+https://www.lidl.lt/l/lt/leidinys/bajoru-kel-6-visoriai-kw49/ar/0?lf=HHZ
+frames=['https://www.lidl.lt/l/lt/leidinys/bajoru-kel-6-visoriai-kw49/view/flyer/page/2?lf=HHZ', 'about:blank']
+pdf=['https://assets.leaflets.schwarz/leaflets/pdfs/01a21dd3-8018-7e76-8ab3-f6925087a849/Bajoru-kel-6-Visoriai-VILNIUS-Dvigubink-su-Lidl-Plus-00.pdf']
+imgs=['https://imgproxy.leaflets.schwarz/L_pjh10VJLtrZXXO8CV-KXs792MzynjxfQlAsNxeQfw/rs:fit:1200:1200:1/g:no/czM6Ly9sZWFmbGV0cy9pbWFnZXMvMDFhMjFkZDMtODAxOC03ZTc2LThhYjMtZjY5MjUwODdhODQ5L3BhZ2UtMV84ZTU4ODI5MDQ4NTAwMTk1OWRmMGE5YmZmNDI1YTQ3Mi5wbmc.jpg', 'https://imgproxy.leaflets.schwarz/Q5B5ygFPJY0yEdpx4BvL61mNGFaNsKJccvaHKew1EA4/rs:fit:1200:1200:1/g:no/czM6Ly9sZWFmbGV0cy9pbWFnZXMvMDFhMjFkZDMtODAxOC03ZTc2LThhYjMtZjY5MjUwODdhODQ5L3BhZ2UtMl9mOTlkODJmNjRlYzRkZWFkZmVjNjFhOGZkOWU0MzFiZi5wbmc.jpg']
+json_items=0

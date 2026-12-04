@@ -1,0 +1,602 @@
+[
+ {
+  "id": "272587",
+  "name": "Fasuoti sunokę avokadai HASS, 2 vnt",
+  "gtm": 1.99,
+  "cat": "SH-15-3-4",
+  "label": 1.19,
+  "price": 1.99,
+  "unit": "1.99 € už vnt.",
+  "per": "1,00 €/vnt."
+ },
+ {
+  "id": "211248",
+  "name": "Mandarinai Clementines, 1 kl., kg",
+  "gtm": 1.15,
+  "cat": "SH-15-3-6",
+  "label": 1.39,
+  "price": 1.99,
+  "unit": "1.99 € už kg",
+  "per": "1,99 €/kg"
+ },
+ {
+  "id": "295321",
+  "name": "Slyviniai pomidorai RIMI 1 kl., 500 g",
+  "gtm": 2.69,
+  "cat": "SH-15-1-1",
+  "label": 1.49,
+  "price": 2.69,
+  "unit": "2.69 € už vnt.",
+  "per": "5,38 €/kg"
+ },
+ {
+  "id": "814805",
+  "name": "Bananai Cavendish 18+ Rimi Eco, 1 kg",
+  "gtm": 2.29,
+  "cat": "SH-15-3-14",
+  "label": 1.69,
+  "price": 2.29,
+  "unit": "2.29 € už kg",
+  "per": "2,29 €/kg"
+ },
+ {
+  "id": "815307",
+  "name": "Ilgavaisis agurkas RIMI, 300g",
+  "gtm": 0.95,
+  "cat": "SH-15-1-14",
+  "label": 0.79,
+  "price": 0.95,
+  "unit": "0.95 € už vnt.",
+  "per": "3,17 €/kg"
+ },
+ {
+  "id": "285343",
+  "name": "Juoda MOČIUTĖS duona, 450 g",
+  "gtm": 1.43,
+  "cat": "SH-3-2-10",
+  "label": null,
+  "price": 1.43,
+  "unit": "1.43 € už vnt.",
+  "per": "3,18 €/kg"
+ },
+ {
+  "id": "299861",
+  "name": "Sumuštinių duona su sėk. BEATOS VIRTUVĖ, 400g",
+  "gtm": 1.63,
+  "cat": "SH-3-2-8",
+  "label": null,
+  "price": 1.63,
+  "unit": "1.63 € už vnt.",
+  "per": "4,07 €/kg"
+ },
+ {
+  "id": "807538",
+  "name": "Atšaldyta atlantinių lašišų filė, 1 kg",
+  "gtm": 13.99,
+  "cat": "SH-9-16-51",
+  "label": null,
+  "price": 13.99,
+  "unit": "13.99 € už kg",
+  "per": "13,99 €/kg"
+ },
+ {
+  "id": "297319",
+  "name": "Kriaušės CONFERENCE RIMI, 1 kl., 1kg",
+  "gtm": 1.23,
+  "cat": "SH-15-3-20",
+  "label": null,
+  "price": 1.89,
+  "unit": "1.89 € už kg",
+  "per": "1,89 €/kg"
+ },
+ {
+  "id": "808637",
+  "name": "Pjaustytos žal. šparaginės pupelės RIMI, 400g",
+  "gtm": 1.29,
+  "cat": "SH-13-5-21",
+  "label": 0.9,
+  "price": 1.29,
+  "unit": "1.29 € už vnt.",
+  "per": "3,22 €/kg"
+ },
+ {
+  "id": "988169",
+  "name": "Plauti špinatai FIT&EASY, 100g",
+  "gtm": 1.29,
+  "cat": "SH-15-1-11",
+  "label": 1.09,
+  "price": 1.29,
+  "unit": "1.29 € už vnt.",
+  "per": "12,90 €/kg"
+ },
+ {
+  "id": "816008",
+  "name": "Lietuviškos fasuotos bulvės RIMI, d. 45+, 1kg",
+  "gtm": 2.27,
+  "cat": "SH-15-1-4",
+  "label": 0.49,
+  "price": 0.89,
+  "unit": "0.89 € už kg",
+  "per": "0,89 €/kg"
+ },
+ {
+  "id": "267723",
+  "name": "Didysis mangas, 1 vnt.",
+  "gtm": 2.49,
+  "cat": "SH-15-3-16",
+  "label": 1.59,
+  "price": 2.49,
+  "unit": "2.49 € už vnt.",
+  "per": "2,49 €/vnt."
+ },
+ {
+  "id": "298039",
+  "name": "Apelsinai Navelina Rimi, 1 kg",
+  "gtm": 1.67,
+  "cat": "SH-15-3-5",
+  "label": 1.69,
+  "price": 1.99,
+  "unit": "1.99 € už kg",
+  "per": "1,99 €/kg"
+ },
+ {
+  "id": "974977",
+  "name": "Šilauogės RIMI, 400 g",
+  "gtm": 6.29,
+  "cat": "SH-15-3-23",
+  "label": null,
+  "price": 6.29,
+  "unit": "6.29 € už vnt.",
+  "per": "15,72 €/kg"
+ },
+ {
+  "id": "1359696",
+  "name": "Gaz.natūral. mineralinis vanduo BIRUTĖ, 1,5l",
+  "gtm": 0.85,
+  "cat": "SH-4-10-16",
+  "label": 0.55,
+  "price": 0.85,
+  "unit": "0.85 € už vnt.",
+  "per": "0,57 €/l"
+ },
+ {
+  "id": "812015",
+  "name": "Kosmetiniai vatos padeliai ALMEDA, 120 vnt.",
+  "gtm": 1.15,
+  "cat": "SH-6-11-59",
+  "label": 0.92,
+  "price": 1.15,
+  "unit": "1.15 € už vnt.",
+  "per": "0,01 €/vnt."
+ },
+ {
+  "id": "272541",
+  "name": "Lapinės salotos LOLLO BIONDA, 1 vnt.",
+  "gtm": 1.39,
+  "cat": "SH-15-1-11",
+  "label": 0.99,
+  "price": 1.39,
+  "unit": "1.39 € už vnt.",
+  "per": "1,39 €/vnt."
+ },
+ {
+  "id": "104097",
+  "name": "Žalieji žirneliai BONDUELLE, 400 g / 265 g",
+  "gtm": 1.79,
+  "cat": "SH-2-10-63",
+  "label": 1.15,
+  "price": 1.79,
+  "unit": "1.79 € už vnt.",
+  "per": "6,75 €/kg"
+ },
+ {
+  "id": "768328",
+  "name": "Tualet. popierius ZEWA DELUXE, 3 sl., 8 rit.",
+  "gtm": 6.79,
+  "cat": "SH-10-27",
+  "label": 3.89,
+  "price": 6.79,
+  "unit": "6.79 € už vnt.",
+  "per": "0,85 €/vnt."
+ },
+ {
+  "id": "816943",
+  "name": "Viščiukų vidinė filė be antib. RIMI, 400 g",
+  "gtm": 2.79,
+  "cat": "SH-9-12-41",
+  "label": null,
+  "price": 2.79,
+  "unit": "2.79 € už vnt.",
+  "per": "6,97 €/kg"
+ },
+ {
+  "id": "964982",
+  "name": "Konservuoti pjaustyti pomidorai MUTTI, 400 g",
+  "gtm": 2.39,
+  "cat": "SH-2-10-61",
+  "label": 1.49,
+  "price": 2.39,
+  "unit": "2.39 € už vnt.",
+  "per": "9,19 €/kg"
+ },
+ {
+  "id": "950571",
+  "name": "Fasuoti svogūnų laiškai, 50 g",
+  "gtm": 0.69,
+  "cat": "SH-15-1-10",
+  "label": null,
+  "price": 0.69,
+  "unit": "0.69 € už vnt.",
+  "per": "13,80 €/kg"
+ },
+ {
+  "id": "976188",
+  "name": "Salotos ICEBERG RIMI, 1 vnt.",
+  "gtm": 1.49,
+  "cat": "SH-15-1-11",
+  "label": 1.19,
+  "price": 1.49,
+  "unit": "1.49 € už vnt.",
+  "per": "4,97 €/kg"
+ },
+ {
+  "id": "949228",
+  "name": "Varškė GRAIKIŠKA AMFORA PROTEIN, 0,9 %,200g",
+  "gtm": 1.39,
+  "cat": "SH-11-4-4",
+  "label": null,
+  "price": 1.39,
+  "unit": "1.39 € už vnt.",
+  "per": "6,95 €/kg"
+ },
+ {
+  "id": "292391",
+  "name": "Virt.kalakut. kumpis griež. BIOVELA, Ir., 90g",
+  "gtm": 1.49,
+  "cat": "SH-9-19",
+  "label": null,
+  "price": 1.49,
+  "unit": "1.49 € už vnt.",
+  "per": "16,56 €/kg"
+ },
+ {
+  "id": "812115",
+  "name": "Šald. krev. be kiautų RIMI, ASC, 31/40, 400 g",
+  "gtm": 8.99,
+  "cat": "SH-13-3-10",
+  "label": 5.99,
+  "price": 8.99,
+  "unit": "8.99 € už vnt.",
+  "per": "22,47 €/kg"
+ },
+ {
+  "id": "277654",
+  "name": "ROKIŠKIO sūris, 45 %, 240g",
+  "gtm": 1.99,
+  "cat": "SH-11-9-21",
+  "label": null,
+  "price": 1.99,
+  "unit": "1.99 € už vnt.",
+  "per": "8,29 €/kg"
+ },
+ {
+  "id": "101336",
+  "name": "Žalieji žirneliai BONDUELLE, 660 g / 465 g",
+  "gtm": 2.29,
+  "cat": "SH-2-10-63",
+  "label": 1.79,
+  "price": 2.29,
+  "unit": "2.29 € už vnt.",
+  "per": "4,92 €/kg"
+ },
+ {
+  "id": "988175",
+  "name": "Plauti gražgarsčių lapai FIT&EASY,100g",
+  "gtm": 1.29,
+  "cat": "SH-15-1-11",
+  "label": 1.09,
+  "price": 1.29,
+  "unit": "1.29 € už vnt.",
+  "per": "12,90 €/kg"
+ },
+ {
+  "id": "949241",
+  "name": "Varškė su mangais GRAIKIŠKA AMFORA,0,8%,200g",
+  "gtm": 1.39,
+  "cat": "SH-11-4-4",
+  "label": null,
+  "price": 1.39,
+  "unit": "1.39 € už vnt.",
+  "per": "6,95 €/kg"
+ },
+ {
+  "id": "129719",
+  "name": "Kons. auks. kukur. BONDUELLE KIDS, 170g/140g",
+  "gtm": 1.59,
+  "cat": "SH-2-10-60",
+  "label": 0.89,
+  "price": 1.59,
+  "unit": "1.59 € už vnt.",
+  "per": "11,36 €/kg"
+ },
+ {
+  "id": "298041",
+  "name": "Mandarinai SINFONIA, 1kl., 1,5kg",
+  "gtm": 4.99,
+  "cat": "SH-15-3-6",
+  "label": 4.19,
+  "price": 4.99,
+  "unit": "4.99 € už vnt.",
+  "per": "3,33 €/kg"
+ },
+ {
+  "id": "269179",
+  "name": "Žal.bes.vynuog. Sugar Crisp XL 1kl, kg",
+  "gtm": 3.37,
+  "cat": "SH-15-3-21",
+  "label": null,
+  "price": 4.49,
+  "unit": "4.49 € už kg",
+  "per": "4,49 €/kg"
+ },
+ {
+  "id": "808622",
+  "name": "Greitai užšald. žiediniai kopūstai RIMI, 400g",
+  "gtm": 1.39,
+  "cat": "SH-13-5-21",
+  "label": 0.97,
+  "price": 1.39,
+  "unit": "1.39 € už vnt.",
+  "per": "3,47 €/kg"
+ },
+ {
+  "id": "949240",
+  "name": "Varškė su avietėm GRAIKIŠKA AMFORA,0,8%,200g",
+  "gtm": 1.39,
+  "cat": "SH-11-4-4",
+  "label": null,
+  "price": 1.39,
+  "unit": "1.39 € už vnt.",
+  "per": "6,95 €/kg"
+ },
+ {
+  "id": "905029",
+  "name": "BEATOS juoda duona su sėklomis, 300 g",
+  "gtm": 1.46,
+  "cat": "SH-3-2-10",
+  "label": null,
+  "price": 1.46,
+  "unit": "1.46 € už vnt.",
+  "per": "4,87 €/kg"
+ },
+ {
+  "id": "975524",
+  "name": "Baklažanas, 1vnt.",
+  "gtm": 0.99,
+  "cat": "SH-15-1-15",
+  "label": null,
+  "price": 0.99,
+  "unit": "0.99 € už vnt.",
+  "per": "3,30 €/kg"
+ },
+ {
+  "id": "816924",
+  "name": "Viščiukų blauzdelės be antib. RIMI, 500 g",
+  "gtm": 1.39,
+  "cat": "SH-9-12-41",
+  "label": null,
+  "price": 1.39,
+  "unit": "1.39 € už vnt.",
+  "per": "2,78 €/kg"
+ },
+ {
+  "id": "297240",
+  "name": "Obuol. GOLDEN DELICIOUS RIMI,1 kl, kg",
+  "gtm": 1.24,
+  "cat": "SH-15-3-19",
+  "label": 1.79,
+  "price": 2.29,
+  "unit": "2.29 € už kg",
+  "per": "2,29 €/kg"
+ },
+ {
+  "id": "930451",
+  "name": "Ant kr. laik. vištų kiauš. RIDO, M/L, 10 vnt.",
+  "gtm": 2.29,
+  "cat": "SH-11-6-13",
+  "label": null,
+  "price": 2.29,
+  "unit": "2.29 € už vnt.",
+  "per": "0,23 €/vnt."
+ },
+ {
+  "id": "103255",
+  "name": "Kukurūzai BONDUELLE, 340 g / 285 g",
+  "gtm": 2.19,
+  "cat": "SH-2-10-60",
+  "label": 1.39,
+  "price": 2.19,
+  "unit": "2.19 € už vnt.",
+  "per": "7,68 €/kg"
+ },
+ {
+  "id": "247292",
+  "name": "Rankų darbo itališka duona CIABATTA, 350 g",
+  "gtm": 1.29,
+  "cat": "SH-3-7-30",
+  "label": null,
+  "price": 1.29,
+  "unit": "1.29 € už vnt.",
+  "per": "3,69 €/kg"
+ },
+ {
+  "id": "146312",
+  "name": "Kvietiniai miltai EKSTRA, 405 D, 1,75 kg",
+  "gtm": 2.19,
+  "cat": "SH-2-12-80",
+  "label": 1.59,
+  "price": 2.19,
+  "unit": "2.19 € už vnt.",
+  "per": "1,25 €/kg"
+ },
+ {
+  "id": "811173",
+  "name": "Šald. morkų kub. ir žirn. mišinys RIMI, 400 g",
+  "gtm": 1.09,
+  "cat": "SH-13-5-21",
+  "label": 0.76,
+  "price": 1.09,
+  "unit": "1.09 € už vnt.",
+  "per": "2,72 €/kg"
+ },
+ {
+  "id": "779782",
+  "name": "Kosmet.servet. ZEWA SOFTIS 4sl.80vnt",
+  "gtm": 2.99,
+  "cat": "SH-10-11",
+  "label": 2.29,
+  "price": 2.99,
+  "unit": "2.99 € už vnt.",
+  "per": "0,04 €/vnt."
+ },
+ {
+  "id": "916576",
+  "name": "Ekol. žalios cukinijos RIMI ECO, 1 vnt.",
+  "gtm": 0.99,
+  "cat": "SH-15-1-8",
+  "label": null,
+  "price": 0.99,
+  "unit": "0.99 € už vnt.",
+  "per": "4,95 €/kg"
+ },
+ {
+  "id": "809474",
+  "name": "Šv. kalakutų šlaunelės RIMI, A klasė, 1 kg",
+  "gtm": 7.99,
+  "cat": "SH-9-12-39",
+  "label": null,
+  "price": 7.99,
+  "unit": "7.99 € už kg",
+  "per": "7,99 €/kg"
+ },
+ {
+  "id": "459973",
+  "name": "Pop. rankšluostis ZEWA WISCH&WEG, 2sl., 2rit.",
+  "gtm": 5.49,
+  "cat": "SH-10-21",
+  "label": 4.39,
+  "price": 5.49,
+  "unit": "5.49 € už vnt.",
+  "per": "2,75 €/vnt."
+ },
+ {
+  "id": "196376",
+  "name": "Kokosų gėrimas SANTA MARIA ORIGINAL, 250ml",
+  "gtm": 2.55,
+  "cat": "SH-2-15-96",
+  "label": 1.75,
+  "price": 2.55,
+  "unit": "2.55 € už vnt.",
+  "per": "10,20 €/l"
+ },
+ {
+  "id": "211258",
+  "name": "Greipfrutai POMELO, 1 kl., 1 kg",
+  "gtm": 3.38,
+  "cat": "SH-15-3-7",
+  "label": 1.19,
+  "price": 1.99,
+  "unit": "1.99 € už kg",
+  "per": "1,99 €/kg"
+ },
+ {
+  "id": "813773",
+  "name": "Šald. gruzd. saldžiosios bulvytės RIMI, 450 g",
+  "gtm": 3.39,
+  "cat": "SH-13-5-20",
+  "label": 1.99,
+  "price": 3.39,
+  "unit": "3.39 € už vnt.",
+  "per": "7,53 €/kg"
+ },
+ {
+  "id": "168512",
+  "name": "Mar. agurkai KKF LEGENDINIAI, 660 g / 330 g",
+  "gtm": 2.49,
+  "cat": "SH-2-10-57",
+  "label": 1.75,
+  "price": 2.49,
+  "unit": "2.49 € už vnt.",
+  "per": "7,55 €/kg"
+ },
+ {
+  "id": "276507",
+  "name": "Šald. pranc. batonai česn. įd. MANTINGA, 350g",
+  "gtm": 2.15,
+  "cat": "SH-13-4-14",
+  "label": 1.29,
+  "price": 2.15,
+  "unit": "2.15 € už vnt.",
+  "per": "6,14 €/kg"
+ },
+ {
+  "id": "101302",
+  "name": "Raudonosios pupelės BONDUELLE KIDNEY 400/250g",
+  "gtm": 2.29,
+  "cat": "SH-2-10-66",
+  "label": 1.35,
+  "price": 2.29,
+  "unit": "2.29 € už vnt.",
+  "per": "9,16 €/kg"
+ },
+ {
+  "id": "1367492",
+  "name": "Gaz. vanduo AKVILĖ ŽAL. TAHITI CITRINA, 1,5l",
+  "gtm": 0.79,
+  "cat": "SH-4-10-16",
+  "label": 0.51,
+  "price": 0.79,
+  "unit": "0.79 € už vnt.",
+  "per": "0,53 €/l"
+ },
+ {
+  "id": "809825",
+  "name": "Jautienos antrekoto kepsnys RIMI, 200g",
+  "gtm": 5.99,
+  "cat": "SH-9-8-21",
+  "label": null,
+  "price": 5.99,
+  "unit": "5.99 € už vnt.",
+  "per": "29,95 €/kg"
+ },
+ {
+  "id": "950603",
+  "name": "Gl.varšk.sūrelis van.sk.VILK.LESS SUGAR, 40 g",
+  "gtm": 0.59,
+  "cat": "SH-11-4-6",
+  "label": 1.19,
+  "price": 0.59,
+  "unit": "0.59 € už vnt.",
+  "per": "14,75 €/kg"
+ },
+ {
+  "id": "808707",
+  "name": "Kvietinės tortilijos RIMI PLANET, 370 g",
+  "gtm": 2.19,
+  "cat": "SH-2-15-98",
+  "label": 1.39,
+  "price": 2.19,
+  "unit": "2.19 € už vnt.",
+  "per": "5,92 €/kg"
+ },
+ {
+  "id": "104717",
+  "name": "Žalieji žirneliai BONDUELLE, 200 g / 130 g",
+  "gtm": 1.59,
+  "cat": "SH-2-10-63",
+  "label": 0.95,
+  "price": 1.59,
+  "unit": "1.59 € už vnt.",
+  "per": "12,23 €/kg"
+ }
+]
