@@ -1,0 +1,400 @@
+200 text/html; charset=utf-8 https://leidiniai.rimi.lt/2026/weekly/rimi-savaitinis-leidinys-nr-50/
+200 text/css https://cdn.ipaper.io/Cache/509/509.75.0.0/Frontend-Desktop/desktop.bundle_gzip.css
+200 application/javascript https://cdn.ipaper.io/Cache/509/509.75.0.0/Frontend-Desktop/desktop_gzip.js
+200 image/jpeg https://files.cdn.ipaper.io/iPaper/Files/e702f4a3-0450-4950-8fc5-6212f39ce883.jpg
+200 application/javascript; charse https://www.googletagmanager.com/gtm.js?id=GTM-K6PZ7KR
+200 font/woff2 https://rimibaltic-web-res.cloudinary.com/raw/upload/v1737708361/fonts/Neris-SemiBold.woff2
+200 font/woff2 https://rimibaltic-web-res.cloudinary.com/raw/upload/v1737708361/fonts/Neris-Light.woff2
+200 application/json; charset=utf- https://leidiniai.rimi.lt/2026/weekly/rimi-savaitinis-leidinys-nr-50/Modules/Statistics/Statistics.asmx/RegisterStatistics
+200 application/javascript https://consent.cookiebot.eu/uc.js?cbid=7311864d-a697-4b9a-80e7-d0281448af1a&implementation=gtm&consentmode-dataredaction=dynamic&culture=lt
+200 text/html https://consentcdn.cookiebot.eu/sdk/bc-v5.min.html
+200 image/jpeg https://cdn.ipaper.io/iPaper/Papers/896c0c65-eecc-4b7a-9518-b9f2196098b6/Pages/1/Zoom.jpg?token=HS256-9vErKhdQO-RMn_aGVEcnnFaqQkgldv2YrLLdV6EBABI&token_ignore_params=true&token_path=%2fiPaper%2fPapers%2f896c0c65-eecc-4b7
+200 image/jpeg https://cdn.ipaper.io/iPaper/Papers/896c0c65-eecc-4b7a-9518-b9f2196098b6/Pages/2/Zoom.jpg?token=HS256-9vErKhdQO-RMn_aGVEcnnFaqQkgldv2YrLLdV6EBABI&token_ignore_params=true&token_path=%2fiPaper%2fPapers%2f896c0c65-eecc-4b7
+200 application/x-javascript; char https://consent.cookiebot.eu/7311864d-a697-4b9a-80e7-d0281448af1a/cc.js?renew=false&referer=leidiniai.rimi.lt&dnt=false&init=false&culture=lt
+200 text/javascript; charset=utf-8 https://embeds.ipaper.io/v2/1797068489987/MTYtMTkxMjg=.js?iper=https%3A%2F%2Fleidiniai.rimi.lt%2F2026%2Fweekly%2Frimi-savaitinis-leidinys-nr-50%2F
+200 image/jpeg https://cdn.ipaper.io/iPaper/Papers/896c0c65-eecc-4b7a-9518-b9f2196098b6/Pages/3/Zoom.jpg?token=HS256-9vErKhdQO-RMn_aGVEcnnFaqQkgldv2YrLLdV6EBABI&token_ignore_params=true&token_path=%2fiPaper%2fPapers%2f896c0c65-eecc-4b7
+200 application/json https://consentcdn.cookiebot.eu/consentconfig/7311864d-a697-4b9a-80e7-d0281448af1a/settings.json
+200 text/html; charset=utf-8 https://embeds.ipaper.io/v1/639326629161064889/popups/MTYtMTkxMjg%3d/view/15652
+200 image/jpeg https://cdn.ipaper.io/iPaper/Papers/896c0c65-eecc-4b7a-9518-b9f2196098b6/Pages/4/Zoom.jpg?token=HS256-9vErKhdQO-RMn_aGVEcnnFaqQkgldv2YrLLdV6EBABI&token_ignore_params=true&token_path=%2fiPaper%2fPapers%2f896c0c65-eecc-4b7
+200 application/javascript https://embeds.ipaper.io/Scripts/dist/popup_content.bundle.js?v=4bee4da403134fb1105f6c8ce08b79e3
+200 image/jpeg https://cdn.ipaper.io/iPaper/Papers/896c0c65-eecc-4b7a-9518-b9f2196098b6/Pages/5/Zoom.jpg?token=HS256-9vErKhdQO-RMn_aGVEcnnFaqQkgldv2YrLLdV6EBABI&token_ignore_params=true&token_path=%2fiPaper%2fPapers%2f896c0c65-eecc-4b7
+200 application/json; charset=utf- https://cdn.ipaper.io/iPaper/Papers/896c0c65-eecc-4b7a-9518-b9f2196098b6/Enrichments/v1/1796630398/EiBwM6EEd4ReBIB~O3UZhU6shc2orlK1jc3WqDJSRyfhGj55a0l1pLYhYBdq2zbB/Page1-48.json?token=HS256-CMNauf6dXkxeHJtVreLru2rGQzJPfh
+200 text/html; charset=utf-8 https://viewer.ipaper.io/rimi-baltic/lithuania/2026/other/rimi-aso-ziema-2026/-/minipapers/maxispread/maxispread.aspx
+200 image/png https://files.cdn.ipaper.io/iPaper/Files/2158b069-10d3-4cd5-ae19-00b61dc7c0b5.png
+200 image/jpeg https://cdn.ipaper.io/iPaper/Papers/bb558dcd-24a0-4a81-af24-f4f965b576d4/Pages/1/Normal.jpg?token=HS256-CBExmNt2ehQPtxJdFsFHmxu3zH0WwCipKFtt31lcCjc&token_ignore_params=true&token_path=%2fiPaper%2fPapers%2fbb558dcd-24a0-4
+200 application/json; charset=utf- https://leidiniai.rimi.lt/2026/weekly/rimi-savaitinis-leidinys-nr-50/Modules/Statistics/Statistics.asmx/RegisterStatistics
+200 text/html; charset=utf-8 https://leidiniai.rimi.lt/2026/weekly/rimi-savaitinis-leidinys-nr-50/?Page=2
+200 text/css https://cdn.ipaper.io/Cache/509/509.75.0.0/Frontend-Desktop/desktop.bundle_gzip.css
+200 image/jpeg https://files.cdn.ipaper.io/iPaper/Files/e702f4a3-0450-4950-8fc5-6212f39ce883.jpg
+200 application/javascript https://cdn.ipaper.io/Cache/509/509.75.0.0/Frontend-Desktop/desktop_gzip.js
+200 font/woff2 https://rimibaltic-web-res.cloudinary.com/raw/upload/v1737708361/fonts/Neris-Light.woff2
+200 font/woff2 https://rimibaltic-web-res.cloudinary.com/raw/upload/v1737708361/fonts/Neris-SemiBold.woff2
+200 application/javascript; charse https://www.googletagmanager.com/gtm.js?id=GTM-K6PZ7KR
+200 image/jpeg https://cdn.ipaper.io/iPaper/Papers/896c0c65-eecc-4b7a-9518-b9f2196098b6/Pages/2/Zoom.jpg?token=HS256-j5V4StRMURJo-IcFcgt6Av4vjieM0Pb2X5cUvRinIeI&token_ignore_params=true&token_path=%2fiPaper%2fPapers%2f896c0c65-eecc-4b7
+200 application/json; charset=utf- https://cdn.ipaper.io/iPaper/Papers/896c0c65-eecc-4b7a-9518-b9f2196098b6/Enrichments/v1/1796630398/EiBwM6EEd4ReBIB~O3UZhU6shc2orlK1jc3WqDJSRyfhGj55a0l1pLYhYBdq2zbB/Page1-48.json?token=HS256-z_Tp8vcmGKGXUqsxnx7tR1Gg2NuXEr
+200 image/png https://files.cdn.ipaper.io/iPaper/Files/2158b069-10d3-4cd5-ae19-00b61dc7c0b5.png
+200 application/javascript https://consent.cookiebot.eu/uc.js?cbid=7311864d-a697-4b9a-80e7-d0281448af1a&implementation=gtm&consentmode-dataredaction=dynamic&culture=lt
+200 image/jpeg https://cdn.ipaper.io/iPaper/Papers/896c0c65-eecc-4b7a-9518-b9f2196098b6/Pages/3/Zoom.jpg?token=HS256-j5V4StRMURJo-IcFcgt6Av4vjieM0Pb2X5cUvRinIeI&token_ignore_params=true&token_path=%2fiPaper%2fPapers%2f896c0c65-eecc-4b7
+200 text/html https://consentcdn.cookiebot.eu/sdk/bc-v5.min.html
+200 application/json https://consentcdn.cookiebot.eu/consentconfig/7311864d-a697-4b9a-80e7-d0281448af1a/settings.json
+200 application/json; charset=utf- https://leidiniai.rimi.lt/2026/weekly/rimi-savaitinis-leidinys-nr-50/Modules/Statistics/Statistics.asmx/RegisterStatistics
+200 image/jpeg https://cdn.ipaper.io/iPaper/Papers/896c0c65-eecc-4b7a-9518-b9f2196098b6/Pages/4/Zoom.jpg?token=HS256-j5V4StRMURJo-IcFcgt6Av4vjieM0Pb2X5cUvRinIeI&token_ignore_params=true&token_path=%2fiPaper%2fPapers%2f896c0c65-eecc-4b7
+200 text/html; charset=utf-8 https://leidiniai.rimi.lt/2026/weekly/rimi-savaitinis-leidinys-nr-50/?Page=3
+200 text/css https://cdn.ipaper.io/Cache/509/509.75.0.0/Frontend-Desktop/desktop.bundle_gzip.css
+200 image/jpeg https://files.cdn.ipaper.io/iPaper/Files/e702f4a3-0450-4950-8fc5-6212f39ce883.jpg
+200 application/javascript https://cdn.ipaper.io/Cache/509/509.75.0.0/Frontend-Desktop/desktop_gzip.js
+200 font/woff2 https://rimibaltic-web-res.cloudinary.com/raw/upload/v1737708361/fonts/Neris-Light.woff2
+200 font/woff2 https://rimibaltic-web-res.cloudinary.com/raw/upload/v1737708361/fonts/Neris-SemiBold.woff2
+200 application/javascript; charse https://www.googletagmanager.com/gtm.js?id=GTM-K6PZ7KR
+200 image/jpeg https://cdn.ipaper.io/iPaper/Papers/896c0c65-eecc-4b7a-9518-b9f2196098b6/Pages/3/Zoom.jpg?token=HS256-nulADyiiQtjn502iB-B2W79GJAwOEZmjkf-3Kp9B0lw&token_ignore_params=true&token_path=%2fiPaper%2fPapers%2f896c0c65-eecc-4b7
+200 application/json; charset=utf- https://cdn.ipaper.io/iPaper/Papers/896c0c65-eecc-4b7a-9518-b9f2196098b6/Enrichments/v1/1796630398/EiBwM6EEd4ReBIB~O3UZhU6shc2orlK1jc3WqDJSRyfhGj55a0l1pLYhYBdq2zbB/Page1-48.json?token=HS256--__FZpDMytVSGOBcQ-6RaIX2GAvAS_
+200 image/png https://files.cdn.ipaper.io/iPaper/Files/2158b069-10d3-4cd5-ae19-00b61dc7c0b5.png
+200 image/jpeg https://cdn.ipaper.io/iPaper/Papers/896c0c65-eecc-4b7a-9518-b9f2196098b6/Pages/2/Zoom.jpg?token=HS256-nulADyiiQtjn502iB-B2W79GJAwOEZmjkf-3Kp9B0lw&token_ignore_params=true&token_path=%2fiPaper%2fPapers%2f896c0c65-eecc-4b7
+200 image/jpeg https://cdn.ipaper.io/iPaper/Papers/896c0c65-eecc-4b7a-9518-b9f2196098b6/Pages/4/Zoom.jpg?token=HS256-nulADyiiQtjn502iB-B2W79GJAwOEZmjkf-3Kp9B0lw&token_ignore_params=true&token_path=%2fiPaper%2fPapers%2f896c0c65-eecc-4b7
+200 text/javascript; charset=utf-8 https://embeds.ipaper.io/v2/1797068493687/MTYtMTkxMjg=.js?iper=https%3A%2F%2Fleidiniai.rimi.lt%2F2026%2Fweekly%2Frimi-savaitinis-leidinys-nr-50%2F%3FPage%3D3
+200 application/json; charset=utf- https://leidiniai.rimi.lt/2026/weekly/rimi-savaitinis-leidinys-nr-50/Modules/Statistics/Statistics.asmx/RegisterStatistics
+200 application/javascript https://consent.cookiebot.eu/uc.js?cbid=7311864d-a697-4b9a-80e7-d0281448af1a&implementation=gtm&consentmode-dataredaction=dynamic&culture=lt
+200 image/jpeg https://cdn.ipaper.io/iPaper/Papers/896c0c65-eecc-4b7a-9518-b9f2196098b6/Pages/1/Zoom.jpg?token=HS256-nulADyiiQtjn502iB-B2W79GJAwOEZmjkf-3Kp9B0lw&token_ignore_params=true&token_path=%2fiPaper%2fPapers%2f896c0c65-eecc-4b7
+200 text/html; charset=utf-8 https://leidiniai.rimi.lt/2026/weekly/rimi-savaitinis-leidinys-nr-50/?Page=4
+200 text/css https://cdn.ipaper.io/Cache/509/509.75.0.0/Frontend-Desktop/desktop.bundle_gzip.css
+200 image/jpeg https://files.cdn.ipaper.io/iPaper/Files/e702f4a3-0450-4950-8fc5-6212f39ce883.jpg
+200 application/javascript https://cdn.ipaper.io/Cache/509/509.75.0.0/Frontend-Desktop/desktop_gzip.js
+200 font/woff2 https://rimibaltic-web-res.cloudinary.com/raw/upload/v1737708361/fonts/Neris-Light.woff2
+200 font/woff2 https://rimibaltic-web-res.cloudinary.com/raw/upload/v1737708361/fonts/Neris-SemiBold.woff2
+200 application/javascript; charse https://www.googletagmanager.com/gtm.js?id=GTM-K6PZ7KR
+200 image/jpeg https://cdn.ipaper.io/iPaper/Papers/896c0c65-eecc-4b7a-9518-b9f2196098b6/Pages/4/Zoom.jpg?token=HS256-j5V4StRMURJo-IcFcgt6Av4vjieM0Pb2X5cUvRinIeI&token_ignore_params=true&token_path=%2fiPaper%2fPapers%2f896c0c65-eecc-4b7
+200 application/json; charset=utf- https://cdn.ipaper.io/iPaper/Papers/896c0c65-eecc-4b7a-9518-b9f2196098b6/Enrichments/v1/1796630398/EiBwM6EEd4ReBIB~O3UZhU6shc2orlK1jc3WqDJSRyfhGj55a0l1pLYhYBdq2zbB/Page1-48.json?token=HS256-z_Tp8vcmGKGXUqsxnx7tR1Gg2NuXEr
+200 image/png https://files.cdn.ipaper.io/iPaper/Files/2158b069-10d3-4cd5-ae19-00b61dc7c0b5.png
+200 image/jpeg https://cdn.ipaper.io/iPaper/Papers/896c0c65-eecc-4b7a-9518-b9f2196098b6/Pages/5/Zoom.jpg?token=HS256-j5V4StRMURJo-IcFcgt6Av4vjieM0Pb2X5cUvRinIeI&token_ignore_params=true&token_path=%2fiPaper%2fPapers%2f896c0c65-eecc-4b7
+200 application/javascript https://consent.cookiebot.eu/uc.js?cbid=7311864d-a697-4b9a-80e7-d0281448af1a&implementation=gtm&consentmode-dataredaction=dynamic&culture=lt
+200 application/json https://consentcdn.cookiebot.eu/consentconfig/7311864d-a697-4b9a-80e7-d0281448af1a/settings.json
+200 text/html https://consentcdn.cookiebot.eu/sdk/bc-v5.min.html
+200 text/javascript; charset=utf-8 https://embeds.ipaper.io/v2/1797068493956/MTYtMTkxMjg=.js?iper=https%3A%2F%2Fleidiniai.rimi.lt%2F2026%2Fweekly%2Frimi-savaitinis-leidinys-nr-50%2F%3FPage%3D4
+200 application/json; charset=utf- https://leidiniai.rimi.lt/2026/weekly/rimi-savaitinis-leidinys-nr-50/Modules/Statistics/Statistics.asmx/RegisterStatistics
+200 text/html; charset=utf-8 https://leidiniai.rimi.lt/2026/weekly/rimi-savaitinis-leidinys-nr-50/?Page=5
+200 text/css https://cdn.ipaper.io/Cache/509/509.75.0.0/Frontend-Desktop/desktop.bundle_gzip.css
+200 image/jpeg https://files.cdn.ipaper.io/iPaper/Files/e702f4a3-0450-4950-8fc5-6212f39ce883.jpg
+200 application/javascript https://cdn.ipaper.io/Cache/509/509.75.0.0/Frontend-Desktop/desktop_gzip.js
+200 font/woff2 https://rimibaltic-web-res.cloudinary.com/raw/upload/v1737708361/fonts/Neris-Light.woff2
+200 font/woff2 https://rimibaltic-web-res.cloudinary.com/raw/upload/v1737708361/fonts/Neris-SemiBold.woff2
+200 application/javascript; charse https://www.googletagmanager.com/gtm.js?id=GTM-K6PZ7KR
+200 application/json; charset=utf- https://cdn.ipaper.io/iPaper/Papers/896c0c65-eecc-4b7a-9518-b9f2196098b6/Enrichments/v1/1796630398/EiBwM6EEd4ReBIB~O3UZhU6shc2orlK1jc3WqDJSRyfhGj55a0l1pLYhYBdq2zbB/Page1-48.json?token=HS256--__FZpDMytVSGOBcQ-6RaIX2GAvAS_
+200 image/png https://files.cdn.ipaper.io/iPaper/Files/2158b069-10d3-4cd5-ae19-00b61dc7c0b5.png
+200 image/jpeg https://cdn.ipaper.io/iPaper/Papers/896c0c65-eecc-4b7a-9518-b9f2196098b6/Pages/5/Zoom.jpg?token=HS256-nulADyiiQtjn502iB-B2W79GJAwOEZmjkf-3Kp9B0lw&token_ignore_params=true&token_path=%2fiPaper%2fPapers%2f896c0c65-eecc-4b7
+200 image/jpeg https://cdn.ipaper.io/iPaper/Papers/896c0c65-eecc-4b7a-9518-b9f2196098b6/Pages/4/Zoom.jpg?token=HS256-nulADyiiQtjn502iB-B2W79GJAwOEZmjkf-3Kp9B0lw&token_ignore_params=true&token_path=%2fiPaper%2fPapers%2f896c0c65-eecc-4b7
+200 application/javascript https://consent.cookiebot.eu/uc.js?cbid=7311864d-a697-4b9a-80e7-d0281448af1a&implementation=gtm&consentmode-dataredaction=dynamic&culture=lt
+200 image/jpeg https://cdn.ipaper.io/iPaper/Papers/896c0c65-eecc-4b7a-9518-b9f2196098b6/Pages/6/Zoom.jpg?token=HS256-nulADyiiQtjn502iB-B2W79GJAwOEZmjkf-3Kp9B0lw&token_ignore_params=true&token_path=%2fiPaper%2fPapers%2f896c0c65-eecc-4b7
+200 image/jpeg https://cdn.ipaper.io/iPaper/Papers/896c0c65-eecc-4b7a-9518-b9f2196098b6/Pages/3/Zoom.jpg?token=HS256-nulADyiiQtjn502iB-B2W79GJAwOEZmjkf-3Kp9B0lw&token_ignore_params=true&token_path=%2fiPaper%2fPapers%2f896c0c65-eecc-4b7
+200 text/html https://consentcdn.cookiebot.eu/sdk/bc-v5.min.html
+200 application/json https://consentcdn.cookiebot.eu/consentconfig/7311864d-a697-4b9a-80e7-d0281448af1a/settings.json
+200 text/javascript; charset=utf-8 https://embeds.ipaper.io/v2/1797068494222/MTYtMTkxMjg=.js?iper=https%3A%2F%2Fleidiniai.rimi.lt%2F2026%2Fweekly%2Frimi-savaitinis-leidinys-nr-50%2F%3FPage%3D5
+200 application/json; charset=utf- https://leidiniai.rimi.lt/2026/weekly/rimi-savaitinis-leidinys-nr-50/Modules/Statistics/Statistics.asmx/RegisterStatistics
+200 text/html; charset=utf-8 https://leidiniai.rimi.lt/2026/weekly/rimi-savaitinis-leidinys-nr-50/?Page=6
+200 text/css https://cdn.ipaper.io/Cache/509/509.75.0.0/Frontend-Desktop/desktop.bundle_gzip.css
+200 image/jpeg https://files.cdn.ipaper.io/iPaper/Files/e702f4a3-0450-4950-8fc5-6212f39ce883.jpg
+200 application/javascript https://cdn.ipaper.io/Cache/509/509.75.0.0/Frontend-Desktop/desktop_gzip.js
+200 font/woff2 https://rimibaltic-web-res.cloudinary.com/raw/upload/v1737708361/fonts/Neris-Light.woff2
+200 font/woff2 https://rimibaltic-web-res.cloudinary.com/raw/upload/v1737708361/fonts/Neris-SemiBold.woff2
+200 application/javascript; charse https://www.googletagmanager.com/gtm.js?id=GTM-K6PZ7KR
+200 image/jpeg https://cdn.ipaper.io/iPaper/Papers/896c0c65-eecc-4b7a-9518-b9f2196098b6/Pages/6/Zoom.jpg?token=HS256-j8pLvWSkDHY1UWdMuPXR1z3K3UW-l1dYjTPMfgtdxM0&token_ignore_params=true&token_path=%2fiPaper%2fPapers%2f896c0c65-eecc-4b7
+200 application/json; charset=utf- https://cdn.ipaper.io/iPaper/Papers/896c0c65-eecc-4b7a-9518-b9f2196098b6/Enrichments/v1/1796630398/EiBwM6EEd4ReBIB~O3UZhU6shc2orlK1jc3WqDJSRyfhGj55a0l1pLYhYBdq2zbB/Page1-48.json?token=HS256-9CPU1qLyqh9T_RRPiTinp6rjqn6wTj
+200 image/png https://files.cdn.ipaper.io/iPaper/Files/2158b069-10d3-4cd5-ae19-00b61dc7c0b5.png
+200 application/javascript https://consent.cookiebot.eu/uc.js?cbid=7311864d-a697-4b9a-80e7-d0281448af1a&implementation=gtm&consentmode-dataredaction=dynamic&culture=lt
+200 application/json https://consentcdn.cookiebot.eu/consentconfig/7311864d-a697-4b9a-80e7-d0281448af1a/settings.json
+200 text/html https://consentcdn.cookiebot.eu/sdk/bc-v5.min.html
+200 text/javascript; charset=utf-8 https://embeds.ipaper.io/v2/1797068494499/MTYtMTkxMjg=.js?iper=https%3A%2F%2Fleidiniai.rimi.lt%2F2026%2Fweekly%2Frimi-savaitinis-leidinys-nr-50%2F%3FPage%3D6
+200 text/html; charset=utf-8 https://embeds.ipaper.io/v1/639326629161064889/popups/MTYtMTkxMjg%3d/view/15652
+200 application/javascript https://embeds.ipaper.io/Scripts/dist/popup_content.bundle.js?v=4bee4da403134fb1105f6c8ce08b79e3
+200 application/json; charset=utf- https://leidiniai.rimi.lt/2026/weekly/rimi-savaitinis-leidinys-nr-50/Modules/Statistics/Statistics.asmx/RegisterStatistics
+200 text/html; charset=utf-8 https://leidiniai.rimi.lt/2026/weekly/rimi-savaitinis-leidinys-nr-50/?Page=7
+200 text/css https://cdn.ipaper.io/Cache/509/509.75.0.0/Frontend-Desktop/desktop.bundle_gzip.css
+200 image/jpeg https://files.cdn.ipaper.io/iPaper/Files/e702f4a3-0450-4950-8fc5-6212f39ce883.jpg
+200 application/javascript https://cdn.ipaper.io/Cache/509/509.75.0.0/Frontend-Desktop/desktop_gzip.js
+200 font/woff2 https://rimibaltic-web-res.cloudinary.com/raw/upload/v1737708361/fonts/Neris-Light.woff2
+200 font/woff2 https://rimibaltic-web-res.cloudinary.com/raw/upload/v1737708361/fonts/Neris-SemiBold.woff2
+200 application/javascript; charse https://www.googletagmanager.com/gtm.js?id=GTM-K6PZ7KR
+200 application/json; charset=utf- https://cdn.ipaper.io/iPaper/Papers/896c0c65-eecc-4b7a-9518-b9f2196098b6/Enrichments/v1/1796630398/EiBwM6EEd4ReBIB~O3UZhU6shc2orlK1jc3WqDJSRyfhGj55a0l1pLYhYBdq2zbB/Page1-48.json?token=HS256--__FZpDMytVSGOBcQ-6RaIX2GAvAS_
+200 image/png https://files.cdn.ipaper.io/iPaper/Files/2158b069-10d3-4cd5-ae19-00b61dc7c0b5.png
+200 application/javascript https://consent.cookiebot.eu/uc.js?cbid=7311864d-a697-4b9a-80e7-d0281448af1a&implementation=gtm&consentmode-dataredaction=dynamic&culture=lt
+200 application/json https://consentcdn.cookiebot.eu/consentconfig/7311864d-a697-4b9a-80e7-d0281448af1a/settings.json
+200 text/html https://consentcdn.cookiebot.eu/sdk/bc-v5.min.html
+200 text/javascript; charset=utf-8 https://embeds.ipaper.io/v2/1797068494748/MTYtMTkxMjg=.js?iper=https%3A%2F%2Fleidiniai.rimi.lt%2F2026%2Fweekly%2Frimi-savaitinis-leidinys-nr-50%2F%3FPage%3D7
+200 application/json; charset=utf- https://leidiniai.rimi.lt/2026/weekly/rimi-savaitinis-leidinys-nr-50/Modules/Statistics/Statistics.asmx/RegisterStatistics
+200 text/html; charset=utf-8 https://leidiniai.rimi.lt/2026/weekly/rimi-savaitinis-leidinys-nr-50/?Page=8
+200 text/css https://cdn.ipaper.io/Cache/509/509.75.0.0/Frontend-Desktop/desktop.bundle_gzip.css
+200 image/jpeg https://files.cdn.ipaper.io/iPaper/Files/e702f4a3-0450-4950-8fc5-6212f39ce883.jpg
+200 application/javascript https://cdn.ipaper.io/Cache/509/509.75.0.0/Frontend-Desktop/desktop_gzip.js
+200 font/woff2 https://rimibaltic-web-res.cloudinary.com/raw/upload/v1737708361/fonts/Neris-Light.woff2
+200 font/woff2 https://rimibaltic-web-res.cloudinary.com/raw/upload/v1737708361/fonts/Neris-SemiBold.woff2
+200 application/javascript; charse https://www.googletagmanager.com/gtm.js?id=GTM-K6PZ7KR
+200 application/json; charset=utf- https://cdn.ipaper.io/iPaper/Papers/896c0c65-eecc-4b7a-9518-b9f2196098b6/Enrichments/v1/1796630398/EiBwM6EEd4ReBIB~O3UZhU6shc2orlK1jc3WqDJSRyfhGj55a0l1pLYhYBdq2zbB/Page1-48.json?token=HS256-9CPU1qLyqh9T_RRPiTinp6rjqn6wTj
+200 image/png https://files.cdn.ipaper.io/iPaper/Files/2158b069-10d3-4cd5-ae19-00b61dc7c0b5.png
+200 application/javascript https://consent.cookiebot.eu/uc.js?cbid=7311864d-a697-4b9a-80e7-d0281448af1a&implementation=gtm&consentmode-dataredaction=dynamic&culture=lt
+200 text/html https://consentcdn.cookiebot.eu/sdk/bc-v5.min.html
+200 application/json https://consentcdn.cookiebot.eu/consentconfig/7311864d-a697-4b9a-80e7-d0281448af1a/settings.json
+200 text/javascript; charset=utf-8 https://embeds.ipaper.io/v2/1797068495008/MTYtMTkxMjg=.js?iper=https%3A%2F%2Fleidiniai.rimi.lt%2F2026%2Fweekly%2Frimi-savaitinis-leidinys-nr-50%2F%3FPage%3D8
+200 application/json; charset=utf- https://leidiniai.rimi.lt/2026/weekly/rimi-savaitinis-leidinys-nr-50/Modules/Statistics/Statistics.asmx/RegisterStatistics
+200 image/jpeg https://cdn.ipaper.io/iPaper/Papers/896c0c65-eecc-4b7a-9518-b9f2196098b6/Pages/8/Zoom.jpg?token=HS256-j8pLvWSkDHY1UWdMuPXR1z3K3UW-l1dYjTPMfgtdxM0&token_ignore_params=true&token_path=%2fiPaper%2fPapers%2f896c0c65-eecc-4b7
+200 text/html; charset=utf-8 https://leidiniai.rimi.lt/2026/weekly/rimi-savaitinis-leidinys-nr-50/?Page=9
+200 text/css https://cdn.ipaper.io/Cache/509/509.75.0.0/Frontend-Desktop/desktop.bundle_gzip.css
+200 image/jpeg https://files.cdn.ipaper.io/iPaper/Files/e702f4a3-0450-4950-8fc5-6212f39ce883.jpg
+200 application/javascript https://cdn.ipaper.io/Cache/509/509.75.0.0/Frontend-Desktop/desktop_gzip.js
+200 font/woff2 https://rimibaltic-web-res.cloudinary.com/raw/upload/v1737708361/fonts/Neris-Light.woff2
+200 font/woff2 https://rimibaltic-web-res.cloudinary.com/raw/upload/v1737708361/fonts/Neris-SemiBold.woff2
+200 application/javascript; charse https://www.googletagmanager.com/gtm.js?id=GTM-K6PZ7KR
+200 application/json; charset=utf- https://cdn.ipaper.io/iPaper/Papers/896c0c65-eecc-4b7a-9518-b9f2196098b6/Enrichments/v1/1796630398/EiBwM6EEd4ReBIB~O3UZhU6shc2orlK1jc3WqDJSRyfhGj55a0l1pLYhYBdq2zbB/Page1-48.json?token=HS256-9CPU1qLyqh9T_RRPiTinp6rjqn6wTj
+200 image/png https://files.cdn.ipaper.io/iPaper/Files/2158b069-10d3-4cd5-ae19-00b61dc7c0b5.png
+200 image/jpeg https://cdn.ipaper.io/iPaper/Papers/896c0c65-eecc-4b7a-9518-b9f2196098b6/Pages/9/Zoom.jpg?token=HS256-j8pLvWSkDHY1UWdMuPXR1z3K3UW-l1dYjTPMfgtdxM0&token_ignore_params=true&token_path=%2fiPaper%2fPapers%2f896c0c65-eecc-4b7
+200 image/jpeg https://cdn.ipaper.io/iPaper/Papers/896c0c65-eecc-4b7a-9518-b9f2196098b6/Pages/8/Zoom.jpg?token=HS256-j8pLvWSkDHY1UWdMuPXR1z3K3UW-l1dYjTPMfgtdxM0&token_ignore_params=true&token_path=%2fiPaper%2fPapers%2f896c0c65-eecc-4b7
+200 text/javascript; charset=utf-8 https://embeds.ipaper.io/v2/1797068495277/MTYtMTkxMjg=.js?iper=https%3A%2F%2Fleidiniai.rimi.lt%2F2026%2Fweekly%2Frimi-savaitinis-leidinys-nr-50%2F%3FPage%3D9
+200 application/json; charset=utf- https://leidiniai.rimi.lt/2026/weekly/rimi-savaitinis-leidinys-nr-50/Modules/Statistics/Statistics.asmx/RegisterStatistics
+200 application/javascript https://consent.cookiebot.eu/uc.js?cbid=7311864d-a697-4b9a-80e7-d0281448af1a&implementation=gtm&consentmode-dataredaction=dynamic&culture=lt
+200 application/json https://consentcdn.cookiebot.eu/consentconfig/7311864d-a697-4b9a-80e7-d0281448af1a/settings.json
+200 text/html https://consentcdn.cookiebot.eu/sdk/bc-v5.min.html
+200 text/html; charset=utf-8 https://leidiniai.rimi.lt/2026/weekly/rimi-savaitinis-leidinys-nr-50/?Page=10
+200 text/css https://cdn.ipaper.io/Cache/509/509.75.0.0/Frontend-Desktop/desktop.bundle_gzip.css
+200 image/jpeg https://files.cdn.ipaper.io/iPaper/Files/e702f4a3-0450-4950-8fc5-6212f39ce883.jpg
+200 application/javascript https://cdn.ipaper.io/Cache/509/509.75.0.0/Frontend-Desktop/desktop_gzip.js
+200 font/woff2 https://rimibaltic-web-res.cloudinary.com/raw/upload/v1737708361/fonts/Neris-Light.woff2
+200 font/woff2 https://rimibaltic-web-res.cloudinary.com/raw/upload/v1737708361/fonts/Neris-SemiBold.woff2
+200 application/javascript; charse https://www.googletagmanager.com/gtm.js?id=GTM-K6PZ7KR
+200 application/json; charset=utf- https://cdn.ipaper.io/iPaper/Papers/896c0c65-eecc-4b7a-9518-b9f2196098b6/Enrichments/v1/1796630398/EiBwM6EEd4ReBIB~O3UZhU6shc2orlK1jc3WqDJSRyfhGj55a0l1pLYhYBdq2zbB/Page1-48.json?token=HS256--__FZpDMytVSGOBcQ-6RaIX2GAvAS_
+200 image/png https://files.cdn.ipaper.io/iPaper/Files/2158b069-10d3-4cd5-ae19-00b61dc7c0b5.png
+200 image/jpeg https://cdn.ipaper.io/iPaper/Papers/896c0c65-eecc-4b7a-9518-b9f2196098b6/Pages/10/Zoom.jpg?token=HS256-nulADyiiQtjn502iB-B2W79GJAwOEZmjkf-3Kp9B0lw&token_ignore_params=true&token_path=%2fiPaper%2fPapers%2f896c0c65-eecc-4b
+200 application/javascript https://consent.cookiebot.eu/uc.js?cbid=7311864d-a697-4b9a-80e7-d0281448af1a&implementation=gtm&consentmode-dataredaction=dynamic&culture=lt
+200 text/html https://consentcdn.cookiebot.eu/sdk/bc-v5.min.html
+200 application/json https://consentcdn.cookiebot.eu/consentconfig/7311864d-a697-4b9a-80e7-d0281448af1a/settings.json
+200 text/javascript; charset=utf-8 https://embeds.ipaper.io/v2/1797068495544/MTYtMTkxMjg=.js?iper=https%3A%2F%2Fleidiniai.rimi.lt%2F2026%2Fweekly%2Frimi-savaitinis-leidinys-nr-50%2F%3FPage%3D10
+200 text/html; charset=utf-8 https://embeds.ipaper.io/v1/639326629161064889/popups/MTYtMTkxMjg%3d/view/15652
+200 application/javascript https://embeds.ipaper.io/Scripts/dist/popup_content.bundle.js?v=4bee4da403134fb1105f6c8ce08b79e3
+200 application/json; charset=utf- https://leidiniai.rimi.lt/2026/weekly/rimi-savaitinis-leidinys-nr-50/Modules/Statistics/Statistics.asmx/RegisterStatistics
+200 text/html; charset=utf-8 https://leidiniai.rimi.lt/2026/weekly/rimi-savaitinis-leidinys-nr-50/?Page=11
+200 text/css https://cdn.ipaper.io/Cache/509/509.75.0.0/Frontend-Desktop/desktop.bundle_gzip.css
+200 image/jpeg https://files.cdn.ipaper.io/iPaper/Files/e702f4a3-0450-4950-8fc5-6212f39ce883.jpg
+200 application/javascript https://cdn.ipaper.io/Cache/509/509.75.0.0/Frontend-Desktop/desktop_gzip.js
+200 font/woff2 https://rimibaltic-web-res.cloudinary.com/raw/upload/v1737708361/fonts/Neris-Light.woff2
+200 font/woff2 https://rimibaltic-web-res.cloudinary.com/raw/upload/v1737708361/fonts/Neris-SemiBold.woff2
+200 application/javascript; charse https://www.googletagmanager.com/gtm.js?id=GTM-K6PZ7KR
+200 application/json; charset=utf- https://cdn.ipaper.io/iPaper/Papers/896c0c65-eecc-4b7a-9518-b9f2196098b6/Enrichments/v1/1796630398/EiBwM6EEd4ReBIB~O3UZhU6shc2orlK1jc3WqDJSRyfhGj55a0l1pLYhYBdq2zbB/Page1-48.json?token=HS256-z_Tp8vcmGKGXUqsxnx7tR1Gg2NuXEr
+200 image/png https://files.cdn.ipaper.io/iPaper/Files/2158b069-10d3-4cd5-ae19-00b61dc7c0b5.png
+200 application/javascript https://consent.cookiebot.eu/uc.js?cbid=7311864d-a697-4b9a-80e7-d0281448af1a&implementation=gtm&consentmode-dataredaction=dynamic&culture=lt
+200 text/html https://consentcdn.cookiebot.eu/sdk/bc-v5.min.html
+200 application/json https://consentcdn.cookiebot.eu/consentconfig/7311864d-a697-4b9a-80e7-d0281448af1a/settings.json
+200 text/javascript; charset=utf-8 https://embeds.ipaper.io/v2/1797068495844/MTYtMTkxMjg=.js?iper=https%3A%2F%2Fleidiniai.rimi.lt%2F2026%2Fweekly%2Frimi-savaitinis-leidinys-nr-50%2F%3FPage%3D11
+200 application/json; charset=utf- https://leidiniai.rimi.lt/2026/weekly/rimi-savaitinis-leidinys-nr-50/Modules/Statistics/Statistics.asmx/RegisterStatistics
+200 image/jpeg https://cdn.ipaper.io/iPaper/Papers/896c0c65-eecc-4b7a-9518-b9f2196098b6/Pages/11/Zoom.jpg?token=HS256-j5V4StRMURJo-IcFcgt6Av4vjieM0Pb2X5cUvRinIeI&token_ignore_params=true&token_path=%2fiPaper%2fPapers%2f896c0c65-eecc-4b
+200 text/html; charset=utf-8 https://leidiniai.rimi.lt/2026/weekly/rimi-savaitinis-leidinys-nr-50/?Page=12
+200 text/css https://cdn.ipaper.io/Cache/509/509.75.0.0/Frontend-Desktop/desktop.bundle_gzip.css
+200 image/jpeg https://files.cdn.ipaper.io/iPaper/Files/e702f4a3-0450-4950-8fc5-6212f39ce883.jpg
+200 application/javascript https://cdn.ipaper.io/Cache/509/509.75.0.0/Frontend-Desktop/desktop_gzip.js
+200 font/woff2 https://rimibaltic-web-res.cloudinary.com/raw/upload/v1737708361/fonts/Neris-Light.woff2
+200 font/woff2 https://rimibaltic-web-res.cloudinary.com/raw/upload/v1737708361/fonts/Neris-SemiBold.woff2
+200 application/javascript; charse https://www.googletagmanager.com/gtm.js?id=GTM-K6PZ7KR
+200 application/json; charset=utf- https://cdn.ipaper.io/iPaper/Papers/896c0c65-eecc-4b7a-9518-b9f2196098b6/Enrichments/v1/1796630398/EiBwM6EEd4ReBIB~O3UZhU6shc2orlK1jc3WqDJSRyfhGj55a0l1pLYhYBdq2zbB/Page1-48.json?token=HS256-CMNauf6dXkxeHJtVreLru2rGQzJPfh
+200 image/png https://files.cdn.ipaper.io/iPaper/Files/2158b069-10d3-4cd5-ae19-00b61dc7c0b5.png
+200 application/javascript https://consent.cookiebot.eu/uc.js?cbid=7311864d-a697-4b9a-80e7-d0281448af1a&implementation=gtm&consentmode-dataredaction=dynamic&culture=lt
+200 text/html https://consentcdn.cookiebot.eu/sdk/bc-v5.min.html
+200 application/json https://consentcdn.cookiebot.eu/consentconfig/7311864d-a697-4b9a-80e7-d0281448af1a/settings.json
+200 text/javascript; charset=utf-8 https://embeds.ipaper.io/v2/1797068496111/MTYtMTkxMjg=.js?iper=https%3A%2F%2Fleidiniai.rimi.lt%2F2026%2Fweekly%2Frimi-savaitinis-leidinys-nr-50%2F%3FPage%3D12
+200 text/html; charset=utf-8 https://embeds.ipaper.io/v1/639326629161064889/popups/MTYtMTkxMjg%3d/view/15652
+200 application/javascript https://embeds.ipaper.io/Scripts/dist/popup_content.bundle.js?v=4bee4da403134fb1105f6c8ce08b79e3
+200 application/json; charset=utf- https://leidiniai.rimi.lt/2026/weekly/rimi-savaitinis-leidinys-nr-50/Modules/Statistics/Statistics.asmx/RegisterStatistics
+200 text/html; charset=utf-8 https://leidiniai.rimi.lt/2026/weekly/rimi-savaitinis-leidinys-nr-50/?Page=13
+200 text/css https://cdn.ipaper.io/Cache/509/509.75.0.0/Frontend-Desktop/desktop.bundle_gzip.css
+200 image/jpeg https://files.cdn.ipaper.io/iPaper/Files/e702f4a3-0450-4950-8fc5-6212f39ce883.jpg
+200 application/javascript https://cdn.ipaper.io/Cache/509/509.75.0.0/Frontend-Desktop/desktop_gzip.js
+200 font/woff2 https://rimibaltic-web-res.cloudinary.com/raw/upload/v1737708361/fonts/Neris-Light.woff2
+200 font/woff2 https://rimibaltic-web-res.cloudinary.com/raw/upload/v1737708361/fonts/Neris-SemiBold.woff2
+200 application/javascript; charse https://www.googletagmanager.com/gtm.js?id=GTM-K6PZ7KR
+200 application/json; charset=utf- https://cdn.ipaper.io/iPaper/Papers/896c0c65-eecc-4b7a-9518-b9f2196098b6/Enrichments/v1/1796630398/EiBwM6EEd4ReBIB~O3UZhU6shc2orlK1jc3WqDJSRyfhGj55a0l1pLYhYBdq2zbB/Page1-48.json?token=HS256-CMNauf6dXkxeHJtVreLru2rGQzJPfh
+200 image/png https://files.cdn.ipaper.io/iPaper/Files/2158b069-10d3-4cd5-ae19-00b61dc7c0b5.png
+200 application/javascript https://consent.cookiebot.eu/uc.js?cbid=7311864d-a697-4b9a-80e7-d0281448af1a&implementation=gtm&consentmode-dataredaction=dynamic&culture=lt
+200 text/javascript; charset=utf-8 https://embeds.ipaper.io/v2/1797068496374/MTYtMTkxMjg=.js?iper=https%3A%2F%2Fleidiniai.rimi.lt%2F2026%2Fweekly%2Frimi-savaitinis-leidinys-nr-50%2F%3FPage%3D13
+200 application/json https://consentcdn.cookiebot.eu/consentconfig/7311864d-a697-4b9a-80e7-d0281448af1a/settings.json
+200 text/html https://consentcdn.cookiebot.eu/sdk/bc-v5.min.html
+200 application/json; charset=utf- https://leidiniai.rimi.lt/2026/weekly/rimi-savaitinis-leidinys-nr-50/Modules/Statistics/Statistics.asmx/RegisterStatistics
+200 image/jpeg https://cdn.ipaper.io/iPaper/Papers/896c0c65-eecc-4b7a-9518-b9f2196098b6/Pages/13/Zoom.jpg?token=HS256-9vErKhdQO-RMn_aGVEcnnFaqQkgldv2YrLLdV6EBABI&token_ignore_params=true&token_path=%2fiPaper%2fPapers%2f896c0c65-eecc-4b
+200 text/html; charset=utf-8 https://leidiniai.rimi.lt/2026/weekly/rimi-savaitinis-leidinys-nr-50/?Page=14
+200 text/css https://cdn.ipaper.io/Cache/509/509.75.0.0/Frontend-Desktop/desktop.bundle_gzip.css
+200 image/jpeg https://files.cdn.ipaper.io/iPaper/Files/e702f4a3-0450-4950-8fc5-6212f39ce883.jpg
+200 application/javascript https://cdn.ipaper.io/Cache/509/509.75.0.0/Frontend-Desktop/desktop_gzip.js
+200 font/woff2 https://rimibaltic-web-res.cloudinary.com/raw/upload/v1737708361/fonts/Neris-Light.woff2
+200 font/woff2 https://rimibaltic-web-res.cloudinary.com/raw/upload/v1737708361/fonts/Neris-SemiBold.woff2
+200 application/javascript; charse https://www.googletagmanager.com/gtm.js?id=GTM-K6PZ7KR
+200 application/json; charset=utf- https://cdn.ipaper.io/iPaper/Papers/896c0c65-eecc-4b7a-9518-b9f2196098b6/Enrichments/v1/1796630398/EiBwM6EEd4ReBIB~O3UZhU6shc2orlK1jc3WqDJSRyfhGj55a0l1pLYhYBdq2zbB/Page1-48.json?token=HS256-z_Tp8vcmGKGXUqsxnx7tR1Gg2NuXEr
+200 image/png https://files.cdn.ipaper.io/iPaper/Files/2158b069-10d3-4cd5-ae19-00b61dc7c0b5.png
+200 application/javascript https://consent.cookiebot.eu/uc.js?cbid=7311864d-a697-4b9a-80e7-d0281448af1a&implementation=gtm&consentmode-dataredaction=dynamic&culture=lt
+200 text/html https://consentcdn.cookiebot.eu/sdk/bc-v5.min.html
+200 application/json https://consentcdn.cookiebot.eu/consentconfig/7311864d-a697-4b9a-80e7-d0281448af1a/settings.json
+200 text/javascript; charset=utf-8 https://embeds.ipaper.io/v2/1797068496661/MTYtMTkxMjg=.js?iper=https%3A%2F%2Fleidiniai.rimi.lt%2F2026%2Fweekly%2Frimi-savaitinis-leidinys-nr-50%2F%3FPage%3D14
+200 application/json; charset=utf- https://leidiniai.rimi.lt/2026/weekly/rimi-savaitinis-leidinys-nr-50/Modules/Statistics/Statistics.asmx/RegisterStatistics
+200 text/html; charset=utf-8 https://leidiniai.rimi.lt/2026/weekly/rimi-savaitinis-leidinys-nr-50/?Page=15
+200 text/css https://cdn.ipaper.io/Cache/509/509.75.0.0/Frontend-Desktop/desktop.bundle_gzip.css
+200 image/jpeg https://files.cdn.ipaper.io/iPaper/Files/e702f4a3-0450-4950-8fc5-6212f39ce883.jpg
+200 application/javascript https://cdn.ipaper.io/Cache/509/509.75.0.0/Frontend-Desktop/desktop_gzip.js
+200 font/woff2 https://rimibaltic-web-res.cloudinary.com/raw/upload/v1737708361/fonts/Neris-Light.woff2
+200 font/woff2 https://rimibaltic-web-res.cloudinary.com/raw/upload/v1737708361/fonts/Neris-SemiBold.woff2
+200 application/javascript; charse https://www.googletagmanager.com/gtm.js?id=GTM-K6PZ7KR
+200 application/json; charset=utf- https://cdn.ipaper.io/iPaper/Papers/896c0c65-eecc-4b7a-9518-b9f2196098b6/Enrichments/v1/1796630398/EiBwM6EEd4ReBIB~O3UZhU6shc2orlK1jc3WqDJSRyfhGj55a0l1pLYhYBdq2zbB/Page1-48.json?token=HS256-9CPU1qLyqh9T_RRPiTinp6rjqn6wTj
+200 image/png https://files.cdn.ipaper.io/iPaper/Files/2158b069-10d3-4cd5-ae19-00b61dc7c0b5.png
+200 application/javascript https://consent.cookiebot.eu/uc.js?cbid=7311864d-a697-4b9a-80e7-d0281448af1a&implementation=gtm&consentmode-dataredaction=dynamic&culture=lt
+200 application/json https://consentcdn.cookiebot.eu/consentconfig/7311864d-a697-4b9a-80e7-d0281448af1a/settings.json
+200 text/html https://consentcdn.cookiebot.eu/sdk/bc-v5.min.html
+200 text/javascript; charset=utf-8 https://embeds.ipaper.io/v2/1797068496919/MTYtMTkxMjg=.js?iper=https%3A%2F%2Fleidiniai.rimi.lt%2F2026%2Fweekly%2Frimi-savaitinis-leidinys-nr-50%2F%3FPage%3D15
+200 application/json; charset=utf- https://leidiniai.rimi.lt/2026/weekly/rimi-savaitinis-leidinys-nr-50/Modules/Statistics/Statistics.asmx/RegisterStatistics
+200 text/html; charset=utf-8 https://leidiniai.rimi.lt/2026/weekly/rimi-savaitinis-leidinys-nr-50/?Page=16
+200 text/css https://cdn.ipaper.io/Cache/509/509.75.0.0/Frontend-Desktop/desktop.bundle_gzip.css
+200 image/jpeg https://files.cdn.ipaper.io/iPaper/Files/e702f4a3-0450-4950-8fc5-6212f39ce883.jpg
+200 application/javascript https://cdn.ipaper.io/Cache/509/509.75.0.0/Frontend-Desktop/desktop_gzip.js
+200 font/woff2 https://rimibaltic-web-res.cloudinary.com/raw/upload/v1737708361/fonts/Neris-Light.woff2
+200 font/woff2 https://rimibaltic-web-res.cloudinary.com/raw/upload/v1737708361/fonts/Neris-SemiBold.woff2
+200 application/javascript; charse https://www.googletagmanager.com/gtm.js?id=GTM-K6PZ7KR
+200 application/json; charset=utf- https://cdn.ipaper.io/iPaper/Papers/896c0c65-eecc-4b7a-9518-b9f2196098b6/Enrichments/v1/1796630398/EiBwM6EEd4ReBIB~O3UZhU6shc2orlK1jc3WqDJSRyfhGj55a0l1pLYhYBdq2zbB/Page1-48.json?token=HS256-z_Tp8vcmGKGXUqsxnx7tR1Gg2NuXEr
+200 image/png https://files.cdn.ipaper.io/iPaper/Files/2158b069-10d3-4cd5-ae19-00b61dc7c0b5.png
+200 application/javascript https://consent.cookiebot.eu/uc.js?cbid=7311864d-a697-4b9a-80e7-d0281448af1a&implementation=gtm&consentmode-dataredaction=dynamic&culture=lt
+200 text/javascript; charset=utf-8 https://embeds.ipaper.io/v2/1797068497183/MTYtMTkxMjg=.js?iper=https%3A%2F%2Fleidiniai.rimi.lt%2F2026%2Fweekly%2Frimi-savaitinis-leidinys-nr-50%2F%3FPage%3D16
+200 text/html; charset=utf-8 https://embeds.ipaper.io/v1/639326629161064889/popups/MTYtMTkxMjg%3d/view/15652
+200 text/html https://consentcdn.cookiebot.eu/sdk/bc-v5.min.html
+200 application/javascript https://embeds.ipaper.io/Scripts/dist/popup_content.bundle.js?v=4bee4da403134fb1105f6c8ce08b79e3
+200 application/json https://consentcdn.cookiebot.eu/consentconfig/7311864d-a697-4b9a-80e7-d0281448af1a/settings.json
+200 application/json; charset=utf- https://leidiniai.rimi.lt/2026/weekly/rimi-savaitinis-leidinys-nr-50/Modules/Statistics/Statistics.asmx/RegisterStatistics
+200 image/jpeg https://cdn.ipaper.io/iPaper/Papers/896c0c65-eecc-4b7a-9518-b9f2196098b6/Pages/16/Zoom.jpg?token=HS256-j5V4StRMURJo-IcFcgt6Av4vjieM0Pb2X5cUvRinIeI&token_ignore_params=true&token_path=%2fiPaper%2fPapers%2f896c0c65-eecc-4b
+200 text/html; charset=utf-8 https://leidiniai.rimi.lt/2026/weekly/rimi-savaitinis-leidinys-nr-50/?Page=17
+200 text/css https://cdn.ipaper.io/Cache/509/509.75.0.0/Frontend-Desktop/desktop.bundle_gzip.css
+200 image/jpeg https://files.cdn.ipaper.io/iPaper/Files/e702f4a3-0450-4950-8fc5-6212f39ce883.jpg
+200 application/javascript https://cdn.ipaper.io/Cache/509/509.75.0.0/Frontend-Desktop/desktop_gzip.js
+200 font/woff2 https://rimibaltic-web-res.cloudinary.com/raw/upload/v1737708361/fonts/Neris-Light.woff2
+200 font/woff2 https://rimibaltic-web-res.cloudinary.com/raw/upload/v1737708361/fonts/Neris-SemiBold.woff2
+200 application/javascript; charse https://www.googletagmanager.com/gtm.js?id=GTM-K6PZ7KR
+200 application/json; charset=utf- https://cdn.ipaper.io/iPaper/Papers/896c0c65-eecc-4b7a-9518-b9f2196098b6/Enrichments/v1/1796630398/EiBwM6EEd4ReBIB~O3UZhU6shc2orlK1jc3WqDJSRyfhGj55a0l1pLYhYBdq2zbB/Page1-48.json?token=HS256-z_Tp8vcmGKGXUqsxnx7tR1Gg2NuXEr
+200 image/png https://files.cdn.ipaper.io/iPaper/Files/2158b069-10d3-4cd5-ae19-00b61dc7c0b5.png
+200 application/javascript https://consent.cookiebot.eu/uc.js?cbid=7311864d-a697-4b9a-80e7-d0281448af1a&implementation=gtm&consentmode-dataredaction=dynamic&culture=lt
+200 text/javascript; charset=utf-8 https://embeds.ipaper.io/v2/1797068497445/MTYtMTkxMjg=.js?iper=https%3A%2F%2Fleidiniai.rimi.lt%2F2026%2Fweekly%2Frimi-savaitinis-leidinys-nr-50%2F%3FPage%3D17
+200 text/html https://consentcdn.cookiebot.eu/sdk/bc-v5.min.html
+200 application/json; charset=utf- https://leidiniai.rimi.lt/2026/weekly/rimi-savaitinis-leidinys-nr-50/Modules/Statistics/Statistics.asmx/RegisterStatistics
+200 application/json https://consentcdn.cookiebot.eu/consentconfig/7311864d-a697-4b9a-80e7-d0281448af1a/settings.json
+200 text/html; charset=utf-8 https://leidiniai.rimi.lt/2026/weekly/rimi-savaitinis-leidinys-nr-50/?Page=18
+200 text/css https://cdn.ipaper.io/Cache/509/509.75.0.0/Frontend-Desktop/desktop.bundle_gzip.css
+200 image/jpeg https://files.cdn.ipaper.io/iPaper/Files/e702f4a3-0450-4950-8fc5-6212f39ce883.jpg
+200 application/javascript https://cdn.ipaper.io/Cache/509/509.75.0.0/Frontend-Desktop/desktop_gzip.js
+200 font/woff2 https://rimibaltic-web-res.cloudinary.com/raw/upload/v1737708361/fonts/Neris-Light.woff2
+200 font/woff2 https://rimibaltic-web-res.cloudinary.com/raw/upload/v1737708361/fonts/Neris-SemiBold.woff2
+200 application/javascript; charse https://www.googletagmanager.com/gtm.js?id=GTM-K6PZ7KR
+200 application/json; charset=utf- https://cdn.ipaper.io/iPaper/Papers/896c0c65-eecc-4b7a-9518-b9f2196098b6/Enrichments/v1/1796630398/EiBwM6EEd4ReBIB~O3UZhU6shc2orlK1jc3WqDJSRyfhGj55a0l1pLYhYBdq2zbB/Page1-48.json?token=HS256--__FZpDMytVSGOBcQ-6RaIX2GAvAS_
+200 image/png https://files.cdn.ipaper.io/iPaper/Files/2158b069-10d3-4cd5-ae19-00b61dc7c0b5.png
+200 application/javascript https://consent.cookiebot.eu/uc.js?cbid=7311864d-a697-4b9a-80e7-d0281448af1a&implementation=gtm&consentmode-dataredaction=dynamic&culture=lt
+200 text/html https://consentcdn.cookiebot.eu/sdk/bc-v5.min.html
+200 application/json https://consentcdn.cookiebot.eu/consentconfig/7311864d-a697-4b9a-80e7-d0281448af1a/settings.json
+200 text/javascript; charset=utf-8 https://embeds.ipaper.io/v2/1797068497707/MTYtMTkxMjg=.js?iper=https%3A%2F%2Fleidiniai.rimi.lt%2F2026%2Fweekly%2Frimi-savaitinis-leidinys-nr-50%2F%3FPage%3D18
+200 text/html; charset=utf-8 https://embeds.ipaper.io/v1/639326629161064889/popups/MTYtMTkxMjg%3d/view/15652
+200 application/javascript https://embeds.ipaper.io/Scripts/dist/popup_content.bundle.js?v=4bee4da403134fb1105f6c8ce08b79e3
+200 application/json; charset=utf- https://leidiniai.rimi.lt/2026/weekly/rimi-savaitinis-leidinys-nr-50/Modules/Statistics/Statistics.asmx/RegisterStatistics
+200 text/html; charset=utf-8 https://leidiniai.rimi.lt/2026/weekly/rimi-savaitinis-leidinys-nr-50/?Page=19
+200 text/css https://cdn.ipaper.io/Cache/509/509.75.0.0/Frontend-Desktop/desktop.bundle_gzip.css
+200 image/jpeg https://files.cdn.ipaper.io/iPaper/Files/e702f4a3-0450-4950-8fc5-6212f39ce883.jpg
+200 application/javascript https://cdn.ipaper.io/Cache/509/509.75.0.0/Frontend-Desktop/desktop_gzip.js
+200 font/woff2 https://rimibaltic-web-res.cloudinary.com/raw/upload/v1737708361/fonts/Neris-Light.woff2
+200 font/woff2 https://rimibaltic-web-res.cloudinary.com/raw/upload/v1737708361/fonts/Neris-SemiBold.woff2
+200 application/javascript; charse https://www.googletagmanager.com/gtm.js?id=GTM-K6PZ7KR
+200 application/json; charset=utf- https://cdn.ipaper.io/iPaper/Papers/896c0c65-eecc-4b7a-9518-b9f2196098b6/Enrichments/v1/1796630398/EiBwM6EEd4ReBIB~O3UZhU6shc2orlK1jc3WqDJSRyfhGj55a0l1pLYhYBdq2zbB/Page1-48.json?token=HS256-z_Tp8vcmGKGXUqsxnx7tR1Gg2NuXEr
+200 image/png https://files.cdn.ipaper.io/iPaper/Files/2158b069-10d3-4cd5-ae19-00b61dc7c0b5.png
+200 application/javascript https://consent.cookiebot.eu/uc.js?cbid=7311864d-a697-4b9a-80e7-d0281448af1a&implementation=gtm&consentmode-dataredaction=dynamic&culture=lt
+200 application/json https://consentcdn.cookiebot.eu/consentconfig/7311864d-a697-4b9a-80e7-d0281448af1a/settings.json
+200 text/html https://consentcdn.cookiebot.eu/sdk/bc-v5.min.html
+200 text/javascript; charset=utf-8 https://embeds.ipaper.io/v2/1797068497977/MTYtMTkxMjg=.js?iper=https%3A%2F%2Fleidiniai.rimi.lt%2F2026%2Fweekly%2Frimi-savaitinis-leidinys-nr-50%2F%3FPage%3D19
+200 application/json; charset=utf- https://leidiniai.rimi.lt/2026/weekly/rimi-savaitinis-leidinys-nr-50/Modules/Statistics/Statistics.asmx/RegisterStatistics
+200 image/jpeg https://cdn.ipaper.io/iPaper/Papers/896c0c65-eecc-4b7a-9518-b9f2196098b6/Pages/19/Zoom.jpg?token=HS256-j5V4StRMURJo-IcFcgt6Av4vjieM0Pb2X5cUvRinIeI&token_ignore_params=true&token_path=%2fiPaper%2fPapers%2f896c0c65-eecc-4b
+200 text/html; charset=utf-8 https://leidiniai.rimi.lt/2026/weekly/rimi-savaitinis-leidinys-nr-50/?Page=20
+200 text/css https://cdn.ipaper.io/Cache/509/509.75.0.0/Frontend-Desktop/desktop.bundle_gzip.css
+200 image/jpeg https://files.cdn.ipaper.io/iPaper/Files/e702f4a3-0450-4950-8fc5-6212f39ce883.jpg
+200 application/javascript https://cdn.ipaper.io/Cache/509/509.75.0.0/Frontend-Desktop/desktop_gzip.js
+200 font/woff2 https://rimibaltic-web-res.cloudinary.com/raw/upload/v1737708361/fonts/Neris-Light.woff2
+200 font/woff2 https://rimibaltic-web-res.cloudinary.com/raw/upload/v1737708361/fonts/Neris-SemiBold.woff2
+200 application/javascript; charse https://www.googletagmanager.com/gtm.js?id=GTM-K6PZ7KR
+200 application/json; charset=utf- https://cdn.ipaper.io/iPaper/Papers/896c0c65-eecc-4b7a-9518-b9f2196098b6/Enrichments/v1/1796630398/EiBwM6EEd4ReBIB~O3UZhU6shc2orlK1jc3WqDJSRyfhGj55a0l1pLYhYBdq2zbB/Page1-48.json?token=HS256-CMNauf6dXkxeHJtVreLru2rGQzJPfh
+200 image/png https://files.cdn.ipaper.io/iPaper/Files/2158b069-10d3-4cd5-ae19-00b61dc7c0b5.png
+200 application/javascript https://consent.cookiebot.eu/uc.js?cbid=7311864d-a697-4b9a-80e7-d0281448af1a&implementation=gtm&consentmode-dataredaction=dynamic&culture=lt
+200 text/javascript; charset=utf-8 https://embeds.ipaper.io/v2/1797068498263/MTYtMTkxMjg=.js?iper=https%3A%2F%2Fleidiniai.rimi.lt%2F2026%2Fweekly%2Frimi-savaitinis-leidinys-nr-50%2F%3FPage%3D20
+200 text/html https://consentcdn.cookiebot.eu/sdk/bc-v5.min.html
+200 application/json https://consentcdn.cookiebot.eu/consentconfig/7311864d-a697-4b9a-80e7-d0281448af1a/settings.json
+200 application/json; charset=utf- https://leidiniai.rimi.lt/2026/weekly/rimi-savaitinis-leidinys-nr-50/Modules/Statistics/Statistics.asmx/RegisterStatistics
+200 image/jpeg https://cdn.ipaper.io/iPaper/Papers/896c0c65-eecc-4b7a-9518-b9f2196098b6/Pages/20/Zoom.jpg?token=HS256-9vErKhdQO-RMn_aGVEcnnFaqQkgldv2YrLLdV6EBABI&token_ignore_params=true&token_path=%2fiPaper%2fPapers%2f896c0c65-eecc-4b
+200 text/html; charset=utf-8 https://leidiniai.rimi.lt/2026/weekly/rimi-savaitinis-leidinys-nr-50/?Page=21
+200 text/css https://cdn.ipaper.io/Cache/509/509.75.0.0/Frontend-Desktop/desktop.bundle_gzip.css
+200 image/jpeg https://files.cdn.ipaper.io/iPaper/Files/e702f4a3-0450-4950-8fc5-6212f39ce883.jpg
+200 application/javascript https://cdn.ipaper.io/Cache/509/509.75.0.0/Frontend-Desktop/desktop_gzip.js
+200 font/woff2 https://rimibaltic-web-res.cloudinary.com/raw/upload/v1737708361/fonts/Neris-Light.woff2
+200 font/woff2 https://rimibaltic-web-res.cloudinary.com/raw/upload/v1737708361/fonts/Neris-SemiBold.woff2
+200 application/javascript; charse https://www.googletagmanager.com/gtm.js?id=GTM-K6PZ7KR
+200 application/json; charset=utf- https://cdn.ipaper.io/iPaper/Papers/896c0c65-eecc-4b7a-9518-b9f2196098b6/Enrichments/v1/1796630398/EiBwM6EEd4ReBIB~O3UZhU6shc2orlK1jc3WqDJSRyfhGj55a0l1pLYhYBdq2zbB/Page1-48.json?token=HS256--__FZpDMytVSGOBcQ-6RaIX2GAvAS_
+200 image/png https://files.cdn.ipaper.io/iPaper/Files/2158b069-10d3-4cd5-ae19-00b61dc7c0b5.png
+200 application/javascript https://consent.cookiebot.eu/uc.js?cbid=7311864d-a697-4b9a-80e7-d0281448af1a&implementation=gtm&consentmode-dataredaction=dynamic&culture=lt
+200 text/html https://consentcdn.cookiebot.eu/sdk/bc-v5.min.html
+200 application/json https://consentcdn.cookiebot.eu/consentconfig/7311864d-a697-4b9a-80e7-d0281448af1a/settings.json
+200 text/javascript; charset=utf-8 https://embeds.ipaper.io/v2/1797068498534/MTYtMTkxMjg=.js?iper=https%3A%2F%2Fleidiniai.rimi.lt%2F2026%2Fweekly%2Frimi-savaitinis-leidinys-nr-50%2F%3FPage%3D21
+200 application/json; charset=utf- https://leidiniai.rimi.lt/2026/weekly/rimi-savaitinis-leidinys-nr-50/Modules/Statistics/Statistics.asmx/RegisterStatistics
+200 image/jpeg https://cdn.ipaper.io/iPaper/Papers/896c0c65-eecc-4b7a-9518-b9f2196098b6/Pages/21/Zoom.jpg?token=HS256-nulADyiiQtjn502iB-B2W79GJAwOEZmjkf-3Kp9B0lw&token_ignore_params=true&token_path=%2fiPaper%2fPapers%2f896c0c65-eecc-4b
+200 text/html; charset=utf-8 https://leidiniai.rimi.lt/2026/weekly/rimi-savaitinis-leidinys-nr-50/?Page=22
+200 text/css https://cdn.ipaper.io/Cache/509/509.75.0.0/Frontend-Desktop/desktop.bundle_gzip.css
+200 image/jpeg https://files.cdn.ipaper.io/iPaper/Files/e702f4a3-0450-4950-8fc5-6212f39ce883.jpg
+200 application/javascript https://cdn.ipaper.io/Cache/509/509.75.0.0/Frontend-Desktop/desktop_gzip.js
+200 font/woff2 https://rimibaltic-web-res.cloudinary.com/raw/upload/v1737708361/fonts/Neris-Light.woff2
+200 font/woff2 https://rimibaltic-web-res.cloudinary.com/raw/upload/v1737708361/fonts/Neris-SemiBold.woff2
+200 application/javascript; charse https://www.googletagmanager.com/gtm.js?id=GTM-K6PZ7KR
+200 application/json; charset=utf- https://cdn.ipaper.io/iPaper/Papers/896c0c65-eecc-4b7a-9518-b9f2196098b6/Enrichments/v1/1796630398/EiBwM6EEd4ReBIB~O3UZhU6shc2orlK1jc3WqDJSRyfhGj55a0l1pLYhYBdq2zbB/Page1-48.json?token=HS256-z_Tp8vcmGKGXUqsxnx7tR1Gg2NuXEr
+200 image/png https://files.cdn.ipaper.io/iPaper/Files/2158b069-10d3-4cd5-ae19-00b61dc7c0b5.png
+200 application/javascript https://consent.cookiebot.eu/uc.js?cbid=7311864d-a697-4b9a-80e7-d0281448af1a&implementation=gtm&consentmode-dataredaction=dynamic&culture=lt
+200 application/json https://consentcdn.cookiebot.eu/consentconfig/7311864d-a697-4b9a-80e7-d0281448af1a/settings.json
+200 text/html https://consentcdn.cookiebot.eu/sdk/bc-v5.min.html
+200 text/javascript; charset=utf-8 https://embeds.ipaper.io/v2/1797068498798/MTYtMTkxMjg=.js?iper=https%3A%2F%2Fleidiniai.rimi.lt%2F2026%2Fweekly%2Frimi-savaitinis-leidinys-nr-50%2F%3FPage%3D22
+200 application/json; charset=utf- https://leidiniai.rimi.lt/2026/weekly/rimi-savaitinis-leidinys-nr-50/Modules/Statistics/Statistics.asmx/RegisterStatistics
+200 image/jpeg https://cdn.ipaper.io/iPaper/Papers/896c0c65-eecc-4b7a-9518-b9f2196098b6/Pages/22/Zoom.jpg?token=HS256-j5V4StRMURJo-IcFcgt6Av4vjieM0Pb2X5cUvRinIeI&token_ignore_params=true&token_path=%2fiPaper%2fPapers%2f896c0c65-eecc-4b
+200 text/html; charset=utf-8 https://leidiniai.rimi.lt/2026/weekly/rimi-savaitinis-leidinys-nr-50/?Page=23
+200 text/css https://cdn.ipaper.io/Cache/509/509.75.0.0/Frontend-Desktop/desktop.bundle_gzip.css
+200 image/jpeg https://files.cdn.ipaper.io/iPaper/Files/e702f4a3-0450-4950-8fc5-6212f39ce883.jpg
+200 application/javascript https://cdn.ipaper.io/Cache/509/509.75.0.0/Frontend-Desktop/desktop_gzip.js
+200 font/woff2 https://rimibaltic-web-res.cloudinary.com/raw/upload/v1737708361/fonts/Neris-Light.woff2
+200 font/woff2 https://rimibaltic-web-res.cloudinary.com/raw/upload/v1737708361/fonts/Neris-SemiBold.woff2
+200 application/javascript; charse https://www.googletagmanager.com/gtm.js?id=GTM-K6PZ7KR
+200 application/json; charset=utf- https://cdn.ipaper.io/iPaper/Papers/896c0c65-eecc-4b7a-9518-b9f2196098b6/Enrichments/v1/1796630398/EiBwM6EEd4ReBIB~O3UZhU6shc2orlK1jc3WqDJSRyfhGj55a0l1pLYhYBdq2zbB/Page1-48.json?token=HS256-9CPU1qLyqh9T_RRPiTinp6rjqn6wTj
+200 image/png https://files.cdn.ipaper.io/iPaper/Files/2158b069-10d3-4cd5-ae19-00b61dc7c0b5.png
+200 application/javascript https://consent.cookiebot.eu/uc.js?cbid=7311864d-a697-4b9a-80e7-d0281448af1a&implementation=gtm&consentmode-dataredaction=dynamic&culture=lt
+200 text/javascript; charset=utf-8 https://embeds.ipaper.io/v2/1797068499062/MTYtMTkxMjg=.js?iper=https%3A%2F%2Fleidiniai.rimi.lt%2F2026%2Fweekly%2Frimi-savaitinis-leidinys-nr-50%2F%3FPage%3D23
+200 text/html https://consentcdn.cookiebot.eu/sdk/bc-v5.min.html
+200 application/json https://consentcdn.cookiebot.eu/consentconfig/7311864d-a697-4b9a-80e7-d0281448af1a/settings.json
+200 application/json; charset=utf- https://leidiniai.rimi.lt/2026/weekly/rimi-savaitinis-leidinys-nr-50/Modules/Statistics/Statistics.asmx/RegisterStatistics
+200 image/jpeg https://cdn.ipaper.io/iPaper/Papers/896c0c65-eecc-4b7a-9518-b9f2196098b6/Pages/23/Zoom.jpg?token=HS256-j8pLvWSkDHY1UWdMuPXR1z3K3UW-l1dYjTPMfgtdxM0&token_ignore_params=true&token_path=%2fiPaper%2fPapers%2f896c0c65-eecc-4b
+200 text/html; charset=utf-8 https://leidiniai.rimi.lt/2026/weekly/rimi-savaitinis-leidinys-nr-50/?Page=24
+200 text/css https://cdn.ipaper.io/Cache/509/509.75.0.0/Frontend-Desktop/desktop.bundle_gzip.css
+200 image/jpeg https://files.cdn.ipaper.io/iPaper/Files/e702f4a3-0450-4950-8fc5-6212f39ce883.jpg
+200 application/javascript https://cdn.ipaper.io/Cache/509/509.75.0.0/Frontend-Desktop/desktop_gzip.js
+200 font/woff2 https://rimibaltic-web-res.cloudinary.com/raw/upload/v1737708361/fonts/Neris-Light.woff2
+200 font/woff2 https://rimibaltic-web-res.cloudinary.com/raw/upload/v1737708361/fonts/Neris-SemiBold.woff2
+200 application/javascript; charse https://www.googletagmanager.com/gtm.js?id=GTM-K6PZ7KR
+200 application/json; charset=utf- https://cdn.ipaper.io/iPaper/Papers/896c0c65-eecc-4b7a-9518-b9f2196098b6/Enrichments/v1/1796630398/EiBwM6EEd4ReBIB~O3UZhU6shc2orlK1jc3WqDJSRyfhGj55a0l1pLYhYBdq2zbB/Page1-48.json?token=HS256--__FZpDMytVSGOBcQ-6RaIX2GAvAS_
+200 image/png https://files.cdn.ipaper.io/iPaper/Files/2158b069-10d3-4cd5-ae19-00b61dc7c0b5.png
+200 application/javascript https://consent.cookiebot.eu/uc.js?cbid=7311864d-a697-4b9a-80e7-d0281448af1a&implementation=gtm&consentmode-dataredaction=dynamic&culture=lt
+200 text/javascript; charset=utf-8 https://embeds.ipaper.io/v2/1797068499335/MTYtMTkxMjg=.js?iper=https%3A%2F%2Fleidiniai.rimi.lt%2F2026%2Fweekly%2Frimi-savaitinis-leidinys-nr-50%2F%3FPage%3D24
+200 text/html; charset=utf-8 https://embeds.ipaper.io/v1/639326629161064889/popups/MTYtMTkxMjg%3d/view/15652
+200 application/javascript https://embeds.ipaper.io/Scripts/dist/popup_content.bundle.js?v=4bee4da403134fb1105f6c8ce08b79e3
+200 application/json https://consentcdn.cookiebot.eu/consentconfig/7311864d-a697-4b9a-80e7-d0281448af1a/settings.json
+200 text/html https://consentcdn.cookiebot.eu/sdk/bc-v5.min.html
+200 application/json; charset=utf- https://leidiniai.rimi.lt/2026/weekly/rimi-savaitinis-leidinys-nr-50/Modules/Statistics/Statistics.asmx/RegisterStatistics
+200 image/jpeg https://cdn.ipaper.io/iPaper/Papers/896c0c65-eecc-4b7a-9518-b9f2196098b6/Pages/24/Zoom.jpg?token=HS256-nulADyiiQtjn502iB-B2W79GJAwOEZmjkf-3Kp9B0lw&token_ignore_params=true&token_path=%2fiPaper%2fPapers%2f896c0c65-eecc-4b
+200 text/html; charset=utf-8 https://leidiniai.rimi.lt/2026/weekly/rimi-savaitinis-leidinys-nr-50/?Page=25
+200 text/css https://cdn.ipaper.io/Cache/509/509.75.0.0/Frontend-Desktop/desktop.bundle_gzip.css
+200 image/jpeg https://files.cdn.ipaper.io/iPaper/Files/e702f4a3-0450-4950-8fc5-6212f39ce883.jpg
+200 application/javascript https://cdn.ipaper.io/Cache/509/509.75.0.0/Frontend-Desktop/desktop_gzip.js
+200 font/woff2 https://rimibaltic-web-res.cloudinary.com/raw/upload/v1737708361/fonts/Neris-Light.woff2
+200 font/woff2 https://rimibaltic-web-res.cloudinary.com/raw/upload/v1737708361/fonts/Neris-SemiBold.woff2
+200 application/javascript; charse https://www.googletagmanager.com/gtm.js?id=GTM-K6PZ7KR
+200 application/json; charset=utf- https://cdn.ipaper.io/iPaper/Papers/896c0c65-eecc-4b7a-9518-b9f2196098b6/Enrichments/v1/1796630398/EiBwM6EEd4ReBIB~O3UZhU6shc2orlK1jc3WqDJSRyfhGj55a0l1pLYhYBdq2zbB/Page1-48.json?token=HS256-CMNauf6dXkxeHJtVreLru2rGQzJPfh
+200 image/png https://files.cdn.ipaper.io/iPaper/Files/2158b069-10d3-4cd5-ae19-00b61dc7c0b5.png
+200 application/javascript https://consent.cookiebot.eu/uc.js?cbid=7311864d-a697-4b9a-80e7-d0281448af1a&implementation=gtm&consentmode-dataredaction=dynamic&culture=lt
+200 image/jpeg https://cdn.ipaper.io/iPaper/Papers/896c0c65-eecc-4b7a-9518-b9f2196098b6/Pages/25/Zoom.jpg?token=HS256-9vErKhdQO-RMn_aGVEcnnFaqQkgldv2YrLLdV6EBABI&token_ignore_params=true&token_path=%2fiPaper%2fPapers%2f896c0c65-eecc-4b
+200 text/html https://consentcdn.cookiebot.eu/sdk/bc-v5.min.html
+200 application/json https://consentcdn.cookiebot.eu/consentconfig/7311864d-a697-4b9a-80e7-d0281448af1a/settings.json
+200 text/javascript; charset=utf-8 https://embeds.ipaper.io/v2/1797068499637/MTYtMTkxMjg=.js?iper=https%3A%2F%2Fleidiniai.rimi.lt%2F2026%2Fweekly%2Frimi-savaitinis-leidinys-nr-50%2F%3FPage%3D25
+200 image/jpeg https://cdn.ipaper.io/iPaper/Papers/896c0c65-eecc-4b7a-9518-b9f2196098b6/Pages/24/Zoom.jpg?token=HS256-9vErKhdQO-RMn_aGVEcnnFaqQkgldv2YrLLdV6EBABI&token_ignore_params=true&token_path=%2fiPaper%2fPapers%2f896c0c65-eecc-4b
+200 application/json; charset=utf- https://leidiniai.rimi.lt/2026/weekly/rimi-savaitinis-leidinys-nr-50/Modules/Statistics/Statistics.asmx/RegisterStatistics
+200 text/html; charset=utf-8 https://leidiniai.rimi.lt/2026/weekly/rimi-savaitinis-leidinys-nr-50/?Page=26
