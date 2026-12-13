@@ -15,7 +15,7 @@ DBG = HERE / "debug"
 TODAY = datetime.date.today()
 
 STORES = {
-    "Biedronka": {"info": "Biedronka kainas skelbia tik leidinių paveikslėliuose – jų atpažinimas (OCR) ruošiamas."},
+    "Biedronka": {"info": "Leidiniai iš biedronka.pl – kainos ir akcijos atpažįstamos iš leidinio paveikslėlių (OCR), todėl gali pasitaikyti netikslumų. Dauguma akcijų – su Moja Biedronka kortele."},
     "Kaufland": {"info": "Savaitės pasiūlymai iš sklep.kaufland.pl. Dalis kainų – su Kaufland Card."},
     "Lidl PL": {"info": "Visi galiojantys leidiniai (PDF) iš lidl.pl. Dalis kainų – su Lidl Plus."},
     "Dino": {"info": "„Teraz taniej“ ir teminės akcijos iš marketdino.pl."},
@@ -258,6 +258,16 @@ def crawl_lidl(ctx):
     return list(out.values())
 
 
+def crawl_biedronka(ctx):
+    import biedronka
+    out = []
+    for x in biedronka.crawl(ctx):
+        it = {"name": x["name"], "price": x["price"], "old": None, "from": x["frm"], "until": x["until"], "deal": x["deal"] or ""}
+        if it["price"] is None and not it["deal"]: continue
+        out.append(it)
+    return out
+
+
 def eur_rate():
     try:
         x = urllib.request.urlopen("https://www.ecb.europa.eu/stats/eurofxref/eurofxref-daily.xml", timeout=30).read().decode()
@@ -307,9 +317,8 @@ def main():
         b = p.chromium.launch(); ctx = b.new_context(locale="pl-PL", user_agent=UA, viewport={"width": 1280, "height": 1000})
         for store in STORES:
             if only and store not in only: continue
-            if store == "Biedronka": continue
             t0 = time.time(); print("==", store)
-            try: res = crawl_lidl(ctx) if store == "Lidl PL" else crawl_tiles(ctx, store)
+            try: res = crawl_lidl(ctx) if store == "Lidl PL" else crawl_biedronka(ctx) if store == "Biedronka" else crawl_tiles(ctx, store)
             except Exception as e: print("   klaida:", e); res = []
             if res:
                 results[store] = res

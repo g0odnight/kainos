@@ -34,7 +34,7 @@ jobs:
           python-version: "3.12"
       - if: steps.chk.outputs.run == 'true'
         run: |
-          sudo apt-get update && sudo apt-get install -y poppler-utils tesseract-ocr tesseract-ocr-lit imagemagick
+          sudo apt-get update && sudo apt-get install -y poppler-utils tesseract-ocr tesseract-ocr-lit tesseract-ocr-pol imagemagick
           pip install -r scraper/requirements.txt && playwright install --with-deps chromium
       - if: steps.chk.outputs.run == 'true'
         run: |

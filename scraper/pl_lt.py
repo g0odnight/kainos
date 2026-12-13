@@ -81,7 +81,8 @@ def translate_all(names, budget=6000):
     for n in new:
         if tr and done < budget and time.time() - t0 < 2400:
             try:
-                v = _norm(tr(n)); done += 1
+                src = n.lower().capitalize() if sum(c.isupper() for c in n) > 0.6 * max(1, sum(c.isalpha() for c in n)) else n
+                v = _norm(tr(src)); done += 1
                 if v and v.lower() != n.lower(): cache[n] = v; continue
             except Exception: pass
         g = word_gloss(n)
