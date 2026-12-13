@@ -109,6 +109,7 @@ def crawl(ctx, max_pages=170, log=print):
     except Exception: pass
     links = [l for l in dict.fromkeys(pg.evaluate("()=>[...document.querySelectorAll('a[href]')].map(a=>a.href.split('#')[0])")) if "/press," in l or "/pressadult," in l]
     pg.close()
+    links.sort(key=lambda l: (0 if "codziennie" in l else 1 if "hity" in l else 3 if "home-od" in l or "zabawek" in l else 2))
     log(f"   Biedronka leidinių: {len(links)}")
     found, done = {}, 0
     for u in links[:10]:
@@ -130,7 +131,7 @@ def crawl(ctx, max_pages=170, log=print):
             log("   Biedronka klaida:", u, str(e)[:120]); imgs = []
         pg.close()
         n0 = len(found)
-        for iu in list(dict.fromkeys(imgs))[:max(0, max_pages - done)]:
+        for iu in list(dict.fromkeys(imgs))[:max(0, min(70, max_pages - done))]:
             try:
                 body = ctx.request.get(iu, headers={"Referer": "https://www.biedronka.pl/"}, timeout=60000).body()
                 for x in parse_page(body):

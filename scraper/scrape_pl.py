@@ -26,7 +26,8 @@ STORES = {
 }
 
 TILES_JS = r"""(sel)=>[...document.querySelectorAll(sel)].map(e=>{const ids=[];for(let p=e;p;p=p.parentElement){if(p.id)ids.push(p.id)}
- const a=e.tagName=='A'?e:(e.querySelector('a[href]')||e.closest('a'));return {t:e.innerText||'',h:a?a.href:'',ids:ids.join(' ')}})"""
+ const tw=document.createTreeWalker(e,NodeFilter.SHOW_TEXT),lt=[];let n;while(n=tw.nextNode()){const x=n.textContent.trim();if(x)lt.push(x)}
+ const a=e.tagName=='A'?e:(e.querySelector('a[href]')||e.closest('a'));return {t:e.innerText||'',lt:lt.join('\n'),h:a?a.href:'',ids:ids.join(' ')}})"""
 
 
 def dump(name, text):
@@ -78,7 +79,7 @@ def ddmm(s, end=False):
 SIZE = re.compile(r"\d+(?:[.,]\d+)?\s*(?:x\s*\d+(?:[.,]\d+)?\s*)?(?:kg|g|ml|l|szt\.?|el\.?|cm|m)\b", re.I)
 
 
-JUNK = re.compile(r"^(od |do |przy |w |z |na |i |lub |cena|oferta|tylko|ważn|\d+\s*%|-|\d+[.,]\d+$)", re.I)
+JUNK = re.compile(r"^(od |do |przy |w |z |na |i |lub |za |cena|oferta|tylko|ważn|każd|aktywuj|kupon|zeskanuj|limit|rabat|\d+\s*%|-|\d+[.,]\d+$)", re.I)
 
 
 def item(name, price, old=None, frm="", until="", deal=""):
@@ -187,7 +188,7 @@ def p_action(t):
 def p_kaufland(t):
     L = lines(t)
     if not L: return None
-    stop = next((k for k, x in enumerate(L) if re.match(r"\(=|-\d+%|\d+,\d{2}|Cena z kart|tylko$|z Kaufland", x)), len(L))
+    stop = next((k for k, x in enumerate(L) if re.match(r"\(=|-\d+%|\d+,\d{2}|Cena z kart|tylko$|z Kaufland|cena przed|najniższa", x, re.I)), len(L))
     nm = L[:stop]
     if not nm: return None
     size = nm[-1] if len(nm) > 1 and SIZE.search(nm[-1]) else ""
@@ -196,7 +197,7 @@ def p_kaufland(t):
     name = " ".join(nm)
     m = re.search(r"(?m)^(\d{1,5},\d{2})$", t) or re.search(r"tylko\s*(\d{1,5},\d{2})", t) or re.search(r"-\d+%\s*(\d{1,5},\d{2})", t)
     if not m: return None
-    mo = re.search(r"(\d{1,5},\d{2})\s*cena przed obniżką", t)
+    mo = re.search(r"(\d{1,5},\d{2})\s*\n?\s*cena przed obniżką", t)
     deal = "su Kaufland Card" if re.search(r"Card XTRA|z kartą", t, re.I) else ""
     wd = TODAY.weekday(); thu = TODAY - datetime.timedelta(days=(wd - 3) % 7)
     return item(f"{name}, {size}" if size else name, zl(m.group(1)), zl(mo.group(1)) if mo else None, thu.isoformat(), (thu + datetime.timedelta(days=6)).isoformat(), deal)
@@ -225,7 +226,7 @@ def crawl_tiles(ctx, store):
         dump(f"pl_{store}_{len(seen_pages)}.txt", "\n\n----\n".join(t["t"] + "\n[ids] " + t["ids"][:200] for t in ts))
         n0 = len(out)
         for t in ts:
-            try: r = fn(t["t"], t["ids"]) if fn is p_aldi else fn(t["t"])
+            try: r = fn(t["t"], t["ids"]) if fn is p_aldi else fn(t["lt"]) if fn is p_kaufland else fn(t["t"])
             except Exception as e: r = None; print("   klaida:", e)
             if r: out[(r["name"].lower(), r["price"])] = r
         print(f"   {url[-60:]}: kortelių {len(ts)}, naujų prekių {len(out) - n0}")
@@ -264,6 +265,10 @@ def crawl_biedronka(ctx):
     for x in biedronka.crawl(ctx):
         it = {"name": x["name"], "price": x["price"], "old": None, "from": x["frm"], "until": x["until"], "deal": x["deal"] or ""}
         if it["price"] is None and not it["deal"]: continue
+        words = re.findall(r"[A-ZĄĆĘŁŃÓŚŹŻa-ząćęłńóśźż]{3,}", it["name"])
+        if not words or (len(words) < 2 and not pl_lt.word_gloss(it["name"])): continue   # OCR nuotrupos („JLLLI“, „WĘDCIN“)
+        if re.match(r"(KAŻD|TYLKO|Z KART|PRZY|CENA|ZA |NA |LIMIT|RABAT|DRUGI|GRATIS)", it["name"], re.I): continue
+        it["deal"] = it["deal"].split(", ")[0]
         out.append(it)
     return out
 
@@ -279,10 +284,10 @@ def eur_rate():
 PL_CAT = [  # jei vertimas nepadėjo – lenkiški žodžiai
     ("vaisiai", r"ziemniak|marchew|cebul|pomidor|ogór|jabł|banan|mandaryn|pomarańcz|cytryn|winogron|gruszk|kapust|brokuł|sałat|papryk|pieczark|owoc|warzyw"),
     ("mesa", r"kiełbas|parówk|szynk|boczek|kurczak|schab|łopatk|wieprz|wołow|mięs|indyk|kabanos|pasztet|salami|polędwic|karków"),
-    ("zuvis", r"karp|łoso|śledź|śledzi|dorsz|ryb|krewet|tuńczyk|makrel|pstrąg|mintaj"),
+    ("zuvis", r"\bkarp|łoso|śledź|śledzi|dorsz|ryb|krewet|tuńczyk|makrel|pstrąg|mintaj"),
     ("pienas", r"mleko|masło|ser\b|sery|serek|twaróg|jogurt|kefir|śmietan|jaja|maślank|mozzarell|kremówk"),
     ("duona", r"chleb|bułk|bagiet|rogal|pieczyw|tortill"), ("konditerija", r"ciast|pączk|sernik|makowiec|piernik|babk|keks|tort"),
-    ("saldyta", r"mrożon|lody\b|pierogi"), ("saldumynai", r"czekolad|cukierk|baton|żelk|ciastk|wafl|praliny|bombonier"),
+    ("saldyta", r"mrożon|lody\b|pierogi"), ("saldumynai", r"czekolad|cukierk|baton|żelk|ciastk|wafl|wafel|piernik|pierniczk|praliny|bombonier"),
     ("uzkandziai", r"chips|chrupk|orzesz|orzech|paluszk|krakers|prażynk"), ("bakaleja", r"makaron|ryż|mąka|kasza|cukier|sól|olej|oliw|przypraw|płatki"),
     ("konservai", r"sos\b|ketchup|majonez|musztard|koncentrat|konserw|dżem|ogórki kiszon|groszek"), ("kava", r"kawa|herbat|kakao"),
     ("kosmetika", r"woda (toaletowa|perfumowana|kolońska)|perfum|płyn micelarny|balsam|tusz do|pomadk|lakier do paznokci|podkład|krem do"),

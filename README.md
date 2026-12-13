@@ -18,6 +18,13 @@ Serverio nėra: GitHub Actions kasdien ~09:00 (Vilniaus laiku) surenka pasiūlym
 Ta pati prekė iš kelių šaltinių rodoma vieną kartą (ta pati kaina ir panašus pavadinimas).
 Grupinės nuolaidos be konkrečios kainos („-30 % visiems šampūnams“) rodomos kaip „−30 % grupei“.
 
+## Lenkija (jungiklis LT | PL)
+
+Renkama tik iš oficialių parduotuvių svetainių į `prices_pl.json` (kainos zlotais, programėlė rodo ir ≈ eurais pagal ECB kursą):
+Biedronka (leidinio paveikslėlių OCR), Kaufland (sklep.kaufland.pl), Lidl PL (leidinių PDF), Dino, POLOmarket, Aldi, Rossmann, Action.
+Lenkiški pavadinimai automatiškai išverčiami į lietuvių kalbą (Argos Translate, `scraper/pl_lt.py`, vertimai saugomi `pl_lt_cache.json`) –
+todėl ieškoti galima lietuviškai. Netinkamos: Netto, Stokrotka (tik paveikslėliai), Carrefour, Hebe (blokuoja automatinį rinkimą).
+
 ## Paleidimas
 
 - Automatiškai: kasdien 09:00 (atsarginiai paleidimai vėliau, jei GitHub pavėluoja).

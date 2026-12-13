@@ -35,7 +35,7 @@ jobs:
       - if: steps.chk.outputs.run == 'true'
         run: |
           sudo apt-get update && sudo apt-get install -y poppler-utils tesseract-ocr tesseract-ocr-lit tesseract-ocr-pol imagemagick
-          pip install -r scraper/requirements.txt && playwright install --with-deps chromium
+          pip install torch --index-url https://download.pytorch.org/whl/cpu && pip install -r scraper/requirements.txt && playwright install --with-deps chromium
       - if: steps.chk.outputs.run == 'true'
         run: |
           if [ -z "$STORE" ] || ! echo "$STORE" | grep -qiE "^(PL|Biedronka|Kaufland|Dino|POLOmarket|Aldi|Rossmann|Action|Lidl PL)$"; then
