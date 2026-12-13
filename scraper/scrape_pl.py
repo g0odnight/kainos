@@ -1,0 +1,318 @@
+#!/usr/bin/env python3
+"""Lenkijos parduotuvių akcijos (tik oficialios parduotuvių svetainės) -> prices_pl.json.
+  python scraper/scrape_pl.py                 # visos
+  python scraper/scrape_pl.py --store Dino    # tik viena (kitų duomenys paliekami)
+Kainos zlotais; programėlė rodo ir eurais pagal ECB kursą (rate)."""
+import argparse, datetime, json, os, re, tempfile, time, urllib.request
+from playwright.sync_api import sync_playwright
+import categories, pl_lt
+from common import HERE, UA
+
+ROOT = HERE.parent
+OUT = ROOT / "prices_pl.json"
+DEBUG = os.environ.get("DEBUG") == "1"
+DBG = HERE / "debug"
+TODAY = datetime.date.today()
+
+STORES = {
+    "Biedronka": {"info": "Biedronka savo svetainėje kainų tekstu neskelbia (tik leidinių paveikslėliai), todėl kol kas nerenkama."},
+    "Lidl PL": {"info": "Visi galiojantys leidiniai (PDF) iš lidl.pl. Dalis kainų – su Lidl Plus."},
+    "Dino": {"info": "„Teraz taniej“ ir teminės akcijos iš marketdino.pl."},
+    "POLOmarket": {"info": "Akcijos iš polomarket.pl. Dauguma kainų – su POLOkarta."},
+    "Aldi": {"info": "Savaitės pasiūlymai iš aldi.pl (maistas ir ne maisto prekės)."},
+    "Rossmann": {"info": "Akcijos iš rossmann.pl (kosmetika, higiena, namų prekės)."},
+    "Action": {"info": "Savaitės akcijos iš action.com/pl-pl."},
+}
+
+TILES_JS = r"""(sel)=>[...document.querySelectorAll(sel)].map(e=>{const ids=[];for(let p=e;p;p=p.parentElement){if(p.id)ids.push(p.id)}
+ const a=e.tagName=='A'?e:(e.querySelector('a[href]')||e.closest('a'));return {t:e.innerText||'',h:a?a.href:'',ids:ids.join(' ')}})"""
+
+
+def dump(name, text):
+    if DEBUG:
+        DBG.mkdir(exist_ok=True); (DBG / name).write_text(text, encoding="utf-8")
+
+
+def tiles(ctx, url, sel, max_scroll=40):
+    pg = ctx.new_page()
+    try:
+        pg.goto(url, wait_until="domcontentloaded", timeout=60000)
+        try: pg.wait_for_load_state("networkidle", timeout=8000)
+        except Exception: pass
+        for b in ("Akceptuj wszystkie", "Akceptuj wszystko", "Zaakceptuj wszystkie", "Akceptuję", "Zgadzam się"):
+            try: pg.get_by_role("button", name=b).first.click(timeout=1500); break
+            except Exception: pass
+        last, same = 0, 0
+        for _ in range(max_scroll):
+            pg.mouse.wheel(0, 2500); pg.wait_for_timeout(450)
+            n = pg.evaluate(f"()=>document.querySelectorAll({json.dumps(sel)}).length")
+            same = same + 1 if n == last else 0; last = n
+            if same >= 6: break
+        return pg.evaluate(TILES_JS, sel)
+    except Exception as e:
+        print("   puslapis nepavyko:", url, str(e)[:200]); return []
+    finally:
+        pg.close()
+
+
+def lines(t):
+    return [x.strip().replace("\xa0", " ") for x in t.split("\n") if x.strip()]
+
+
+def zl(s):
+    m = re.search(r"(\d{1,5})[,.](\d{2})", s or "")
+    return round(int(m.group(1)) + int(m.group(2)) / 100, 2) if m else None
+
+
+def ddmm(s, end=False):
+    """„14.12.“ -> 2026-12-14 (metai pagal šiandieną)."""
+    m = re.search(r"(\d{1,2})\.(\d{1,2})\.?(\d{4})?", s or "")
+    if not m: return ""
+    y = int(m.group(3) or TODAY.year); mo, d = int(m.group(2)), int(m.group(1))
+    if not m.group(3) and mo < TODAY.month - 6: y += 1
+    try: return datetime.date(y, mo, d).isoformat()
+    except ValueError: return ""
+
+
+SIZE = re.compile(r"\d+(?:[.,]\d+)?\s*(?:x\s*\d+(?:[.,]\d+)?\s*)?(?:kg|g|ml|l|szt\.?|el\.?|cm|m)\b", re.I)
+
+
+def item(name, price, old=None, frm="", until="", deal=""):
+    name = re.sub(r"\s+", " ", name or "").strip(" ,;-")
+    if not name or not price or price <= 0 or price > 20000: return None
+    if old and old <= price: old = None
+    return {"name": name[:160], "price": price, "old": old, "from": frm, "until": until, "deal": deal}
+
+
+# ---------- parduotuvės ----------
+
+def p_dino(t):
+    L = lines(t); deal = []; price = old = None; name = ""; size = ""
+    i = next((k for k in range(len(L) - 1) if re.fullmatch(r"\d{1,4}", L[k]) and re.fullmatch(r"\d{2}", L[k + 1])), None)
+    if i is None: return None
+    price = int(L[i]) + int(L[i + 1]) / 100
+    head = " ".join(L[:i])
+    if re.search(r"(\d+)\s*\+\s*(\d+)", head): deal.append(re.search(r"\d+\s*\+\s*\d+", head).group(0).replace(" ", "") + " gratis")
+    m = re.search(r"PRZY ZAKUPIE\s+(\d+)\s+SZT", head, re.I)
+    if m: deal.append(f"perkant {m.group(1)} vnt.")
+    rest = [x for x in L[i + 2:] if not re.fullmatch(r"ZA SZT\.?|CENA BEZ PROMOCJI|/ ?1 opak\.?|Dodaj do listy zakupów|\*.*", x, re.I)]
+    for x in rest:
+        if not name and re.search(r"[A-Za-ząćęłńóśźż]{3}", x) and not re.match(r"(Cena|Najniższa|\(|OD |DO )", x, re.I): name = x; continue
+        if name and not size and SIZE.search(x) and not re.match(r"(Cena|Najniższa|\()", x, re.I): size = x.lstrip("/ ")
+    m1 = re.search(r"Cena przy zakupie 1 szt\.\s*([\d,]+)", t); mN = re.search(r"Cena za szt\. przy zakupie (\d*)\s*szt\.\s*([\d,]+)", t)
+    if mN: price = zl(mN.group(2)); old = zl(m1.group(1)) if m1 else None
+    mo = re.search(r"Cena przed obniżką:\s*([\d,]+)", t)
+    if mo and not old: old = zl(mo.group(1))
+    frm = ddmm(re.search(r"OD [A-ZĄĆĘŁŃÓŚŹŻ]+ (\d{1,2}\.\d{1,2})", t).group(1)) if re.search(r"OD [A-ZĄĆĘŁŃÓŚŹŻ]+ (\d{1,2}\.\d{1,2})", t) else ""
+    mu = re.search(r"DO [A-ZĄĆĘŁŃÓŚŹŻ]+ (\d{1,2}\.\d{1,2})", t)
+    return item(f"{name}, {size}" if size and size not in name else name, round(price, 2), old, frm, ddmm(mu.group(1)) if mu else "", ", ".join(deal))
+
+
+def p_polo(t):
+    L = lines(t)
+    if not L: return None
+    name = L[0]; deal = []
+    m = re.search(r"^(\d{1,5})\s*/\s*(?:\d+\s*)?([A-ZĄĆĘŁŃÓŚŹŻ]+)", t, re.M | re.I)
+    if not m: return None
+    s = m.group(1); price = int(s[:-2] or 0) + int(s[-2:]) / 100
+    if m.group(2).upper() == "KG" and not SIZE.search(name): name += ", 1 kg"
+    mg = re.search(r"(\d+)\s*\+\s*(\d+)\s*GRATIS", t, re.I)
+    if mg: deal.append(f"{mg.group(1)}+{mg.group(2)} gratis")
+    if re.search(r"POLOKART", t, re.I): deal.append("su POLOkarta")
+    mq = re.search(r"PRZY ZAKUPIE (\d+) SZT", t, re.I)
+    if mq: deal.append(f"perkant {mq.group(1)} vnt.")
+    mo = re.search(r"CENA REGULARNA:\s*([\d.,]+)", t, re.I)
+    old = float(mo.group(1).replace(",", ".")) if mo else None
+    return item(name, round(price, 2), old, deal=", ".join(deal))
+
+
+def p_aldi(t, ids=""):
+    L = lines(t)
+    if len(L) < 2: return None
+    name = L[-1]; j = L.index(name)
+    prev = L[j - 1] if j > 0 else ""
+    brand = prev if prev and not re.search(r"%|GRATIS|TANIEJ|Nowość|NOWOŚĆ|PROSTO Z PIECA|SUPER", prev) else ""
+    nums = [k for k in range(j + 1, len(L)) if re.fullmatch(r"\d{1,5},\d{2}", L[k])]
+    if not nums: return None
+    i = nums[0]; price = zl(L[i]); old = None
+    if i + 1 < len(L) and re.fullmatch(r"\d{1,5},\d{2}", L[i + 1]): old = zl(L[i + 1]); i += 1
+    mo = re.search(r"CENA REGULARNA:\s*([\d,]+)", t, re.I)
+    if mo and not old: old = zl(mo.group(1))
+    unit = L[i + 1] if i + 1 < len(L) else ""
+    size = re.sub(r"^(sztuka|opak\.|litr|zestaw|para|słoik|butelka|puszka|kubek|tacka|siatka|pęczek|karton)\s*", "", unit, flags=re.I) if SIZE.search(unit) and "=" not in unit else ""
+    if not size and re.search(r"cena za kg|^kg$", unit, re.I): size = "1 kg"
+    deal = []
+    hd = " ".join(L[j:nums[0]])
+    if re.search(r"(\d+)\s*\+\s*(\d+)\s*GRATIS", hd): deal.append(re.search(r"\d+\s*\+\s*\d+", hd).group(0).replace(" ", "") + " gratis")
+    mq = re.search(r"PRZY ZAKUPIE (\d+) SZT", hd, re.I)
+    if mq: deal.append(f"perkant {mq.group(1)} vnt.")
+    if re.search(r"CO DRUGA", hd, re.I): deal.append("antrai prekei " + (re.search(r"-?\d+%", hd).group(0) if re.search(r"-?\d+%", hd) else "nuolaida"))
+    nm = (brand + " " if brand else "") + name
+    m = re.search(r"(\d{1,2})-(\d{1,2})-(\d{1,2})\b", ids)   # sekcijos id „pon--niedz--14-20-12-…“
+    frm = until = ""
+    if m: frm = ddmm(f"{m.group(1)}.{m.group(3)}"); until = ddmm(f"{m.group(2)}.{m.group(3)}")
+    else:
+        m = re.search(r"(\d{1,2})-(\d{1,2})-", ids)
+        if m: frm = ddmm(f"{m.group(1)}.{m.group(2)}")
+    return item(f"{nm}, {size}" if size and size not in nm else nm, price, old, frm, until, ", ".join(deal))
+
+
+def p_rossmann(t):
+    L = [x for x in lines(t) if not re.fullmatch(r"MEGA!|TYLKO U NAS|NOWE|NOWOŚĆ|\d,\d|PROMOCJA|-?\d+%|SUPER CENA|TANIEJ", x, re.I)]
+    i = next((k for k, x in enumerate(L) if re.fullmatch(r"[\d ]+,\d{2} zł", x)), None)
+    if i is None or i == 0: return None
+    name = " ".join(L[max(0, i - 2):i]); price = zl(L[i].replace(" ", ""))
+    mo = re.search(r"Cena\s*regularna:\s*([\d ]+,\d{2})", t)
+    return item(name, price, zl(mo.group(1).replace(" ", "")) if mo else None)
+
+
+def p_action(t):
+    L = lines(t)
+    i = next((k for k in range(len(L) - 1) if re.fullmatch(r"\d{1,4}", L[k]) and re.fullmatch(r"\d{2}", L[k + 1])), None)
+    if i is None: return None
+    price = int(L[i]) + int(L[i + 1]) / 100
+    old = zl(L[i + 2]) if i + 2 < len(L) and re.fullmatch(r"\d+,\d{2}", L[i + 2]) else None
+    name = L[0]
+    if len(L) > 1 and not re.search(r" z 5$|^\(\d+\)$|zł/", L[1]): name += ", " + L[1]
+    return item(name, round(price, 2), old)
+
+
+PAGES = {
+    "Dino": [("https://marketdino.pl/kategoria/teraz-taniej", 'a[href*="/produkt/"]', p_dino),
+             ("https://marketdino.pl/", 'a[href*="/produkt/"]', p_dino)],
+    "POLOmarket": [("https://polomarket.pl/oferta-lojalnosciowa?category=wszystkie-produkty", ".product-card", p_polo)],
+    "Aldi": [("https://www.aldi.pl/oferty.html", ".product-tile", p_aldi)],
+    "Rossmann": [(f"https://www.rossmann.pl/promocje?Page={n}", '[data-testid="product-container"]', p_rossmann) for n in range(1, 41)],
+    "Action": [(f"https://www.action.com/pl-pl/promocja-tygodnia/?page={n}", 'a[data-testid="product-card-link"]', p_action) for n in range(1, 13)],
+}
+
+
+def crawl_tiles(ctx, store):
+    out, seen_pages = {}, set()
+    for url, sel, fn in PAGES[store]:
+        ts = tiles(ctx, url, sel)
+        sig = tuple(sorted(t["h"] or t["t"][:40] for t in ts))[:30]
+        if not ts or sig in seen_pages:
+            if "page=" in url.lower(): break   # puslapiai baigėsi
+            continue
+        seen_pages.add(sig)
+        dump(f"pl_{store}_{len(seen_pages)}.txt", "\n\n----\n".join(t["t"] + "\n[ids] " + t["ids"][:200] for t in ts))
+        n0 = len(out)
+        for t in ts:
+            try: r = fn(t["t"], t["ids"]) if fn is p_aldi else fn(t["t"])
+            except Exception as e: r = None; print("   klaida:", e)
+            if r: out[(r["name"].lower(), r["price"])] = r
+        print(f"   {url[-60:]}: kortelių {len(ts)}, naujų prekių {len(out) - n0}")
+    return list(out.values())
+
+
+def crawl_lidl(ctx):
+    import scrape, lidl, leaflets
+    pg = ctx.new_page()
+    pdfs, viewers = scrape.find_pdfs(pg, "https://www.lidl.pl/c/nasze-gazetki/s10008614", r"lidl\.pl/l/pl/gazetki/")
+    pg.close(); out = {}
+    for k, v in enumerate(sorted(viewers)[:10]):
+        p, *_ = scrape.crawl_viewer(ctx, v, "LidlPL", k); pdfs |= p
+    for u in sorted(pdfs)[:12]:
+        try:
+            body = ctx.request.get(u, timeout=400000).body()
+            with tempfile.NamedTemporaryFile(suffix=".pdf") as f:
+                f.write(body); f.flush()
+                res = lidl.parse(f.name)
+                if len(res) < 10: res = leaflets.parse_text(leaflets.pdf_text(f.name)[0], TODAY.year)
+            d0 = scrape.PDF_DATES.get(u, ("", ""))
+            if d0[1] and d0[1] < TODAY.isoformat(): continue
+            print(f"   {u[-50:]}: {len(res)} prekių")
+            for r in res:
+                old = r[4] if len(r) > 4 else None
+                x = item(r[0], r[1], old, r[3] or d0[0], r[2] or d0[1])
+                if x: out[(x["name"].lower(), x["price"])] = x
+        except Exception as e:
+            print("   PDF klaida:", u, e)
+    return list(out.values())
+
+
+def eur_rate():
+    try:
+        x = urllib.request.urlopen("https://www.ecb.europa.eu/stats/eurofxref/eurofxref-daily.xml", timeout=30).read().decode()
+        return float(re.search(r"currency='PLN' rate='([\d.]+)'", x).group(1))
+    except Exception as e:
+        print("ECB kursas nepavyko:", e); return None
+
+
+PL_CAT = [  # jei vertimas nepadėjo – lenkiški žodžiai
+    ("vaisiai", r"ziemniak|marchew|cebul|pomidor|ogór|jabł|banan|mandaryn|pomarańcz|cytryn|winogron|gruszk|kapust|brokuł|sałat|papryk|pieczark|owoc|warzyw"),
+    ("mesa", r"kiełbas|parówk|szynk|boczek|kurczak|schab|łopatk|wieprz|wołow|mięs|indyk|kabanos|pasztet|salami|polędwic|karków"),
+    ("zuvis", r"karp|łoso|śledź|śledzi|dorsz|ryb|krewet|tuńczyk|makrel|pstrąg|mintaj"),
+    ("pienas", r"mleko|masło|ser\b|sery|serek|twaróg|jogurt|kefir|śmietan|jaja|maślank|mozzarell|kremówk"),
+    ("duona", r"chleb|bułk|bagiet|rogal|pieczyw|tortill"), ("konditerija", r"ciast|pączk|sernik|makowiec|piernik|babk|keks|tort"),
+    ("saldyta", r"mrożon|lody\b|pierogi"), ("saldumynai", r"czekolad|cukierk|baton|żelk|ciastk|wafl|praliny|bombonier"),
+    ("uzkandziai", r"chips|chrupk|orzesz|orzech|paluszk|krakers|prażynk"), ("bakaleja", r"makaron|ryż|mąka|kasza|cukier|sól|olej|oliw|przypraw|płatki"),
+    ("konservai", r"sos\b|ketchup|majonez|musztard|koncentrat|konserw|dżem|ogórki kiszon|groszek"), ("kava", r"kawa|herbat|kakao"),
+    ("gerimai", r"woda|sok\b|soki|napój|napoje|cola|pepsi|energet|nektar"), ("alkoholis", r"piwo|wino|wódk|whisk|likier|rum\b|gin\b|szampan|nalewk|brandy|koniak"),
+    ("vaikai", r"zabawk|klock|lalk|pieluch|dziecięc|dla dzieci|lego|puzzl|gra\b|gry\b"), ("gyvunai", r"karma|dla kota|dla psa|żwirek|przysmak dla"),
+    ("kosmetika", r"szampon|żel pod|mydło|dezodorant|krem|perfum|woda toaletowa|balsam|pasta do zębów|szczoteczk|kosmetyk|tusz do rzęs|pomadk|lakier"),
+    ("buitine", r"papier toaletowy|ręcznik papier|płyn do|proszek|kapsułk|tabletki do zmyw|odplamiacz|worki na śmieci|chusteczk|domestos|ariel|persil|vizir"),
+    ("namai", r"garn|patel|kubek|talerz|kołdr|pościel|koc\b|ręcznik|świec|lamp|bateri|narzędz|wkrętark|odzież|piżam|skarpet|bluz|kurtk|buty|kapci|dekorac|choink|bomb"),
+    ("augalai", r"kwiat|storczyk|gwiazda betlejemsk|roślin|doniczk"),
+]
+PL_RX = [(c, re.compile(r, re.I)) for c, r in PL_CAT]
+
+
+def classify_pl(name, lt):
+    for c, rx in PL_RX:
+        if rx.search(name): return c
+    c = categories.classify(lt) if lt else "kita"
+    return c
+
+
+def main():
+    ap = argparse.ArgumentParser(); ap.add_argument("--store"); a = ap.parse_args()
+    only = [s.strip() for s in a.store.split(",")] if a.store else None
+    try: old = json.loads(OUT.read_text(encoding="utf-8"))
+    except Exception: old = {"stores": [], "items": [], "status": {}}
+    results, status = {}, {}
+    with sync_playwright() as p:
+        b = p.chromium.launch(); ctx = b.new_context(locale="pl-PL", user_agent=UA, viewport={"width": 1280, "height": 1000})
+        for store in STORES:
+            if only and store not in only: continue
+            if store == "Biedronka": continue
+            t0 = time.time(); print("==", store)
+            try: res = crawl_lidl(ctx) if store == "Lidl PL" else crawl_tiles(ctx, store)
+            except Exception as e: print("   klaida:", e); res = []
+            if res:
+                results[store] = res
+                status[store] = {"leaflets": len(res), "found": len(res), "parsed": len(res), "seconds": round(time.time() - t0), "sources": [STORES[store]["info"].split(" iš ")[-1].rstrip(".")]}
+            print(f"   {store}: {len(res)} prekių ({time.time() - t0:.0f} s)")
+        b.close()
+    # seni duomenys parduotuvių, kurios nerinktos ar nepavyko
+    for i in old.get("items", []):
+        s = old["stores"][i[0]]
+        if s in results or s not in STORES: continue
+        if i[4] and i[4] < TODAY.isoformat(): continue
+        results.setdefault("_old_" + s, []).append({"name": i[1], "price": i[2], "old": i[6], "from": i[5], "until": i[4], "deal": i[8], "lt": i[9] if len(i) > 9 else ""})
+        status[s] = old.get("status", {}).get(s, {})
+    names = [r["name"] for rs in results.values() for r in rs]
+    tr = pl_lt.translate_all(names)
+    stores = [s for s in STORES if s in results or "_old_" + s in results]
+    cat_ids = [c[0] for c in categories.META]
+    items = []
+    for key, rs in results.items():
+        s = key.replace("_old_", "")
+        for r in rs:
+            lt = tr.get(r["name"]) or r.get("lt", "")
+            c = classify_pl(r["name"], lt)
+            items.append([stores.index(s), r["name"], r["price"], "l", r["until"] or "", r["from"] or "", r["old"], cat_ids.index(c), r.get("deal") or "", lt])
+    for s in STORES:
+        if s in status: status[s]["info"] = STORES[s]["info"]
+        else: status[s] = {"info": STORES[s]["info"], "leaflets": 0}
+    rate = eur_rate() or old.get("rate") or 4.25
+    out = {"v": 11, "country": "PL", "currency": "PLN", "rate": rate, "run": {"url": os.environ.get("RUN_URL", "")},
+           "cats": [{"id": c[0], "name": c[1], "icon": c[2]} for c in categories.META],
+           "updated": datetime.datetime.now(datetime.timezone.utc).isoformat(), "stores": stores, "status": status, "items": items}
+    OUT.write_text(json.dumps(out, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
+    print("PL iš viso:", len(items), {s: sum(1 for i in items if stores[i[0]] == s) for s in stores}, "kursas", rate)
+
+
+if __name__ == "__main__":
+    main()

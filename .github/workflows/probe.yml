@@ -14,7 +14,7 @@ jobs:
         with: {python-version: "3.12"}
       - run: |
           sudo apt-get update && sudo apt-get install -y poppler-utils tesseract-ocr tesseract-ocr-lit imagemagick
-          pip install -r scraper/requirements.txt && playwright install --with-deps chromium
+          pip install -r scraper/requirements.txt argostranslate && playwright install --with-deps chromium
       - run: python probe/silas.py
       - run: |
           git config user.name "price-bot"; git config user.email "price-bot@users.noreply.github.com"
