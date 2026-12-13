@@ -79,7 +79,7 @@ def ddmm(s, end=False):
 SIZE = re.compile(r"\d+(?:[.,]\d+)?\s*(?:x\s*\d+(?:[.,]\d+)?\s*)?(?:kg|g|ml|l|szt\.?|el\.?|cm|m)\b", re.I)
 
 
-JUNK = re.compile(r"^(od |do |przy |w |z |na |i |lub |za |cena|oferta|tylko|ważn|każd|aktywuj|kupon|zeskanuj|limit|rabat|\d+\s*%|-|\d+[.,]\d+$)", re.I)
+JUNK = re.compile(r"(zawiera \d+ gram|alkoholu etylowego)|^(od |do |przy |w |z |na |i |lub |za |cena|oferta|tylko|ważn|każd|aktywuj|kupon|zeskanuj|limit|rabat|\d+\s*%|-|\d+[.,]\d+$)", re.I)
 
 
 def item(name, price, old=None, frm="", until="", deal=""):
