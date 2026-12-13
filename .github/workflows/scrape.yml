@@ -37,11 +37,31 @@ jobs:
           sudo apt-get update && sudo apt-get install -y poppler-utils tesseract-ocr tesseract-ocr-lit imagemagick
           pip install -r scraper/requirements.txt && playwright install --with-deps chromium
       - if: steps.chk.outputs.run == 'true'
-        run: python scraper/scrape.py ${STORE:+--store "$STORE"}
+        run: |
+          if [ -z "$STORE" ] || ! echo "$STORE" | grep -qiE "^(PL|Biedronka|Kaufland|Dino|POLOmarket|Aldi|Rossmann|Action|Lidl PL)$"; then
+            python scraper/scrape.py ${STORE:+--store "$STORE"}
+          fi
         env:
           DEBUG: "1"
           STORE: ${{ github.event.inputs.store }}
           EVENT: ${{ github.event_name }}
+          RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+      - if: always() && steps.chk.outputs.run == 'true'
+        uses: actions/cache@v4
+        with:
+          path: ~/.local/share/argos-translate
+          key: argos-pl-en-lt-v1
+      - if: always() && steps.chk.outputs.run == 'true'
+        name: Lenkijos parduotuvės
+        continue-on-error: true
+        timeout-minutes: 75
+        run: |
+          if [ -z "$STORE" ] || echo "$STORE" | grep -qiE "PL|Biedronka|Kaufland|Dino|POLO|Aldi|Rossmann|Action"; then
+            python scraper/scrape_pl.py ${STORE:+--store "$STORE"}
+          fi
+        env:
+          DEBUG: "1"
+          STORE: ${{ github.event.inputs.store }}
           RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
       - if: always() && steps.chk.outputs.run == 'true'
         uses: actions/upload-artifact@v4
@@ -53,7 +73,7 @@ jobs:
         run: |
           git config user.name "price-bot"
           git config user.email "price-bot@users.noreply.github.com"
-          git add prices.json
+          git add prices.json prices_pl.json scraper/pl_lt_cache.json 2>/dev/null; git add prices.json
           git diff --staged --quiet || (git commit -m "update prices" && (git push || (git pull --rebase -X theirs && git push)))
       - if: always() && steps.chk.outputs.run == 'true'
         run: |

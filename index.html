@@ -111,8 +111,12 @@ h3{margin:22px 2px 6px;font-size:13px;letter-spacing:.06em;text-transform:upperc
 .srow{display:flex;align-items:center;gap:10px;background:var(--card);border-radius:16px;padding:12px;margin:8px 0}
 .srow .mid div{font-size:13px;color:var(--mu)}
 #sentinel{height:1px}
+.pr .deal{white-space:normal;max-width:118px;text-align:right;line-height:1.25}
+.ccs{display:flex;background:var(--card);border:1.5px solid var(--bd);border-radius:99px;padding:2px}.ccs button{border:0;background:transparent;color:var(--mu);font-weight:750;font-size:13px;padding:6px 10px;border-radius:99px}.ccs button.on{background:var(--tx);color:var(--bg)}
+.trn{font-size:12.5px;color:var(--mu);line-height:1.3;margin-top:2px;overflow:hidden;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical}.eq{font-size:11.5px;color:var(--mu);font-weight:600}
+.ccsep{margin:16px 2px 2px;font-size:12px;font-weight:800;letter-spacing:.6px;color:var(--mu)}
 </style></head><body>
-<header><div style="display:flex;align-items:center;gap:10px"><button class="pill mb" id="menu" aria-label="Meniu">☰</button><h1>Kainos<span>.</span></h1></div><div style="display:flex;gap:8px"><button class="pill" id="fresh"><i></i><span>…</span></button><button class="pill rf" id="rf" aria-label="Atnaujinti kainas dabar" title="Atnaujinti kainas dabar"><span>↻</span></button></div></header>
+<header><div style="display:flex;align-items:center;gap:10px"><button class="pill mb" id="menu" aria-label="Meniu">☰</button><h1>Kainos<span>.</span></h1></div><div style="display:flex;gap:8px;align-items:center"><div class="ccs" id="ccs" role="group" aria-label="Šalis"><button data-cc="LT">LT</button><button data-cc="PL">PL</button></div><button class="pill" id="fresh"><i></i><span>…</span></button><button class="pill rf" id="rf" aria-label="Atnaujinti kainas dabar" title="Atnaujinti kainas dabar"><span>↻</span></button></div></header>
 
 <main id="v1">
  <div class="top" id="top">
@@ -136,7 +140,7 @@ h3{margin:22px 2px 6px;font-size:13px;letter-spacing:.06em;text-transform:upperc
 <div class="sheet" id="sheet"><div id="sheetc"></div></div>
 
 <script>
-const COL={Maxima:"#e11d2e",Rimi:"#ea6a00",Lidl:"#0b5ed7",IKI:"#7c3aed",Norfa:"#0d9488",Promo:"#475569","Šilas":"#15803d",Vynoteka:"#9f1239"};
+const COL={Maxima:"#e11d2e",Rimi:"#ea6a00",Lidl:"#0b5ed7",IKI:"#7c3aed",Norfa:"#0d9488",Promo:"#475569","Šilas":"#15803d",Vynoteka:"#9f1239",Biedronka:"#d6001c",Kaufland:"#b8001f","Lidl PL":"#0b5ed7",Dino:"#16a34a",POLOmarket:"#c2410c",Aldi:"#1e3a8a",Rossmann:"#be123c",Action:"#0369a1"};
 const FALLBACK_CATS=[{id:"kita",name:"Kita",icon:"🛒"}];
 let DB={stores:[],rows:[],cats:FALLBACK_CATS,updated:null,status:{}},sel=new Set(),cats=new Set(),cart=[],sortBy="price",Q="",lim=60,demo=false;
 const $=s=>document.querySelector(s);
@@ -144,6 +148,11 @@ const ls=(k,v)=>{try{if(v===undefined)return JSON.parse(localStorage.getItem(k))
 const norm=s=>s.toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g,"").replace(/['’`´]/g,"").replace(/,/g,".");
 const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
 const eur=n=>n==null?"":n.toFixed(2).replace(".",",")+" €";
+// šalis: LT (eurai) arba PL (zlotai + ≈ eurai pagal ECB kursą)
+let CC=(ls("cc")=="PL")?"PL":"LT";const FILE=()=>CC=="PL"?"prices_pl.json":"prices.json";const K=k=>CC=="PL"?k+"_pl":k;
+const zl=n=>n==null?"":n.toFixed(2).replace(".",",")+" zł";
+const money=n=>DB.currency=="PLN"?zl(n):eur(n);
+const eqv=n=>DB.currency=="PLN"&&n!=null&&DB.rate?`<small class="eq">≈ ${eur(n/DB.rate)}</small>`:"";
 // grupinė nuolaida (be konkrečios kainos): procentas iš žymės „−40 % grupei“; žymėje paliekam tik kortelės informaciją
 const gpct=d=>{const m=/−(\d+) % grupei/.exec(d||"");return m?+m[1]:0};const gdeal=d=>(d||"").replace(/,?\s*−\d+ % grupei/,"").trim();
 const col=s=>COL[s]||"#475569";
@@ -224,15 +233,15 @@ function demoData(){const S=["Maxima","Rimi","Lidl"],k=[1,1.06,.93];
 function init(j,d){demo=!!d;DB=j;DB.items_total=(j.items||[]).length;if(!Array.isArray(DB.cats)||!DB.cats.length)DB.cats=FALLBACK_CATS;
  DB.rows=j.items.filter(a=>(a[3]||"l")=="l"&&!(a[4]&&a[4]<today)).map((a,i)=>{const old=a[6]&&a[6]>a[2]?a[6]:null;
   const grp=a[2]==null;
-  return{id:i,s:j.stores[a[0]],name:a[1],price:a[2],grp,deal:a[8]||"",until:a[4]||"",from:a[5]||"",old,off:grp?gpct(a[8]):old?Math.round((1-a[2]/old)*100):0,c:(DB.cats[a[7]]||DB.cats[DB.cats.length-1]).id,n:norm(a[1]+" "+j.stores[a[0]]),u:grp||multi(a[1])?null:unit(a[1],/kaina už (\d+) vnt/.test(a[8]||"")?a[2]/+/kaina už (\d+) vnt/.exec(a[8])[1]:a[2]),sz:multi(a[1])?"":sizeOf(a[1])}});
- const have=new Set(DB.rows.map(r=>r.s));const saved=ls("sel3");
- const known=ls("known3")||(saved||[]);
+  return{id:i,s:j.stores[a[0]],name:a[1],tr:a[9]||"",price:a[2],grp,deal:a[8]||"",until:a[4]||"",from:a[5]||"",old,off:grp?gpct(a[8]):old?Math.round((1-a[2]/old)*100):0,c:(DB.cats[a[7]]||DB.cats[DB.cats.length-1]).id,n:norm(a[1]+" "+(a[9]||"")+" "+(a[10]||"")+" "+j.stores[a[0]]),u:grp||multi(a[1])?null:unit(a[1],/kaina už (\d+) vnt/.test(a[8]||"")?a[2]/+/kaina už (\d+) vnt/.exec(a[8])[1]:a[2]),sz:multi(a[1])?"":sizeOf(a[1])}});
+ const have=new Set(DB.rows.map(r=>r.s));const saved=ls(K("sel3"));
+ const known=ls(K("known3"))||(saved||[]);
  sel=new Set((saved&&saved.length?saved:[...have]).filter(s=>have.has(s)));
  [...have].forEach(s=>{if(!known.includes(s))sel.add(s)});   // naujos parduotuvės – iškart pažymėtos
- if(!sel.size)sel=new Set(have);ls("known3",[...new Set([...known,...have])]);
+ if(!sel.size)sel=new Set(have);ls(K("known3"),[...new Set([...known,...have])]);
  const sc=ls("cats3");cats=new Set((sc||[]).filter(c=>DB.cats.some(x=>x.id==c)));
  drawStores();draw();fresh();if(!$("#v3").hidden)drawInfo()}
-async function load(){try{const r=await fetch("prices.json",{cache:"no-cache"});const j=await r.json();if(!j.items||!j.items.length)throw 0;init(j,false)}catch(e){init(demoData(),true)}}
+async function load(){try{const r=await fetch(FILE(),{cache:"no-cache"});const j=await r.json();if(!j.items||!j.items.length)throw 0;init(j,false)}catch(e){CC=="PL"?init({stores:[],items:[],updated:null,status:{},cats:FALLBACK_CATS,currency:"PLN",rate:4.25},false):init(demoData(),true)}}
 function fresh(){const b=$("#fresh"),t=b.querySelector("span");if(!DB.updated){t.textContent="Nėra duomenų";return}
  const d=new Date(DB.updated),h=(Date.now()-d)/36e5,tm=d.toLocaleTimeString("lt-LT",{hour:"2-digit",minute:"2-digit"});
  t.textContent=demo?"Demo":(d.toDateString()==new Date().toDateString()?"Šiandien "+tm:fd(d.toISOString().slice(0,10))+" "+tm);
@@ -263,7 +272,7 @@ function drawStores(){const have=haveStores(),all=have.every(s=>sel.has(s));
 $("#stores").onclick=e=>{const b=e.target.closest("button");if(!b)return;const have=haveStores();
  if(b.dataset.all)sel=new Set(have);else{const s=b.dataset.s,all=have.every(x=>sel.has(x));
   if(all)sel=new Set([s]);else{sel.has(s)?sel.delete(s):sel.add(s);if(!sel.size)sel=new Set(have)}}
- ls("sel3",[...sel]);lim=60;drawStores();draw()};
+ ls(K("sel3"),[...sel]);lim=60;drawStores();draw()};
 function catCounts(){const c={};base().forEach(r=>c[r.c]=(c[r.c]||0)+1);return c}
 // maisto / ne maisto grupės (kategorija „Kita“ – nė vienoje)
 const GRP=[["food","🍽️","Maisto prekės","Maistas",FOOD.filter(c=>c!="kita")],["nonf","🧺","Ne maisto prekės","Ne maistas",NONF.filter(c=>c!="kita")]];
@@ -302,10 +311,10 @@ const cmp=(a,b)=>sortBy=="az"?a.name.localeCompare(b.name,"lt"):key(a)-key(b)||(
 // kas yra rodoma kaina: „/vnt.“ (vieneto kaina, kai akcija „2 vnt. už“ ar „1+1“), „už N vnt.“ (kaina už kelis kartu)
 const pnote=r=>{const d=r.deal||"",m=/kaina už (\d+) vnt/.exec(d);return m?`už ${m[1]} vnt.`:/vnt\. už|\d\+\d/.test(d)?"/vnt.":""};
 const multi=n=>/rinkinys nr/i.test(n)||new Set((n.match(/\d+(?:[.,]\d+)?\s*(kg|g|ml|l)(?![\wąčęėįšųūž])/gi)||[]).map(x=>x.replace(/\s/g,"").toLowerCase())).size>=3;
-function card(r,best){const inc=cart.find(c=>c.id==r.id),ct=catOf(r.c);
+function card(r,best){const inc=inCart(r),ct=catOf(r.c);
  return `<div class="card ${best?"best":""}" data-id="${r.id}"><div class="ic" style="--c:${col(r.s)}">${iconOf(r)}</div>
- <div class="mid"><div class="nm">${esc(r.name)}</div><div class="meta"><span class="st" style="background:${col(r.s)}">${r.s}</span>${r.sz?`<span class="tg sz">⚖ ${esc(r.sz)}</span>`:""}${r.u?`<span class="tg">${eur(r.u.v)}/${r.u.l}</span>`:""}${valid(r)}</div></div>
- <div class="pr">${r.grp?`<b class="gp">−${r.off} %<small class="pn">grupei</small></b>${gdeal(r.deal)?`<span class="deal">${esc(gdeal(r.deal))}</span>`:""}`:`${best?'<span class="bt">PIGIAUSIA</span>':r.off>=5?`<span class="off">−${r.off}%</span>`:""}<b>${eur(r.price)}${pnote(r)?`<small class="pn">${pnote(r)}</small>`:""}</b>${r.deal?`<span class="deal">${esc(r.deal)}</span>`:""}${r.old?`<s>${eur(r.old)}</s>`:""}`}</div>
+ <div class="mid"><div class="nm">${esc(r.name)}</div>${r.tr?`<div class="trn">🇱🇹 ${esc(r.tr)}</div>`:""}<div class="meta"><span class="st" style="background:${col(r.s)}">${r.s}</span>${r.sz?`<span class="tg sz">⚖ ${esc(r.sz)}</span>`:""}${r.u?`<span class="tg">${money(r.u.v)}/${r.u.l}</span>`:""}${valid(r)}</div></div>
+ <div class="pr">${r.grp?`<b class="gp">−${r.off} %<small class="pn">grupei</small></b>${gdeal(r.deal)?`<span class="deal">${esc(gdeal(r.deal))}</span>`:""}`:`${best?'<span class="bt">PIGIAUSIA</span>':r.off>=5?`<span class="off">−${r.off}%</span>`:""}<b>${money(r.price)}${pnote(r)?`<small class="pn">${pnote(r)}</small>`:""}</b>${eqv(r.price)}${r.deal?`<span class="deal">${esc(r.deal)}</span>`:""}${r.old?`<s>${money(r.old)}</s>`:""}`}</div>
  <button class="add ${inc?"in":""}" data-add="${r.id}" aria-label="Į krepšelį">${inc?"✓"+(inc.n>1?inc.n:""):"+"}</button></div>`}
 let cur=[];
 function drawList(){drawCats();const q=Q.trim();$("#x").hidden=!q;
@@ -316,17 +325,18 @@ function drawList(){drawCats();const q=Q.trim();$("#x").hidden=!q;
  el.innerHTML=(demo?`<div class="note">Rodomi pavyzdiniai duomenys – tikri dar neįkelti.</div>`:"")+cur.slice(0,lim).map(x=>card(x,!!q&&x.price===minP&&sortBy=="price")).join("")}
 new IntersectionObserver(es=>{if(es[0].isIntersecting&&!$("#v1").hidden&&cur.length>lim){lim+=80;$("#res").insertAdjacentHTML("beforeend",cur.slice(lim-80,lim).map(x=>card(x,false)).join(""))}},{rootMargin:"800px"}).observe($("#sentinel"));
 $("#res").addEventListener("click",e=>{const t=e.target.closest("[data-id]");if(!t)return;if(e.target.closest(".add"))addItem(+t.dataset.id,t);else detail(+t.dataset.id)});
-function detail(id){const r=DB.rows[id];if(!r)return;const ct=catOf(r.c),inc=cart.find(c=>c.id==r.id);
+function detail(id){const r=DB.rows[id];if(!r)return;const ct=catOf(r.c),inc=inCart(r);
  $("#sheetc").innerHTML=`<div class="det"><div class="ic" style="--c:${col(r.s)};width:56px;height:56px;font-size:28px">${iconOf(r)}</div>
-  <h2 style="margin:12px 0 6px;line-height:1.25">${esc(r.name)}</h2>
-  <div class="meta" style="font-size:14px"><span class="st" style="background:${col(r.s)}">${r.s}</span>${r.sz?`<span class="tg sz">⚖ ${esc(r.sz)}</span>`:""}${r.u?`<span class="tg">${eur(r.u.v)}/${r.u.l}</span>`:""}<span class="tg">${ct.icon} ${esc(ct.name)}</span></div>
-  ${r.grp?`<div style="margin:16px 0 4px"><b style="font-size:34px;letter-spacing:-1px">−${r.off} %</b> <span class="sum">nuolaida grupei</span></div>${gdeal(r.deal)?`<div style="margin:2px 0 6px"><span class="deal">${esc(gdeal(r.deal))}</span></div>`:""}<div class="sum" style="margin:4px 0 6px">Nuolaida taikoma nurodytoms prekėms – tikslios kainos leidinyje nėra, ji priklauso nuo pasirinktos prekės.</div>`:`<div style="display:flex;align-items:baseline;flex-wrap:wrap;gap:10px;margin:16px 0 4px"><b style="font-size:34px;letter-spacing:-1px">${eur(r.price)}${pnote(r)?`<small class="pn" style="font-size:16px"> ${pnote(r)}</small>`:""}</b>${r.old?`<s style="color:var(--mu)">${eur(r.old)}</s>`:""}${r.off>=1?`<span class="off">−${r.off}%</span>`:""}</div>${r.deal?`<div style="margin:2px 0 6px"><span class="deal">${esc(r.deal)}</span></div>`:""}`}
+  <h2 style="margin:12px 0 6px;line-height:1.25">${esc(r.name)}</h2>${r.tr?`<div class="sum" style="margin:-2px 0 8px;font-size:14px">🇱🇹 ${esc(r.tr)} <span style="opacity:.6">(automatinis vertimas)</span></div>`:""}
+  <div class="meta" style="font-size:14px"><span class="st" style="background:${col(r.s)}">${r.s}</span>${r.sz?`<span class="tg sz">⚖ ${esc(r.sz)}</span>`:""}${r.u?`<span class="tg">${money(r.u.v)}/${r.u.l}</span>`:""}<span class="tg">${ct.icon} ${esc(ct.name)}</span></div>
+  ${r.grp?`<div style="margin:16px 0 4px"><b style="font-size:34px;letter-spacing:-1px">−${r.off} %</b> <span class="sum">nuolaida grupei</span></div>${gdeal(r.deal)?`<div style="margin:2px 0 6px"><span class="deal">${esc(gdeal(r.deal))}</span></div>`:""}<div class="sum" style="margin:4px 0 6px">Nuolaida taikoma nurodytoms prekėms – tikslios kainos leidinyje nėra, ji priklauso nuo pasirinktos prekės.</div>`:`<div style="display:flex;align-items:baseline;flex-wrap:wrap;gap:10px;margin:16px 0 4px"><b style="font-size:34px;letter-spacing:-1px">${money(r.price)}${pnote(r)?`<small class="pn" style="font-size:16px"> ${pnote(r)}</small>`:""}</b>${r.old?`<s style="color:var(--mu)">${money(r.old)}</s>`:""}${DB.currency=="PLN"?`<span class="sum">≈ ${eur(r.price/DB.rate)}</span>`:""}${r.off>=1?`<span class="off">−${r.off}%</span>`:""}</div>${r.deal?`<div style="margin:2px 0 6px"><span class="deal">${esc(r.deal)}</span></div>`:""}`}
   <div class="sum" style="margin-bottom:6px">${r.from||r.until?"Galioja "+(r.from?fd(r.from)+" – ":"iki ")+fd(r.until):"Galiojimas nenurodytas"}</div></div>
   <div class="sticky-b"><button class="btn gh" id="cl3">Uždaryti</button><button class="btn" id="add3">${inc?"+1 (krepšelyje "+inc.n+")":"+ Į krepšelį"}</button></div>`;
  $("#sheet").classList.add("show");$("#cl3").onclick=closeSheet;$("#add3").onclick=()=>{addItem(id,document.querySelector(`.card[data-id="${id}"]`));closeSheet()}}
-function addItem(id,el){const r=DB.rows[id];if(!r)return;const f=cart.find(c=>c.id==r.id||(c.s==r.s&&c.name==r.name&&c.price==r.price));
- f?f.n++:cart.push({id:r.id,s:r.s,name:r.name,price:r.price,deal:r.deal,old:r.old,until:r.until,from:r.from,n:1,done:false});saveCart();
- if(el){const b=el.querySelector(".add"),n=cart.find(c=>c.id==r.id)?.n||1;b.classList.add("in");b.textContent="✓"+(n>1?n:"")}
+function inCart(r){return cart.find(c=>(c.cc||"LT")==CC&&(c.id==r.id||(c.s==r.s&&c.name==r.name&&c.price==r.price)))}
+function addItem(id,el){const r=DB.rows[id];if(!r)return;const f=inCart(r);
+ f?f.n++:cart.push({id:r.id,cc:CC,cur:DB.currency||"EUR",rate:DB.rate||1,s:r.s,name:r.name,tr:r.tr||"",price:r.price,deal:r.deal,old:r.old,until:r.until,from:r.from,n:1,done:false});saveCart();
+ if(el){const b=el.querySelector(".add"),n=inCart(r)?.n||1;b.classList.add("in");b.textContent="✓"+(n>1?n:"")}
  toast(`Pridėta: ${r.name.slice(0,34)}${r.name.length>34?"…":""}`)}
 const saveCart=()=>{ls("cart3",cart);$("#cc").textContent=cart.length||""};
 // eilutės kaina: „1+1: 2 vnt. už 1,09 €“ – pilnos poros pagal bendrą kainą, likutis pagal vieneto kainą
@@ -336,14 +346,19 @@ let tt;function toast(t){const e=$("#toast");e.textContent=t;e.classList.add("sh
 // ---------- krepšelis ----------
 function drawCart(){saveCart();const el=$("#cart");
  if(!cart.length){el.innerHTML=`<div class="empty"><big>🧺</big>Krepšelis tuščias.<br>Pasiūlymų sąraše spausk „+“ prie prekės.</div>`;return}
+ const fm=(c,n)=>c.cur=="PLN"?zl(n):eur(n),toE=(c,n)=>c.cur=="PLN"?n/(c.rate||4.25):n;
  const g={};cart.forEach((c,i)=>(g[c.s]=g[c.s]||[]).push([c,i]));
- let tot=0,save=0,cnt=0,h="";
- Object.entries(g).forEach(([s,arr])=>{const sub=arr.reduce((a,[c])=>a+lineCost(c),0);
-  h+=`<div class="store-h"><b><span class="st" style="background:${col(s)}">${s}</span></b><span class="sum">${eur(sub)}</span></div>`;
-  arr.forEach(([c,i])=>{tot+=lineCost(c);cnt+=c.n;if(c.old&&c.price!=null)save+=(c.old-c.price)*c.n;
-   h+=`<div class="ci ${c.done?"done":""}"><button class="ck" data-ck="${i}" aria-label="Pažymėti nupirktą">${c.done?"✓":""}</button><div class="mid"><div class="nm">${esc(c.name)}</div><div class="meta"><span class="st" style="background:${col(c.s)}">${esc(c.s)}</span>${c.price==null?`<b class="gp">−${gpct(c.deal)} % grupei</b>${gdeal(c.deal)?`<span class="deal">${esc(gdeal(c.deal))}</span>`:""}`:`<span>${eur(c.price)}${/vnt\. už|\d\+\d/.test(c.deal||"")?"/vnt.":""}</span>${c.deal?`<span class="deal">${esc(c.deal)}</span>`:""}`}${c.old?`<s>${eur(c.old)}</s>`:""}${valid(c)}</div></div>
+ const order=Object.keys(g).sort((a,b)=>((g[a][0][0].cc||"LT")>(g[b][0][0].cc||"LT"))-((g[a][0][0].cc||"LT")<(g[b][0][0].cc||"LT")));
+ const both=new Set(cart.map(c=>c.cc||"LT")).size>1;
+ let tot=0,save=0,cnt=0,pln=0,h="",lastCC="";
+ order.forEach(s=>{const arr=g[s],c0=arr[0][0],sub=arr.reduce((a,[c])=>a+lineCost(c),0),cc=c0.cc||"LT";
+  if(both&&cc!=lastCC){h+=`<div class="ccsep">${cc=="PL"?"🇵🇱 LENKIJA":"🇱🇹 LIETUVA"}</div>`;lastCC=cc}
+  h+=`<div class="store-h"><b><span class="st" style="background:${col(s)}">${s}</span></b><span class="sum">${fm(c0,sub)}${c0.cur=="PLN"?` ≈ ${eur(toE(c0,sub))}`:""}</span></div>`;
+  arr.forEach(([c,i])=>{const lc=lineCost(c);tot+=toE(c,lc);if(c.cur=="PLN")pln+=lc;cnt+=c.n;if(c.old&&c.price!=null)save+=toE(c,(c.old-c.price)*c.n);
+   h+=`<div class="ci ${c.done?"done":""}"><button class="ck" data-ck="${i}" aria-label="Pažymėti nupirktą">${c.done?"✓":""}</button><div class="mid"><div class="nm">${esc(c.name)}</div>${c.tr?`<div class="trn">🇱🇹 ${esc(c.tr)}</div>`:""}<div class="meta"><span class="st" style="background:${col(c.s)}">${esc(c.s)}</span>${c.price==null?`<b class="gp">−${gpct(c.deal)} % grupei</b>${gdeal(c.deal)?`<span class="deal">${esc(gdeal(c.deal))}</span>`:""}`:`<span>${fm(c,c.price)}${/vnt\. už|\d\+\d/.test(c.deal||"")?"/vnt.":""}</span>${c.deal?`<span class="deal">${esc(c.deal)}</span>`:""}`}${c.old?`<s>${fm(c,c.old)}</s>`:""}${valid(c)}</div></div>
    <div class="q"><button data-m="${i}" aria-label="Mažiau">−</button><b>${c.n}</b><button data-p="${i}" aria-label="Daugiau">+</button></div><button class="del" data-del="${i}" aria-label="Pašalinti">🗑</button></div>`})});
- h=`<div class="tot"><div class="r"><span>${cart.length} prek.${cnt>cart.length?` · ${cnt} vnt.`:""}</span><span>${Object.keys(g).length} parduot.</span></div><div class="r"><span>Iš viso</span><span class="big">${eur(tot)}</span></div>${save>0.004?`<div class="r"><span>Sutaupai pagal leidinius</span><span>${eur(save)}</span></div>`:""}</div>`+h+
+ const onlyPL=cart.every(c=>c.cur=="PLN");
+ h=`<div class="tot"><div class="r"><span>${cart.length} prek.${cnt>cart.length?` · ${cnt} vnt.`:""}</span><span>${Object.keys(g).length} parduot.</span></div><div class="r"><span>Iš viso</span><span class="big">${onlyPL?zl(pln):(pln?"≈ ":"")+eur(tot)}</span></div>${onlyPL?`<div class="r"><span>Eurais</span><span>≈ ${eur(tot)}</span></div>`:pln?`<div class="r"><span>Iš to Lenkijoje</span><span>${zl(pln)}</span></div>`:""}${save>0.004?`<div class="r"><span>Sutaupai pagal leidinius</span><span>${pln?"≈ ":""}${eur(save)}</span></div>`:""}</div>`+h+
   `<div style="display:flex;gap:8px;margin-top:18px"><button class="btn gh" id="cdone">Išvalyti nupirktas</button><button class="btn gh" id="clr" style="color:var(--red)">Išvalyti viską</button></div>`;
  el.innerHTML=h;
  $("#clr").onclick=()=>{if(confirm("Išvalyti visą krepšelį?")){cart=[];drawCart()}};
@@ -415,7 +430,7 @@ async function poll(){clearTimeout(pollT);if(!job)return;$("#rf").classList.add(
    const run=(r.workflow_runs||[]).find(x=>x.created_at>=job.t.slice(0,19)+"Z"||new Date(x.created_at)>=new Date(job.t)-60000);
    if(run){job.msg=run.status=="completed"?(run.conclusion=="success"?"Surinkta, laukiama kol atsinaujins puslapis…":"Nepavyko ("+run.conclusion+")"):run.status=="in_progress"?"Renkamos kainos…":"Laukiama eilėje…";
     if(run.status=="completed"){if(run.conclusion!="success"){job=null;ls("rfjob",null);$("#rf").classList.remove("spin");toast("Atnaujinti nepavyko");return}job.done=Date.now()}}}
-  if(job.done){const j=await (await fetch("prices.json?"+Date.now(),{cache:"no-store"})).json();
+  if(job.done){const j=await (await fetch(FILE()+"?"+Date.now(),{cache:"no-store"})).json();
    if(j.updated&&j.updated!=job.upd){init(j,false);job=null;ls("rfjob",null);$("#rf").classList.remove("spin");toast("Kainos atnaujintos ✓");if($("#prog"))rfSheet();return}
    if(Date.now()-job.done>15*60e3){job=null;ls("rfjob",null);$("#rf").classList.remove("spin");return}}
   ls("rfjob",job);const p=$("#prog");if(p)p.querySelector("b").textContent=job.msg;
@@ -440,6 +455,9 @@ async function autoRun(){try{
  await gh("/workflows/scrape.yml/dispatches",{method:"POST",body:JSON.stringify({ref:"main"})});
  job={t,msg:"Paleista automatiškai…",upd:DB.updated};ls("rfjob",job);toast("Kainos dar neatnaujintos – renkamos dabar…");poll()
 }catch(e){}}
+function drawCC(){document.querySelectorAll("#ccs button").forEach(b=>b.classList.toggle("on",b.dataset.cc==CC));$("#q").placeholder=CC=="PL"?"Ieškoti (galima lietuviškai)…":"Ieškoti prekės…"}
+$("#ccs").onclick=e=>{const b=e.target.closest("[data-cc]");if(!b||b.dataset.cc==CC)return;CC=b.dataset.cc;ls("cc",CC);drawCC();lim=60;scrollTo(0,0);load().then(()=>toast(CC=="PL"?"🇵🇱 Lenkijos parduotuvės (kainos zlotais)":"🇱🇹 Lietuvos parduotuvės"))};
+drawCC();
 load().then(autoRun);
 if("serviceWorker" in navigator)navigator.serviceWorker.register("sw.js").catch(()=>{});
 </script></body></html>
