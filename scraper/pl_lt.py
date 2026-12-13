@@ -90,4 +90,10 @@ def translate_all(names, budget=6000):
     print(f"   vertimai: {done} nauji, iš cache {sum(1 for n in names if n in cache) - done}")
     keep = set(names)
     CACHE.write_text(json.dumps({k: v for k, v in cache.items() if k in keep}, ensure_ascii=False, indent=0, sort_keys=True), encoding="utf-8")
-    return {n: cache.get(n) or out.get(n, "") for n in names}
+    return {n: (cache.get(n) if _ok(cache.get(n)) else "") or out.get(n) or word_gloss(n) for n in names}
+
+
+BAD = re.compile(r"#|\b(the|of|my|and|with|for|from|all|in|to|is|it|cock|ass|sex)\b", re.I)
+def _ok(v):
+    """Nepavykęs vertimas (liko angliški žodžiai ar „# … #“) – nerodom, geriau žodyninis paaiškinimas."""
+    return bool(v) and not BAD.search(v)
