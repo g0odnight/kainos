@@ -13,7 +13,7 @@ jobs:
       - uses: actions/setup-python@v5
         with: {python-version: "3.12"}
       - run: |
-          sudo apt-get update && sudo apt-get install -y poppler-utils tesseract-ocr tesseract-ocr-lit imagemagick
+          sudo apt-get update && sudo apt-get install -y poppler-utils tesseract-ocr tesseract-ocr-lit tesseract-ocr-pol imagemagick
           pip install -r scraper/requirements.txt argostranslate && playwright install --with-deps chromium
       - run: python probe/silas.py
       - run: |
