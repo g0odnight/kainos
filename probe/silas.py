@@ -39,7 +39,7 @@ with sync_playwright() as p:
             except Exception: pass
             t = pg.inner_text("body"); h = pg.content()
             open(f"probe/out/{k}.txt", "w").write(t)
-            open(f"probe/out/{k}.html", "w").write(h)
+            open(f"probe/out/{k}.html", "w").write(re.sub(r"(pk|sk)\.eyJ[\w.\-]+|eyJ[\w\-]{20,}\.[\w\-]{20,}\.[\w\-]+|AIza[\w\-]{30,}", "REDACTED", h))
             links = pg.evaluate("()=>[...new Set([...document.querySelectorAll('a[href]')].map(a=>a.href))]")
             open(f"probe/out/{k}_links.txt", "w").write("\n".join(links))
             open(f"probe/out/{k}_api.txt", "w").write("\n".join(api))
