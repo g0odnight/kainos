@@ -14,10 +14,14 @@ with sync_playwright() as p:
             try: got.append((r.url, r.body()))
             except Exception: pass
     pg.on("response", on)
-    pg.goto("https://sklep.kaufland.pl/oferta/przeglad.html", wait_until="domcontentloaded", timeout=60000); settle(pg)
-    try: pg.click("#onetrust-accept-btn-handler", timeout=2000)
-    except Exception: pass
-    settle(pg)
+    allj = []
+    pg.on("response", lambda r: allj.append([r.url[:200], r.headers.get("content-type", "")]) if "json" in r.headers.get("content-type", "") else None)
+    for u in ("https://sklep.kaufland.pl/gazeta-reklamowa.html", "https://sklep.kaufland.pl/oferta/aktualny-tydzien.html"):
+        pg.goto(u, wait_until="domcontentloaded", timeout=60000); settle(pg)
+        try: pg.click("#onetrust-accept-btn-handler", timeout=2000)
+        except Exception: pass
+        settle(pg); pg.wait_for_timeout(4000)
+    res["allj"] = allj
     res["cats"] = pg.evaluate("()=>[...document.querySelectorAll('a[href*=kloffer-category]')].map(a=>[a.innerText.trim(),a.href])")
     for k, (u, body) in enumerate(got):
         fn = f"probe/out/kj_{k}.json"; open(fn, "wb").write(body); res.setdefault("json", []).append([u, len(body), fn])
