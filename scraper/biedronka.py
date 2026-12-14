@@ -244,6 +244,9 @@ def parse_page(png_bytes, year=None):
 def crawl(ctx, max_pages=360, log=print):
     """Visi galiojantys Biedronkos leidiniai -> [dict(name, price, old, deal, frm, until)]."""
     from concurrent.futures import ThreadPoolExecutor
+    import os, time
+    os.environ["OMP_THREAD_LIMIT"] = "1"   # kitaip lygiagretūs tesseract dusina vienas kitą
+    t_end = time.time() + 35 * 60
     pg = ctx.new_page()
     pg.goto("https://www.biedronka.pl/pl/gazetki", wait_until="domcontentloaded", timeout=60000)
     try: pg.wait_for_load_state("networkidle", timeout=10000)
@@ -255,7 +258,7 @@ def crawl(ctx, max_pages=360, log=print):
     log(f"   Biedronka leidinių: {len(links)}")
     found, done = {}, 0
     for u in links[:14]:
-        if done >= max_pages: break
+        if done >= max_pages or time.time() > t_end: break
         pg = ctx.new_page(); data = []
         pg.on("response", lambda r: data.append(r) if "leaflet-api" in r.url and "/leaflets/" in r.url else None)
         imgs = []
@@ -276,10 +279,11 @@ def crawl(ctx, max_pages=360, log=print):
             try: bodies.append(ctx.request.get(iu, headers={"Referer": "https://www.biedronka.pl/"}, timeout=60000).body())
             except Exception as e: log("   paveikslėlis:", str(e)[:80])
         def work(b):
+            if time.time() > t_end: return []
             try: return parse_page(b)
             except Exception as e: log("   OCR klaida:", str(e)[:120]); return []
         n0 = len(found)
-        with ThreadPoolExecutor(4) as ex:
+        with ThreadPoolExecutor(os.cpu_count() or 4) as ex:
             for res in ex.map(work, bodies):
                 for x in res:
                     k = (x["name"], x["frm"], x["until"])
