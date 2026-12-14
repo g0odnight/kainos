@@ -5,7 +5,7 @@
 Kainos zlotais; programėlė rodo ir eurais pagal ECB kursą (rate)."""
 import argparse, datetime, json, os, re, tempfile, time, urllib.request
 from playwright.sync_api import sync_playwright
-import categories, pl_lt
+import categories, pl_lt, pl_cat
 from common import HERE, UA
 
 ROOT = HERE.parent
@@ -197,7 +197,7 @@ def p_kaufland(t):
     name = " ".join(nm)
     m = re.search(r"(?m)^(\d{1,5},\d{2})$", t) or re.search(r"tylko\s*(\d{1,5},\d{2})", t) or re.search(r"-\d+%\s*(\d{1,5},\d{2})", t)
     if not m: return None
-    mo = re.search(r"(\d{1,5},\d{2})\s*\n?\s*cena przed obniżką", t)
+    mo = re.search(r"(\d{1,5},\d{2})\s*\n?\s*(?:najniższa cena z 30 dni )?(?:cena )?przed obniżką", t)
     deal = "su Kaufland Card" if re.search(r"Card XTRA|z kartą", t, re.I) else ""
     wd = TODAY.weekday(); thu = TODAY - datetime.timedelta(days=(wd - 3) % 7)
     return item(f"{name}, {size}" if size else name, zl(m.group(1)), zl(mo.group(1)) if mo else None, thu.isoformat(), (thu + datetime.timedelta(days=6)).isoformat(), deal)
@@ -281,34 +281,13 @@ def eur_rate():
         print("ECB kursas nepavyko:", e); return None
 
 
-PL_CAT = [  # jei vertimas nepadėjo – lenkiški žodžiai
-    ("vaisiai", r"ziemniak|marchew|cebul|pomidor|ogór|jabł|banan|mandaryn|pomarańcz|cytryn|winogron|gruszk|kapust|brokuł|sałat|papryk|pieczark|owoc|warzyw"),
-    ("mesa", r"kiełbas|parówk|szynk|boczek|kurczak|schab|łopatk|wieprz|wołow|mięs|indyk|kabanos|pasztet|salami|polędwic|karków"),
-    ("zuvis", r"\bkarp|łoso|śledź|śledzi|dorsz|ryb|krewet|tuńczyk|makrel|pstrąg|mintaj"),
-    ("pienas", r"mleko|masło|ser\b|sery|serek|twaróg|jogurt|kefir|śmietan|jaja|maślank|mozzarell|kremówk"),
-    ("duona", r"chleb|bułk|bagiet|rogal|pieczyw|tortill"), ("konditerija", r"ciast|pączk|sernik|makowiec|piernik|babk|keks|tort"),
-    ("saldyta", r"mrożon|lody\b|pierogi"), ("saldumynai", r"czekolad|cukierk|baton|żelk|ciastk|wafl|wafel|piernik|pierniczk|praliny|bombonier"),
-    ("uzkandziai", r"chips|chrupk|orzesz|orzech|paluszk|krakers|prażynk"), ("bakaleja", r"makaron|ryż|mąka|kasza|cukier|sól|olej|oliw|przypraw|płatki"),
-    ("konservai", r"sos\b|ketchup|majonez|musztard|koncentrat|konserw|dżem|ogórki kiszon|groszek"), ("kava", r"kawa|herbat|kakao"),
-    ("kosmetika", r"woda (toaletowa|perfumowana|kolońska)|perfum|płyn micelarny|balsam|tusz do|pomadk|lakier do paznokci|podkład|krem do"),
-    ("gerimai", r"woda|sok\b|soki|napój|napoje|cola|pepsi|energet|nektar"), ("alkoholis", r"piwo|wino|wódk|whisk|likier|rum\b|gin\b|szampan|nalewk|brandy|koniak"),
-    ("vaikai", r"zabawk|klock|lalk|pieluch|dziecięc|dla dzieci|lego|puzzl|gra\b|gry\b"), ("gyvunai", r"karma|dla kota|dla psa|żwirek|przysmak dla"),
-    ("kosmetika", r"szampon|żel pod|mydło|dezodorant|krem|perfum|woda toaletowa|balsam|pasta do zębów|szczoteczk|kosmetyk|tusz do rzęs|pomadk|lakier"),
-    ("buitine", r"papier toaletowy|ręcznik papier|płyn do|proszek|kapsułk|tabletki do zmyw|odplamiacz|worki na śmieci|chusteczk|domestos|ariel|persil|vizir"),
-    ("namai", r"garn|patel|kubek|talerz|kołdr|pościel|koc\b|ręcznik|świec|lamp|bateri|narzędz|wkrętark|odzież|piżam|skarpet|bluz|kurtk|buty|kapci|dekorac|choink|bomb"),
-    ("augalai", r"kwiat|storczyk|gwiazda betlejemsk|roślin|doniczk"),
-]
-PL_RX = [(c, re.compile(r, re.I)) for c, r in PL_CAT]
 
 
 FOODC = {"vaisiai", "mesa", "zuvis", "pienas", "duona", "kulinarija", "konditerija", "saldyta", "saldumynai", "uzkandziai", "bakaleja", "konservai", "kava", "gerimai", "alkoholis"}
 
 
-def classify_pl(name, lt, store=""):
-    c = next((c for c, rx in PL_RX if rx.search(name)), None) or (categories.classify(lt) if lt else "kita")
-    if store == "Rossmann" and (c in FOODC or c == "kita") and not re.search(r"herbat|kawa|czekolad|baton|cukierk|napój|sok\b|przekąsk|chips", name, re.I): c = "kosmetika"
-    if store == "Action" and c == "kita": c = "namai"
-    return c
+def classify_pl(name, lt, store="", vocab=None):
+    return pl_cat.classify(name, vocab, categories.classify(lt.split(" · ")[0]) if lt else None, store)
 
 
 def main():
@@ -341,18 +320,33 @@ def main():
         voc = {w.lower()[:5] for k, rs in results.items() if "Biedronka" not in k for r in rs for w in re.findall(r"[A-Za-ząćęłńóśźżĄĆĘŁŃÓŚŹŻ]{4,}", r["name"])}
         voc |= {w[:5] for w in pl_lt.WORDS if len(w) >= 4} | {"wszys", "produ"}
         n0 = len(results["Biedronka"])
-        results["Biedronka"] = [r for r in results["Biedronka"] if sum(w.lower()[:5] in voc for w in re.findall(r"[A-Za-ząćęłńóśźżĄĆĘŁŃÓŚŹŻ]{4,}", r["name"]) if w.lower()[:5] not in ("wszys", "produ")) >= 1]
+        def known(r):
+            ws = [w.lower()[:5] for w in re.findall(r"[A-Za-ząćęłńóśźżĄĆĘŁŃÓŚŹŻ]{4,}", r["name"])]
+            k = sum(w in voc for w in ws if w not in ("wszys", "produ"))
+            return k >= 1 and k >= 0.45 * len(ws)
+        def tidy(n):   # OCR nuolaužos pavadinimo pradžioje/gale („JRONE Lalka…“, „…Mleczna Dolina, ADA“)
+            t = n.split()
+            kn = lambda w: re.sub(r"\W", "", w).lower()[:5] in voc
+            mixed = any(re.match(r"[A-ZĄĆĘŁŃÓŚŹŻ][a-ząćęłńóśźż]{2,}", w) for w in t)
+            while len(t) > 2 and mixed and re.fullmatch(r"[A-ZĄĆĘŁŃÓŚŹŻ]{2,}\W?|[a-z]{1,2}", t[0]) and not kn(t[0]): t.pop(0)
+            while len(t) > 2 and (re.fullmatch(r"\W*[A-ZĄĆĘŁŃÓŚŹŻ]{1,5}\W*|[a-ząę]{1,2}|\d{1,2}", t[-1]) and not kn(t[-1]) and t[-1].lower() not in ("g", "kg", "ml", "l", "szt")): t.pop()
+            return " ".join(t).strip(" ,.;:-")
+        for r in results["Biedronka"]: r["name"] = tidy(r["name"])
+        results["Biedronka"] = [r for r in results["Biedronka"] if known(r) and not re.fullmatch(r"WSZYSTKIE( PRODUKTY)?", r["name"], re.I)]
         print(f"   Biedronka po žodyno filtro: {len(results['Biedronka'])} iš {n0}")
+    for k in list(results):   # įspėjimai apie alkoholį, šūkiai ir pan.
+        results[k] = [r for r in results[k] if not pl_cat.JUNK.search(r["name"])]
     names = [r["name"] for rs in results.values() for r in rs]
-    tr = pl_lt.translate_all(names)
+    vocab = pl_cat.Vocab(names, pl_lt.WORDS)
+    tr = pl_lt.translate_all(names, vocab=vocab)
     stores = [s for s in STORES if s in results or "_old_" + s in results]
     cat_ids = [c[0] for c in categories.META]
     items = []
     for key, rs in results.items():
         s = key.replace("_old_", "")
         for r in rs:
-            lt = tr.get(r["name"]) or r.get("lt", "")
-            c = classify_pl(r["name"], lt, s)
+            lt = tr.get(r["name"]) or ""
+            c = classify_pl(r["name"], lt, s, vocab)
             items.append([stores.index(s), r["name"], r["price"], "l", r["until"] or "", r["from"] or "", r["old"], cat_ids.index(c), r.get("deal") or "", lt, pl_lt.word_gloss(r["name"])])
     for s in STORES:
         if s in status: status[s]["info"] = STORES[s]["info"]

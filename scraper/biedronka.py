@@ -7,8 +7,8 @@ import io, re, subprocess, datetime
 import numpy as np
 from PIL import Image
 
-DAYS = r"PONIEDZIA[ŁL]EK|WTOREK|[ŚS]RODA|CZWARTEK|PI[ĄA]TEK|SOBOTA|NIEDZIELA"
-DATE_RX = re.compile(r"(\d{1,2})\.(\d{1,2})(?:\s*[-–—]\s*(\d{1,2})\.(\d{1,2}))?")
+DAYS = r"PONIEDZIA[ŁL]|WTOR[EK]|[ŚS]ROD|CZWART|PI[ĄA]T[EK]|SOBOT|NIEDZIEL"
+DATE_RX = re.compile(r"(\d{1,2})\.(\d{1,2})(?:[^\d]{1,14}?(\d{1,2})\.(\d{1,2}))?")
 NOISE = re.compile(r"^(MOJ[AĄ]|Z KART|LUB APK|MIESZAJ|DOWOLNIE|LIMIT|CENA|\*|RABAT)", re.I)
 
 
@@ -49,6 +49,7 @@ def _date(s, year):
 def _deal(t):
     """Geltonos lentelės tekstas -> (kaina, akcija lietuviškai)."""
     u = t.upper().replace("|", "1").replace("O", "0") if re.search(r"\d", t) else t.upper()
+    u = re.sub(r"(?<=\+)\s*[\]\[lIi!\)]", "1", re.sub(r"[\]\[lIi!]\s*(?=\+)", "1", u))
     m = re.search(r"(\d)\s*\+\s*(\d)\s*GRAT", u)
     if m: return None, f"{m.group(1)}+{m.group(2)} gratis"
     m = re.search(r"DRUGI\s*ZA\s*(\d+(?:[,.]\d{2})?)\s*Z", u)
@@ -60,13 +61,13 @@ def _deal(t):
     return None, None
 
 
-def _digits(mask):
+def _digits(mask, psm="7"):
     from scipy import ndimage
     pad = Image.new("L", (mask.shape[1] + 40, mask.shape[0] + 40), 255)
     pad.paste(Image.fromarray(np.where(mask, 0, 255).astype("uint8")), (20, 20))
     pad = pad.resize((max(1, pad.width * 120 // pad.height), 120))
     b = io.BytesIO(); pad.save(b, "PNG")
-    return re.sub(r"\D", "", subprocess.run(["tesseract", "stdin", "stdout", "--psm", "7", "-c", "tessedit_char_whitelist=0123456789"], input=b.getvalue(), capture_output=True, timeout=60).stdout.decode())
+    return re.sub(r"\D", "", subprocess.run(["tesseract", "stdin", "stdout", "--psm", psm, "-c", "tessedit_char_whitelist=0123456789"], input=b.getvalue(), capture_output=True, timeout=60).stdout.decode())
 
 
 def _price_box(a, s):
@@ -75,15 +76,26 @@ def _price_box(a, s):
     c = a[s]; wm = c.min(axis=2) > 190
     if wm.mean() < 0.05: return None
     lab, _ = ndimage.label(wm); objs = ndimage.find_objects(lab); H = c.shape[0]
-    big = [i for i, o in enumerate(objs) if o[0].stop - o[0].start > 0.45 * H]
-    if not big: return None
-    bx1 = max(objs[i][1].stop for i in big)
-    small = [i for i, o in enumerate(objs) if 0.18 * H < o[0].stop - o[0].start <= 0.45 * H and o[0].start < 0.5 * H and o[1].start > bx1 - 5]
+    hs = [o[0].stop - o[0].start for o in objs]
+    mh = max(hs) if hs else 0
+    if mh < 0.3 * H: return None
+    big = [i for i, o in enumerate(objs) if hs[i] >= 0.75 * mh]
+    by0 = min(objs[i][0].start for i in big); bx1 = max(objs[i][1].stop for i in big)
+    small = [i for i, o in enumerate(objs) if 0.3 * mh <= hs[i] < 0.75 * mh and abs(o[0].start - by0) < 0.3 * mh and o[1].start > bx1 - 5]
     def grp(ids):
         ys = min(objs[i][0].start for i in ids); ye = max(objs[i][0].stop for i in ids)
         xs = min(objs[i][1].start for i in ids); xe = max(objs[i][1].stop for i in ids)
         return _digits(np.isin(lab[ys:ye, xs:xe], [i + 1 for i in ids]))
+    def glyphs(ids):   # po vieną skaitmenį (pvz. vienas siauras „1“ – tesseract jo dažnai nemato)
+        r = ""
+        for i in sorted(ids, key=lambda i: objs[i][1].start):
+            o = objs[i]; hh, ww = o[0].stop - o[0].start, o[1].stop - o[1].start
+            r += "1" if ww < 0.42 * hh else (_digits(lab[o] == i + 1, "10")[:1] or "?")
+        return r
     e = grp(big); ct = grp(small) if small else "00"
+    if len(e) != len(big): e = glyphs(big)
+    if small and len(ct) != len(small): ct = glyphs(small)
+    if "?" in e + ct: return None
     if not e or len(e) > 4 or len(ct) != 2: return None
     v = int(e) + int(ct) / 100
     return round(v, 2) if 0.3 <= v <= 3000 else None
@@ -154,7 +166,7 @@ def parse_price_tags(a, heads, year):
     """Įprastos kainų etiketės: geltona antraštė („66% TANIEJ“, „PRZY ZAKUPIE 2“) + raudona lentelė su kaina + pavadinimas šalia."""
     from scipy import ndimage
     R, G, B = a[..., 0], a[..., 1], a[..., 2]
-    red = (R > 200) & (G < 60) & (B < 80)
+    red = (R > 150) & (G < 70) & (B < 90) & (R - G > 100)
     lab, _ = ndimage.label(ndimage.binary_opening(red, iterations=2))
     yel = (R > 225) & (G > 185) & (B < 100)
     out, used = [], []
@@ -162,7 +174,7 @@ def parse_price_tags(a, heads, year):
     for s in ndimage.find_objects(lab):
         h, w = s[0].stop - s[0].start, s[1].stop - s[1].start
         if h < 60 or w < 90 or w > W * 0.5 or not 1.0 <= w / h <= 3.2: continue
-        if red[s].mean() < 0.55: continue
+        if red[s].mean() < 0.45: continue
         price = _price_box(a, s)
         if not price: continue
         y0, y1, x0, x1 = s[0].start, s[0].stop, s[1].start, s[1].stop
@@ -179,7 +191,7 @@ def parse_price_tags(a, heads, year):
             deal = ", ".join(parts)
         # pavadinimas: po lentele, o jei nėra – dešinėje
         cands = [_name_from(_text(Image.fromarray(a[y1:min(H, y1 + int(h * 1.3)), max(0, x0 - 10):min(W, x0 + int(w * 2.3))].astype("uint8")))),
-                 _name_from(_text(Image.fromarray(a[max(0, hy0 - int(h * 1.2)):y1, x1:min(W, x1 + int(w * 1.9))].astype("uint8"))))]
+                 _name_from(_text(Image.fromarray(a[max(0, hy0 - int(h * 0.15)):min(H, y1 + int(h * 0.3)), x1:min(W, x1 + int(w * 1.9))].astype("uint8"))))]
         name = max(cands, key=_nscore)
         if _nscore(name) < 1.5: continue
         # sena kaina: „Cena za 1 szt. poza promocją: 15,99“
@@ -188,6 +200,9 @@ def parse_price_tags(a, heads, year):
         jt = " ".join(_text(Image.fromarray(reg.astype("uint8"))))
         m = re.search(r"(?:przed\s*obni\w*|poza\s*promocj\w*)[^\d]{0,14}(\d{1,4})[,.](\d{2})", jt, re.I)
         if m: old = int(m.group(1)) + int(m.group(2)) / 100
+        if old and old > price * 4:   # „Cena za 1 kg … 64,90 / 6,49/100 g“ – imam to paties vieneto kainą
+            m2 = re.search(r"(\d{1,3})[,.](\d{2})\s*/\s*100", jt[m.end():m.end() + 40])
+            old = int(m2.group(1)) + int(m2.group(2)) / 100 if m2 else None
         hd = [x for x in heads if x["y1"] <= y0 + 20 and not (x["x1"] < x0 - 150 or x["x0"] > x1 + 600)]
         frm, until = _date(max(hd, key=lambda x: x["y1"])["t"], year) if hd else ("", "")
         out.append(dict(name=name[:140], price=price, old=old if old and old > price else None, deal=deal, frm=frm, until=until, box=(x0, y0, x1, y1)))
@@ -241,23 +256,23 @@ def parse_page(png_bytes, year=None):
     return tags + out
 
 
-def crawl(ctx, max_pages=360, log=print):
+def crawl(ctx, max_pages=700, log=print):
     """Visi galiojantys Biedronkos leidiniai -> [dict(name, price, old, deal, frm, until)]."""
     from concurrent.futures import ThreadPoolExecutor
     import os, time
     os.environ["OMP_THREAD_LIMIT"] = "1"   # kitaip lygiagretūs tesseract dusina vienas kitą
-    t_end = time.time() + 35 * 60
+    t_end = time.time() + 45 * 60
     pg = ctx.new_page()
     pg.goto("https://www.biedronka.pl/pl/gazetki", wait_until="domcontentloaded", timeout=60000)
     try: pg.wait_for_load_state("networkidle", timeout=10000)
     except Exception: pass
     links = [l for l in dict.fromkeys(pg.evaluate("()=>[...document.querySelectorAll('a[href]')].map(a=>a.href.split('#')[0])")) if "/press," in l or "/pressadult," in l]
     pg.close()
-    links = [l for l in links if "home-od" not in l]   # Biedronka Home – tik internetinė parduotuvė
+    links = [l for l in links if "home-od" not in l and "nie-do-wyrzucenia" not in l and "/pressadult" not in l]   # Biedronka Home – tik internetinė parduotuvė
     links.sort(key=lambda l: (0 if "codziennie" in l else 1 if "hity" in l else 3 if "zabawek" in l else 2))
     log(f"   Biedronka leidinių: {len(links)}")
     found, done = {}, 0
-    for u in links[:14]:
+    for u in links[:16]:
         if done >= max_pages or time.time() > t_end: break
         pg = ctx.new_page(); data = []
         pg.on("response", lambda r: data.append(r) if "leaflet-api" in r.url and "/leaflets/" in r.url else None)
@@ -273,7 +288,7 @@ def crawl(ctx, max_pages=360, log=print):
         except Exception as e:
             log("   Biedronka klaida:", u, str(e)[:120])
         pg.close()
-        imgs = list(dict.fromkeys(imgs))[:max(0, min(110, max_pages - done))]
+        imgs = list(dict.fromkeys(imgs))[:max(0, min(140, max_pages - done))]
         bodies = []
         for iu in imgs:
             try: bodies.append(ctx.request.get(iu, headers={"Referer": "https://www.biedronka.pl/"}, timeout=60000).body())
@@ -283,9 +298,14 @@ def crawl(ctx, max_pages=360, log=print):
             try: return parse_page(b)
             except Exception as e: log("   OCR klaida:", str(e)[:120]); return []
         n0 = len(found)
+        md = re.search(r"od-(\d{1,2})-(\d{1,2})", u); lf = ""
+        if md:
+            try: lf = datetime.date(datetime.date.today().year, int(md.group(2)), int(md.group(1))).isoformat()
+            except ValueError: pass
         with ThreadPoolExecutor(os.cpu_count() or 4) as ex:
             for res in ex.map(work, bodies):
                 for x in res:
+                    if not x["frm"] and lf: x["frm"] = lf
                     k = (x["name"], x["frm"], x["until"])
                     f = found.setdefault(k, dict(x))
                     if x["price"] and not f.get("price"): f["price"] = x["price"]

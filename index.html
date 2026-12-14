@@ -222,7 +222,7 @@ const ICONS=[
  [/kecup|padaz|majonez|garstyc|konserv|pupel|zirnel|kukuruz|uzpil|dzem|uogien|tyre/,"🥫",["konservai","bakaleja"]],
  [/makaron|spagec|penne|fusilli|lazanij/,"🍝",["bakaleja"]],
 ];
-const iconOf=r=>{const t=norm(r.name);for(const [re,ic,cs] of ICONS){if(cs&&!cs.includes(r.c))continue;if(re.test(t))return ic||catOf(r.c).icon}return catOf(r.c).icon};
+const iconOf=r=>{const t=norm(r.tr?r.tr.split(" · ")[0]+" "+(r.g||""):r.name);for(const [re,ic,cs] of ICONS){if(cs&&!cs.includes(r.c))continue;if(re.test(t))return ic||catOf(r.c).icon}return catOf(r.c).icon};
 const catOf=id=>DB.cats.find(c=>c.id==id)||DB.cats[DB.cats.length-1];
 
 function demoData(){const S=["Maxima","Rimi","Lidl"],k=[1,1.06,.93];
@@ -233,7 +233,7 @@ function demoData(){const S=["Maxima","Rimi","Lidl"],k=[1,1.06,.93];
 function init(j,d){demo=!!d;DB=j;DB.items_total=(j.items||[]).length;if(!Array.isArray(DB.cats)||!DB.cats.length)DB.cats=FALLBACK_CATS;
  DB.rows=j.items.filter(a=>(a[3]||"l")=="l"&&!(a[4]&&a[4]<today)).map((a,i)=>{const old=a[6]&&a[6]>a[2]?a[6]:null;
   const grp=a[2]==null;
-  return{id:i,s:j.stores[a[0]],name:a[1],tr:a[9]||"",price:a[2],grp,deal:a[8]||"",until:a[4]||"",from:a[5]||"",old,off:grp?gpct(a[8]):old?Math.round((1-a[2]/old)*100):0,c:(DB.cats[a[7]]||DB.cats[DB.cats.length-1]).id,n:norm(a[1]+" "+(a[9]||"")+" "+(a[10]||"")+" "+j.stores[a[0]]),u:grp||multi(a[1])?null:unit(a[1],/kaina už (\d+) vnt/.test(a[8]||"")?a[2]/+/kaina už (\d+) vnt/.exec(a[8])[1]:a[2]),sz:multi(a[1])?"":sizeOf(a[1])}});
+  return{id:i,s:j.stores[a[0]],name:a[1],tr:a[9]||"",g:a[10]||"",price:a[2],grp,deal:a[8]||"",until:a[4]||"",from:a[5]||"",old,off:grp?gpct(a[8]):old?Math.round((1-a[2]/old)*100):0,c:(DB.cats[a[7]]||DB.cats[DB.cats.length-1]).id,n:norm(a[1]+" "+(a[9]||"")+" "+(a[10]||"")+" "+j.stores[a[0]]),u:grp||multi(a[1])?null:unit(a[1],/kaina už (\d+) vnt/.test(a[8]||"")?a[2]/+/kaina už (\d+) vnt/.exec(a[8])[1]:a[2]),sz:multi(a[1])?"":sizeOf(a[1])}});
  const have=new Set(DB.rows.map(r=>r.s));const saved=ls(K("sel3"));
  const known=ls(K("known3"))||(saved||[]);
  sel=new Set((saved&&saved.length?saved:[...have]).filter(s=>have.has(s)));

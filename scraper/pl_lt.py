@@ -73,24 +73,48 @@ def _argos():
     return _TR
 
 
-def translate_all(names, budget=6000):
-    """Grąžina {pavadinimas: vertimas}. Naujų pavadinimų verčiama ne daugiau nei budget per paleidimą."""
+def prepare(name, vocab):
+    """Pavadinimas -> (verčiamas bendrinis tekstas, kiekiai, prekės ženklai). Ženklų nevertimam („Piątnica“ ≠ „penktadienis“)."""
+    import pl_cat
+    _, brands = vocab.split(name)
+    t = pl_cat.KNOWN_BRANDS.sub(" ", name) if not name.isupper() else name
+    for b in sorted(brands, key=len, reverse=True):
+        t = re.sub(r"(?<![\w])" + re.escape(b) + r"(?![\w])", " ", t)
+    sizes = [re.sub(r"\s+", " ", m.group(0)).strip() for m in pl_cat.SIZE.finditer(t)]
+    t = pl_cat.SIZE.sub(" ", t)
+    t = re.sub(r"[®™*]", " ", t)
+    t = re.sub(r"\s+([,.;:])", r"\1", re.sub(r"\s+", " ", t))
+    t = re.sub(r"([,;:])(?:\s*[,;:])+", r"\1", t).strip(" ,.;:-–|/+")
+    t = t.lower()
+    return t, sizes, [b for b in brands if not re.fullmatch(r"tanio!?", b, re.I)]
+
+
+def translate_all(names, budget=9000, vocab=None):
     import time
-    cache = _load(); out = {}; new = [n for n in dict.fromkeys(names) if n not in cache]
+    import pl_cat
+    vocab = vocab or pl_cat.Vocab(names)
+    cache = _load(); out = {}
+    prep = {n: prepare(n, vocab) for n in dict.fromkeys(names)}
+    new = [t for t in dict.fromkeys(p[0] for p in prep.values()) if t and "2|" + t not in cache]
     tr = _argos() if new else None; t0 = time.time(); done = 0
-    for n in new:
-        if tr and done < budget and time.time() - t0 < 2400:
-            try:
-                src = n.lower().capitalize() if sum(c.isupper() for c in n) > 0.6 * max(1, sum(c.isalpha() for c in n)) else n
-                v = _norm(tr(src)); done += 1
-                if v and v.lower() != n.lower(): cache[n] = v; continue
-            except Exception: pass
-        g = word_gloss(n)
-        if g: out[n] = g   # žodynas – necachuojam, kad vėliau būtų išverstas pilnai
-    print(f"   vertimai: {done} nauji, iš cache {sum(1 for n in names if n in cache) - done}")
-    keep = set(names)
+    for t in new:
+        if not tr or done >= budget or time.time() - t0 > 2700: break
+        try:
+            v = _norm(tr(t)); done += 1
+            if v: cache["2|" + t] = v
+        except Exception: pass
+    print(f"   vertimai: {done} nauji, {len(new) - done} neišversta, iš viso tekstų {len(set(p[0] for p in prep.values()))}")
+    keep = {"2|" + p[0] for p in prep.values()}
     CACHE.write_text(json.dumps({k: v for k, v in cache.items() if k in keep}, ensure_ascii=False, indent=0, sort_keys=True), encoding="utf-8")
-    return {n: (cache.get(n) if _ok(cache.get(n)) else "") or out.get(n) or word_gloss(n) for n in names}
+    for n, (t, sizes, brands) in prep.items():
+        v = cache.get("2|" + t, "")
+        if not _ok(v): v = word_gloss(n)
+        if v:
+            v = v[0].upper() + v[1:]
+            if sizes: v += ", " + " ".join(dict.fromkeys(sizes))
+        if brands: v = (v + " · " if v else "") + " ".join(brands[:3])
+        out[n] = v
+    return out
 
 
 BAD = re.compile(r"#|\b(the|of|my|and|with|for|from|all|in|to|is|it|cock|ass|sex)\b", re.I)
