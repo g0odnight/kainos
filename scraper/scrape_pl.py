@@ -263,7 +263,7 @@ def crawl_biedronka(ctx):
     import biedronka
     out = []
     for x in biedronka.crawl(ctx):
-        it = {"name": x["name"], "price": x["price"], "old": None, "from": x["frm"], "until": x["until"], "deal": x["deal"] or ""}
+        it = {"name": x["name"], "price": x["price"], "old": x.get("old"), "from": x["frm"], "until": x["until"], "deal": x["deal"] or ""}
         if it["price"] is None and not it["deal"]: continue
         words = re.findall(r"[A-ZĄĆĘŁŃÓŚŹŻa-ząćęłńóśźż]{3,}", it["name"])
         if not words or (len(words) < 2 and not pl_lt.word_gloss(it["name"])): continue   # OCR nuotrupos („JLLLI“, „WĘDCIN“)
@@ -337,6 +337,12 @@ def main():
         if i[4] and i[4] < TODAY.isoformat(): continue
         results.setdefault("_old_" + s, []).append({"name": i[1], "price": i[2], "old": i[6], "from": i[5], "until": i[4], "deal": i[8], "lt": i[9] if len(i) > 9 else ""})
         status[s] = old.get("status", {}).get(s, {})
+    if results.get("Biedronka"):   # OCR šiukšlės: bent vienas žodis turi būti žinomas iš kitų parduotuvių pavadinimų
+        voc = {w.lower()[:5] for k, rs in results.items() if "Biedronka" not in k for r in rs for w in re.findall(r"[A-Za-ząćęłńóśźżĄĆĘŁŃÓŚŹŻ]{4,}", r["name"])}
+        voc |= {w[:5] for w in pl_lt.WORDS if len(w) >= 4} | {"wszys", "produ"}
+        n0 = len(results["Biedronka"])
+        results["Biedronka"] = [r for r in results["Biedronka"] if sum(w.lower()[:5] in voc for w in re.findall(r"[A-Za-ząćęłńóśźżĄĆĘŁŃÓŚŹŻ]{4,}", r["name"]) if w.lower()[:5] not in ("wszys", "produ")) >= 1]
+        print(f"   Biedronka po žodyno filtro: {len(results['Biedronka'])} iš {n0}")
     names = [r["name"] for rs in results.values() for r in rs]
     tr = pl_lt.translate_all(names)
     stores = [s for s in STORES if s in results or "_old_" + s in results]

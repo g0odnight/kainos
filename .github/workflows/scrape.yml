@@ -21,7 +21,7 @@ concurrency: scrape
 jobs:
   run:
     runs-on: ubuntu-latest
-    timeout-minutes: 120
+    timeout-minutes: 220
     steps:
       - uses: actions/checkout@v4
       - id: chk
@@ -54,7 +54,7 @@ jobs:
       - if: always() && steps.chk.outputs.run == 'true'
         name: Lenkijos parduotuvės
         continue-on-error: true
-        timeout-minutes: 75
+        timeout-minutes: 110
         run: |
           if [ -z "$STORE" ] || echo "$STORE" | grep -qiE "PL|Biedronka|Kaufland|Dino|POLO|Aldi|Rossmann|Action"; then
             python scraper/scrape_pl.py ${STORE:+--store "$STORE"}

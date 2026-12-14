@@ -60,10 +60,145 @@ def _deal(t):
     return None, None
 
 
+def _digits(mask):
+    from scipy import ndimage
+    pad = Image.new("L", (mask.shape[1] + 40, mask.shape[0] + 40), 255)
+    pad.paste(Image.fromarray(np.where(mask, 0, 255).astype("uint8")), (20, 20))
+    pad = pad.resize((max(1, pad.width * 120 // pad.height), 120))
+    b = io.BytesIO(); pad.save(b, "PNG")
+    return re.sub(r"\D", "", subprocess.run(["tesseract", "stdin", "stdout", "--psm", "7", "-c", "tessedit_char_whitelist=0123456789"], input=b.getvalue(), capture_output=True, timeout=60).stdout.decode())
+
+
+def _price_box(a, s):
+    """Raudona kainos lentelė: dideli balti skaičiai – eurai (zlotai), maži viršuje dešinėje – centai („2 ⁹⁹“)."""
+    from scipy import ndimage
+    c = a[s]; wm = c.min(axis=2) > 190
+    if wm.mean() < 0.05: return None
+    lab, _ = ndimage.label(wm); objs = ndimage.find_objects(lab); H = c.shape[0]
+    big = [i for i, o in enumerate(objs) if o[0].stop - o[0].start > 0.45 * H]
+    if not big: return None
+    bx1 = max(objs[i][1].stop for i in big)
+    small = [i for i, o in enumerate(objs) if 0.18 * H < o[0].stop - o[0].start <= 0.45 * H and o[0].start < 0.5 * H and o[1].start > bx1 - 5]
+    def grp(ids):
+        ys = min(objs[i][0].start for i in ids); ye = max(objs[i][0].stop for i in ids)
+        xs = min(objs[i][1].start for i in ids); xe = max(objs[i][1].stop for i in ids)
+        return _digits(np.isin(lab[ys:ye, xs:xe], [i + 1 for i in ids]))
+    e = grp(big); ct = grp(small) if small else "00"
+    if not e or len(e) > 4 or len(ct) != 2: return None
+    v = int(e) + int(ct) / 100
+    return round(v, 2) if 0.3 <= v <= 3000 else None
+
+
+def _text(img):
+    """Tekstas iš srities: bandome ir tamsų tekstą ant šviesaus, ir baltą ant tamsaus."""
+    best = []
+    for mode in (0, 1):
+        g = img.convert("L")
+        if mode: g = Image.fromarray(255 - np.asarray(g))
+        g = g.resize((g.width * 2, g.height * 2))
+        b = io.BytesIO(); g.save(b, "PNG")
+        t = subprocess.run(["tesseract", "stdin", "stdout", "-l", "pol", "--psm", "6"], input=b.getvalue(), capture_output=True, timeout=60).stdout.decode("utf-8", "replace")
+        ls = [re.sub(r"\s+", " ", x).strip() for x in t.splitlines() if x.strip()]
+        if sum(len(re.findall(r"[a-ząćęłńóśźż]{3,}", x, re.I)) for x in ls) > sum(len(re.findall(r"[a-ząćęłńóśźż]{3,}", x, re.I)) for x in best): best = ls
+    return best
+
+
+STOP_LN = re.compile(r"cena|najni|limit|oferta|zł/|zl/|/kg|/100|tylko|mieszaj|dowolnie|z kart|apk|tańszy|tanszy|rabat|gratis", re.I)
+SKIP_LN = re.compile(DAYS + r"|\d{1,2}\.\d{1,2}\s*[-–]|^(MOJA|BIEDRONKA|KAŻDA|PRZY ZAKUPIE)", re.I)
+
+
+def _clean_tokens(x):
+    toks = re.sub(r",(?=\S)", ", ", x).split()
+    keep = [t for t in toks if re.fullmatch(r"[A-Za-ząćęłńóśźżĄĆĘŁŃÓŚŹŻ'’-]{2,}[,.]?|\d+(?:[,.]\d+)?[,.]?|[gl]|kg|ml|szt\.?|opak\.?|op\.?|[zwi]|x\d+|\d+x\d+", t)
+            and (len(t) < 3 or re.search(r"[aeiouyąęó\d]", t, re.I))]
+    return " ".join(keep)
+
+
+def _name_from(lines):
+    out = []
+    for raw in lines:
+        for x in [p.strip() for p in raw.split("|")]:
+            if not x or SKIP_LN.search(x): continue
+            if STOP_LN.search(x):
+                if out: return _fin(out)
+                continue
+            x = _clean_tokens(x)
+            if not re.search(r"[A-Za-ząćęłńóśźżĄĆĘŁŃÓŚŹŻ]{3}", x): continue
+            if not out and not re.match(r"[A-ZĄĆĘŁŃÓŚŹŻ]", x): continue
+            out.append(x)
+            if len(out) >= 3: return _fin(out)
+    return _fin(out)
+
+
+def _fin(out):
+    n = re.sub(r"\s+", " ", " ".join(out)).strip(" ,.;:-|")
+    n = re.sub(r"\s+,", ",", n)
+    n = re.sub(r"(,\s*\d{1,2})+$", "", n).strip(" ,")   # „…, 5“ – nuskaityti kiekio likučiai
+    return n if len(re.findall(r"[A-Za-ząćęłńóśźż]", n)) >= 5 else ""
+
+
+SHORT_OK = {"z", "w", "i", "na", "do", "od", "lub", "ze", "we", "g", "kg", "ml", "l", "szt", "op", "xl", "1", "2", "3"}
+
+
+def _nscore(n):
+    """Kiek panašu į prekės pavadinimą: tikri žodžiai, kiekis („200 g“), mažai šiukšlių."""
+    if not n: return -9
+    toks = re.findall(r"[^\s,.;:]+", n)
+    words = [t for t in toks if re.fullmatch(r"[A-Za-ząćęłńóśźżĄĆĘŁŃÓŚŹŻ-]{3,}", t) and re.search(r"[aeiouyąęó]", t, re.I)]
+    bad = [t for t in toks if t not in words and t.lower() not in SHORT_OK and not re.fullmatch(r"\d+(?:[,.]\d+)?", t)]
+    lower = sum(1 for w in words if w[1:].islower())
+    return len(words) + 0.5 * lower + 2 * bool(re.search(r"\d+(?:[,.]\d+)?\s?(g|kg|ml|l|szt)\b", n, re.I)) - 1.5 * len(bad)
+
+
+def parse_price_tags(a, heads, year):
+    """Įprastos kainų etiketės: geltona antraštė („66% TANIEJ“, „PRZY ZAKUPIE 2“) + raudona lentelė su kaina + pavadinimas šalia."""
+    from scipy import ndimage
+    R, G, B = a[..., 0], a[..., 1], a[..., 2]
+    red = (R > 200) & (G < 60) & (B < 80)
+    lab, _ = ndimage.label(ndimage.binary_opening(red, iterations=2))
+    yel = (R > 225) & (G > 185) & (B < 100)
+    out, used = [], []
+    H, W = a.shape[:2]
+    for s in ndimage.find_objects(lab):
+        h, w = s[0].stop - s[0].start, s[1].stop - s[1].start
+        if h < 60 or w < 90 or w > W * 0.5 or not 1.0 <= w / h <= 3.2: continue
+        if red[s].mean() < 0.55: continue
+        price = _price_box(a, s)
+        if not price: continue
+        y0, y1, x0, x1 = s[0].start, s[0].stop, s[1].start, s[1].stop
+        # antraštė virš lentelės
+        hy0 = max(0, y0 - int(h * 1.1)); hdr = a[hy0:y0, x0:x1]
+        deal = ""
+        if hdr.size and ((hdr[..., 0] > 225) & (hdr[..., 1] > 185) & (hdr[..., 2] < 100)).mean() > 0.25:
+            ht = " ".join(_text(Image.fromarray(hdr.astype("uint8"))))
+            m = re.search(r"(\d{1,2})\s*%\s*TAN", ht, re.I); q = re.search(r"ZAKUPIE\s*(\d)", ht, re.I)
+            parts = []
+            if re.search(r"DRUGI", ht, re.I) and m: parts.append(f"antra prekė −{m.group(1)} %")
+            elif m: parts.append(f"−{m.group(1)} %")
+            if q: parts.append(f"perkant {q.group(1)} vnt.")
+            deal = ", ".join(parts)
+        # pavadinimas: po lentele, o jei nėra – dešinėje
+        cands = [_name_from(_text(Image.fromarray(a[y1:min(H, y1 + int(h * 1.3)), max(0, x0 - 10):min(W, x0 + int(w * 2.3))].astype("uint8")))),
+                 _name_from(_text(Image.fromarray(a[max(0, hy0 - int(h * 1.2)):y1, x1:min(W, x1 + int(w * 1.9))].astype("uint8"))))]
+        name = max(cands, key=_nscore)
+        if _nscore(name) < 1.5: continue
+        # sena kaina: „Cena za 1 szt. poza promocją: 15,99“
+        old = None
+        reg = a[max(0, y0 - h):min(H, y1 + int(h * 1.6)), max(0, x0 - 20):min(W, x1 + int(w * 1.8))]
+        jt = " ".join(_text(Image.fromarray(reg.astype("uint8"))))
+        m = re.search(r"(?:przed\s*obni\w*|poza\s*promocj\w*)[^\d]{0,14}(\d{1,4})[,.](\d{2})", jt, re.I)
+        if m: old = int(m.group(1)) + int(m.group(2)) / 100
+        hd = [x for x in heads if x["y1"] <= y0 + 20 and not (x["x1"] < x0 - 150 or x["x0"] > x1 + 600)]
+        frm, until = _date(max(hd, key=lambda x: x["y1"])["t"], year) if hd else ("", "")
+        out.append(dict(name=name[:140], price=price, old=old if old and old > price else None, deal=deal, frm=frm, until=until, box=(x0, y0, x1, y1)))
+    return out
+
+
 def parse_page(png_bytes, year=None):
     year = year or datetime.date.today().year
-    im = Image.open(io.BytesIO(png_bytes)).convert("RGB")
+    im0 = Image.open(io.BytesIO(png_bytes)).convert("RGB"); im = im0
     if im.width < 1400: im = im.resize((im.width * 2, im.height * 2))
+    k = im.width / im0.width
     a = np.asarray(im).astype(np.int16)
     R, G, B = a[..., 0], a[..., 1], a[..., 2]
     white = Image.fromarray(np.where(a.min(axis=2) > 205, 0, 255).astype("uint8"))
@@ -80,13 +215,17 @@ def parse_page(png_bytes, year=None):
     from scipy import ndimage
     yel = (R > 225) & (G > 185) & (B < 100)
     lab, _ = ndimage.label(ndimage.binary_closing(yel, iterations=3))
+    tags = parse_price_tags(np.asarray(im0).astype(np.int16), [dict(h, x0=h["x0"] / k, x1=h["x1"] / k, y0=h["y0"] / k, y1=h["y1"] / k) for h in heads], year)
+    tb = [tuple(v * k for v in t["box"]) for t in tags]
     out = []
     for s in ndimage.find_objects(lab):
         h, w = s[0].stop - s[0].start, s[1].stop - s[1].start
         if h < 80 or w < 80 or h * w > a.shape[0] * a.shape[1] * 0.25: continue
+        # geltona antraštė virš kainos etiketės – jau įvertinta etiketėje
+        if any(s[1].start < x1 + 20 and s[1].stop > x0 - 20 and s[0].start < y1 and s[0].stop > y0 - (y1 - y0) * 2.5 for x0, y0, x1, y1 in tb): continue
         crop = Image.fromarray(a[s].astype("uint8"))
         price, deal = _deal(_ocr(crop.resize((w * 2, h * 2))))
-        if deal is None: continue
+        if not deal: continue   # vien kaina geltonoje lentelėje dažniausiai sena kaina („Cena za 1 szt.…“)
         by, bx, bx1 = s[0].start, s[1].start, s[1].stop
         cand = [b for b in blocks if b["x0"] >= bx - 40 and b["y0"] - 120 <= by <= b["y1"] + 260 and len(b["t"]) >= 6]
         if not cand: continue
@@ -98,49 +237,56 @@ def parse_page(png_bytes, year=None):
         name = re.sub(r"\b([A-ZĄĆĘŁŃÓŚŹŻ])([a-ząćęłńóśźż])\b", lambda m: m.group(1) if m.group(2) == m.group(1).lower() else m.group(0), name)
         if len(re.findall(r"[A-ZĄĆĘŁŃÓŚŹŻ]", name)) < 5: continue
         out.append(dict(name=name[:140], price=price, deal=deal, frm=frm, until=until))
-    return out
+    for t in tags: t.pop("box", None)
+    return tags + out
 
 
-def crawl(ctx, max_pages=170, log=print):
-    """Visi galiojantys Biedronkos leidiniai -> [dict(name, price, deal, frm, until)]."""
+def crawl(ctx, max_pages=360, log=print):
+    """Visi galiojantys Biedronkos leidiniai -> [dict(name, price, old, deal, frm, until)]."""
+    from concurrent.futures import ThreadPoolExecutor
     pg = ctx.new_page()
     pg.goto("https://www.biedronka.pl/pl/gazetki", wait_until="domcontentloaded", timeout=60000)
     try: pg.wait_for_load_state("networkidle", timeout=10000)
     except Exception: pass
     links = [l for l in dict.fromkeys(pg.evaluate("()=>[...document.querySelectorAll('a[href]')].map(a=>a.href.split('#')[0])")) if "/press," in l or "/pressadult," in l]
     pg.close()
-    links.sort(key=lambda l: (0 if "codziennie" in l else 1 if "hity" in l else 3 if "home-od" in l or "zabawek" in l else 2))
+    links = [l for l in links if "home-od" not in l]   # Biedronka Home – tik internetinė parduotuvė
+    links.sort(key=lambda l: (0 if "codziennie" in l else 1 if "hity" in l else 3 if "zabawek" in l else 2))
     log(f"   Biedronka leidinių: {len(links)}")
     found, done = {}, 0
-    for u in links[:10]:
+    for u in links[:14]:
         if done >= max_pages: break
         pg = ctx.new_page(); data = []
         pg.on("response", lambda r: data.append(r) if "leaflet-api" in r.url and "/leaflets/" in r.url else None)
+        imgs = []
         try:
             pg.goto(u, wait_until="domcontentloaded", timeout=60000)
             try: pg.wait_for_load_state("networkidle", timeout=12000)
             except Exception: pass
-            imgs = []
             for r in data:
                 try:
-                    j = r.json()
-                    for pgi in j.get("images_desktop") or []:
-                        imgs += [x for x in pgi.get("images", []) if x]
+                    for pgi in r.json().get("images_desktop") or []: imgs += [x for x in pgi.get("images", []) if x]
                 except Exception: pass
         except Exception as e:
-            log("   Biedronka klaida:", u, str(e)[:120]); imgs = []
+            log("   Biedronka klaida:", u, str(e)[:120])
         pg.close()
+        imgs = list(dict.fromkeys(imgs))[:max(0, min(110, max_pages - done))]
+        bodies = []
+        for iu in imgs:
+            try: bodies.append(ctx.request.get(iu, headers={"Referer": "https://www.biedronka.pl/"}, timeout=60000).body())
+            except Exception as e: log("   paveikslėlis:", str(e)[:80])
+        def work(b):
+            try: return parse_page(b)
+            except Exception as e: log("   OCR klaida:", str(e)[:120]); return []
         n0 = len(found)
-        for iu in list(dict.fromkeys(imgs))[:max(0, min(70, max_pages - done))]:
-            try:
-                body = ctx.request.get(iu, headers={"Referer": "https://www.biedronka.pl/"}, timeout=60000).body()
-                for x in parse_page(body):
+        with ThreadPoolExecutor(4) as ex:
+            for res in ex.map(work, bodies):
+                for x in res:
                     k = (x["name"], x["frm"], x["until"])
                     f = found.setdefault(k, dict(x))
                     if x["price"] and not f.get("price"): f["price"] = x["price"]
+                    if x.get("old") and not f.get("old"): f["old"] = x["old"]
                     if x["deal"] and x["deal"] not in (f.get("deal") or ""): f["deal"] = ", ".join(filter(None, [f.get("deal"), x["deal"]]))
-                done += 1
-            except Exception as e:
-                log("   OCR klaida:", str(e)[:120])
-        log(f"   {u[-60:]}: puslapių {len(imgs)}, prekių +{len(found) - n0}")
+        done += len(bodies)
+        log(f"   {u[-60:]}: puslapių {len(bodies)}, prekių +{len(found) - n0}")
     return list(found.values())
