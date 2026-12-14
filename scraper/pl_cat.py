@@ -17,6 +17,8 @@ JUNK = re.compile(r"zawiera \d+ ?gram|czystego alkoholu|alkoholu etylowego|jest 
                   r"sprzedaż (alkoholu|napojów alk)|szkodzi zdrowiu|cena regularna$|^to wychodzi|^tanio!?$|codziennie niskie ceny|\bbiedronka\b.{0,20}$|^\W*(nasz[aą] spiżarnia|codziennie niskie ceny)\W*\w?\W*$", re.I)
 
 STRONG = [
+    ("namai", r"komet|fajerwerk|petard|zimne ognie|wyrzutni\w* .{0,40}efekt|\bpluszak\w* dla (psa|kota)"),
+    ("vaikai", r"pluszak|maskotk|\blalk[aię]|\bklock|puzzl|kubkek"),
     ("kosmetika", r"do (ciała|twarzy|rąk|stóp|włosów|ust|demakij|higieny|kąpieli|golenia|zębów|paznokci|rzęs|brwi|opalania)|po goleniu|"
                   r"mycia (twarzy|ciała|rąk)|pod prysznic|jamy ustnej|woda (toaletowa|perfumowana|kolońska)|perfum|eau de|dezodorant|antyperspir|"
                   r"szampon|odżywk[ai] do|balsam|serum\b|maseczk|krem (do|pod|na|przeciw|nawil|uniwers|ochron|odżyw)|tusz do|pomadk|szmink|błyszczyk|"
