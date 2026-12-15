@@ -76,6 +76,16 @@ jobs:
           git add prices.json prices_pl.json scraper/pl_lt_cache.json 2>/dev/null; git add prices.json
           git diff --staged --quiet || (git commit -m "update prices" && (git push || (git pull --rebase -X theirs && git push)))
       - if: always() && steps.chk.outputs.run == 'true'
+        name: Leidinių iškarpos (šaka img)
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          if [ -d pl_img/b ] && [ -n "$(ls -A pl_img/b)" ]; then
+            cd pl_img && git init -q -b img && git config user.name "price-bot" && git config user.email "price-bot@users.noreply.github.com"
+            git add -A && git commit -qm "leidinių iškarpos" && git push -fq "https://x-access-token:${GH_TOKEN}@github.com/${GITHUB_REPOSITORY}.git" img || true
+            cd .. && rm -rf pl_img
+          fi
+      - if: always() && steps.chk.outputs.run == 'true'
         run: |
           rm -f scraper/debug/*.html scraper/debug/*.b64
           git checkout --orphan debug-out && git rm -rf -q --cached . && git clean -fdxq -e scraper/debug

@@ -63,6 +63,9 @@ h1{font-size:26px;margin:0;letter-spacing:-.6px;font-weight:850}h1 span{color:va
 .empty{text-align:center;color:var(--mu);padding:46px 16px}.empty big{display:block;font-size:46px;margin-bottom:6px}
 .btn{border:0;background:var(--ac);color:#fff;font-weight:750;border-radius:16px;padding:14px 18px;width:100%}
 .btn.gh{background:var(--card);color:var(--tx);border:1.5px solid var(--bd)}
+.pimg{margin:10px 0 8px;border-radius:14px;overflow:hidden;background:#fff;border:1px solid var(--bd);min-height:60px}
+.pimg img{display:block;width:100%;max-height:42vh;object-fit:contain}
+.imgb{display:flex;gap:8px;margin:0 0 10px}.imgb .btn{padding:9px 10px;font-size:13px;border-radius:12px;text-align:center;text-decoration:none}
 .btn.sm{width:auto;padding:9px 14px;border-radius:12px;font-size:14px}
 .pill.mb{font-size:18px;width:40px;height:36px;padding:0;justify-content:center;color:var(--tx)}
 .dr{position:fixed;inset:0;z-index:25;background:rgba(0,0,0,.4);display:none}.dr.show{display:block}
@@ -233,7 +236,7 @@ function demoData(){const S=["Maxima","Rimi","Lidl"],k=[1,1.06,.93];
 function init(j,d){demo=!!d;DB=j;DB.items_total=(j.items||[]).length;if(!Array.isArray(DB.cats)||!DB.cats.length)DB.cats=FALLBACK_CATS;
  DB.rows=j.items.filter(a=>(a[3]||"l")=="l"&&!(a[4]&&a[4]<today)).map((a,i)=>{const old=a[6]&&a[6]>a[2]?a[6]:null;
   const grp=a[2]==null;
-  return{id:i,s:j.stores[a[0]],name:a[1],tr:a[9]||"",g:a[10]||"",price:a[2],grp,deal:a[8]||"",until:a[4]||"",from:a[5]||"",old,off:grp?gpct(a[8]):old?Math.round((1-a[2]/old)*100):0,c:(DB.cats[a[7]]||DB.cats[DB.cats.length-1]).id,n:norm(a[1]+" "+(a[9]||"")+" "+(a[10]||"")+" "+j.stores[a[0]]),u:grp||multi(a[1])?null:unit(a[1],/kaina už (\d+) vnt/.test(a[8]||"")?a[2]/+/kaina už (\d+) vnt/.exec(a[8])[1]:a[2]),sz:multi(a[1])?"":sizeOf(a[1])}});
+  return{id:i,s:j.stores[a[0]],name:a[1],tr:a[9]||"",g:a[10]||"",img:a[11]?(/^https?:/.test(a[11])?a[11]:(j.imgbase||"")+a[11]):"",link:a[12]||"",price:a[2],grp,deal:a[8]||"",until:a[4]||"",from:a[5]||"",old,off:grp?gpct(a[8]):old?Math.round((1-a[2]/old)*100):0,c:(DB.cats[a[7]]||DB.cats[DB.cats.length-1]).id,n:norm(a[1]+" "+(a[9]||"")+" "+(a[10]||"")+" "+j.stores[a[0]]),u:grp||multi(a[1])?null:unit(a[1],/kaina už (\d+) vnt/.test(a[8]||"")?a[2]/+/kaina už (\d+) vnt/.exec(a[8])[1]:a[2]),sz:multi(a[1])?"":sizeOf(a[1])}});
  const have=new Set(DB.rows.map(r=>r.s));const saved=ls(K("sel3"));
  const known=ls(K("known3"))||(saved||[]);
  sel=new Set((saved&&saved.length?saved:[...have]).filter(s=>have.has(s)));
@@ -330,9 +333,15 @@ function detail(id){const r=DB.rows[id];if(!r)return;const ct=catOf(r.c),inc=inC
   <h2 style="margin:12px 0 6px;line-height:1.25">${esc(r.name)}</h2>${r.tr?`<div class="sum" style="margin:-2px 0 8px;font-size:14px">🇱🇹 ${esc(r.tr)} <span style="opacity:.6">(automatinis vertimas)</span></div>`:""}
   <div class="meta" style="font-size:14px"><span class="st" style="background:${col(r.s)}">${r.s}</span>${r.sz?`<span class="tg sz">⚖ ${esc(r.sz)}</span>`:""}${r.u?`<span class="tg">${money(r.u.v)}/${r.u.l}</span>`:""}<span class="tg">${ct.icon} ${esc(ct.name)}</span></div>
   ${r.grp?`<div style="margin:16px 0 4px"><b style="font-size:${r.off?34:24}px;letter-spacing:-1px">${r.off?"−"+r.off+" %":esc(r.deal)}</b> <span class="sum">${r.off?"nuolaida grupei":"akcija"}</span></div>${gdeal(r.deal)?`<div style="margin:2px 0 6px"><span class="deal">${esc(gdeal(r.deal))}</span></div>`:""}<div class="sum" style="margin:4px 0 6px">Nuolaida taikoma nurodytoms prekėms – tikslios kainos leidinyje nėra, ji priklauso nuo pasirinktos prekės.</div>`:`<div style="display:flex;align-items:baseline;flex-wrap:wrap;gap:10px;margin:16px 0 4px"><b style="font-size:34px;letter-spacing:-1px">${money(r.price)}${pnote(r)?`<small class="pn" style="font-size:16px"> ${pnote(r)}</small>`:""}</b>${r.old?`<s style="color:var(--mu)">${money(r.old)}</s>`:""}${DB.currency=="PLN"?`<span class="sum">≈ ${eur(r.price/DB.rate)}</span>`:""}${r.off>=1?`<span class="off">−${r.off}%</span>`:""}</div>${r.deal?`<div style="margin:2px 0 6px"><span class="deal">${esc(r.deal)}</span></div>`:""}`}
-  <div class="sum" style="margin-bottom:6px">${r.from||r.until?"Galioja "+(r.from?fd(r.from)+" – ":"iki ")+fd(r.until):"Galiojimas nenurodytas"}</div></div>
+  <div class="sum" style="margin-bottom:6px">${r.from||r.until?"Galioja "+(r.from?fd(r.from)+" – ":"iki ")+fd(r.until):"Galiojimas nenurodytas"}</div>  ${r.img?`<div class="pimg" id="pim3"><img src="${esc(r.img)}" alt="" onerror="this.closest('.pimg').nextElementSibling.remove();this.closest('.pimg').remove()"></div><div class="imgb"><button class="btn gh" id="sv3">💾 Išsaugoti nuotrauką</button>${r.link&&/^https:/.test(r.link)?`<a class="btn gh" href="${esc(r.link)}" target="_blank" rel="noopener">📄 Visas leidinio puslapis</a>`:""}</div>`:""}</div>
   <div class="sticky-b"><button class="btn gh" id="cl3">Uždaryti</button><button class="btn" id="add3">${inc?"+1 (krepšelyje "+inc.n+")":"+ Į krepšelį"}</button></div>`;
- $("#sheet").classList.add("show");$("#cl3").onclick=closeSheet;$("#add3").onclick=()=>{addItem(id,document.querySelector(`.card[data-id="${id}"]`));closeSheet()}}
+ $("#sheet").classList.add("show");$("#cl3").onclick=closeSheet;if(r.img){$("#sv3").onclick=()=>saveImg(r);$("#pim3").onclick=()=>window.open(r.img,"_blank")}$("#add3").onclick=()=>{addItem(id,document.querySelector(`.card[data-id="${id}"]`));closeSheet()}}
+// nuotraukos išsaugojimas: telefone – bendrinimo meniu („Išsaugoti vaizdą“), kitur – atsisiuntimas
+async function saveImg(r){const nm=(r.s+" "+r.name).replace(/[^\wąčęėįšųūžĄČĘĖĮŠŲŪŽąćęłńóśźżĄĆĘŁŃÓŚŹŻ -]+/g,"").trim().slice(0,60).replace(/\s+/g,"_")+".jpg";
+ try{const b=await (await fetch(r.img,{mode:"cors"})).blob();const f=new File([b],nm,{type:b.type||"image/jpeg"});
+  if(navigator.canShare&&navigator.canShare({files:[f]})){try{await navigator.share({files:[f],title:r.name})}catch(e){}return}
+  const u=URL.createObjectURL(b),a=document.createElement("a");a.href=u;a.download=nm;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),4000);toast("Nuotrauka atsisiųsta")}
+ catch(e){window.open(r.img,"_blank");toast("Nuotrauka atidaryta – palaikyk pirštą ir išsaugok")}}
 function inCart(r){return cart.find(c=>(c.cc||"LT")==CC&&(c.id==r.id||(c.s==r.s&&c.name==r.name&&c.price==r.price)))}
 function addItem(id,el){const r=DB.rows[id];if(!r)return;const f=inCart(r);
  f?f.n++:cart.push({id:r.id,cc:CC,cur:DB.currency||"EUR",rate:DB.rate||1,s:r.s,name:r.name,tr:r.tr||"",price:r.price,deal:r.deal,old:r.old,until:r.until,from:r.from,n:1,done:false});saveCart();

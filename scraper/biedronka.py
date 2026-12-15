@@ -162,6 +162,18 @@ def _nscore(n):
     return len(words) + 0.5 * lower + 2 * bool(re.search(r"\d+(?:[,.]\d+)?\s?(g|kg|ml|l|szt)\b", n, re.I)) - 1.5 * len(bad)
 
 
+def _clip(b, W, H):
+    x0, y0, x1, y1 = max(0, b[0]), max(0, b[1]), min(W, b[2]), min(H, b[3])
+    return tuple(int(v) for v in (x0, y0, x1, y1))
+
+
+def crop_jpeg(png_bytes, box, maxw=640):
+    """Leidinio iškarpa prekės kortelei."""
+    im = Image.open(io.BytesIO(png_bytes)).convert("RGB").crop(box)
+    if im.width > maxw: im = im.resize((maxw, int(im.height * maxw / im.width)), Image.LANCZOS)
+    b = io.BytesIO(); im.save(b, "JPEG", quality=72, optimize=False, progressive=True); return b.getvalue()
+
+
 def parse_price_tags(a, heads, year):
     """Įprastos kainų etiketės: geltona antraštė („66% TANIEJ“, „PRZY ZAKUPIE 2“) + raudona lentelė su kaina + pavadinimas šalia."""
     from scipy import ndimage
@@ -205,7 +217,8 @@ def parse_price_tags(a, heads, year):
             old = int(m2.group(1)) + int(m2.group(2)) / 100 if m2 else None
         hd = [x for x in heads if x["y1"] <= y0 + 20 and not (x["x1"] < x0 - 150 or x["x0"] > x1 + 600)]
         frm, until = _date(max(hd, key=lambda x: x["y1"])["t"], year) if hd else ("", "")
-        out.append(dict(name=name[:140], price=price, old=old if old and old > price else None, deal=deal, frm=frm, until=until, box=(x0, y0, x1, y1)))
+        out.append(dict(name=name[:140], price=price, old=old if old and old > price else None, deal=deal, frm=frm, until=until, box=(x0, y0, x1, y1),
+                        crop=_clip((x0 - 1.4 * w, hy0 - 1.0 * h, x1 + 2.4 * w, y1 + 3.2 * h), W, H)))
     return out
 
 
@@ -251,12 +264,15 @@ def parse_page(png_bytes, year=None):
         name = re.sub(r"\s*[|©®]+.*$", "", name)
         name = re.sub(r"\b([A-ZĄĆĘŁŃÓŚŹŻ])([a-ząćęłńóśźż])\b", lambda m: m.group(1) if m.group(2) == m.group(1).lower() else m.group(0), name)
         if len(re.findall(r"[A-ZĄĆĘŁŃÓŚŹŻ]", name)) < 5: continue
-        out.append(dict(name=name[:140], price=price, deal=deal, frm=frm, until=until))
+        ux0, uy0, ux1, uy1 = min(bx, b["x0"]) / k, min(by, b["y0"]) / k, max(bx1, b["x1"]) / k, max(s[0].stop, b["y1"]) / k
+        uw, uh = ux1 - ux0, uy1 - uy0
+        out.append(dict(name=name[:140], price=price, deal=deal, frm=frm, until=until,
+                        crop=_clip((ux0 - 0.8 * uw, uy0 - 1.0 * uh, ux1 + 0.8 * uw, uy1 + 2.5 * uh), im0.width, im0.height)))
     for t in tags: t.pop("box", None)
     return tags + out
 
 
-def crawl(ctx, max_pages=700, log=print):
+def crawl(ctx, max_pages=700, log=print, img_dir=None):
     """Visi galiojantys Biedronkos leidiniai -> [dict(name, price, old, deal, frm, until)]."""
     from concurrent.futures import ThreadPoolExecutor
     import os, time
@@ -289,9 +305,9 @@ def crawl(ctx, max_pages=700, log=print):
             log("   Biedronka klaida:", u, str(e)[:120])
         pg.close()
         imgs = list(dict.fromkeys(imgs))[:max(0, min(140, max_pages - done))]
-        bodies = []
+        bodies, burls = [], []
         for iu in imgs:
-            try: bodies.append(ctx.request.get(iu, headers={"Referer": "https://www.biedronka.pl/"}, timeout=60000).body())
+            try: bodies.append(ctx.request.get(iu, headers={"Referer": "https://www.biedronka.pl/"}, timeout=60000).body()); burls.append(iu)
             except Exception as e: log("   paveikslėlis:", str(e)[:80])
         def work(b):
             if time.time() > t_end: return []
@@ -303,11 +319,21 @@ def crawl(ctx, max_pages=700, log=print):
             try: lf = datetime.date(datetime.date.today().year, int(md.group(2)), int(md.group(1))).isoformat()
             except ValueError: pass
         with ThreadPoolExecutor(os.cpu_count() or 4) as ex:
-            for res in ex.map(work, bodies):
+            for body, iu, res in zip(bodies, burls, ex.map(work, bodies)):
                 for x in res:
+                    box = x.pop("crop", None)
                     if not x["frm"] and lf: x["frm"] = lf
                     k = (x["name"], x["frm"], x["until"])
                     f = found.setdefault(k, dict(x))
+                    if img_dir and box and not f.get("img"):
+                        try:
+                            import hashlib
+                            fn = hashlib.sha1(f"{iu}|{box}".encode()).hexdigest()[:16] + ".jpg"
+                            pth = os.path.join(img_dir, fn)
+                            if not os.path.exists(pth):
+                                os.makedirs(img_dir, exist_ok=True); open(pth, "wb").write(crop_jpeg(body, box))
+                            f["img"], f["page"] = "b/" + fn, iu
+                        except Exception as e: log("   iškarpa:", str(e)[:80])
                     if x["price"] and not f.get("price"): f["price"] = x["price"]
                     if x.get("old") and not f.get("old"): f["old"] = x["old"]
                     if x["deal"] and x["deal"] not in (f.get("deal") or ""): f["deal"] = ", ".join(filter(None, [f.get("deal"), x["deal"]]))

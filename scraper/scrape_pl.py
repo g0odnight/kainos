@@ -27,7 +27,8 @@ STORES = {
 
 TILES_JS = r"""(sel)=>[...document.querySelectorAll(sel)].map(e=>{const ids=[];for(let p=e;p;p=p.parentElement){if(p.id)ids.push(p.id)}
  const tw=document.createTreeWalker(e,NodeFilter.SHOW_TEXT),lt=[];let n;while(n=tw.nextNode()){const x=n.textContent.trim();if(x)lt.push(x)}
- const a=e.tagName=='A'?e:(e.querySelector('a[href]')||e.closest('a'));return {t:e.innerText||'',lt:lt.join('\n'),h:a?a.href:'',ids:ids.join(' ')}})"""
+ const a=e.tagName=='A'?e:(e.querySelector('a[href]')||e.closest('a'));const im=e.querySelector('img');
+ return {t:e.innerText||'',lt:lt.join('\n'),h:a?a.href:'',ids:ids.join(' '),img:im?(im.currentSrc||im.src||im.getAttribute('data-src')||''):''}})"""
 
 
 def dump(name, text):
@@ -228,7 +229,11 @@ def crawl_tiles(ctx, store):
         for t in ts:
             try: r = fn(t["t"], t["ids"]) if fn is p_aldi else fn(t["lt"]) if fn is p_kaufland else fn(t["t"])
             except Exception as e: r = None; print("   klaida:", e)
-            if r: out[(r["name"].lower(), r["price"])] = r
+            if r:
+                if store == "Kaufland":
+                    if (t.get("img") or "").startswith("http"): r["img"] = t["img"]
+                    if t.get("h") and "/oferta/" in t["h"] and "#" not in t["h"][-1:]: r["link"] = t["h"]
+                out[(r["name"].lower(), r["price"])] = r
         print(f"   {url[-60:]}: kortelių {len(ts)}, naujų prekių {len(out) - n0}")
     return list(out.values())
 
@@ -262,8 +267,9 @@ def crawl_lidl(ctx):
 def crawl_biedronka(ctx):
     import biedronka
     out = []
-    for x in biedronka.crawl(ctx):
-        it = {"name": x["name"], "price": x["price"], "old": x.get("old"), "from": x["frm"], "until": x["until"], "deal": x["deal"] or ""}
+    for x in biedronka.crawl(ctx, img_dir=os.path.join(ROOT, "pl_img", "b")):
+        it = {"name": x["name"], "price": x["price"], "old": x.get("old"), "from": x["frm"], "until": x["until"], "deal": x["deal"] or "",
+              "img": x.get("img", ""), "link": x.get("page", "")}
         if it["price"] is None and not it["deal"]: continue
         words = re.findall(r"[A-ZĄĆĘŁŃÓŚŹŻa-ząćęłńóśźż]{3,}", it["name"])
         if not words or (len(words) < 2 and not pl_lt.word_gloss(it["name"])): continue   # OCR nuotrupos („JLLLI“, „WĘDCIN“)
@@ -314,7 +320,8 @@ def main():
         s = old["stores"][i[0]]
         if s in results or s not in STORES: continue
         if i[4] and i[4] < TODAY.isoformat(): continue
-        results.setdefault("_old_" + s, []).append({"name": i[1], "price": i[2], "old": i[6], "from": i[5], "until": i[4], "deal": i[8], "lt": i[9] if len(i) > 9 else ""})
+        results.setdefault("_old_" + s, []).append({"name": i[1], "price": i[2], "old": i[6], "from": i[5], "until": i[4], "deal": i[8], "lt": i[9] if len(i) > 9 else "",
+                                                     "img": i[11] if len(i) > 11 else "", "link": i[12] if len(i) > 12 else ""})
         status[s] = old.get("status", {}).get(s, {})
     if results.get("Biedronka"):   # OCR šiukšlės: bent vienas žodis turi būti žinomas iš kitų parduotuvių pavadinimų
         voc = {w.lower()[:5] for k, rs in results.items() if "Biedronka" not in k for r in rs for w in re.findall(r"[A-Za-ząćęłńóśźżĄĆĘŁŃÓŚŹŻ]{4,}", r["name"])}
@@ -347,12 +354,12 @@ def main():
         for r in rs:
             lt = tr.get(r["name"]) or ""
             c = classify_pl(r["name"], lt, s, vocab)
-            items.append([stores.index(s), r["name"], r["price"], "l", r["until"] or "", r["from"] or "", r["old"], cat_ids.index(c), r.get("deal") or "", lt, pl_lt.word_gloss(r["name"])])
+            items.append([stores.index(s), r["name"], r["price"], "l", r["until"] or "", r["from"] or "", r["old"], cat_ids.index(c), r.get("deal") or "", lt, pl_lt.word_gloss(r["name"]), r.get("img") or "", r.get("link") or ""])
     for s in STORES:
         if s in status: status[s]["info"] = STORES[s]["info"]
         else: status[s] = {"info": STORES[s]["info"], "leaflets": 0}
     rate = eur_rate() or old.get("rate") or 4.25
-    out = {"v": 11, "country": "PL", "currency": "PLN", "rate": rate, "run": {"url": os.environ.get("RUN_URL", "")},
+    out = {"v": 11, "country": "PL", "currency": "PLN", "rate": rate, "imgbase": "https://raw.githubusercontent.com/g0odnight/kainos/img/", "run": {"url": os.environ.get("RUN_URL", "")},
            "cats": [{"id": c[0], "name": c[1], "icon": c[2]} for c in categories.META],
            "updated": datetime.datetime.now(datetime.timezone.utc).isoformat(), "stores": stores, "status": status, "items": items}
     OUT.write_text(json.dumps(out, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
