@@ -178,6 +178,68 @@ def _clip(b, W, H):
     return tuple(int(v) for v in (x0, y0, x1, y1))
 
 
+def _refine_crops(rgb, items):
+    from scipy import ndimage
+    """Siauresnė iškarpa: etiketė + jos pavadinimas + nuotrauka toje pusėje, kur daugiau turinio;
+    po to nukerpama, kad neužliptų ant kitų etikečių, ir apkarpomi tušti kraštai."""
+    Hh, Ww = rgb.shape[:2]
+    gray = rgb.astype(np.int16).mean(axis=2)
+    busy = np.hypot(ndimage.sobel(gray, 0), ndimage.sobel(gray, 1)) > 80
+    anchors = [x.get("anchor") for x in items]
+    def dens(b):
+        x0, y0, x1, y1 = [int(max(0, v)) for v in b]
+        x1, y1 = min(Ww, x1), min(Hh, y1)
+        return busy[y0:y1, x0:x1].mean() if x1 > x0 + 5 and y1 > y0 + 5 else 0
+    for i, it in enumerate(items):
+        t = it.get("tag")
+        if t:
+            x0, y0, x1, y1, hy0 = t; w, h = x1 - x0, y1 - y0
+            col = [x0 - 0.15 * w, hy0 - 0.15 * h, x1 + 0.15 * w, y1 + 1.9 * h]
+            R = [x1, hy0 - 1.0 * h, x1 + 3.2 * w, y1 + 1.8 * h]; L = [x0 - 3.2 * w, hy0 - 1.0 * h, x0, y1 + 1.8 * h]
+            U = [x0 - 0.6 * w, hy0 - 2.6 * h, x1 + 1.4 * w, hy0]
+            mid = Ww / 2   # du stulpeliai (kitoje pusėje toje pačioje aukštyje yra kita etiketė) – nuotrauka savame stulpelyje
+            def other_side(left):
+                return any(o and j != i and ((o[2] <= mid + 10) if left else (o[0] >= mid - 10)) and o[1] < y1 + 4 * h and o[3] > hy0 - 4 * h
+                           for j, o in enumerate(anchors))
+            if x0 >= mid - 10 and other_side(True): L[0] = max(L[0], mid); col[0] = max(col[0], mid)
+            if x1 <= mid + 10 and other_side(False): R[2] = min(R[2], mid); col[2] = min(col[2], mid)
+            side = max((dens(L) * (L[2] - L[0] > w), L), (dens(R) * 1.25 * (R[2] - R[0] > w), R), (dens(U) * 0.6, U), key=lambda z: z[0])[1]
+            c = [min(col[0], side[0]), min(col[1], side[1]), max(col[2], side[2]), max(col[3], side[3])]
+        else:
+            if not it.get("crop") or not anchors[i]: continue
+            ax0, ay0, ax1, ay1 = anchors[i]; uw, uh = ax1 - ax0, ay1 - ay0
+            c = [ax0 - 0.3 * uw, ay0 - 0.2 * uh, ax1 + 1.6 * uw, ay1 + 1.2 * uh]
+            if ax0 >= Ww / 2 - 10 and any(o and j != i and o[2] <= Ww / 2 + 10 for j, o in enumerate(anchors)): c[0] = max(c[0], Ww / 2)
+            if ax1 <= Ww / 2 + 10 and any(o and j != i and o[0] >= Ww / 2 - 10 for j, o in enumerate(anchors)): c[2] = min(c[2], Ww / 2)
+        # nekirsti į kitas etiketes (su jų pavadinimo zona)
+        for j, o in enumerate(anchors):
+            if j == i or not o: continue
+            oh = (o[3] - o[1])
+            ox0, oy0, ox1, oy1 = o[0], o[1], o[2], o[3] + 0.9 * oh
+            if ox1 <= c[0] or ox0 >= c[2] or oy1 <= c[1] or oy0 >= c[3]: continue
+            me = anchors[i] or (c[0], c[1], c[2], c[3])
+            cuts = []
+            if ox0 >= me[2]: cuts.append(("x1", ox0 - 4))
+            if ox1 <= me[0]: cuts.append(("x0", ox1 + 4))
+            if oy0 >= me[3] - 2: cuts.append(("y1", oy0 - 4))
+            if oy1 <= me[1] + 2: cuts.append(("y0", oy1 + 4))
+            if not cuts: continue
+            def area(cut):
+                cc = list(c); cc[{"x0": 0, "y0": 1, "x1": 2, "y1": 3}[cut[0]]] = cut[1]
+                return (cc[2] - cc[0]) * (cc[3] - cc[1]), cc
+            c = max((area(x) for x in cuts), key=lambda z: z[0])[1]
+        c = [max(0, c[0]), max(0, c[1]), min(Ww, c[2]), min(Hh, c[3])]
+        # tušti kraštai
+        sub = busy[int(c[1]):int(c[3]), int(c[0]):int(c[2])]
+        if sub.size:
+            rows = np.where(sub.mean(axis=1) > 0.01)[0]; cols = np.where(sub.mean(axis=0) > 0.01)[0]
+            if len(rows) and len(cols):
+                c = [c[0] + max(0, cols[0] - 8), c[1] + max(0, rows[0] - 8), c[0] + min(sub.shape[1], cols[-1] + 8), c[1] + min(sub.shape[0], rows[-1] + 8)]
+        if c[2] - c[0] > 60 and c[3] - c[1] > 60:
+            it["crop"] = tuple(int(v) for v in c)
+    for it in items: it.pop("tag", None)
+
+
 def crop_jpeg(png_bytes, box, maxw=640):
     """Leidinio iškarpa prekės kortelei."""
     im = Image.open(io.BytesIO(png_bytes)).convert("RGB").crop(box)
@@ -238,7 +300,7 @@ def parse_price_tags(a, heads, year):
                 until = datetime.date(year, g[3], g[2]).isoformat() if len(g) == 4 else frm
             except ValueError: pass
         out.append(dict(name=name[:140], price=price, old=old if old and old > price else None, deal=deal, frm=frm, until=until, box=(x0, y0, x1, y1),
-                        crop=_clip((x0 - 1.4 * w, hy0 - 1.0 * h, x1 + 2.4 * w, y1 + 3.2 * h), W, H)))
+                        crop=_clip((x0 - 1.4 * w, hy0 - 1.0 * h, x1 + 2.4 * w, y1 + 3.2 * h), W, H), anchor=(x0, hy0, x1, min(H, y1 + 0.6 * h)), tag=(x0, y0, x1, y1, hy0)))
     return out
 
 
@@ -295,9 +357,13 @@ def parse_page(png_bytes, year=None):
         ux0, uy0, ux1, uy1 = min(bx, b["x0"]) / k, min(by, b["y0"]) / k, max(bx1, b["x1"]) / k, max(s[0].stop, b["y1"]) / k
         uw, uh = ux1 - ux0, uy1 - uy0
         out.append(dict(name=name[:140], price=price, deal=deal, frm=frm, until=until,
-                        crop=_clip((ux0 - 0.8 * uw, uy0 - 1.0 * uh, ux1 + 0.8 * uw, uy1 + 2.5 * uh), im0.width, im0.height)))
+                        crop=_clip((ux0 - 0.8 * uw, uy0 - 1.0 * uh, ux1 + 0.8 * uw, uy1 + 2.5 * uh), im0.width, im0.height), anchor=(ux0, uy0, ux1, uy1)))
     for t in tags: t.pop("box", None)
-    return tags + out
+    res = tags + out
+    try: _refine_crops(np.asarray(im0), res)
+    except Exception: pass
+    for x in res: x.pop("anchor", None); x.pop("tag", None)
+    return res
 
 
 def crawl(ctx, max_pages=700, log=print, img_dir=None):
