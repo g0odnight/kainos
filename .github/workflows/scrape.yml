@@ -24,6 +24,8 @@ jobs:
     timeout-minutes: 220
     steps:
       - uses: actions/checkout@v4
+      - name: Naujausia main (eilėje laukęs paleidimas kitaip perrašytų ankstesnio rezultatus)
+        run: git fetch -q origin main && git reset -q --hard origin/main
       - id: chk
         run: python3 scraper/should_run.py
         env:
