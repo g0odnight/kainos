@@ -315,8 +315,10 @@ def crawl(ctx, max_pages=700, log=print, img_dir=None):
     links = [l for l in links if "home-od" not in l and "nie-do-wyrzucenia" not in l and "/pressadult" not in l]   # Biedronka Home – tik internetinė parduotuvė
     links.sort(key=lambda l: (0 if "codziennie" in l else 1 if "hity" in l else 3 if "zabawek" in l else 2))
     log(f"   Biedronka leidinių: {len(links)}")
-    found, done = {}, 0
-    for u in links[:16]:
+    found, done, seen_img = {}, 0, set()
+    k_l = 0
+    while k_l < len(links) and k_l < 24:
+        u = links[k_l]; k_l += 1
         if done >= max_pages or time.time() > t_end: break
         pg = ctx.new_page(); data = []
         pg.on("response", lambda r: data.append(r) if "leaflet-api" in r.url and "/leaflets/" in r.url else None)
@@ -329,10 +331,15 @@ def crawl(ctx, max_pages=700, log=print, img_dir=None):
                 try:
                     for pgi in r.json().get("images_desktop") or []: imgs += [x for x in pgi.get("images", []) if x]
                 except Exception: pass
+            # to paties leidinio variantai („sklepy z ladą tradycyjną“ ir pan.) – kitos prekės kai kuriuose puslapiuose
+            for alt in dict.fromkeys(re.findall(r"/pl/press,id,\w+,title,[\w-]+", pg.content())):
+                full = "https://www.biedronka.pl" + alt
+                if full not in links and "home-od" not in alt: links.insert(k_l, full); log("   variantas:", alt[-60:])
         except Exception as e:
             log("   Biedronka klaida:", u, str(e)[:120])
         pg.close()
-        imgs = list(dict.fromkeys(imgs))[:max(0, min(140, max_pages - done))]
+        imgs = [x for x in dict.fromkeys(imgs) if x not in seen_img][:max(0, min(140, max_pages - done))]
+        seen_img |= set(imgs)
         bodies, burls = [], []
         for iu in imgs:
             try: bodies.append(ctx.request.get(iu, headers={"Referer": "https://www.biedronka.pl/"}, timeout=60000).body()); burls.append(iu)
