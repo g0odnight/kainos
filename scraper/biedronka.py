@@ -101,22 +101,33 @@ def _price_box(a, s):
     return round(v, 2) if 0.3 <= v <= 3000 else None
 
 
-def _text(img):
-    """Tekstas iš srities: bandome ir tamsų tekstą ant šviesaus, ir baltą ant tamsaus."""
-    best = []
-    for mode in (0, 1):
-        g = img.convert("L")
-        if mode: g = Image.fromarray(255 - np.asarray(g))
+def _tscore(ls):
+    """Kiek eilutėse tikrų žodžių: „Pomarańcze deserowe“ vertingiau už „ZAAPECCY ZET WORA“."""
+    ws = [w for x in ls for w in re.findall(r"[^\W\d_]{2,}", x)]
+    return sum(1 if re.fullmatch(r"[A-ZĄĆĘŁŃÓŚŹŻ]?[a-ząćęłńóśźż]{2,}", w) else 0.3 if len(w) >= 3 and re.search(r"[aeiouyąęó]", w, re.I) else -0.3 for w in ws)
+
+
+def _text(img, names=False):
+    """Tekstas iš srities: tamsus tekstas ant šviesaus, šviesus ant tamsaus ir vien baltos raidės (balta ant raudono)."""
+    best, bs = [], -9
+    a = np.asarray(img.convert("RGB")).astype(np.int16)
+    for mode in ((0, 1, 2) if names else (0, 1)):
+        if mode == 2:
+            g = Image.fromarray(np.where(a.min(axis=2) > 190, 0, 255).astype("uint8"))
+        else:
+            g = img.convert("L")
+            if mode: g = Image.fromarray(255 - np.asarray(g))
         g = g.resize((g.width * 2, g.height * 2))
         b = io.BytesIO(); g.save(b, "PNG")
         t = subprocess.run(["tesseract", "stdin", "stdout", "-l", "pol", "--psm", "6"], input=b.getvalue(), capture_output=True, timeout=60).stdout.decode("utf-8", "replace")
         ls = [re.sub(r"\s+", " ", x).strip() for x in t.splitlines() if x.strip()]
-        if sum(len(re.findall(r"[a-ząćęłńóśźż]{3,}", x, re.I)) for x in ls) > sum(len(re.findall(r"[a-ząćęłńóśźż]{3,}", x, re.I)) for x in best): best = ls
+        sc = _tscore(ls) if names else sum(len(re.findall(r"[a-ząćęłńóśźż0-9]{2,}", x, re.I)) for x in ls)
+        if sc > bs: best, bs = ls, sc
     return best
 
 
 STOP_LN = re.compile(r"cena|najni|limit|oferta|zł/|zl/|/kg|/100|tylko|mieszaj|dowolnie|z kart|apk|tańszy|tanszy|rabat|gratis", re.I)
-SKIP_LN = re.compile(DAYS + r"|\d{1,2}\.\d{1,2}\s*[-–]|^(MOJA|BIEDRONKA|KAŻDA|PRZY ZAKUPIE)", re.I)
+SKIP_LN = re.compile(DAYS + r"|\d{1,2}\.\d{1,2}\s*[-–]|\b(OD|DO)\s*\d{1,2}[.,]\d{1,2}|^(MOJA|BIEDRONKA|KAŻDA|PRZY ZAKUPIE|PRODUKT|POLSKI\W*$)|PRODUKT POLSKI", re.I)
 
 
 def _clean_tokens(x):
@@ -202,8 +213,8 @@ def parse_price_tags(a, heads, year):
             if q: parts.append(f"perkant {q.group(1)} vnt.")
             deal = ", ".join(parts)
         # pavadinimas: po lentele, o jei nėra – dešinėje
-        cands = [_name_from(_text(Image.fromarray(a[y1:min(H, y1 + int(h * 1.3)), max(0, x0 - 10):min(W, x0 + int(w * 2.3))].astype("uint8")))),
-                 _name_from(_text(Image.fromarray(a[max(0, hy0 - int(h * 0.15)):min(H, y1 + int(h * 0.3)), x1:min(W, x1 + int(w * 1.9))].astype("uint8"))))]
+        cands = [_name_from(_text(Image.fromarray(a[y1:min(H, y1 + int(h * 1.3)), max(0, x0 - 10):min(W, x0 + int(w * 2.3))].astype("uint8")), True)),
+                 _name_from(_text(Image.fromarray(a[max(0, hy0 - int(h * 0.15)):min(H, y1 + int(h * 0.3)), x1:min(W, x1 + int(w * 1.9))].astype("uint8")), True))]
         name = max(cands, key=_nscore)
         if _nscore(name) < 1.5: continue
         # sena kaina: „Cena za 1 szt. poza promocją: 15,99“
@@ -217,6 +228,15 @@ def parse_price_tags(a, heads, year):
             old = int(m2.group(1)) + int(m2.group(2)) / 100 if m2 else None
         hd = [x for x in heads if x["y1"] <= y0 + 20 and not (x["x1"] < x0 - 150 or x["x0"] > x1 + 600)]
         frm, until = _date(max(hd, key=lambda x: x["y1"])["t"], year) if hd else ("", "")
+        # juoda juostelė po kaina: „OFERTA OD 14.12 DO 15.12“ / „OFERTA TYLKO 14.12“
+        bt = " ".join(_text(Image.fromarray(a[y1:min(H, y1 + int(h * 0.6)), max(0, x0 - 10):min(W, x1 + 10)].astype("uint8"))))
+        mb = re.search(r"OD\s*(\d{1,2})[.,](\d{1,2})\s*DO\s*(\d{1,2})[.,](\d{1,2})", bt, re.I) or re.search(r"TYLKO\s*(\d{1,2})[.,](\d{1,2})", bt, re.I)
+        if mb:
+            g = [int(v) for v in mb.groups()]
+            try:
+                frm = datetime.date(year, g[1], g[0]).isoformat()
+                until = datetime.date(year, g[3], g[2]).isoformat() if len(g) == 4 else frm
+            except ValueError: pass
         out.append(dict(name=name[:140], price=price, old=old if old and old > price else None, deal=deal, frm=frm, until=until, box=(x0, y0, x1, y1),
                         crop=_clip((x0 - 1.4 * w, hy0 - 1.0 * h, x1 + 2.4 * w, y1 + 3.2 * h), W, H)))
     return out
@@ -260,6 +280,14 @@ def parse_page(png_bytes, year=None):
         b = min(cand, key=lambda b: abs(b["y0"] - by) + abs(b["x0"] - bx1) * 0.5)
         hd = [x for x in heads if x["y1"] <= by + 20 and not (x["x1"] < bx - 100 or x["x0"] > bx1 + 500)]
         frm, until = _date(max(hd, key=lambda x: x["y1"])["t"], year) if hd else ("", "")
+        bt = " ".join(_text(Image.fromarray(a[s[0].stop:min(a.shape[0], s[0].stop + int(h * 0.45)), max(0, bx - 10):bx1 + 10].astype("uint8"))))
+        mb = re.search(r"OD\s*(\d{1,2})[.,](\d{1,2})\s*DO\s*(\d{1,2})[.,](\d{1,2})", bt, re.I) or re.search(r"TYLKO\s*(\d{1,2})[.,](\d{1,2})", bt, re.I)
+        if mb:
+            g = [int(v) for v in mb.groups()]
+            try:
+                frm = datetime.date(year, g[1], g[0]).isoformat()
+                until = datetime.date(year, g[3], g[2]).isoformat() if len(g) == 4 else frm
+            except ValueError: pass
         name = re.sub(r"\s+", " ", b["t"]).strip(" ,.:;-")
         name = re.sub(r"\s*[|©®]+.*$", "", name)
         name = re.sub(r"\b([A-ZĄĆĘŁŃÓŚŹŻ])([a-ząćęłńóśźż])\b", lambda m: m.group(1) if m.group(2) == m.group(1).lower() else m.group(0), name)
