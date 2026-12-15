@@ -14,7 +14,7 @@ FOOD = {"vaisiai", "mesa", "zuvis", "pienas", "duona", "kulinarija", "konditerij
 
 # --- šiukšlės (įspėjimai, OCR nuolaužos) ---
 JUNK = re.compile(r"zawiera \d+ ?gram|czystego alkoholu|alkoholu etylowego|jest przestępstw|osobom (niepełnolet|nieletn)|"
-                  r"sprzedaż (alkoholu|napojów alk)|szkodzi zdrowiu|cena regularna$|przy zakupie|^\W*polski\W*$|\bsuperce(na)?\b|^\W*[\d\s]+(są|sa)\b|^to wychodzi|^tanio!?$|codziennie niskie ceny|\bbiedronka\b.{0,20}$|^\W*(nasz[aą] spiżarnia|codziennie niskie ceny)\W*\w?\W*$", re.I)
+                  r"sprzedaż (alkoholu|napojów alk)|szkodzi zdrowiu|cena regularna$|przy zakupie|^\W*polski\W*$|^\W*[\d\s]+(są|sa)\b|^to wychodzi|^tanio!?$|codziennie niskie ceny|\bbiedronka\b.{0,20}$|^\W*(nasz[aą] spiżarnia|codziennie niskie ceny)\W*\w?\W*$", re.I)
 
 STRONG = [
     ("namai", r"komet|fajerwerk|petard|zimne ognie|wyrzutni\w* .{0,40}efekt|\bpluszak\w* dla (psa|kota)"),
