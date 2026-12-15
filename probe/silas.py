@@ -1,15 +1,9 @@
-import os, json
+import os
 os.makedirs("probe/out", exist_ok=True)
 from playwright.sync_api import sync_playwright
+base = "https://images.biedronka.cloud/api/v1/cdn-cgi/r2/leaflet-prod/images/2026_ROK/2026_FOOD/2026_FOOD_T51/2026_FOOD_T51A/2026_FOOD_T51A_PODSTAWA/2026_FOOD_T51_A_PODSTAWA_P%02d_odppxodcgd.png"
 with sync_playwright() as p:
-    b = p.chromium.launch(); ctx = b.new_context(locale="pl-PL")
-    pg = ctx.new_page(); data = []
-    pg.on("response", lambda r: data.append(r) if "biedronka.cloud" in r.url and "json" in r.headers.get("content-type", "") else None)
-    pg.goto("https://www.biedronka.pl/pl/gazetki", wait_until="domcontentloaded", timeout=60000)
-    l = [x for x in pg.evaluate("()=>[...document.querySelectorAll('a[href]')].map(a=>a.href)") if "/press," in x and "codziennie" in x][0]
-    pg.goto(l, wait_until="domcontentloaded", timeout=60000); pg.wait_for_timeout(10000)
-    for k, r in enumerate(data):
-        try: open(f"probe/out/bj_{k}.json", "wb").write(r.body()); print(r.url)
-        except Exception as e: print(e)
-    # klik ant pirmo puslapio prekės (jei yra hotspot'ai)
-    open("probe/out/html.txt", "w").write(pg.content()[:200000])
+    b = p.chromium.launch(); ctx = b.new_context()
+    for n in range(1, 13):
+        r = ctx.request.get(base % n, headers={"Referer": "https://www.biedronka.pl/"}, fail_on_status_code=False)
+        if r.ok: open(f"probe/out/P{n:02d}.png", "wb").write(r.body())
