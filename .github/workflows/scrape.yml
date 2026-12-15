@@ -54,7 +54,7 @@ jobs:
       - if: always() && steps.chk.outputs.run == 'true'
         name: Lenkijos parduotuvės
         continue-on-error: true
-        timeout-minutes: 140
+        timeout-minutes: 160
         run: |
           if [ -z "$STORE" ] || echo "$STORE" | grep -qiE "PL|Biedronka|Kaufland|Dino|POLO|Aldi|Rossmann|Action"; then
             OMP_THREAD_LIMIT=1 python scraper/scrape_pl.py ${STORE:+--store "$STORE"}

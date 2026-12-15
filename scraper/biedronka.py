@@ -305,7 +305,7 @@ def crawl(ctx, max_pages=700, log=print, img_dir=None):
     from concurrent.futures import ThreadPoolExecutor
     import os, time
     os.environ["OMP_THREAD_LIMIT"] = "1"   # kitaip lygiagretūs tesseract dusina vienas kitą
-    t_end = time.time() + 45 * 60
+    t_end = time.time() + 60 * 60
     pg = ctx.new_page()
     pg.goto("https://www.biedronka.pl/pl/gazetki", wait_until="domcontentloaded", timeout=60000)
     try: pg.wait_for_load_state("networkidle", timeout=10000)
@@ -315,7 +315,10 @@ def crawl(ctx, max_pages=700, log=print, img_dir=None):
     links = [l for l in links if "home-od" not in l and "nie-do-wyrzucenia" not in l and "/pressadult" not in l]   # Biedronka Home – tik internetinė parduotuvė
     links.sort(key=lambda l: (0 if "codziennie" in l else 1 if "hity" in l else 3 if "zabawek" in l else 2))
     log(f"   Biedronka leidinių: {len(links)}")
-    found, done, seen_img = {}, 0, set()
+    found, done, seen_img, seen_h = {}, 0, set(), []
+    def phash(b):   # beveik vienodi puslapiai (variantuose skiriasi tik keli puslapiai)
+        g = np.asarray(Image.open(io.BytesIO(b)).convert("L").resize((48, 72))).astype(np.int16)
+        return (g > g.mean()).ravel()
     k_l = 0
     while k_l < len(links) and k_l < 24:
         u = links[k_l]; k_l += 1
@@ -334,7 +337,7 @@ def crawl(ctx, max_pages=700, log=print, img_dir=None):
             # to paties leidinio variantai („sklepy z ladą tradycyjną“ ir pan.) – kitos prekės kai kuriuose puslapiuose
             for alt in dict.fromkeys(re.findall(r"/pl/press,id,\w+,title,[\w-]+", pg.content())):
                 full = "https://www.biedronka.pl" + alt
-                if full not in links and "home-od" not in alt: links.insert(k_l, full); log("   variantas:", alt[-60:])
+                if full not in links and "home-od" not in alt and "nie-do-wyrzucenia" not in alt: links.append(full); log("   variantas:", alt[-60:])
         except Exception as e:
             log("   Biedronka klaida:", u, str(e)[:120])
         pg.close()
@@ -344,6 +347,15 @@ def crawl(ctx, max_pages=700, log=print, img_dir=None):
         for iu in imgs:
             try: bodies.append(ctx.request.get(iu, headers={"Referer": "https://www.biedronka.pl/"}, timeout=60000).body()); burls.append(iu)
             except Exception as e: log("   paveikslėlis:", str(e)[:80])
+        keep = []
+        for body, iu in zip(bodies, burls):
+            try: hsh = phash(body)
+            except Exception: hsh = None
+            if hsh is not None and any((hsh != o).mean() < 0.01 for o in seen_h): continue
+            if hsh is not None: seen_h.append(hsh)
+            keep.append((body, iu))
+        if len(keep) < len(bodies): log(f"   pasikartojančių puslapių praleista: {len(bodies) - len(keep)}")
+        bodies, burls = [k[0] for k in keep], [k[1] for k in keep]
         def work(b):
             if time.time() > t_end: return []
             try: return parse_page(b)
