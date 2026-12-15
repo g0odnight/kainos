@@ -1,29 +1,28 @@
-import os, re, json
+import os, json
 os.makedirs("probe/out", exist_ok=True)
 from playwright.sync_api import sync_playwright
-UA = "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0 Safari/537.36"
 res = {}
-def settle(pg, t=12000):
-    try: pg.wait_for_load_state("networkidle", timeout=t)
-    except Exception: pass
 with sync_playwright() as p:
-    b = p.chromium.launch(); ctx = b.new_context(locale="pl-PL", user_agent=UA, viewport={"width": 1280, "height": 1000})
-    pg = ctx.new_page(); got = []
-    def on(r):
-        if "kloffers" in r.url or "klstorebygeo" in r.url or (".json" in r.url and "sklep.kaufland.pl" in r.url):
-            try: got.append((r.url, r.body()))
-            except Exception: pass
-    pg.on("response", on)
-    allj = []
-    pg.on("response", lambda r: allj.append([r.url[:200], r.headers.get("content-type", "")]) if "json" in r.headers.get("content-type", "") else None)
-    for u in ("https://sklep.kaufland.pl/gazeta-reklamowa.html", "https://sklep.kaufland.pl/oferta/aktualny-tydzien.html"):
-        pg.goto(u, wait_until="domcontentloaded", timeout=60000); settle(pg)
-        try: pg.click("#onetrust-accept-btn-handler", timeout=2000)
+    b = p.chromium.launch(); ctx = b.new_context(locale="pl-PL")
+    pg = ctx.new_page(); data = []
+    pg.on("response", lambda r: data.append(r) if "leaflet-api" in r.url and "/leaflets/" in r.url else None)
+    pg.goto("https://www.biedronka.pl/pl/gazetki", wait_until="domcontentloaded", timeout=60000)
+    l = [x for x in pg.evaluate("()=>[...document.querySelectorAll('a[href]')].map(a=>a.href)") if "/press," in x][0]
+    pg.goto(l, wait_until="domcontentloaded", timeout=60000); pg.wait_for_timeout(8000)
+    img = None
+    for r in data:
+        try:
+            for pgi in r.json().get("images_desktop") or []:
+                img = img or (pgi.get("images") or [None])[0]
         except Exception: pass
-        settle(pg); pg.wait_for_timeout(4000)
-    res["allj"] = allj
-    res["cats"] = pg.evaluate("()=>[...document.querySelectorAll('a[href*=kloffer-category]')].map(a=>[a.innerText.trim(),a.href])")
-    for k, (u, body) in enumerate(got):
-        fn = f"probe/out/kj_{k}.json"; open(fn, "wb").write(body); res.setdefault("json", []).append([u, len(body), fn])
-    pg.close()
-open("probe/out/bp.json", "w").write(json.dumps(res, indent=1, ensure_ascii=False))
+    res["img"] = img
+    for name, hd in [("noref", {}), ("gh", {"Referer": "https://g0odnight.github.io/", "Origin": "https://g0odnight.github.io"})]:
+        r = ctx.request.get(img, headers=hd, fail_on_status_code=False)
+        res[name] = [r.status, dict(r.headers)]
+    pg2 = ctx.new_page(); pg2.goto("https://sklep.kaufland.pl/oferta/aktualny-tydzien.html", wait_until="domcontentloaded", timeout=60000); pg2.wait_for_timeout(6000)
+    ki = pg2.evaluate("()=>[...document.querySelectorAll('a.k-product-tile img')].slice(0,3).map(i=>i.currentSrc||i.src)")
+    res["kimg"] = ki
+    if ki:
+        r = ctx.request.get(ki[0], headers={"Referer": "https://g0odnight.github.io/", "Origin": "https://g0odnight.github.io"}, fail_on_status_code=False)
+        res["kgh"] = [r.status, dict(r.headers)]
+open("probe/out/bp.json", "w").write(json.dumps(res, indent=1))
