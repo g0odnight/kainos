@@ -2,6 +2,7 @@
 Verčiama neprisijungus su Argos Translate (atviro kodo modeliai pl→en→lt), vertimai saugomi pl_lt_cache.json,
 todėl kiekvieną dieną verčiami tik nauji pavadinimai. Jei modelių nėra – naudojamas mažas žodynas (bent kategorijai ir paieškai)."""
 import json, re
+import pl_dict
 from common import HERE
 
 CACHE = HERE / "pl_lt_cache.json"
@@ -108,7 +109,8 @@ def translate_all(names, budget=9000, vocab=None):
     CACHE.write_text(json.dumps({k: v for k, v in cache.items() if k in keep}, ensure_ascii=False, indent=0, sort_keys=True), encoding="utf-8")
     for n, (t, sizes, brands) in prep.items():
         v = cache.get("2|" + t, "")
-        if not _ok(v): v = word_gloss(n)
+        v = pl_dict.choose(t, v if _ok(v) else "") if t else ""
+        if not v: v = word_gloss(n)
         if v:
             v = v[0].upper() + v[1:]
             if sizes: v += ", " + " ".join(dict.fromkeys(sizes))

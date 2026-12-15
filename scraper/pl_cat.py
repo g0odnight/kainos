@@ -18,7 +18,11 @@ JUNK = re.compile(r"zawiera \d+ ?gram|czystego alkoholu|alkoholu etylowego|jest 
 
 STRONG = [
     ("namai", r"komet|fajerwerk|petard|zimne ognie|wyrzutni\w* .{0,40}efekt|\bpluszak\w* dla (psa|kota)"),
-    ("vaikai", r"pluszak|maskotk|\blalk[aię]|\bklock|puzzl"),
+    ("vaikai", r"pluszak|maskotk|\blalk[aię]|\bklock|puzzl|ciastolin|play-?doh|piasek kinetyczn|\bpojazd|samoch[oó]d (terenow|zdaln|wyścig)|monster truck|big rigs|"
+               r"zestaw (tematyczn|kreatyw|do tworzenia)|thomas|projektor do odrysow|króliczek|zabawk|\bgra (logiczn|planszow)"),
+    ("saldyta", r"mroźna kraina|paluszki rybne"),
+    ("bakaleja", r"mieszanka kompotow"),
+    ("namai", r"śniegowc|\bobuwi"),
     ("kosmetika", r"do (ciała|twarzy|rąk|stóp|włosów|ust|demakij|higieny|kąpieli|golenia|zębów|paznokci|rzęs|brwi|opalania)|po goleniu|"
                   r"mycia (twarzy|ciała|rąk)|pod prysznic|jamy ustnej|woda (toaletowa|perfumowana|kolońska)|perfum|eau de|dezodorant|antyperspir|"
                   r"szampon|odżywk[ai] do|balsam|serum\b|maseczk|krem (do|pod|na|przeciw|nawil|uniwers|ochron|odżyw)|tusz do|pomadk|szmink|błyszczyk|"
@@ -74,7 +78,7 @@ HEAD = {
     "duona": "chleb bułk bułeczk bagiet bagietk rogal rogalik croissant tortill pieczyw chałk bajgl pita= grzank sucharki tost "
              "kajzerk",
     "kulinarija": "sałatk zupa zupy barszcz krupnik żurek rosół bigos gołąbk pierog uszk uszka= kopytk klusk naleśnik krokiet pasztecik "
-                  "wrap= hot= lasagne lazanie danie dania sushi hummus surówk kebab burger zapiekank placki pyzy kotleciki "
+                  "wrap= hot= nudle nudlę lasagne lazanie danie dania sushi hummus surówk kebab burger zapiekank placki pyzy kotleciki "
                   "gulasz flaki leczo",
     "konditerija": "sernik makowiec piernik babk keks tort torcik pączk drożdżówk strucl muffin babeczk eklerk rolad "
                    "panettone szarlotk bezy ciasto ciasta brownie stollen strucla sękacz rurk ciacho pinsa panini",
@@ -83,7 +87,7 @@ HEAD = {
                   "herbatnik pierniki pierniczk marcepan chałw raffaello ferrero toffifee delicje michałk mleczko ptasie kinder "
                   "draż trufl dropsy guma= gumy= kalendarz mikołaj figurka",
     "uzkandziai": "chips chipsy chrupk prażynk paluszk krakers popcorn orzesz orzech migdał pistacj nerkow pestk słonecznik "
-                  "nachos precl słomk mieszanka",
+                  "nachos precl słomk",
     "bakaleja": "makaron spaghetti penne fusilli tagliatelle ryż kasz mąka mąki cukier sól= olej oliwa ocet przypraw pieprz "
                 "płatki musli granola otręby drożdże budyń kisiel galaretk wanili cynamon bakalie rodzynk daktyl figi= suszon suska izolat "
                 "miód makow mak= żelatyn kukurydziane soczewic ciecierzyc kuskus bulgur kremy= krem=",

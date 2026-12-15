@@ -331,7 +331,15 @@ def main():
             ws = [w.lower()[:5] for w in re.findall(r"[A-Za-ząćęłńóśźżĄĆĘŁŃÓŚŹŻ]{4,}", r["name"])]
             k = sum(w in voc for w in ws if w not in ("wszys", "produ"))
             return k >= 1 and k >= 0.45 * len(ws)
+        def unglue(w):   # OCR suklijuoja prielinksnį: „zkurczaka“, „dlapsa“, „Płyndo“
+            m = re.fullmatch(r"(z|ze|w|we|do|dla|na)([a-ząćęłńóśźż]{4,})", w)
+            if m and m.group(2)[:5] in voc and w.lower()[:5] not in voc: return m.group(1) + " " + m.group(2)
+            w = re.sub(r"^(dla)(psa|psów|kota|kotów|dzieci)$", r"\1 \2", w)
+            w = re.sub(r"^(Płyn|płyn)(do)$", r"\1 \2", w)
+            return w
         def tidy(n):   # OCR nuolaužos pavadinimo pradžioje/gale („JRONE Lalka…“, „…Mleczna Dolina, ADA“)
+            n = " ".join(unglue(w) for w in n.split())
+            n = " ".join(w for w in n.split() if not (re.search(r"(.)\1\1", w) and w.lower()[:5] not in voc) and not re.fullmatch(r"[A-ZĄĆĘŁŃÓŚŹŻ]{6,}", w) or w.lower()[:5] in voc)
             t = n.split()
             kn = lambda w: re.sub(r"\W", "", w).lower()[:5] in voc
             mixed = any(re.match(r"[A-ZĄĆĘŁŃÓŚŹŻ][a-ząćęłńóśźż]{2,}", w) for w in t)
