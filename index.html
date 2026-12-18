@@ -407,11 +407,17 @@ function shopParse(t){return t.split(/[;\n]|,\s+/).map(x=>x.trim()).filter(Boole
 // imama vyraujanti kategorija (kad „pienas“ nerastų pieniško šokolado), pigiausia pagal €/kg ar €/l, jei visos turi kiekį
 function shopMatch(q){const t=norm(q).split(/\s+/).filter(Boolean).map(term2);if(!t.length)return null;
  let c=DB.rows.filter(r=>!r.grp&&r.price!=null&&sel.has(r.s)&&t.every(x=>x.test(r.n)));if(!c.length)return null;
- const head=r=>t[0].test(norm(r.tr?r.tr.split(" · ")[0]:r.name).split(/\s+/).slice(0,3).join(" "));
- const h=c.filter(head);if(h.length)c=h;
+ // pirmenybė: visi žodžiai tiksliai tokie, kaip parašyti (ne „kiaušinių baltymai“, kai ieškai „kiaušiniai“), pavadinimo pradžioje
+ const ws=norm(q).split(/\s+/).filter(Boolean).map(w=>new RegExp("(^|[^a-z0-9.])"+esc_re(w)+"(?![a-z0-9])"));
+ const hd=r=>norm(r.tr?r.tr.split(" · ")[0]:r.name).split(/\s+/).slice(0,6).join(" ");
+ const tier=r=>{const h=hd(r);return ws.every(x=>x.test(h))?0:t[0].test(h.split(" ").slice(0,5).join(" "))?1:2};
+ const best=Math.min(...c.map(tier));c=c.filter(r=>tier(r)==best);
  const cc={};c.forEach(r=>cc[r.c]=(cc[r.c]||0)+1);const dom=Object.keys(cc).sort((a,b)=>cc[b]-cc[a])[0];c=c.filter(r=>r.c==dom);
  const allU=c.every(r=>r.u),val=r=>allU?r.u.v:r.price,by={};
- c.forEach(r=>{if(!by[r.s]||val(r)<val(by[r.s]))by[r.s]=r});return{by,n:c.length,allU}}
+ c.forEach(r=>{if(!by[r.s]||val(r)<val(by[r.s]))by[r.s]=r});
+ // aiškiai ne ta prekė (pvz. bananų tyrelė vietoj bananų): daugiau nei 3 kartus brangesnė už kitų parduotuvių vidurkį
+ const vs=Object.values(by).map(val).sort((a,b)=>a-b);if(vs.length>=3){const md=vs[vs.length>>1];for(const k in by)if(val(by[k])>md*3)delete by[k]}
+ return{by,n:c.length,allU}}
 function shopHtml(){const res=shop.map(it=>({it,m:shopMatch(it.q)}));
  let h=`<div class="shop"><h3>📝 Pirkinių sąrašas – kur pigiausia viskas kartu?</h3>
   <div class="row"><input class="inp" id="shq" placeholder="pvz.: pienas 2,5, kiaušiniai, 2 sviestas" enterkeyhint="done" autocomplete="off"><button class="btn" id="sha">+</button></div>`;
