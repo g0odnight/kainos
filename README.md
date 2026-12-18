@@ -22,12 +22,14 @@ Grupinės nuolaidos be konkrečios kainos („-30 % visiems šampūnams“) rodo
 
 Renkama tik iš oficialių parduotuvių svetainių į `prices_pl.json` (kainos zlotais, programėlė rodo ir ≈ eurais pagal ECB kursą):
 Biedronka (leidinio paveikslėlių OCR), Kaufland (sklep.kaufland.pl), Lidl PL (leidinių PDF), Dino, POLOmarket, Aldi, Rossmann, Action.
-Lenkiški pavadinimai automatiškai išverčiami į lietuvių kalbą (Argos Translate, `scraper/pl_lt.py`, vertimai saugomi `pl_lt_cache.json`) –
-todėl ieškoti galima lietuviškai. Netinkamos: Netto, Stokrotka (tik paveikslėliai), Carrefour, Hebe (blokuoja automatinį rinkimą).
+Lenkiški pavadinimai išverčiami į lietuvių kalbą (`scraper/pl_lt.py`): prekės ženklai neverčiami, automatinis vertimas (Argos Translate,
+saugomas `pl_lt_cache.json`) tikrinamas pagal lenkų–lietuvių prekių žodyną (`scraper/pl_dict.py`) – jei jame nėra pagrindinio žodžio,
+naudojamas vertimas žodis po žodžio. Todėl ieškoti galima lietuviškai. Kategorijos – `scraper/pl_cat.py` (pagal pagrindinį pavadinimo žodį).
+Biedronkos prekių leidinio iškarpos saugomos šakoje `img`. Netinkamos: Netto, Stokrotka (tik paveikslėliai), Carrefour, Hebe (blokuoja automatinį rinkimą).
 
 ## Paleidimas
 
-- Automatiškai: kasdien 09:00 (atsarginiai paleidimai vėliau, jei GitHub pavėluoja).
+- Automatiškai: kasdien 09:00 (atsarginiai paleidimai vėliau, jei GitHub pavėluoja). Lietuvos kainos įrašomos iškart (~15 min.), Lenkijos – po ~1 val.
 - Programėlėje: mygtukas ↻ (reikia GitHub rakto su teise „Actions: Read and write“ tik šiam repo; raktas saugomas tik telefone).
 - Ranka: **Actions → scrape → Run workflow** (galima nurodyti tik kai kurias parduotuves, pvz. `Šilas`).
 

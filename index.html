@@ -247,8 +247,11 @@ function init(j,d){demo=!!d;DB=j;DB.items_total=(j.items||[]).length;if(!Array.i
 async function load(){try{const r=await fetch(FILE(),{cache:"no-cache"});const j=await r.json();if(!j.items||!j.items.length)throw 0;init(j,false)}catch(e){CC=="PL"?init({stores:[],items:[],updated:null,status:{},cats:FALLBACK_CATS,currency:"PLN",rate:4.25},false):init(demoData(),true)}}
 function fresh(){const b=$("#fresh"),t=b.querySelector("span");if(!DB.updated){t.textContent="Nėra duomenų";return}
  const d=new Date(DB.updated),h=(Date.now()-d)/36e5,tm=d.toLocaleTimeString("lt-LT",{hour:"2-digit",minute:"2-digit"});
- t.textContent=demo?"Demo":(d.toDateString()==new Date().toDateString()?"Šiandien "+tm:fd(d.toISOString().slice(0,10))+" "+tm);
- b.classList.toggle("old",demo||h>30)}
+ const yd=new Date(Date.now()-864e5),today=d.toDateString()==new Date().toDateString();
+ t.textContent=demo?"Demo":(today?"Šiandien "+tm:d.toDateString()==yd.toDateString()?"Vakar "+tm:fd(d.toISOString().slice(0,10))+" "+tm);
+ // oranžinis taškas: po 10:00 dar nėra šiandienos kainų (GitHub vėluoja) arba duomenys senesni nei 30 val.
+ const vh=+new Date().toLocaleString("en-GB",{timeZone:"Europe/Vilnius",hour:"2-digit",hourCycle:"h23"});
+ b.classList.toggle("old",demo||h>30||(!today&&vh>=10))}
 
 // ---------- filtrai ----------
 // paprastas lietuviškų galūnių nukirpimas: „kiaušiniai“ randa ir „kiaušinių“, „pienas“ – ir „pieno“

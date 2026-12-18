@@ -21,6 +21,13 @@ STRONG = [
     ("vaikai", r"pluszak|maskotk|\blalk[aię]|\bklock|puzzl|ciastolin|play-?doh|piasek kinetyczn|\bpojazd|samoch[oó]d (terenow|zdaln|wyścig)|monster truck|big rigs|"
                r"zestaw (tematyczn|kreatyw|do tworzenia)|thomas|projektor do odrysow|króliczek|zabawk|\bgra (logiczn|planszow)"),
     ("saldyta", r"mroźna kraina|paluszki rybne"),
+    ("vaikai", r"\bhw\b|hot wheels|samochodzik|\bkolejk|\bvtech\b|\btrefl\b|lisciani|play house|hula-?hop|\bbluey\b|capi-capi|gniotek|toysinn|"
+               r"\bferrari\b.{0,30}(lamborghini|porsche)|matchbox|\bpsi patrol|paw patrol|peppa|świnka peppa"),
+    ("kosmetika", r"zestaw( prezentowy)?.{0,25}\b(nivea|dove|fa|pantene|walewska|old spice|adidas|playboy|gillette|garnier|ziaja|axe|rexona|palmolive|isana)\b|"
+                  r"\b(dove|rexona|old spice|axe|palmolive)\b.{0,30}(żel|deo|antyperspir|mydło|balsam)"),
+    ("augalai", r"\bgrudnik|\bcyprys|kalanchoe|\bgardenline\b|\bhortensj|\bbegoni|\bcyklamen|\bazali"),
+    ("namai", r"akcesoria kuchenne|pasek skórzan|prześcieradł|apteczk|papier do pakowania|wstążk|skrobaczk|wykałaczk|wkład parafin|"
+              r"\bzapach\b(?!.{0,20}(prania|wc))|szczypiec|wkrętak|\bworkzone\b|ferrex|\blumi(nica)?\b|panel .{0,20}marker"),
     ("bakaleja", r"mieszanka kompotow"),
     ("namai", r"śniegowc|\bobuwi"),
     ("kosmetika", r"do (ciała|twarzy|rąk|stóp|włosów|ust|demakij|higieny|kąpieli|golenia|zębów|paznokci|rzęs|brwi|opalania)|po goleniu|"
@@ -55,6 +62,8 @@ STRONG = [
               r"kosz (na|do)|organizer|pudełk|karnet|długopis|zeszyt|kredk|flamast|komplet|wałek|\bmata\b|krzes|stolik|półk|regał|"
               r"przedłużacz|żarów|kabel|uchwyt|\bsejf|nożyczk|kłódk|grzejnik|wentylator|oczyszczacz|nawilżacz|kamer|smartwatch|tablet|"
               r"laptop|telewizor|monitor|myszk|klawiatur|pendrive|karta pamięci|\btracer\b|dekoracyj|choinkow|świąteczn[ay] (dekor|ozdob|lamp)|sopel|kompozycj|ciśnieniomierz|wiadr|koszyk|sanki|maselnic|nadziewark|kartka|\belf\b|obraz|trymer|sylwestrow|zimne ognie|rakiet|wulkan|vulkan|petard|fajerwerk|termofor|obrus|spodek|haków|bitów|laminow|zapalniczk|nakładka na|wkład filtr|\bdafi\b|butelk[ai] (do|na|filtr|termi|szklan|sport)|wazon|ramk[ai] na zdj"),
+    ("alkoholis", r"zlatý bažant|\btyskie\b|\bżywiec\b(?!.{0,10}zdrój)|\blech\b|\bwarka\b|\bharnaś|\bperła\b|\bokocim|\bheineken|\bcarlsberg|"
+                  r"\bsoplica|\bżołądkowa|\bwyborowa|\bżubrówka|\bjack daniel|\bjameson|\bjägermeister"),
 ]
 STRONG_RX = [(c, re.compile(r, re.I)) for c, r in STRONG]
 
@@ -68,29 +77,29 @@ HEAD = {
     "mesa": "mięs mięso wieprz wołow cielęc jagnię kurczak kurcz drób drobi indyk kaczk kaczka gęś gęsi perliczk pierś piersi udo= uda= "
             "udka udko podudzi skrzyd noga= nogi= schab karków łopatk boczek boczk żeberk polędwic szynk kiełbas parówk frankfurter "
             "kabanos salami pasztet wątrob wątróbk serca żołąd mielon kotlet golonk stek steki rostbef antrykot tuszk kaszank "
-            "salceson mortadel baleron wędlin słonin smalec karkówk kiełbask konin dziczyzn sznycel pieczeń",
+            "salceson mortadel baleron wędlin słonin smalec karkówk kiełbask konin dziczyzn sznycel pieczeń krakowsk kindziuk",
     "zuvis": "ryba ryby rybn karp łoso łosos śledź śledzi sledz dorsz mintaj morszczuk pstrąg makrel tuńczyk szprot sardyn "
              "halibut sandacz szczupak tilapi panga krewet kalmar małż ostryg krab surimi kawior ikra matjas matias flądr "
              "dorad okoń sum= śledziowe moskalik szprotk",
     "pienas": "mleko mleka ser= sery= serek serki= twaróg twarożek jogurt kefir maślank śmietan śmietank masło masła margaryn "
               "jaja jajk mozzarell mascarpone ricott feta gouda edam camembert brie parmez cheddar halloumi skyr "
-              "danon serniczek śmietana tłuszcz benecol",
-    "duona": "chleb bułk bułeczk bagiet bagietk rogal rogalik croissant tortill pieczyw chałk bajgl pita= grzank sucharki tost "
+              "danon serniczek śmietana tłuszcz benecol turek pleśni",
+    "duona": "chleb bochen bochenek bułk bułeczk bagiet bagietk rogal rogalik croissant tortill pieczyw chałk bajgl pita= grzank sucharki tost "
              "kajzerk",
     "kulinarija": "sałatk zupa zupy barszcz krupnik żurek rosół bigos gołąbk pierog uszk uszka= kopytk klusk naleśnik krokiet pasztecik "
                   "wrap= hot= nudle nudlę lasagne lazanie danie dania sushi hummus surówk kebab burger zapiekank placki pyzy kotleciki "
                   "gulasz flaki leczo",
-    "konditerija": "sernik makowiec piernik babk keks tort torcik pączk drożdżówk strucl muffin babeczk eklerk rolad "
+    "konditerija": "sernik makowiec piernik babk keks tort torcik pączk pączek drożdżówk strucl muffin babeczk eklerk rolad "
                    "panettone szarlotk bezy ciasto ciasta brownie stollen strucla sękacz rurk ciacho pinsa panini",
     "saldyta": "lody lód= frytki pizza mrożon",
     "saldumynai": "czekolad cukierk bombonier pralin baton żelk lizak landrynk krówk karmel wafl wafel wafelk ciastk ciasteczk "
                   "herbatnik pierniki pierniczk marcepan chałw raffaello ferrero toffifee delicje michałk mleczko ptasie kinder "
-                  "draż trufl dropsy guma= gumy= kalendarz mikołaj figurka",
+                  "draż trufl dropsy drops mentos cantuccini pianka guma= gumy= kalendarz mikołaj figurka",
     "uzkandziai": "chips chipsy chrupk prażynk paluszk krakers popcorn orzesz orzech migdał pistacj nerkow pestk słonecznik "
                   "nachos precl słomk",
     "bakaleja": "makaron spaghetti penne fusilli tagliatelle ryż kasz mąka mąki cukier sól= olej oliwa ocet przypraw pieprz "
                 "płatki musli granola otręby drożdże budyń kisiel galaretk wanili cynamon bakalie rodzynk daktyl figi= suszon suska izolat "
-                "miód makow mak= żelatyn kukurydziane soczewic ciecierzyc kuskus bulgur kremy= krem=",
+                "miód makow mak= żelatyn barwnik kuwertur kukurydziane soczewic ciecierzyc kuskus bulgur kremy= krem=",
     "konservai": "sos sosy ketchup majonez musztard chrzan ćwikł koncentrat przecier passata konserw kiszon marynow dżem powidł "
                  "konfitur ogórki groszek fasola kukurydz oliwki pesto",
     "kava": "kawa kawy espresso cappuccino herbat herbatk herb= napar yerba kakao cafe= coffee",
