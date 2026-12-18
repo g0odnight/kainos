@@ -1,0 +1,94 @@
+[
+ {
+  "u": "https://api.akcijuseklys.lt/images/crop/br_9df5a86d/7/dl_470bf246?b=eEs3bVEzdlA6NDk5LDY1LDcwNiw1MzI",
+  "ref": null,
+  "st": 200,
+  "ct": "image/webp",
+  "len": 40440,
+  "acao": "*",
+  "cache": "public, max-age=31536000, immutable"
+ },
+ {
+  "u": "https://api.akcijuseklys.lt/images/crop/br_9df5a86d/7/dl_470bf246?b=eEs3bVEzdlA6NDk5LDY1LDcwNiw1MzI",
+  "ref": "https://g0odnight.github.io/kainos/",
+  "st": 200,
+  "ct": "image/webp",
+  "len": 40440,
+  "acao": "*",
+  "cache": "public, max-age=31536000, immutable"
+ },
+ {
+  "u": "https://cdn.akcijuseklys.lt/brochures/br_9df5a86d/page_7.webp",
+  "ref": null,
+  "st": 200,
+  "ct": "image/webp",
+  "len": 221760,
+  "acao": null,
+  "cache": null
+ },
+ {
+  "u": "https://cdn.akcijuseklys.lt/brochures/br_9df5a86d/page_7.webp",
+  "ref": "https://g0odnight.github.io/kainos/",
+  "st": 200,
+  "ct": "image/webp",
+  "len": 221760,
+  "acao": null,
+  "cache": null
+ },
+ {
+  "u": "https://offers.maxima.lt/media/MarketingOffer/6b20e8f9357ff.png",
+  "ref": null,
+  "st": 200,
+  "ct": "image/jpeg",
+  "len": 120011,
+  "acao": null,
+  "cache": "public,max-age=3600"
+ },
+ {
+  "u": "https://offers.maxima.lt/media/MarketingOffer/6b20e8f9357ff.png",
+  "ref": "https://g0odnight.github.io/kainos/",
+  "st": 200,
+  "ct": "image/jpeg",
+  "len": 120011,
+  "acao": null,
+  "cache": "public,max-age=3600"
+ },
+ {
+  "u": "https://rimibaltic-res.cloudinary.com/image/upload/b_white,c_limit,dpr_2.0,f_auto,q_auto,w_400/d_ecommerce:backend-fallback.png/MAT_211248_KGM_LT",
+  "ref": null,
+  "st": 200,
+  "ct": "image/jpeg",
+  "len": 29093,
+  "acao": "*",
+  "cache": "private, no-transform, max-age=31536000"
+ },
+ {
+  "u": "https://rimibaltic-res.cloudinary.com/image/upload/b_white,c_limit,dpr_2.0,f_auto,q_auto,w_400/d_ecommerce:backend-fallback.png/MAT_211248_KGM_LT",
+  "ref": "https://g0odnight.github.io/kainos/",
+  "st": 200,
+  "ct": "image/jpeg",
+  "len": 29093,
+  "acao": "*",
+  "cache": "private, no-transform, max-age=31536000"
+ },
+ {
+  "img_natural": [
+   [
+    796,
+    588
+   ],
+   [
+    1550,
+    2581
+   ],
+   [
+    420,
+    310
+   ],
+   [
+    800,
+    800
+   ]
+  ]
+ }
+]
