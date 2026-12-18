@@ -313,6 +313,16 @@ def rimi_tree(page):
 
 RIMI_DATES = re.compile(r"galioja\s+nuo\s+(\d{4})\.(\d{2})\.(\d{2})\s+iki\s+(\d{4})\.(\d{2})\.(\d{2})")
 
+RIMI_DATES_JS = """async (urls) => {
+  const re = /galioja\\s+nuo\\s+(\\d{4})\\.(\\d{2})\\.(\\d{2})\\s+iki\\s+(\\d{4})\\.(\\d{2})\\.(\\d{2})/;
+  const out = new Array(urls.length).fill(null); let n = 0;
+  const work = async () => { while (n < urls.length) { const i = n++;
+    try { const ctl = new AbortController(); const t = setTimeout(() => ctl.abort(), 20000);
+      const r = await fetch(urls[i], {credentials: 'include', signal: ctl.signal}); clearTimeout(t);
+      if (!r.ok) continue; const m = re.exec(await r.text()); out[i] = m ? m.slice(1, 7) : [];
+    } catch (e) {} } };
+  await Promise.all([1, 2, 3, 4, 5, 6].map(work)); return out; }"""
+
 def rimi_dates(page, refs, budget=600):
     """Rimi e. parduotuvės sąraše akcijos datų nėra – jos yra prekės puslapyje („Pasiūlymas galioja nuo … iki …“).
     Datos saugomos rimi_dates.json (šaka hist), todėl kasdien atsisiunčiami tik naujų prekių puslapiai."""
@@ -327,15 +337,22 @@ def rimi_dates(page, refs, budget=600):
         c = cache.get(code)
         if c and ((c[1] and c[1] >= ts) or (not c[1] and c[2] >= recheck)): out[k] = c
         elif href: todo.append((k, code, href))
-    for k, code, href in todo:
+    # puslapiai siunčiami iš pačios rimi.lt kortelės po 6 vienu metu (~6 kartus greičiau nei po vieną)
+    for i in range(0, len(todo), 60):
         if time.time() - t0 > budget: break
-        try:
-            r = page.context.request.get(href, timeout=20000)
-            m = RIMI_DATES.search(r.text()) if r.ok else None
-            if not r.ok: fail += 1; continue
-            c = [f"{m.group(1)}-{m.group(2)}-{m.group(3)}", f"{m.group(4)}-{m.group(5)}-{m.group(6)}", ts] if m else [None, None, ts]
+        part = todo[i:i + 60]
+        try: res = page.evaluate(RIMI_DATES_JS, [h for _, _, h in part])
+        except Exception as e:
+            print("   Rimi datos (naršyklėje):", str(e)[:120]); res = [None] * len(part)
+        for (k, code, href), m in zip(part, res):
+            if m is None:   # nepavyko naršyklėje – bandom įprastai
+                try:
+                    r = page.context.request.get(href, timeout=20000)
+                    if not r.ok: fail += 1; continue
+                    g = RIMI_DATES.search(r.text()); m = list(g.groups()) if g else []
+                except Exception: fail += 1; continue
+            c = [f"{m[0]}-{m[1]}-{m[2]}", f"{m[3]}-{m[4]}-{m[5]}", ts] if m else [None, None, ts]
             cache[code] = c; out[k] = c; got += 1
-        except Exception: fail += 1
     old = (today - datetime.timedelta(days=30)).isoformat()
     cache = {k: v for k, v in cache.items() if (v[1] or v[2]) >= old}
     path.write_text(json.dumps(cache, separators=(",", ":")), encoding="utf-8")
