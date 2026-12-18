@@ -291,7 +291,8 @@ RIMI_JS = """()=>[...document.querySelectorAll('.js-product-container')].map(e=>
   const lab=e.querySelector('.price-label__price');
   let label=null;if(lab){const M=tx(lab.querySelector('.major')),C=tx(lab.querySelector('.cents'));if(M!=='')label=parseFloat(M+'.'+(C||'00'))}
   const sr=tx(e.querySelector('.card__price .sr-only'));const pm=sr.match(/(\\d+[.,]\\d+)/);
-  return {id:g.id||e.getAttribute('data-gtms-product-id'),name:g.name||e.getAttribute('data-gtms-click-name')||'',gtm:g.price,cat:g.category||'',label,
+  const ln=e.querySelector('a[href*="/p/"]');
+  return {id:g.id||e.getAttribute('data-gtms-product-id'),href:ln?ln.href:'',name:g.name||e.getAttribute('data-gtms-click-name')||'',gtm:g.price,cat:g.category||'',label,
           price:pm?parseFloat(pm[1].replace(',','.')):null,unit:sr,per:tx(e.querySelector('.card__price-per [aria-hidden]'))}})"""
 
 def rimi_tree(page):
@@ -310,8 +311,39 @@ def rimi_tree(page):
         print("   Rimi kategorijų medis:", e)
     return out
 
+RIMI_DATES = re.compile(r"galioja\s+nuo\s+(\d{4})\.(\d{2})\.(\d{2})\s+iki\s+(\d{4})\.(\d{2})\.(\d{2})")
+
+def rimi_dates(page, refs, budget=600):
+    """Rimi e. parduotuvės sąraše akcijos datų nėra – jos yra prekės puslapyje („Pasiūlymas galioja nuo … iki …“).
+    Datos saugomos rimi_dates.json (šaka hist), todėl kasdien atsisiunčiami tik naujų prekių puslapiai."""
+    import time
+    path = HERE / "rimi_dates.json"
+    try: cache = json.loads(path.read_text(encoding="utf-8"))
+    except Exception: cache = {}
+    today = datetime.date.today(); ts = today.isoformat(); recheck = (today - datetime.timedelta(days=4)).isoformat()
+    out, t0, got, fail = {}, time.time(), 0, 0
+    todo = []
+    for k, (code, href) in refs.items():
+        c = cache.get(code)
+        if c and ((c[1] and c[1] >= ts) or (not c[1] and c[2] >= recheck)): out[k] = c
+        elif href: todo.append((k, code, href))
+    for k, code, href in todo:
+        if time.time() - t0 > budget: break
+        try:
+            r = page.context.request.get(href, timeout=20000)
+            m = RIMI_DATES.search(r.text()) if r.ok else None
+            if not r.ok: fail += 1; continue
+            c = [f"{m.group(1)}-{m.group(2)}-{m.group(3)}", f"{m.group(4)}-{m.group(5)}-{m.group(6)}", ts] if m else [None, None, ts]
+            cache[code] = c; out[k] = c; got += 1
+        except Exception: fail += 1
+    old = (today - datetime.timedelta(days=30)).isoformat()
+    cache = {k: v for k, v in cache.items() if (v[1] or v[2]) >= old}
+    path.write_text(json.dumps(cache, separators=(",", ":")), encoding="utf-8")
+    print(f"   Rimi datos: iš talpyklos {len(out) - got}, atsisiųsta {got}, nepavyko {fail}, liko be datų {len(refs) - len(out)} ({int(time.time() - t0)} s)")
+    return out
+
 def crawl_rimi_offers(page, url):
-    items, seen = {}, set()
+    items, seen, refs = {}, set(), {}
     tree = None
     for n in range(0, 90):
         u = f"{url}?currentPage={n + 1}&pageSize=100" if n else f"{url}?pageSize=100"
@@ -341,7 +373,13 @@ def crawl_rimi_offers(page, url):
             if tree is None: tree = rimi_tree(page)
             code = (c.get("cat") or "").replace("SH", "SH-").replace("SH--", "SH-")
             items[(name[:120], round(price, 2))] = ("", "", old, "", tree.get(code, []))
+            if c.get("id"): refs[(name[:120], round(price, 2))] = (str(c["id"]), c.get("href") or "")
         print(f"   Rimi akcijos psl. {n + 1}: +{len(new)} (viso {len(items)})")
+    try:
+        dates = rimi_dates(page, refs)
+        for k, d in dates.items():
+            if k in items and d[1]: v = items[k]; items[k] = (d[1], d[0]) + tuple(v[2:])
+    except Exception as e: print("   Rimi datos:", e)
     note("rimi.lt e. parduotuvės akcijos", found=len(seen), parsed=len(items))
     return items
 

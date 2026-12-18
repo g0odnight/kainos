@@ -36,8 +36,24 @@ def dump(name, text):
         DBG.mkdir(exist_ok=True); (DBG / name).write_text(text, encoding="utf-8")
 
 
+PROMO_DATES = {}   # Rossmann: prekės nr. -> (nuo, iki) iš puslapio duomenų (promotionFrom / promotionTo)
+PD_RX = re.compile(r'"promotionFrom"\s*:\s*"(\d{4}-\d\d-\d\d)T[^"]*"\s*,\s*"promotionTo"\s*:\s*"(\d{4}-\d\d-\d\d)')
+
+def promo_dates(text):
+    text = text.replace('\\"', '"')
+    for m in PD_RX.finditer(text):
+        sk = re.findall(r"/product_\d+_\w+/(\d+)_", text[max(0, m.start() - 9000):m.start()])
+        if sk: PROMO_DATES[sk[-1]] = (m.group(1), m.group(2))
+
+
 def tiles(ctx, url, sel, max_scroll=40):
     pg = ctx.new_page()
+    if "rossmann.pl" in url:
+        def on(r):
+            if "productscatalog/api" in r.url:
+                try: promo_dates(r.text())
+                except Exception: pass
+        pg.on("response", on)
     try:
         pg.goto(url, wait_until="domcontentloaded", timeout=60000)
         try: pg.wait_for_load_state("networkidle", timeout=8000)
@@ -51,6 +67,9 @@ def tiles(ctx, url, sel, max_scroll=40):
             n = pg.evaluate(f"()=>document.querySelectorAll({json.dumps(sel)}).length")
             same = same + 1 if n == last else 0; last = n
             if same >= 6: break
+        if "rossmann.pl" in url:
+            try: promo_dates(pg.content())
+            except Exception: pass
         return pg.evaluate(TILES_JS, sel)
     except Exception as e:
         print("   puslapis nepavyko:", url, str(e)[:200]); return []
@@ -230,6 +249,9 @@ def crawl_tiles(ctx, store):
             try: r = fn(t["t"], t["ids"]) if fn is p_aldi else fn(t["lt"]) if fn is p_kaufland else fn(t["t"])
             except Exception as e: r = None; print("   klaida:", e)
             if r:
+                if store == "Rossmann" and not r.get("until"):
+                    m = re.search(r",(\d+),\d+/?$", t.get("h") or "")
+                    if m and m.group(1) in PROMO_DATES: r["from"], r["until"] = PROMO_DATES[m.group(1)]
                 if store == "Kaufland":
                     if (t.get("img") or "").startswith("http"): r["img"] = t["img"]
                     if t.get("h") and "/oferta/" in t["h"] and "#" not in t["h"][-1:]: r["link"] = t["h"]
