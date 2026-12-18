@@ -119,6 +119,16 @@ def ocr_image(body):
 PDF_DATES = {}
 VIEWER_DATES = {}   # peržiūros nuoroda -> (nuo, iki) iš leidinių sąrašo
 STATS, CUR = {}, {"store": ""}
+# prekių nuotraukos: (parduotuvė, pavadinimas, kaina) -> (nuotrauka, leidinio puslapis); AKIMG – akcijuseklys.lt
+# leidinių iškarpos paieškai pagal kainą ir žodžius (kai prekė gauta iš kito šaltinio, pvz. Lidl PDF)
+IMG, AKIMG = {}, {}
+IMGP = {"a": "https://api.akcijuseklys.lt/images/crop/", "p": "https://cdn.akcijuseklys.lt/brochures/",
+        "m": "https://offers.maxima.lt/media/",
+        "r": "https://rimibaltic-res.cloudinary.com/image/upload/b_white,c_limit,dpr_2.0,f_auto,q_auto,w_400/d_ecommerce:backend-fallback.png/"}
+def short_img(u):
+    for k, v in IMGP.items():
+        if u and u.startswith(v): return k + "|" + u[len(v):]
+    return u or ""
 
 DOM = {"Maxima": "maxima.lt", "Rimi": "rimi.lt", "Lidl": "lidl.lt", "Norfa": "norfa.lt", "IKI": "iki.lt", "Promo": "promo.lt"}
 
@@ -223,7 +233,7 @@ MX_CARDS_JS = """()=>[...document.querySelectorAll('.offer-card')].map(c=>{const
   const all=(c.textContent||'').replace(/\\s+/g,' ').trim();
   return {name:t('h4')||t('h3'),int:t('.offer-price-tag__price-integer'),frac:t('.offer-price-tag__price-fraction'),old:t('.offer-price-tag__old-price'),
           off:t('.offer-price-tag__bottom-discount'),meta:[...c.querySelectorAll('.offer-price-tag__meta-line, .offer-price-tag__bottom')].map(e=>(e.textContent||'').replace(/\\s+/g,' ').trim()).join(' | '),
-          card:(c.querySelector('.offer-price-tag__icon img')||{}).alt||'',all}})"""
+          card:(c.querySelector('.offer-price-tag__icon img')||{}).alt||'',img:(c.querySelector('.offer-image img')||{}).src||'',all}})"""
 
 def parse_maxima_card(c, year):
     """c – struktūrizuota .offer-card informacija iš maxima.lt/pasiulymai."""
@@ -280,7 +290,9 @@ def crawl_maxima_offers(page, url):
     items = {}
     for t in cards:
         r = parse_maxima_card(t, year)
-        if r: items[(r[0], r[1])] = (r[2], r[3], r[4], r[5])
+        if r:
+            items[(r[0], r[1])] = (r[2], r[3], r[4], r[5])
+            if t.get("img") and "/media/" in t["img"]: IMG[("Maxima", r[0], r[1])] = (short_img(t["img"]), "")
     print(f"   Maxima pasiūlymai: {len(cards)} kortelių, {len(items)} prekių")
     note("maxima.lt/pasiulymai", found=len(cards), parsed=len(items))
     return items
@@ -292,7 +304,8 @@ RIMI_JS = """()=>[...document.querySelectorAll('.js-product-container')].map(e=>
   let label=null;if(lab){const M=tx(lab.querySelector('.major')),C=tx(lab.querySelector('.cents'));if(M!=='')label=parseFloat(M+'.'+(C||'00'))}
   const sr=tx(e.querySelector('.card__price .sr-only'));const pm=sr.match(/(\\d+[.,]\\d+)/);
   const ln=e.querySelector('a[href*="/p/"]');
-  return {id:g.id||e.getAttribute('data-gtms-product-id'),href:ln?ln.href:'',name:g.name||e.getAttribute('data-gtms-click-name')||'',gtm:g.price,cat:g.category||'',label,
+  const im=e.querySelector('.card__image-wrapper img');const isrc=im?(im.getAttribute('data-src')||im.getAttribute('src')||''):'';
+  return {id:g.id||e.getAttribute('data-gtms-product-id'),href:ln?ln.href:'',img:(isrc.match(/\\/(MAT_[A-Za-z0-9_]+)$/)||[])[1]||'',name:g.name||e.getAttribute('data-gtms-click-name')||'',gtm:g.price,cat:g.category||'',label,
           price:pm?parseFloat(pm[1].replace(',','.')):null,unit:sr,per:tx(e.querySelector('.card__price-per [aria-hidden]'))}})"""
 
 def rimi_tree(page):
@@ -391,6 +404,7 @@ def crawl_rimi_offers(page, url):
             code = (c.get("cat") or "").replace("SH", "SH-").replace("SH--", "SH-")
             items[(name[:120], round(price, 2))] = ("", "", old, "", tree.get(code, []))
             if c.get("id"): refs[(name[:120], round(price, 2))] = (str(c["id"]), c.get("href") or "")
+            if c.get("img"): IMG[("Rimi", name[:120], round(price, 2))] = ("r|" + c["img"], "")
         print(f"   Rimi akcijos psl. {n + 1}: +{len(new)} (viso {len(items)})")
     try:
         dates = rimi_dates(page, refs)
@@ -543,6 +557,12 @@ def ak_leaflet(html, store=""):
         if x.get("loyaltyCardRequired"): deal = (CARD.get(store, "su kortele") + (", " + deal if deal else "")).strip()
         frm, until = (x.get("activeFrom") or "")[:10], (x.get("activeTo") or "")[:10]
         name = name[:180] if is_set else name[:140]
+        im = short_img(x.get("imageUrl") or "")
+        pl = f"p|{x['brochureId']}/page_{x['pageNumber']}.webp" if x.get("brochureId") and x.get("pageNumber") else ""
+        if im and store:
+            key_p = None if price is None else round(price + 1e-9, 3 if deal and re.search(r"\d\+\d", deal) else 2)
+            IMG.setdefault((store, name, key_p), (im, pl))
+            if price is not None: AKIMG.setdefault(store, []).append((_toks(name), {round(price, 2), round(total, 2)}, im, pl))
         if price is None:
             out.append((name, None, frm, until, None, deal))
         elif 0.05 < price < 5000:
@@ -701,6 +721,20 @@ def crawl_official(ctx, page, store, c):
     for k, u in pre.items(): items.setdefault(k, u)
     return items
 
+def ak_img(store, n, p, u):
+    """Prekė iš kito šaltinio (pvz. Lidl PDF) -> akcijuseklys.lt iškarpa tos pačios kainos ir panašaus pavadinimo prekės."""
+    if p is None or store not in AKIMG: return None
+    ps = {round(p, 2)}
+    m = re.search(r"vnt\. už (\d+),(\d{2})", (u[3] if len(u) > 3 else "") or "")
+    if m: ps.add(round(int(m.group(1)) + int(m.group(2)) / 100, 2))
+    t = _toks(n); best, bs = None, 0
+    if not t: return None
+    for toks, prices, im, pl in AKIMG[store]:
+        if not (prices & ps) or not toks: continue
+        o = len(t & toks)
+        if o >= max(1, 0.5 * min(len(t), len(toks))) and o > bs: best, bs = (im, pl), o
+    return best
+
 def _clean_score(n):
     """Kuo „švaresnis“ pavadinimas: lietuviškos raidės +, keisti simboliai -."""
     return len(re.findall(r"[ąčęėįšųūžĄČĘĖĮŠŲŪŽ]", n)) - 3 * len(re.findall(r"[\"'|<>{}\[\]~^]", n)) - 0.01 * len(n)
@@ -752,8 +786,9 @@ def main():
         try: old = json.load(open(ROOT / "prices.json", encoding="utf-8"))
         except Exception: old = {"stores": [], "items": []}
         if old.get("v") not in (10, 11): old = {"stores": [], "items": []}   # seni (šlamštiniai) duomenys nebelaikomi
-        oldmap = {}
+        oldmap, oldimg = {}, {}
         for i in old["items"]:
+            if len(i) > 11 and i[11]: oldimg[(old["stores"][i[0]], i[1], i[2])] = (i[11], i[12] if len(i) > 12 else "")
             s, n, p, k = old["stores"][i[0]], i[1], i[2], i[3]; u = (i[4] if len(i) > 4 else "", i[5] if len(i) > 5 else "", i[6] if len(i) > 6 else None, i[8] if len(i) > 8 else "")
             oldmap.setdefault((s, k), {})[(n, p)] = u
         stores = list(cfg)
@@ -784,6 +819,7 @@ def main():
         for kind in ("l",):
             d = new.get((store, kind), oldmap.get((store, kind), {}))
             for (n, p), u in d.items():
+                im = IMG.get((store, n, p)) or ak_img(store, n, p, u)
                 n = re.sub(r"\s*\|\s*", ", ", n.replace("\u00a0", " "))
                 n = re.sub(r"\s{2,}", " ", n)
                 n = re.sub(r"[,\s]*(?<![A-Za-zĄČĘĖĮŠŲŪŽąčęėįšųūž])(AW|SS|CH|HW|FW)\d{2}\b", "", n).strip(" ,")   # sezonų kodai (Rimi)
@@ -791,12 +827,15 @@ def main():
                 if store in OCR:
                     n = re.sub(r"\s[\"'|~^]+[^\W\d_]{0,2}(?=\s)", "", fixnames.restore(n, vocab))
                 if fixnames.is_fragment(n): continue
-                out_items.append([stores.index(store), n, p, kind, u[0], u[1], u[2] if len(u) > 2 else None, categories.IDS.index(cat_of(n, u)), u[3] if len(u) > 3 else ""])
+                it = [stores.index(store), n, p, kind, u[0], u[1], u[2] if len(u) > 2 else None, categories.IDS.index(cat_of(n, u)), u[3] if len(u) > 3 else ""]
+                im = im or oldimg.get((store, n, p))
+                if im and im[0]: it += [None, None, im[0], im[1] or ""]
+                out_items.append(it)
     out_items = dedupe(out_items, {stores.index(s) for s in OCR if s in stores})
     out_items.sort(key=lambda x: (x[1], x[2] if x[2] is not None else -1))
     for _s in cfg:
         if _s not in status and _s in old.get("status", {}): status[_s] = old["status"][_s]   # nevykdyta – paliekam seną informaciją
-    out = {"v": 11, "run": {"url": os.environ.get("RUN_URL", ""), "event": os.environ.get("EVENT", "")}, "cats": [{"id": c[0], "name": c[1], "icon": c[2]} for c in categories.META], "updated": datetime.datetime.now(datetime.timezone.utc).isoformat(), "stores": stores, "status": status, "items": out_items}
+    out = {"v": 11, "run": {"url": os.environ.get("RUN_URL", ""), "event": os.environ.get("EVENT", "")}, "cats": [{"id": c[0], "name": c[1], "icon": c[2]} for c in categories.META], "updated": datetime.datetime.now(datetime.timezone.utc).isoformat(), "stores": stores, "status": status, "imgp": IMGP, "items": out_items}
     try:
         import history; history.apply(out, "lt")
     except Exception as e: print("   istorija:", e)

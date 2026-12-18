@@ -24,7 +24,11 @@ Grupinės nuolaidos be konkrečios kainos („-30 % visiems šampūnams“) rodo
 - Greitieji filtrai: 🆕 Nauji (atsirado paskutinio rinkimo metu), ⏳ Baigiasi (šiandien ar rytoj), ⭐ Stebimos (paieškoje ☆).
 - Prekės lange: leidinio iškarpa / nuotrauka, kiek dienų pasiūlymas galioja ir ar per 60 d. buvo pigiau (`scraper/history.py`, istorija šakoje `hist`).
 - Krepšelis: 📝 pirkinių sąrašas („pienas 2,5, kiaušiniai“) – kurioje parduotuvėje (ar dviejose) visas sąrašas pigiausias; siuntimas žinute.
-- Kasdien 08:37 rinkimą paleidžia suplanuota Claude užduotis (GitHub suplanuoti paleidimai dažnai vėluoja kelias valandas).
+- Prekės lange: panašios prekės kitose parduotuvėse (bendri pavadinimo žodžiai, ta pati kategorija, palyginimas pagal €/kg).
+- Nuotraukos: Rimi ir Maxima – iš jų e. parduotuvių / pasiūlymų, kitos LT parduotuvės (ir Lidl) – leidinio iškarpos iš akcijuseklys.lt.
+- 🍽️ Savaitės meniu dviem (`menu.json`): kas šeštadienį jį sudaro suplanuota Claude užduotis iš tuo metu akcijose esančių produktų
+  (svorio metimui: ~2000 kcal ir ≥130 g baltymų per dieną vienam). Prekės pačios įdedamos į pirkinių sąrašą. Eiga ir taisyklės – `scraper/MENU.md`.
+- Kasdien 08:23 rinkimą paleidžia suplanuota Claude užduotis (GitHub suplanuoti paleidimai dažnai vėluoja kelias valandas).
 
 ## Lenkija (jungiklis LT | PL)
 
