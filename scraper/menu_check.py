@@ -1,6 +1,6 @@
 """Tikrina menu.json: formatą, dienos kalorijas ir baltymus, ir ar kiekviena „shop“ prekė randama akcijose
 (tas pats atrinkimas kaip programėlės pirkinių sąraše – žr. shopMatch index.html). Paleidimas: python3 scraper/menu_check.py"""
-import datetime, json, re, sys, unicodedata
+import datetime, json, math, re, sys, unicodedata
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -70,35 +70,91 @@ def shop_match(q, R):
     return by, best
 
 
+RECIPE = ("t", "name", "kcal", "p", "ing", "how", "buy")
+TYPES = ("Pusryčiai", "Pietūs", "Vakarienė", "Užkandis")
+ALT_MIN = {"Pusryčiai": 3, "Pietūs": 2, "Vakarienė": 4, "Užkandis": 2}
+
+
+def resolve(m):
+    """Dienų patiekalai su išspręstais likučiais (kaip programėlėje be pakeitimų)."""
+    out = []
+    for di, d in enumerate(m.get("days", [])):
+        day = []
+        for x in d.get("meals", []):
+            if x.get("left"):
+                pd = out[di - 1] if di else []
+                dn = next((y for y in pd if y.get("t") == "Vakarienė"), None)
+                if dn and dn.get("batch"):
+                    x = {"t": x["t"], "name": dn["name"] + " – likutis", "kcal": dn.get("kcal", 0), "p": dn.get("p", 0), "buy": [], "_lo": 1}
+                else:
+                    x = {"t": x["t"], "name": "?", "kcal": 0, "p": 0, "buy": [], "_bad": 1}
+            day.append(x)
+        out.append(day)
+    return out
+
+
+def agg(meals):
+    o = {}
+    for x in meals:
+        if x.get("fixed"): continue
+        for b in x.get("buy", []):
+            k = norm(b["q"]); e = o.setdefault(k, {"q": b["q"], "n": 0.0})
+            e["n"] += float(b.get("n") or 0)
+    for e in o.values(): e["n"] = max(1, math.ceil(round(e["n"] - 0.05, 2)))
+    return list(o.values())
+
+
 def main():
     m = json.load(open(ROOT / "menu.json", encoding="utf-8"))
     err, warn = [], []
-    for k in ("week", "to", "title", "days", "shop", "created"):
+    v2 = m.get("v", 1) >= 2
+    for k in ("week", "to", "title", "days", "created") + (("alt",) if v2 else ("shop",)):
         if k not in m: err.append(f"trūksta „{k}“")
     w0 = datetime.date.fromisoformat(m["week"])
     if len(m.get("days", [])) != 7: warn.append(f"dienų {len(m.get('days', []))}, turėtų būti 7")
     tk, tp = m.get("target", {}).get("kcal", 2000), m.get("target", {}).get("p", 130)
     print(f"{m.get('title')}  ({m['week']} – {m.get('to')})")
+    days = resolve(m) if v2 else [d.get("meals", []) for d in m.get("days", [])]
     for i, d in enumerate(m.get("days", [])):
         if d.get("date") != (w0 + datetime.timedelta(days=i)).isoformat(): err.append(f"{d.get('date')}: neteisinga data (turi būti {(w0 + datetime.timedelta(days=i)).isoformat()})")
-        kcal = sum(x.get("kcal") or 0 for x in d.get("meals", [])); p = sum(x.get("p") or 0 for x in d.get("meals", []))
-        fest = bool(d.get("note")) and any(re.search(r"šventin", x.get("name", ""), re.I) for x in d.get("meals", []))
+        ms = days[i]
+        kcal = sum(x.get("kcal") or 0 for x in ms); p = sum(x.get("p") or 0 for x in ms)
+        fest = any(x.get("fixed") or re.search(r"šventin", x.get("name", ""), re.I) for x in ms)
         flag = "" if fest else ("  ← mažai/daug kcal" if abs(kcal - tk) > 250 else "") + ("  ← mažai baltymų" if p < tp - 10 else "")
         print(f"  {d.get('date')} {d.get('name', ''):<14} {kcal:>5} kcal {p:>4} g baltymų{flag}")
-        for x in d.get("meals", []):
-            for k in ("t", "name", "kcal", "p", "ing", "how"):
-                if k not in x: err.append(f"{d.get('date')} {x.get('name', '?')}: trūksta „{k}“")
+        for x, raw in zip(ms, d.get("meals", [])):
+            if x.get("_bad"): err.append(f"{d.get('date')} pietūs „left“, bet vakar nebuvo vakarienės su \"batch\": true")
+            if raw.get("left") or raw.get("fixed"): continue
+            for k in (RECIPE if v2 else RECIPE[:-1]):
+                if k not in raw: err.append(f"{d.get('date')} {raw.get('name', '?')}: trūksta „{k}“")
+            if raw.get("t") not in TYPES: err.append(f"{d.get('date')} {raw.get('name', '?')}: „t“ turi būti vienas iš {TYPES}")
         if flag: warn.append(f"{d.get('date')}: {kcal} kcal, {p} g baltymų (tikslas ~{tk} kcal, ≥{tp} g)")
-    for d in m.get("days", []):
-        for x in d.get("meals", []):
-            f = NO.search((x.get("name") or "") + " " + (x.get("ing") or ""))
-            if f: err.append(f"{d.get('date')} „{x.get('name')}“: draudžiamas produktas („{f.group(0)}“) – be kiaulienos, žuvies ir grikių")
-    for it in m.get("shop", []) + [{"q": e} for e in m.get("extra", [])]:
+    alt = m.get("alt", []) if v2 else []
+    if v2:
+        cnt = {t: sum(1 for a in alt if a.get("t") == t) for t in TYPES}
+        print("\nAlternatyvūs receptai:", ", ".join(f"{t} {c}" for t, c in cnt.items()))
+        for t, n in ALT_MIN.items():
+            if cnt.get(t, 0) < n: warn.append(f"alternatyvų „{t}“ tik {cnt.get(t, 0)} (reikia bent {n})")
+        week_names = {x.get("name") for d in m.get("days", []) for x in d.get("meals", [])}
+        for a in alt:
+            for k in RECIPE:
+                if k not in a: err.append(f"alternatyva {a.get('name', '?')}: trūksta „{k}“")
+            if a.get("t") not in TYPES: err.append(f"alternatyva {a.get('name', '?')}: „t“ turi būti vienas iš {TYPES}")
+            if a.get("t") == "Vakarienė" and not a.get("batch"): warn.append(f"alternatyva „{a.get('name')}“ – vakarienė be \"batch\" (kitą dieną pietūs be likučio)")
+            if a.get("name") in week_names: warn.append(f"alternatyva „{a.get('name')}“ jau yra meniu")
+            print(f"  {a.get('t', '?'):<10} {a.get('kcal', 0):>4} kcal {a.get('p', 0):>3} g  {a.get('name')}")
+    allm = [x for d in m.get("days", []) for x in d.get("meals", [])] + alt
+    for x in allm:
+        f = NO.search((x.get("name") or "") + " " + (x.get("ing") or ""))
+        if f: err.append(f"„{x.get('name')}“: draudžiamas produktas („{f.group(0)}“) – be kiaulienos, žuvies ir grikių")
+    shop = agg([x for d in days for x in d]) if v2 else m.get("shop", [])
+    qs = {norm(b["q"]): b["q"] for x in allm for b in x.get("buy", [])} if v2 else {}
+    for it in shop + [{"q": e} for e in m.get("extra", [])] + [{"q": q} for q in qs.values()]:
         f = NO.search(it.get("q") or "")
         if f: err.append(f"pirkinys „{it.get('q')}“: draudžiamas produktas („{f.group(0)}“)")
-    R = rows(); print("\nPirkinių sąrašas (pigiausia parduotuvėse):")
+    R = rows(); print("\nPirkinių sąrašas savaitei (pigiausia parduotuvėse):")
     stores = {}
-    for it in m.get("shop", []):
+    for it in shop:
         q, n = it.get("q", ""), it.get("n", 1)
         res = shop_match(q, R)
         if not res: err.append(f"„{q}“ – akcijose nerasta (pakeisk žodžius arba perkelk į „extra“)"); print(f"  ✗ {q}: NERASTA"); continue
@@ -110,9 +166,18 @@ def main():
         print(f"  {'✓' if tier == 0 else '~'} {n}× {q}: {top}")
         if tier: warn.append(f"„{q}“ – tikslaus atitikmens pavadinimo pradžioje nėra (tier {tier}); patikrink ar tinka: {b[0]['name']}")
         for s, r in by.items(): stores.setdefault(s, [0, 0]); stores[s][0] += 1; stores[s][1] += r["price"] * n
-    N = len(m.get("shop", []))
+    N = len(shop)
     if stores:
         print("\nParduotuvės (rasta / suma):", ", ".join(f"{s} {v[0]}/{N} {v[1]:.2f} €" for s, v in sorted(stores.items(), key=lambda x: (-x[1][0], x[1][1]))))
+    extra_q = [q for k, q in qs.items() if k not in {norm(x["q"]) for x in shop}]
+    if extra_q:
+        print("\nTik alternatyvų pirkiniai:")
+        for q in extra_q:
+            res = shop_match(q, R)
+            if not res: err.append(f"„{q}“ (alternatyvoje) – akcijose nerasta"); print(f"  ✗ {q}: NERASTA"); continue
+            b = sorted(res[0].values(), key=lambda r: r["price"])
+            print(f"  {'✓' if res[1] == 0 else '~'} {q}: " + ", ".join(f"{r['s']} {r['price']:.2f} € ({r['name'][:45]})" for r in b[:3]))
+            if res[1]: warn.append(f"„{q}“ – tikslaus atitikmens nėra (tier {res[1]}); patikrink: {b[0]['name']}")
     for w in warn: print("ĮSPĖJIMAS:", w)
     for e in err: print("KLAIDA:", e)
     if err: sys.exit(1)

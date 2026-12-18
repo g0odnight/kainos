@@ -146,6 +146,12 @@ h3{margin:22px 2px 6px;font-size:13px;letter-spacing:.06em;text-transform:upperc
 .msl{background:var(--card);border-radius:16px;overflow:hidden;box-shadow:var(--sh);margin:8px 0}.msl div{display:flex;gap:10px;justify-content:space-between;align-items:center;padding:9px 12px;border-top:1px solid var(--bd);font-size:13.5px}.msl div:first-child{border-top:0}
 .msl small{color:var(--mu)}.msl .miss{color:var(--mu)}
 h3.mh{font-size:16px;margin:18px 2px 6px}
+.mk{flex:none}.mk span{white-space:nowrap}
+.msw{border:0;background:var(--bg);border-radius:9px;width:30px;height:26px;font-size:14px;line-height:1;margin-left:2px;cursor:pointer}
+.mact{display:flex;gap:8px;margin-top:10px}.mact .btn{padding:9px 10px;font-size:13.5px;border-radius:12px}
+.meal.skip{opacity:.6}.meal.skip .mn{font-weight:600}
+.malt{background:var(--card);border:2px solid transparent;border-radius:16px;padding:11px 13px;margin:8px 0;box-shadow:var(--sh);cursor:pointer}.malt.on{border-color:var(--ac)}.malt:active{transform:scale(.99)}
+.malt .mt{display:flex;justify-content:space-between;align-items:center;gap:8px;font-size:12px;color:var(--mu);font-weight:700}.malt .mn{font-size:15px;font-weight:720;margin-top:3px;line-height:1.3}
 .sim .st{flex:none}.sim .lo{color:var(--ac2);font-weight:750}.sim .hi{color:var(--mu)}
 </style></head><body>
 <header><div style="display:flex;align-items:center;gap:10px"><button class="pill mb" id="menu" aria-label="Meniu">☰</button><h1>Kainos<span>.</span></h1></div><div style="display:flex;gap:8px;align-items:center"><div class="ccs" id="ccs" role="group" aria-label="Šalis"><button data-cc="LT">LT</button><button data-cc="PL">PL</button></div><button class="pill" id="fresh"><i></i><span>…</span></button><button class="pill rf" id="rf" aria-label="Atnaujinti kainas dabar" title="Atnaujinti kainas dabar"><span>↻</span></button></div></header>
@@ -492,9 +498,9 @@ function shopHtml(){const res=shop.map(it=>({it,m:shopMatch(it.q)}));
 function shopAddAll(s){shop.forEach(it=>{const m=shopMatch(it.q),r=m&&m.by[s];if(!r)return;for(let k=0;k<it.n;k++)addItem(r.id,null)});toast("Pridėta į krepšelį iš "+s);drawCart()}
 $("#cart").addEventListener("click",e=>{const b=e.target.closest("[data-shx],[data-shs],[data-shadd],[data-shm],[data-shmx],#sha");if(!b)return;e.stopImmediatePropagation();
  if(b.dataset.shm){shM=!shM;drawCart();return}
- if(b.dataset.shmx){shop=shop.filter(x=>!x.m);saveShop();shM=false;drawCart();toast("Meniu prekės pašalintos iš sąrašo");return}
+ if(b.dataset.shmx){shop.filter(x=>x.m).forEach(x=>mGone(x.q));shop=shop.filter(x=>!x.m);saveShop();shM=false;drawCart();toast("Meniu prekės pašalintos iš sąrašo");return}
  if(b.id=="sha"){const v=$("#shq").value;if(!v.trim())return;shop.push(...shopParse(v));saveShop();drawCart();setTimeout(()=>$("#shq").focus(),0);return}
- if(b.dataset.shx!=null){shop.splice(+b.dataset.shx,1);saveShop();drawCart();return}
+ if(b.dataset.shx!=null){const x=shop[+b.dataset.shx];if(x&&x.m)mGone(x.q);shop.splice(+b.dataset.shx,1);saveShop();drawCart();return}
  if(b.dataset.shadd){shopAddAll(b.dataset.shadd);return}
  if(b.dataset.shs!=null){shOpen=shOpen==b.dataset.shs?"":b.dataset.shs;drawCart()}},true);
 $("#cart").addEventListener("keydown",e=>{if(e.target.id=="shq"&&e.key=="Enter"){e.preventDefault();$("#sha").click()}});
@@ -629,29 +635,55 @@ $("#ccs").onclick=e=>{const b=e.target.closest("[data-cc]");if(!b||b.dataset.cc=
 drawCC();
 // stebimų žodžių pranešimas: kiek prekių akcijoje (ir kiek naujų nuo praeito karto)
 // ---------- savaitės meniu (menu.json – sudaro suplanuota Claude užduotis šeštadieniais) ----------
-let MENU=null,mDay=null,mOpen=new Set();
-async function loadMenu(){try{const r=await fetch("menu.json",{cache:"no-cache"});if(!r.ok)return;MENU=await r.json();menuAuto();if(!$("#v4").hidden)drawMenu()}catch(e){}}
-// naujas meniu -> jo prekės pačios įdedamos į pirkinių sąrašą (ankstesnio meniu prekės pakeičiamos, savos paliekamos)
-function menuAuto(){if(!MENU||!Array.isArray(MENU.shop)||(MENU.to&&MENU.to<today))return;const k=MENU.created||MENU.week;if(ls("menuw")==k)return;
- menuToShop(false);ls("menuw",k);toast(`🍽️ Naujas savaitės meniu – ${MENU.shop.length} prek. įdėta į pirkinių sąrašą`)}
-function menuToShop(t){shop=shop.filter(x=>!x.m).concat(MENU.shop.map(x=>({q:x.q,n:Math.max(1,Math.min(99,+x.n||1)),m:1})));saveShop();if(!$("#v2").hidden)drawCart();if(t)toast("Meniu prekės įdėtos į pirkinių sąrašą")}
+// v2: kiekvienas patiekalas turi savo pirkinius (buy), „alt“ – kiti tos savaitės receptai keitimui.
+// Pakeitimai ir praleisti patiekalai saugomi telefone (msw3), pirkinių sąrašas perskaičiuojamas.
+let MENU=null,mDay=null,mOpen=new Set(),MSW={};
+const mKey=()=>MENU?(MENU.created||MENU.week||""):"",isV2=()=>!!(MENU&&MENU.v>=2),mSave=()=>ls("msw3",{k:mKey(),s:MSW});
+const mClean=n=>String(n||"").replace(/\s*\(4 porcijos\)\s*$/,"");
+async function loadMenu(){try{const r=await fetch("menu.json",{cache:"no-cache"});if(!r.ok)return;MENU=await r.json();
+ const o=ls("msw3");MSW=o&&o.k==mKey()?o.s||{}:{};menuAuto();if(!$("#v4").hidden)drawMenu()}catch(e){}}
+// patiekalas su pakeitimais; d – dienos nr., i – patiekalo nr. Pietūs „left“ – vakarykštės vakarienės likutis
+function mealAt(d,i){const D=MENU.days[d],base=D&&D.meals[i];if(!base)return null;const k=D.date+"|"+i,sw=MSW[k]||{};
+ if(sw.skip)return{...base,name:base.left?"Pietūs":base.name,_k:k,_skip:1,kcal:0,p:0,buy:[]};
+ const m=sw.a!=null&&MENU.alt&&MENU.alt[sw.a]?{...MENU.alt[sw.a],t:base.t,_alt:sw.a}:{...base};m._k=k;
+ if(m.left){const pi=d>0?MENU.days[d-1].meals.findIndex(x=>x.t=="Vakarienė"):-1,pm=pi>=0?mealAt(d-1,pi):null;
+  if(pm&&pm.batch&&!pm._skip)return{...m,name:mClean(pm.name),s:pm.s,kcal:pm.kcal,p:pm.p,ing:"",how:"Vakarykštės vakarienės likutis – pašildyk.",buy:[],_lo:1};
+  return{...m,name:"Pietūs dar nesuplanuoti",kcal:0,p:0,ing:"",how:"Vakar vakarienė buvo be likučio – pasirink pietus 🔄.",buy:[],_need:1}}
+ return m}
+const mShort=m=>(m.s||mClean(m.name).split(/ su | ir |,/)[0]).toLowerCase();
+// savaitės pirkiniai iš pasirinktų patiekalų: kiekiai (pakuočių dalys) sudedami ir apvalinami aukštyn
+function menuBuy(){if(!isV2())return(MENU.shop||[]).map(x=>({q:x.q,n:+x.n||1,for:x.for||""}));const o=new Map();
+ MENU.days.forEach((D,d)=>D.meals.forEach((_,i)=>{const m=mealAt(d,i);if(!m||m._skip||m.fixed)return;
+  (m.buy||[]).forEach(b=>{const k=norm(b.q),e=o.get(k)||{q:b.q,n:0,f:new Set()};e.n+=+b.n||0;e.f.add(mShort(m));o.set(k,e)})}));
+ return[...o.values()].map(e=>({q:e.q,n:Math.max(1,Math.ceil(Math.round((e.n-0.05)*100)/100)),for:[...e.f].slice(0,4).join(", ")}))}
+const mGoneGet=()=>{const o=ls("mrm3");return new Set(o&&o.k==mKey()?o.q:[])};
+function mGone(q){const g=mGoneGet();g.add(norm(q));ls("mrm3",{k:mKey(),q:[...g]})}
+function menuAuto(){if(!MENU||(MENU.to&&MENU.to<today))return;if(!isV2()&&!Array.isArray(MENU.shop))return;const k=mKey();if(ls("menuw")==k)return;
+ ls("mrm3",{k,q:[]});menuToShop();ls("menuw",k);toast(`🍽️ Naujas savaitės meniu – ${shop.filter(x=>x.m).length} prek. įdėta į pirkinių sąrašą`)}
+// meniu prekės pirkinių sąraše perskaičiuojamos; tavo pašalintos nebegrąžinamos, kol nepaspausi „Įdėti iš naujo“
+function menuToShop(t){const gone=mGoneGet();
+ shop=shop.filter(x=>!x.m).concat(menuBuy().filter(x=>!gone.has(norm(x.q))).map(x=>({q:x.q,n:Math.min(99,x.n),m:1})));saveShop();if(!$("#v2").hidden)drawCart();if(t)toast(t)}
 const WDS=["S","P","A","T","K","Pn","Š"];
 function drawMenu(){const el=$("#menuv");if(!MENU){el.innerHTML=`<div class="empty"><big>🍽️</big>Savaitės meniu dar nesudarytas.<br>Jis sudaromas kiekvieną šeštadienį iš tuo metu akcijose esančių produktų.</div>`;return}
- const M=MENU,days=M.days||[];if(!mDay||!days.some(d=>d.date==mDay))mDay=(days.find(d=>d.date==today)||days[0]||{}).date;
- const old=M.to&&M.to<today,t=M.target||{};
+ const M=MENU,days=M.days||[],v2=isV2();if(!mDay||!days.some(d=>d.date==mDay))mDay=(days.find(d=>d.date==today)||days[0]||{}).date;
+ const old=M.to&&M.to<today,t=M.target||{},nsw=Object.keys(MSW).length;
  let h=`<div class="mhd"><h2>🍽️ ${esc(M.title||"Savaitės meniu")}</h2>${old?`<div class="dnote">Šis meniu jau pasibaigė – naujas bus sudarytas šeštadienį.</div>`:""}
   <div class="sum" style="line-height:1.45">${esc(M.note||"")}</div>
-  <div class="sum" style="margin-top:6px;font-size:12.5px">Tikslas vienam: ~${t.kcal||2000} kcal ir ≥${t.p||130} g baltymų per dieną. Kalorijos ir baltymai – vienai porcijai, kiekiai – dviem.</div>
-  <div class="mbtn"><button class="btn" data-mgo="1">📝 Pirkinių sąrašas</button><button class="btn gh" data-mre="1">↻ Įdėti iš naujo</button></div></div>
+  <div class="sum" style="margin-top:6px;font-size:12.5px">Tikslas vienam: ~${t.kcal||2000} kcal ir ≥${t.p||130} g baltymų per dieną. Kalorijos ir baltymai – vienai porcijai, kiekiai – dviem.${v2?" Nepatinka patiekalas – spausk 🔄 ir rinkis kitą.":""}</div>
+  <div class="mbtn"><button class="btn" data-mgo="1">📝 Pirkinių sąrašas</button><button class="btn gh" data-mre="1">↻ Įdėti iš naujo</button></div>
+  ${nsw?`<div class="sum" style="margin-top:8px;font-size:12.5px">Pakeista patiekalų: ${nsw}. <a href="#" data-mrs="1">Grąžinti visus pradinius</a></div>`:""}</div>
   <div class="hs" id="mdays">${days.map(d=>{const dt=new Date(d.date+"T12:00");return `<button class="chip ${d.date==mDay?"on":""} ${d.date==today?"td":""}" data-md="${d.date}">${WDS[dt.getDay()]}<b>${dt.getDate()}</b></button>`}).join("")}</div>`;
- const d=days.find(x=>x.date==mDay);
+ const di=days.findIndex(x=>x.date==mDay),d=days[di];
  if(d){h+=`${d.note?`<div class="dnote">${esc(d.note)}</div>`:""}`;let K=0,P=0;
-  (d.meals||[]).forEach((m,i)=>{K+=m.kcal||0;P+=m.p||0;const id=d.date+i,op=mOpen.has(id);
-   h+=`<div class="meal" data-mm="${id}"><div class="mt"><span>${esc(m.t||"")}</span><span class="mk">${m.kcal?`<span>${m.kcal} kcal</span><span class="pp">${m.p} g b.</span>`:""}</span></div><div class="mn">${esc(m.name||"")}</div>
-    ${op&&(m.ing||m.how)?`<div class="mx">${m.ing?`<div><b>Reikės (dviem):</b> ${esc(m.ing)}</div>`:""}${m.how?`<div style="margin-top:5px"><b>Kaip:</b> ${esc(m.how)}</div>`:""}</div>`:!op&&(m.ing||m.how)?`<div class="sum" style="font-size:12.5px;margin-top:3px">Paspausk – ingredientai ir gaminimas</div>`:""}</div>`});
+  d.meals.forEach((_,i)=>{const m=v2?mealAt(di,i):{...d.meals[i],_k:d.date+"|"+i};K+=m.kcal||0;P+=m.p||0;const k=m._k,op=mOpen.has(k)||m._need,can=v2&&!m.fixed,body=m.ing||m.how;
+   const tag=m._skip?"praleista":m._lo?"likutis nuo vakar":m.batch?"4 porcijos":m._alt!=null?"pakeista":"";
+   h+=`<div class="meal ${m._skip?"skip":""}" data-mm="${k}"><div class="mt"><span>${esc(m.t||"")}${tag?` · ${tag}`:""}</span><span class="mk">${m.kcal?`<span>${m.kcal} kcal</span><span class="pp">${m.p} g b.</span>`:""}${can?`<button class="msw" data-msw="${di}|${i}" aria-label="Pakeisti receptą">🔄</button>`:""}</span></div>
+    <div class="mn">${m._skip?"🚫 Nevalgysim namie":esc(mClean(m.name))}</div>
+    ${op&&!m._skip&&body?`<div class="mx">${m.ing?`<div><b>Reikės (dviem):</b> ${esc(m.ing)}</div>`:""}${m.how?`<div style="margin-top:5px"><b>${m._need?"":"Kaip:"}</b> ${esc(m.how)}</div>`:""}</div>`:!op&&!m._skip&&body?`<div class="sum" style="font-size:12.5px;margin-top:3px">Paspausk – ingredientai ir gaminimas</div>`:""}
+    ${can&&(op||m._skip)?`<div class="mact"><button class="btn gh" data-msw="${di}|${i}">🔄 Kitas receptas</button><button class="btn gh" data-msk="${di}|${i}">${m._skip?"↩️ Grąžinti":"🚫 Nevalgysim"}</button></div>`:""}</div>`});
   h+=`<div class="mtot"><span>Per dieną vienam</span><span><b>${K} kcal</b> · <b>${P} g</b> baltymų</span></div>`}
  // pirkiniai su dabartinėmis kainomis (pigiausia parduotuvė)
- const sh=M.shop||[];if(sh.length){h+=`<h3 class="mh">🛒 Ko reikės savaitei (akcijose)</h3>`;
+ const sh=menuBuy();if(sh.length){h+=`<h3 class="mh">🛒 Ko reikės savaitei (akcijose)</h3>`;
   if(CC!="LT")h+=`<div class="sum">Kainos rodomos pasirinkus 🇱🇹 LT.</div>`;
   h+=`<div class="msl">${sh.map(x=>{const m=CC=="LT"?shopMatch(x.q):null,b=m?Object.values(m.by).sort((a,c)=>a.price-c.price)[0]:null;
    return `<div><span>${x.n>1?x.n+"× ":""}<b>${esc(x.q)}</b>${x.for?`<br><small>${esc(x.for)}</small>`:""}</span>${b?`<span style="text-align:right;white-space:nowrap">${money(b.price*(x.n||1))}<br><small>${b.s}${x.n>1?" · "+money(b.price)+"/vnt.":""}</small></span>`:`<span class="miss">${CC=="LT"?"nėra akcijoje":""}</span>`}</div>`}).join("")}</div>
@@ -659,11 +691,30 @@ function drawMenu(){const el=$("#menuv");if(!MENU){el.innerHTML=`<div class="emp
  if((M.extra||[]).length)h+=`<h3 class="mh">Dar gali prireikti (ne akcijoje)</h3><div class="sum" style="line-height:1.5">${M.extra.map(esc).join(" · ")}</div>`;
  if(M.prep)h+=`<h3 class="mh">💡 Patarimai</h3><div class="sum" style="line-height:1.5">${esc(M.prep)}</div>`;
  el.innerHTML=h+`<div style="height:20px"></div>`}
-$("#menuv").onclick=e=>{const b=e.target.closest("[data-md],[data-mm],[data-mgo],[data-mre]");if(!b)return;
+// kito recepto pasirinkimas: tos pačios rūšies alternatyvos iš šios savaitės akcijų
+function mSwapSheet(d,i){const D=MENU.days[d],base=D.meals[i],cur=mealAt(d,i),k=cur._k,sw=MSW[k]||{},T=base.left?"Pietūs":base.t;
+ const pool=(MENU.alt||[]).map((a,j)=>[a,j]).filter(([a])=>a.t==T),used=new Set();
+ MENU.days.forEach((X,dd)=>X.meals.forEach((_,ii)=>{const s=MSW[X.date+"|"+ii];if(s&&s.a!=null&&!(dd==d&&ii==i))used.add(s.a)}));
+ const card=(a,v,on,note)=>`<div class="malt ${on?"on":""}" data-mpick="${v}"><div class="mt"><span>${note}</span><span class="mk">${a.kcal?`<span>${a.kcal} kcal</span><span class="pp">${a.p} g b.</span>`:""}</span></div><div class="mn">${esc(mClean(a.name))}</div>${a.ing?`<div class="sum" style="font-size:12.5px;margin-top:4px;line-height:1.4">${esc(a.ing)}</div>`:""}</div>`;
+ let h=`<h2>Pakeisti ${esc(T.toLowerCase())}</h2><div class="sum" style="margin:-6px 0 12px">${esc(D.name)} · dabar: ${esc(cur._skip?"nevalgysim namie":mClean(cur.name))}</div>`;
+ if(sw.a!=null||sw.skip){const o=base.left?(()=>{const pi=d>0?MENU.days[d-1].meals.findIndex(x=>x.t=="Vakarienė"):-1,pm=pi>=0?mealAt(d-1,pi):null;return pm&&pm.batch&&!pm._skip?{...pm,ing:""}:{name:"Vakarykštės vakarienės likutis",kcal:0,p:0}})():base;
+  h+=card(o,"orig",false,"↩️ Pradinis"+(base.left?" – likutis nuo vakar":""))}
+ h+=pool.map(([a,j])=>card(a,j,sw.a==j,(a.batch?"4 porc. · likutis rytojui":"2 porcijos")+(used.has(j)?" · jau yra šią savaitę":""))).join("");
+ if(!pool.length)h+=`<div class="sum">Šiam valgymui kitų receptų šią savaitę nėra.</div>`;
+ h+=`<div class="sum" style="font-size:12.5px;margin:4px 2px 0">Pasirinkus pirkinių sąrašas persiskaičiuos pats.</div><div class="sticky-b"><button class="btn gh" id="mcl">Uždaryti</button>${sw.skip?"":`<button class="btn gh" data-mpick="skip">🚫 Nevalgysim</button>`}</div>`;
+ $("#sheetc").innerHTML=h;$("#sheet").classList.add("show");$("#sheetc").scrollTop=0;$("#mcl").onclick=closeSheet;
+ $("#sheetc").querySelectorAll("[data-mpick]").forEach(e=>e.onclick=()=>{const v=e.dataset.mpick;
+  if(v=="orig")delete MSW[k];else if(v=="skip")MSW[k]={skip:1};else MSW[k]={a:+v};
+  mSave();closeSheet();if(v!="skip")mOpen.add(k);menuToShop(v=="skip"?"Praleista – pirkinių sąrašas atnaujintas":"Pakeista – pirkinių sąrašas atnaujintas");drawMenu()})}
+$("#menuv").onclick=e=>{const b=e.target.closest("[data-md],[data-msw],[data-msk],[data-mrs],[data-mm],[data-mgo],[data-mre]");if(!b)return;
  if(b.dataset.md){mDay=b.dataset.md;drawMenu();return}
+ if(b.dataset.msw){e.preventDefault();const[d,i]=b.dataset.msw.split("|").map(Number);mSwapSheet(d,i);return}
+ if(b.dataset.msk){const[d,i]=b.dataset.msk.split("|").map(Number),k=MENU.days[d].date+"|"+i;
+  if(MSW[k]&&MSW[k].skip)delete MSW[k];else MSW[k]={skip:1};mSave();menuToShop(MSW[k]?"Praleista – pirkinių sąrašas atnaujintas":"Grąžinta – pirkinių sąrašas atnaujintas");drawMenu();return}
+ if(b.dataset.mrs){e.preventDefault();MSW={};mSave();menuToShop("Grąžintas pradinis meniu");drawMenu();return}
  if(b.dataset.mm){const k=b.dataset.mm;mOpen.has(k)?mOpen.delete(k):mOpen.add(k);drawMenu();return}
  if(b.dataset.mgo){tab(2);return}
- if(b.dataset.mre){menuToShop(true);return}};
+ if(b.dataset.mre){ls("mrm3",{k:mKey(),q:[]});menuToShop("Meniu prekės įdėtos į pirkinių sąrašą");return}};
 function watchNotice(){if(!watch.length||demo)return;const m=DB.rows.filter(isWatched);if(!m.length)return;
  const k=K("wseen3"),seen=new Set(ls(k)||[]),keys=m.map(r=>r.s+"|"+r.name+"|"+r.price),nw=keys.filter(x=>!seen.has(x)).length;ls(k,keys);
  if(nw)setTimeout(()=>toast(`⭐ Stebimos prekės akcijoje: ${m.length}${nw<m.length?` (naujų ${nw})`:""}`),900)}
