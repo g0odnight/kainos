@@ -2,3 +2,5 @@ scraper/debug/
 __pycache__/
 scraper/probe/
 pl_img/
+scraper/history_lt.json
+scraper/history_pl.json

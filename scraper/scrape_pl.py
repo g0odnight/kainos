@@ -370,6 +370,9 @@ def main():
     out = {"v": 11, "country": "PL", "currency": "PLN", "rate": rate, "imgbase": "https://raw.githubusercontent.com/g0odnight/kainos/img/", "run": {"url": os.environ.get("RUN_URL", "")},
            "cats": [{"id": c[0], "name": c[1], "icon": c[2]} for c in categories.META],
            "updated": datetime.datetime.now(datetime.timezone.utc).isoformat(), "stores": stores, "status": status, "items": items}
+    try:
+        import history; history.apply(out, "pl")
+    except Exception as e: print("   istorija:", e)
     OUT.write_text(json.dumps(out, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
     print("PL iš viso:", len(items), {s: sum(1 for i in items if stores[i[0]] == s) for s in stores}, "kursas", rate)
 

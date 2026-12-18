@@ -39,6 +39,10 @@ jobs:
           sudo apt-get update && sudo apt-get install -y poppler-utils tesseract-ocr tesseract-ocr-lit tesseract-ocr-pol imagemagick
           pip install torch --index-url https://download.pytorch.org/whl/cpu && pip install -r scraper/requirements.txt && playwright install --with-deps chromium
       - if: steps.chk.outputs.run == 'true'
+        name: Kainų istorija (šaka hist)
+        run: |
+          git fetch -q origin hist && git show origin/hist:history_lt.json > scraper/history_lt.json && git show origin/hist:history_pl.json > scraper/history_pl.json || echo "istorijos dar nėra"
+      - if: steps.chk.outputs.run == 'true'
         run: |
           if [ -z "$STORE" ] || ! echo "$STORE" | grep -qiE "^(PL|Biedronka|Kaufland|Dino|POLOmarket|Aldi|Rossmann|Action|Lidl PL)$"; then
             python scraper/scrape.py ${STORE:+--store "$STORE"}
@@ -84,6 +88,16 @@ jobs:
           git config user.email "price-bot@users.noreply.github.com"
           git add prices.json prices_pl.json scraper/pl_lt_cache.json 2>/dev/null; git add prices.json
           git diff --staged --quiet || (git commit -m "update prices" && (git push || (git pull --rebase -X theirs && git push)))
+      - if: always() && steps.chk.outputs.run == 'true'
+        name: Kainų istorijos įrašymas (šaka hist)
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          if [ -s scraper/history_lt.json ]; then
+            rm -rf /tmp/hist && mkdir /tmp/hist && cp scraper/history_*.json /tmp/hist/ && cd /tmp/hist
+            git init -q -b hist && git config user.name "price-bot" && git config user.email "price-bot@users.noreply.github.com"
+            git add -A && git commit -qm "kainų istorija" && git push -fq "https://x-access-token:${GH_TOKEN}@github.com/${GITHUB_REPOSITORY}.git" hist || true
+          fi
       - if: always() && steps.chk.outputs.run == 'true'
         name: Leidinių iškarpos (šaka img)
         env:
