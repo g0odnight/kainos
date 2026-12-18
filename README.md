@@ -18,6 +18,14 @@ Serverio nėra: GitHub Actions kasdien ~09:00 (Vilniaus laiku) surenka pasiūlym
 Ta pati prekė iš kelių šaltinių rodoma vieną kartą (ta pati kaina ir panašus pavadinimas).
 Grupinės nuolaidos be konkrečios kainos („-30 % visiems šampūnams“) rodomos kaip „−30 % grupei“.
 
+## Programėlės funkcijos
+
+- Paieška lietuviškai (su galūnėmis), parduotuvių ir kategorijų filtrai, ieškant – greiti kategorijų mygtukai iš rezultatų.
+- Greitieji filtrai: 🆕 Nauji (atsirado paskutinio rinkimo metu), ⏳ Baigiasi (šiandien ar rytoj), ⭐ Stebimos (paieškoje ☆).
+- Prekės lange: leidinio iškarpa / nuotrauka, kiek dienų pasiūlymas galioja ir ar per 60 d. buvo pigiau (`scraper/history.py`, istorija šakoje `hist`).
+- Krepšelis: 📝 pirkinių sąrašas („pienas 2,5, kiaušiniai“) – kurioje parduotuvėje (ar dviejose) visas sąrašas pigiausias; siuntimas žinute.
+- Kasdien 08:37 rinkimą paleidžia suplanuota Claude užduotis (GitHub suplanuoti paleidimai dažnai vėluoja kelias valandas).
+
 ## Lenkija (jungiklis LT | PL)
 
 Renkama tik iš oficialių parduotuvių svetainių į `prices_pl.json` (kainos zlotais, programėlė rodo ir ≈ eurais pagal ECB kursą):
