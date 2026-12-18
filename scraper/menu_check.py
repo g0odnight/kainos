@@ -4,6 +4,9 @@ import datetime, json, re, sys, unicodedata
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
+# Eg0 meniu NEDEDAMA: kiauliena, žuvis ir jūros gėrybės, grikiai (taip pat ir menu_ctx.py jų nerodo)
+NO = re.compile(r"kiaul|šonin|lašin|kumpi|dešr|sardel|servelat|skiland|žuv|menk|ešer|lašiš|silk|tuno|tunų|tunas|krevet|jūros|jūrų|"
+                r"kalmar|midij|austr|lydek|upėtak|skumbr|šprot|karp|ikr|surimi|grik", re.I)
 END = "iais|iams|iai|iu|ius|ais|ams|ai|as|is|ys|us|es|os|ems|ui|e|a|o|u|i|y"
 PLT = "iuose|uose|iais|iams|ais|ams|omis|emis|oms|ems|iai|ai|ius|us|iu|u|os|es|ys|as|ose|ese|is"
 
@@ -86,6 +89,13 @@ def main():
             for k in ("t", "name", "kcal", "p", "ing", "how"):
                 if k not in x: err.append(f"{d.get('date')} {x.get('name', '?')}: trūksta „{k}“")
         if flag: warn.append(f"{d.get('date')}: {kcal} kcal, {p} g baltymų (tikslas ~{tk} kcal, ≥{tp} g)")
+    for d in m.get("days", []):
+        for x in d.get("meals", []):
+            f = NO.search((x.get("name") or "") + " " + (x.get("ing") or ""))
+            if f: err.append(f"{d.get('date')} „{x.get('name')}“: draudžiamas produktas („{f.group(0)}“) – be kiaulienos, žuvies ir grikių")
+    for it in m.get("shop", []) + [{"q": e} for e in m.get("extra", [])]:
+        f = NO.search(it.get("q") or "")
+        if f: err.append(f"pirkinys „{it.get('q')}“: draudžiamas produktas („{f.group(0)}“)")
     R = rows(); print("\nPirkinių sąrašas (pigiausia parduotuvėse):")
     stores = {}
     for it in m.get("shop", []):
@@ -93,6 +103,8 @@ def main():
         res = shop_match(q, R)
         if not res: err.append(f"„{q}“ – akcijose nerasta (pakeisk žodžius arba perkelk į „extra“)"); print(f"  ✗ {q}: NERASTA"); continue
         by, tier = res
+        bad = [r["name"] for r in by.values() if NO.search(r["name"])]
+        if bad: warn.append(f"„{q}“ randa ir draudžiamų prekių: {bad[0]} – patikslink žodžius")
         b = sorted(by.values(), key=lambda r: r["price"])
         top = ", ".join(f"{r['s']} {r['price']:.2f} € ({r['name'][:45]})" for r in b[:3])
         print(f"  {'✓' if tier == 0 else '~'} {n}× {q}: {top}")

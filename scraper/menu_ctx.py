@@ -2,9 +2,10 @@
 Paleidimas: python3 scraper/menu_ctx.py [pradžios data YYYY-MM-DD]  (numatyta – artimiausias šeštadienis, šiandien įskaitant)"""
 import datetime, json, re, sys
 from pathlib import Path
+from menu_check import NO   # draudžiami produktai (kiauliena, žuvis, grikiai)
 
 ROOT = Path(__file__).resolve().parent.parent
-CATS = [("mesa", 45), ("zuvis", 30), ("pienas", 45), ("vaisiai", 45), ("bakaleja", 30), ("duona", 15),
+CATS = [("mesa", 45), ("pienas", 45), ("vaisiai", 45), ("bakaleja", 30), ("duona", 15),
         ("saldyta", 15), ("konservai", 20), ("kulinarija", 10)]
 SKIP = re.compile(r"šokolad|saldain|sausain|traškuč|ledai|ledų|desert|tort|pyrag|alus|vynas|degtin|sirup|limonad|"
                   r"kalėdin|dovan|rinkin|kūdik|šunų|kačių|pašar|ėdal|picos|trašk|užkand|trapuč|riešut|skonio|\bsk\.|maggi|semper|rūdolfs|\d+ mėn|želė|tyrel|tyrė|"
@@ -67,7 +68,7 @@ def main():
         store, name, price, until, frm, old, cat, deal = j["stores"][it[0]], it[1], it[2], it[4], it[5], it[6], ids[it[7]], it[8]
         if until and until < s0: continue               # baigsis iki apsipirkimo dienos
         if frm and frm > (start + datetime.timedelta(days=1)).isoformat(): continue
-        if SKIP.search(name): continue
+        if SKIP.search(name) or NO.search(name): continue
         off = round((1 - price / old) * 100) if price and old and old > price else 0
         if price is None:
             m = re.search(r"−(\d+) % grupei", deal or ""); off = int(m.group(1)) if m else 0
