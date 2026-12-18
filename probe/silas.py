@@ -1,18 +1,43 @@
-import os, json, time, subprocess, sys
+import os, re, json
 os.makedirs("probe/out", exist_ok=True)
-subprocess.run([sys.executable, "-m", "pip", "install", "-q", "transformers", "sentencepiece", "torch", "--index-url", "https://download.pytorch.org/whl/cpu", "--extra-index-url", "https://pypi.org/simple"], check=False)
-from transformers import AutoTokenizer, AutoModelForSeq2SeqLM
-S = json.load(open("probe/sample.json"))
+from playwright.sync_api import sync_playwright
+UA = "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0 Safari/537.36"
+DATE = re.compile(r"(\d{1,2}[./]\d{1,2}(?:[./]\d{2,4})?|\d{4}-\d{2}-\d{2})")
 res = {}
-for mid in ["facebook/nllb-200-distilled-600M", "facebook/nllb-200-distilled-1.3B"]:
-    t0 = time.time()
-    tok = AutoTokenizer.from_pretrained(mid, src_lang="pol_Latn"); m = AutoModelForSeq2SeqLM.from_pretrained(mid)
-    t1 = time.time(); out = []
-    for i in range(0, len(S), 16):
-        b = [x[0] for x in S[i:i + 16]]
-        enc = tok(b, return_tensors="pt", padding=True)
-        g = m.generate(**enc, forced_bos_token_id=tok.convert_tokens_to_ids("lit_Latn"), max_new_tokens=64, num_beams=3)
-        out += tok.batch_decode(g, skip_special_tokens=True)
-    res[mid] = {"load": t1 - t0, "per": (time.time() - t1) / len(S), "out": out}
-    del m
-json.dump({"src": S, "res": res}, open("probe/out/nllb.json", "w"), ensure_ascii=False, indent=0)
+def settle(pg, t=12000):
+    try: pg.wait_for_load_state("networkidle", timeout=t)
+    except Exception: pass
+def cookies(pg):
+    for sel in ["#onetrust-accept-btn-handler", "#CybotCookiebotDialogBodyLevelButtonLevelOptinAllowAll", "button:has-text('Akceptuj')", "button:has-text('Sutinku')", "button:has-text('Priimti')", "button:has-text('Zaakceptuj')", "button:has-text('Zgadzam')"]:
+        try: pg.click(sel, timeout=1200)
+        except Exception: pass
+SITES = [
+  ("rimi", "https://www.rimi.lt/e-parduotuve/lt/akcijos", ".js-product-container, .card", "lt"),
+  ("polo", "https://www.polomarket.pl/oferta-lojalnosciowa?category=wszystkie-produkty", ".product-card", "pl"),
+  ("rossmann", "https://www.rossmann.pl/promocje?Page=1", "[data-testid=\"product-container\"]", "pl"),
+  ("action", "https://www.action.com/pl-pl/promocja-tygodnia/", "a[data-testid=\"product-card-link\"]", "pl"),
+  ("dino", "https://marketdino.pl/kategoria/teraz-taniej", "a[href*=\"/produkt/\"]", "pl"),
+]
+with sync_playwright() as p:
+    b = p.chromium.launch()
+    for name, url, sel, loc in SITES:
+        ctx = b.new_context(locale="lt-LT" if loc == "lt" else "pl-PL", user_agent=UA, viewport={"width": 1280, "height": 1000})
+        pg = ctx.new_page(); r = {}
+        try:
+            pg.goto(url, wait_until="domcontentloaded", timeout=90000); settle(pg); cookies(pg); settle(pg, 5000)
+            for _ in range(4): pg.mouse.wheel(0, 3000); pg.wait_for_timeout(500)
+            cards = pg.evaluate("(s)=>[...document.querySelectorAll(s)].slice(0,6).map(e=>e.outerHTML.slice(0,6000))", sel)
+            r["n"] = len(cards); r["cards"] = cards
+            body = pg.evaluate("()=>document.body.innerText")
+            r["body_dates"] = list(dict.fromkeys(m.group(0) for m in DATE.finditer(body)))[:40]
+            r["body_ctx"] = [body[max(0, m.start()-80):m.end()+40].replace("\n", " | ") for m in DATE.finditer(body)][:25]
+            href = pg.evaluate("(s)=>{const e=document.querySelector(s);if(!e)return null;const a=e.tagName=='A'?e:e.querySelector('a[href]');return a?a.href:null}", sel)
+            r["href"] = href
+            if href:
+                pg.goto(href, wait_until="domcontentloaded", timeout=90000); settle(pg)
+                t = pg.evaluate("()=>document.body.innerText")
+                r["prod_ctx"] = [t[max(0, m.start()-100):m.end()+50].replace("\n", " | ") for m in DATE.finditer(t)][:25]
+                r["prod_text"] = t[:3000]
+        except Exception as e: r["err"] = str(e)[:300]
+        res[name] = r; ctx.close()
+open("probe/out/dates.json", "w").write(json.dumps(res, ensure_ascii=False, indent=1))
