@@ -636,7 +636,7 @@ async function autoRun(){try{
  const vh=+new Date().toLocaleString("en-GB",{timeZone:"Europe/Vilnius",hour:"2-digit",hourCycle:"h23"}),vd=d=>new Date(d).toLocaleDateString("lt-LT",{timeZone:"Europe/Vilnius"});
  if(vh<9||new Date().getMinutes()<15&&vh==9)return;
  const u=DB.updated&&new Date(DB.updated);
- if(u&&vd(u)==vd(Date.now())&&+u.toLocaleString("en-GB",{timeZone:"Europe/Vilnius",hour:"2-digit",hourCycle:"h23"})*60+u.getMinutes()>=8*60+30)return;
+ if(u&&vd(u)==vd(Date.now())&&+u.toLocaleString("en-GB",{timeZone:"Europe/Vilnius",hour:"2-digit",hourCycle:"h23"})*60+u.getMinutes()>=8*60+15)return;
  const last=ls("autorun");if(last&&Date.now()-last<45*60e3)return;
  const r=await gh("/workflows/scrape.yml/runs?per_page=5");
  if((r.workflow_runs||[]).some(x=>x.status!="completed"))return;

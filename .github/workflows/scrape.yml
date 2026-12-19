@@ -1,4 +1,6 @@
 name: scrape
+# Lygiagretus kainų rinkimas: planas -> parduotuvių darbai vienu metu (LT ir PL atskirai, Biedronkos OCR – 3 dalimis)
+# -> sujungimas ir įrašymas (LT įrašomos vos surinkus, nelaukiant Lenkijos). Bandomasis paleidimas: dry = true.
 on:
   schedule:
     # ne apvaliomis minutėmis: GitHub apkrautu metu dažniausiai praleidžia „:00“ paleidimus
@@ -12,16 +14,27 @@ on:
   workflow_dispatch:
     inputs:
       store:
-        description: "Tik šios parduotuvės (pvz. Šilas arba IKI,Promo); tuščia – visos"
+        description: "Tik šios parduotuvės (pvz. Šilas arba IKI,Promo arba PL); tuščia – visos"
         required: false
         default: ""
+      dry:
+        description: "Bandomasis (true) – rezultatai į šakas partest-lt/pl, hist-test, img-test"
+        required: false
+        default: "false"
 permissions:
   contents: write
 concurrency: scrape
+env:
+  DRY: ${{ github.event.inputs.dry == 'true' && 'true' || 'false' }}
 jobs:
-  run:
+  plan:
+    name: Planas
     runs-on: ubuntu-latest
-    timeout-minutes: 220
+    timeout-minutes: 5
+    outputs:
+      run: ${{ steps.chk.outputs.run }}
+      lt: ${{ steps.plan.outputs.lt }}
+      pl: ${{ steps.plan.outputs.pl }}
     steps:
       - uses: actions/checkout@v4
       - name: Naujausia main (eilėje laukęs paleidimas kitaip perrašytų ankstesnio rezultatus)
@@ -30,88 +43,226 @@ jobs:
         run: python3 scraper/should_run.py
         env:
           EVENT: ${{ github.event_name }}
-      - if: steps.chk.outputs.run == 'true'
-        uses: actions/setup-python@v5
+      - id: plan
+        run: python3 scraper/plan.py
+        env:
+          STORE: ${{ github.event.inputs.store }}
+
+  lt:
+    name: LT ${{ matrix.id }}
+    needs: plan
+    if: needs.plan.outputs.run == 'true' && needs.plan.outputs.lt != '[]'
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    strategy:
+      fail-fast: false
+      matrix:
+        include: ${{ fromJSON(needs.plan.outputs.lt) }}
+    steps:
+      - uses: actions/checkout@v4
+      - run: git fetch -q origin main && git reset -q --hard origin/main
+      - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
-      - if: steps.chk.outputs.run == 'true'
+      - name: Įrankiai
         run: |
-          sudo apt-get update && sudo apt-get install -y poppler-utils tesseract-ocr tesseract-ocr-lit tesseract-ocr-pol imagemagick
-          pip install torch --index-url https://download.pytorch.org/whl/cpu && pip install -r scraper/requirements.txt && playwright install --with-deps chromium
-      - if: steps.chk.outputs.run == 'true'
-        name: Kainų istorija (šaka hist)
-        run: |
-          git fetch -q origin hist || echo "istorijos dar nėra"
-          for f in history_lt.json history_pl.json rimi_dates.json; do git show origin/hist:$f > scraper/$f 2>/dev/null || rm -f scraper/$f; done
-      - if: steps.chk.outputs.run == 'true'
-        run: |
-          if [ -z "$STORE" ] || ! echo "$STORE" | grep -qiE "^(PL|Biedronka|Kaufland|Dino|POLOmarket|Aldi|Rossmann|Action|Lidl PL)$"; then
-            python scraper/scrape.py ${STORE:+--store "$STORE"}
-          fi
+          sudo apt-get update -q && sudo apt-get install -y -q poppler-utils tesseract-ocr tesseract-ocr-lit imagemagick >/dev/null
+          pip install -q playwright==1.49.0 pypdf==5.1.0 numpy scipy pillow && playwright install --with-deps chromium >/dev/null
+      - name: Rimi datų talpykla (šaka hist)
+        if: contains(matrix.stores, 'Rimi')
+        run: git fetch -q origin hist && git show origin/hist:rimi_dates.json > scraper/rimi_dates.json || rm -f scraper/rimi_dates.json
+      - name: Rinkimas – ${{ matrix.stores }}
+        run: python -u scraper/scrape.py --store "${{ matrix.stores }}" --part out/parts/lt-${{ matrix.id }}.json
         env:
           DEBUG: "1"
-          STORE: ${{ github.event.inputs.store }}
           EVENT: ${{ github.event_name }}
           RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
-      - if: steps.chk.outputs.run == 'true'
-        name: Įrašyti LT kainas (nelaukiant Lenkijos)
+      - name: Dalies failai
+        if: always()
         run: |
-          git config user.name "price-bot"
-          git config user.email "price-bot@users.noreply.github.com"
+          mkdir -p out dbg/lt-${{ matrix.id }}
+          if [ -s scraper/rimi_dates.json ]; then cp scraper/rimi_dates.json out/; fi
+          cp -r scraper/debug/. dbg/lt-${{ matrix.id }}/ 2>/dev/null || true
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: part-lt-${{ matrix.id }}
+          path: out/
+          if-no-files-found: ignore
+          retention-days: 3
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: debug-lt-${{ matrix.id }}
+          path: dbg/
+          if-no-files-found: ignore
+          retention-days: 3
+
+  lt-merge:
+    name: LT sujungimas ir įrašymas
+    needs: [plan, lt]
+    if: always() && needs.plan.outputs.run == 'true' && needs.plan.outputs.lt != '[]'
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - run: git fetch -q origin main && git reset -q --hard origin/main
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install -q playwright==1.49.0 pypdf==5.1.0 numpy scipy pillow
+      - uses: actions/download-artifact@v4
+        continue-on-error: true
+        with:
+          pattern: part-lt-*
+          path: out
+          merge-multiple: true
+      - name: Kainų istorija (šaka hist)
+        run: git fetch -q origin hist && git show origin/hist:history_lt.json > scraper/history_lt.json || rm -f scraper/history_lt.json
+      - name: Sujungimas -> prices.json
+        run: |
+          ls out/parts 2>/dev/null || true
+          ls out/parts/lt-*.json >/dev/null 2>&1 || { echo "nė viena LT dalis nesurinkta"; exit 1; }
+          python -u scraper/scrape.py --merge out/parts
+        env:
+          EVENT: ${{ github.event_name }}
+          RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+      - name: Įrašymas
+        run: |
+          git config user.name "price-bot" && git config user.email "price-bot@users.noreply.github.com"
           git add prices.json
-          git diff --staged --quiet || (git commit -m "update prices (LT)" && (git push || (git pull --rebase -X theirs && git push)))
-      - if: always() && steps.chk.outputs.run == 'true'
-        uses: actions/cache@v4
+          git diff --staged --quiet && { echo "be pakeitimų"; exit 0; }
+          git commit -qm "update prices (LT)"
+          if [ "$DRY" = "true" ]; then git push -qf origin HEAD:partest-lt; echo "bandomasis: šaka partest-lt"; exit 0; fi
+          for i in 1 2 3 4 5; do git push -q && exit 0; sleep 3; git pull -q --rebase -X theirs origin main; done; exit 1
+      - name: Istorija ir Rimi datos (šaka hist)
+        if: always()
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          [ -s out/rimi_dates.json ] && cp out/rimi_dates.json scraper/rimi_dates.json
+          HIST_BRANCH=$([ "$DRY" = "true" ] && echo hist-test || echo hist) bash scraper/hist_push.sh scraper/history_lt.json $([ -s out/rimi_dates.json ] && echo scraper/rimi_dates.json)
+
+  pl:
+    name: PL ${{ matrix.id }}
+    needs: plan
+    if: needs.plan.outputs.run == 'true' && needs.plan.outputs.pl != '[]'
+    runs-on: ubuntu-latest
+    timeout-minutes: 75
+    strategy:
+      fail-fast: false
+      matrix:
+        include: ${{ fromJSON(needs.plan.outputs.pl) }}
+    steps:
+      - uses: actions/checkout@v4
+      - run: git fetch -q origin main && git reset -q --hard origin/main
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Įrankiai
+        run: |
+          sudo apt-get update -q && sudo apt-get install -y -q poppler-utils tesseract-ocr tesseract-ocr-pol imagemagick >/dev/null
+          pip install -q playwright==1.49.0 pypdf==5.1.0 numpy scipy pillow && playwright install --with-deps chromium >/dev/null
+      - name: Rinkimas – ${{ matrix.stores }} ${{ matrix.shard }}
+        run: python -u scraper/scrape_pl.py --store "${{ matrix.stores }}" ${SHARD:+--shard "$SHARD"} --part out/parts/pl-${{ matrix.id }}.json
+        env:
+          DEBUG: "1"
+          OMP_THREAD_LIMIT: "1"
+          SHARD: ${{ matrix.shard }}
+      - name: Dalies failai
+        if: always()
+        run: |
+          mkdir -p out dbg/pl-${{ matrix.id }}
+          if [ -d pl_img ]; then cp -r pl_img out/; fi
+          cp -r scraper/debug/. dbg/pl-${{ matrix.id }}/ 2>/dev/null || true
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: part-pl-${{ matrix.id }}
+          path: out/
+          if-no-files-found: ignore
+          retention-days: 3
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: debug-pl-${{ matrix.id }}
+          path: dbg/
+          if-no-files-found: ignore
+          retention-days: 3
+
+  pl-merge:
+    name: PL sujungimas, vertimas ir įrašymas
+    needs: [plan, pl]
+    if: always() && needs.plan.outputs.run == 'true' && needs.plan.outputs.pl != '[]'
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+      - run: git fetch -q origin main && git reset -q --hard origin/main
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install -q torch --index-url https://download.pytorch.org/whl/cpu && pip install -q -r scraper/requirements.txt
+      - uses: actions/cache@v4
         with:
           path: ~/.local/share/argos-translate
           key: argos-pl-en-lt-v1
-      - if: always() && steps.chk.outputs.run == 'true'
-        name: Lenkijos parduotuvės
+      - uses: actions/download-artifact@v4
         continue-on-error: true
-        timeout-minutes: 160
-        run: |
-          if [ -z "$STORE" ] || echo "$STORE" | grep -qiE "PL|Biedronka|Kaufland|Dino|POLO|Aldi|Rossmann|Action"; then
-            OMP_THREAD_LIMIT=1 python scraper/scrape_pl.py ${STORE:+--store "$STORE"}
-          fi
-        env:
-          DEBUG: "1"
-          STORE: ${{ github.event.inputs.store }}
-          RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
-      - if: always() && steps.chk.outputs.run == 'true'
-        uses: actions/upload-artifact@v4
         with:
-          name: debug
-          path: scraper/debug
-          if-no-files-found: ignore
-      - if: steps.chk.outputs.run == 'true'
+          pattern: part-pl-*
+          path: out
+          merge-multiple: true
+      - name: Kainų istorija (šaka hist)
+        run: git fetch -q origin hist && git show origin/hist:history_pl.json > scraper/history_pl.json || rm -f scraper/history_pl.json
+      - name: Sujungimas ir vertimas -> prices_pl.json
         run: |
-          git config user.name "price-bot"
-          git config user.email "price-bot@users.noreply.github.com"
-          git add prices.json prices_pl.json scraper/pl_lt_cache.json 2>/dev/null; git add prices.json
-          git diff --staged --quiet || (git commit -m "update prices" && (git push || (git pull --rebase -X theirs && git push)))
-      - if: always() && steps.chk.outputs.run == 'true'
-        name: Kainų istorijos įrašymas (šaka hist)
+          ls out/parts 2>/dev/null || true
+          ls out/parts/pl-*.json >/dev/null 2>&1 || { echo "nė viena PL dalis nesurinkta"; exit 1; }
+          python -u scraper/scrape_pl.py --merge out/parts
+        env:
+          RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+      - name: Įrašymas
+        run: |
+          git config user.name "price-bot" && git config user.email "price-bot@users.noreply.github.com"
+          git add prices_pl.json scraper/pl_lt_cache.json 2>/dev/null; git add prices_pl.json
+          git diff --staged --quiet && { echo "be pakeitimų"; exit 0; }
+          git commit -qm "update prices (PL)"
+          if [ "$DRY" = "true" ]; then git push -qf origin HEAD:partest-pl; echo "bandomasis: šaka partest-pl"; exit 0; fi
+          for i in 1 2 3 4 5; do git push -q && exit 0; sleep 3; git pull -q --rebase -X theirs origin main; done; exit 1
+      - name: Istorija (šaka hist)
+        if: always()
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: HIST_BRANCH=$([ "$DRY" = "true" ] && echo hist-test || echo hist) bash scraper/hist_push.sh scraper/history_pl.json
+      - name: Leidinių iškarpos (šaka img)
+        if: always()
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          if [ -s scraper/history_lt.json ]; then
-            rm -rf /tmp/hist && mkdir /tmp/hist && cp scraper/history_*.json /tmp/hist/ && (cp scraper/rimi_dates.json /tmp/hist/ 2>/dev/null || true) && cd /tmp/hist
-            git init -q -b hist && git config user.name "price-bot" && git config user.email "price-bot@users.noreply.github.com"
-            git add -A && git commit -qm "kainų istorija" && git push -fq "https://x-access-token:${GH_TOKEN}@github.com/${GITHUB_REPOSITORY}.git" hist || true
+          if [ -d out/pl_img/b ] && [ -n "$(ls -A out/pl_img/b)" ]; then
+            BR=$([ "$DRY" = "true" ] && echo img-test || echo img)
+            cd out/pl_img && git init -q -b "$BR" && git config user.name "price-bot" && git config user.email "price-bot@users.noreply.github.com"
+            git add -A && git commit -qm "leidinių iškarpos" && git push -fq "https://x-access-token:${GH_TOKEN}@github.com/${GITHUB_REPOSITORY}.git" "$BR" || true
           fi
-      - if: always() && steps.chk.outputs.run == 'true'
-        name: Leidinių iškarpos (šaka img)
-        env:
+
+  debug:
+    name: Derinimo failai (šaka debug-out)
+    needs: [plan, lt-merge, pl-merge]
+    if: always() && needs.plan.outputs.run == 'true'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/download-artifact@v4
+        continue-on-error: true
+        with:
+          pattern: debug-*
+          path: dbg
+          merge-multiple: true
+      - env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          if [ -d pl_img/b ] && [ -n "$(ls -A pl_img/b)" ]; then
-            cd pl_img && git init -q -b img && git config user.name "price-bot" && git config user.email "price-bot@users.noreply.github.com"
-            git add -A && git commit -qm "leidinių iškarpos" && git push -fq "https://x-access-token:${GH_TOKEN}@github.com/${GITHUB_REPOSITORY}.git" img || true
-            cd .. && rm -rf pl_img
-          fi
-      - if: always() && steps.chk.outputs.run == 'true'
-        run: |
-          rm -f scraper/debug/*.html scraper/debug/*.b64
-          git checkout --orphan debug-out && git rm -rf -q --cached . && git clean -fdxq -e scraper/debug
-          cp -r scraper/debug/. . 2>/dev/null || true
-          git add -A -- . ':!scraper' 2>/dev/null; git commit -qm "debug" && git push -f origin debug-out || true
+          [ -d dbg ] || exit 0
+          find dbg \( -name "*.html" -o -name "*.b64" \) -delete
+          cd dbg && git init -q -b debug-out && git config user.name "price-bot" && git config user.email "price-bot@users.noreply.github.com"
+          git add -A && git commit -qm "debug" && git push -fq "https://x-access-token:${GH_TOKEN}@github.com/${GITHUB_REPOSITORY}.git" debug-out || true

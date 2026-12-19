@@ -21,13 +21,17 @@ Grupinės nuolaidos be konkrečios kainos („-30 % visiems šampūnams“) rodo
 ## Programėlės funkcijos
 
 - Paieška lietuviškai (su galūnėmis), parduotuvių ir kategorijų filtrai, ieškant – greiti kategorijų mygtukai iš rezultatų.
-- Greitieji filtrai: 🆕 Nauji (atsirado paskutinio rinkimo metu), ⏳ Baigiasi (šiandien ar rytoj), ⭐ Stebimos (paieškoje ☆).
+- Greitieji filtrai: 🆕 Nauji (atsirado paskutinio rinkimo metu), ⏳ Baigiasi (šiandien ar rytoj), 🔥 Retai pigiau, ⭐ Stebimos (paieškoje ☆).
+- Kaina už kg / l, o kai svorio nėra – už vienetą (kiaušinį, ritinį, skalbimą, tabletę); rikiavimas ir palyginimai pagal ją.
+- „Ar verta skubėti“ (iš kainų istorijos): 🔥 Retai pigiau – bent 3 % pigiau nei bet kada per istoriją;
+  🔁 Dažna kaina / Jau buvo – tokia ar mažesnė kaina per 60 d. jau buvo ankstesnėse akcijose (laukti galima).
 - Prekės lange: leidinio iškarpa / nuotrauka, kiek dienų pasiūlymas galioja ir ar per 60 d. buvo pigiau (`scraper/history.py`, istorija šakoje `hist`).
 - Krepšelis: 📝 pirkinių sąrašas („pienas 2,5, kiaušiniai“) – kurioje parduotuvėje (ar dviejose) visas sąrašas pigiausias; siuntimas žinute.
 - Prekės lange: panašios prekės kitose parduotuvėse (bendri pavadinimo žodžiai, ta pati kategorija, palyginimas pagal €/kg).
 - Nuotraukos: Rimi ir Maxima – iš jų e. parduotuvių / pasiūlymų, kitos LT parduotuvės (ir Lidl) – leidinio iškarpos iš akcijuseklys.lt.
 - 🍽️ Savaitės meniu dviem (`menu.json`): kas šeštadienį jį sudaro suplanuota Claude užduotis iš tuo metu akcijose esančių produktų
-  (svorio metimui: ~2000 kcal ir ≥130 g baltymų per dieną vienam). Prekės pačios įdedamos į pirkinių sąrašą. Eiga ir taisyklės – `scraper/MENU.md`.
+  (svorio metimui: ~2000 kcal ir ≥130 g baltymų per dieną vienam). Prekės pačios įdedamos į pirkinių sąrašą, patiekalą galima
+  pakeisti 🔄 kitu receptu arba pažymėti „Nevalgysim“. Eiga ir taisyklės – `scraper/MENU.md`.
 - Kasdien 08:23 rinkimą paleidžia suplanuota Claude užduotis (GitHub suplanuoti paleidimai dažnai vėluoja kelias valandas).
 
 ## Lenkija (jungiklis LT | PL)
@@ -41,7 +45,11 @@ Biedronkos prekių leidinio iškarpos saugomos šakoje `img`. Netinkamos: Netto,
 
 ## Paleidimas
 
-- Automatiškai: kasdien 09:00 (atsarginiai paleidimai vėliau, jei GitHub pavėluoja). Lietuvos kainos įrašomos iškart (~15 min.), Lenkijos – po ~1 val.
+- Automatiškai: kasdien 08:23 (suplanuota Claude užduotis; atsarginiai GitHub paleidimai vėliau).
+- Rinkimas lygiagretus (`.github/workflows/scrape.yml`): `plan.py` padalija parduotuves į darbus, kurie vyksta vienu metu
+  (`scrape.py --part`, `scrape_pl.py --part`, Biedronkos OCR – 3 dalimis `--shard`), o sujungimo darbai (`--merge`) sudaro
+  `prices.json` (~10–15 min.) ir `prices_pl.json` (~25 min.), pritaiko istoriją ir įrašo. Šaka `hist` atnaujinama `hist_push.sh`.
+- Bandomasis paleidimas: Run workflow su `dry = true` – rezultatai į šakas `partest-lt`, `partest-pl`, `hist-test`, `img-test`.
 - Programėlėje: mygtukas ↻ (reikia GitHub rakto su teise „Actions: Read and write“ tik šiam repo; raktas saugomas tik telefone).
 - Ranka: **Actions → scrape → Run workflow** (galima nurodyti tik kai kurias parduotuves, pvz. `Šilas`).
 
@@ -52,4 +60,4 @@ Biedronkos prekių leidinio iškarpos saugomos šakoje `img`. Netinkamos: Netto,
 - `scraper/scrape.py` – rinkimas; `categories.py` – kategorijos; `stores.json` – parduotuvių nustatymai;
   `leaflets.py`, `lidl.py`, `norfa.py` – PDF skaitymas; `iki.py`, `promo.py`, `silas.py` – OCR (atsarginis); `fixnames.py` – OCR pavadinimų taisymas;
   `recat.py` – kategorijų perskaičiavimas be naujo rinkimo.
-- Diagnostika po kiekvieno paleidimo įrašoma į šaką `debug-out`.
+- Diagnostika po kiekvieno paleidimo įrašoma į šaką `debug-out` (kiekvieno darbo – atskirame aplanke).
