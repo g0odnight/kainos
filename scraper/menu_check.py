@@ -24,12 +24,28 @@ def term(w):
     return re.compile(r"(^|[^a-z0-9])(" + re.escape(m.group(1)) + tail + r"(?![a-z])|" + re.escape(w) + ")")
 
 
+CNT = re.compile(r"(\d+)\s*(?:x\s*(\d+)\s*)?(vnt|rit|ritin\w*|skalb\w*|tab|tabl\w*|kaps\w*)\.?(?![a-z])")
+
+
+def unit2(n, p):
+    """Kaip programėlėje (index.html unit): (kaina už kg/l arba už vienetą, tipas) – „w“ (kg/l) arba „vnt.“/„rit.“/„skalb.“."""
+    if p is None: return None
+    t = norm(n)
+    per = re.search(r"skalb|sauskel|vystykl|\d\s*[-–]\s*\d+(?:\.\d+)?\s*kg", t)
+    m = None if per else re.search(r"(\d+(?:\.\d+)?)\s*(?:x\s*(\d+(?:\.\d+)?)\s*)?(kg|g|ml|l)\b", t)
+    if m:
+        q = float(m.group(1)) * (float(m.group(2)) if m.group(2) else 1)
+        return (p / q * (1000 if m.group(3) in ("g", "ml") else 1), "w") if q else None
+    c = CNT.search(t)
+    if not c: return None
+    q = int(c.group(1)) * (int(c.group(2)) if c.group(2) else 1)
+    if not 2 <= q <= 1000: return None
+    return p / q, "rit." if c.group(3).startswith("rit") else "skalb." if c.group(3).startswith("skalb") else "vnt."
+
+
 def unit(n, p):
-    m = re.search(r"(\d+(?:\.\d+)?)\s*(?:x\s*(\d+(?:\.\d+)?)\s*)?(kg|g|ml|l)\b", norm(n))
-    if not m or p is None: return None
-    q = float(m.group(1)) * (float(m.group(2)) if m.group(2) else 1)
-    if not q: return None
-    return p / q * (1000 if m.group(3) in ("g", "ml") else 1)
+    u = unit2(n, p)
+    return u[0] if u else None
 
 
 def rows():
@@ -38,7 +54,7 @@ def rows():
     for a in j["items"]:
         if (a[3] or "l") != "l" or (a[4] and a[4] < today) or a[2] is None: continue
         out.append(dict(s=j["stores"][a[0]], name=a[1], price=a[2], c=a[7], old=a[6], deal=a[8] or "",
-                        n=norm(a[1] + " " + j["stores"][a[0]]), u=unit(a[1], a[2])))
+                        n=norm(a[1] + " " + j["stores"][a[0]]), u=unit(a[1], a[2]), uf=(unit2(a[1], a[2]) or (0, ""))[1]))
     return out
 
 
@@ -59,7 +75,10 @@ def shop_match(q, R):
     for r in c: cc[r["c"]] = cc.get(r["c"], 0) + 1
     dom = max(cc, key=cc.get); c = [r for r in c if r["c"] == dom]
     wu = [r for r in c if r["u"]]; allu = bool(wu) and len(wu) >= 0.6 * len(c)
-    if allu: c = wu
+    if allu:   # lyginama tik to paties tipo kiekiai (kg/l kartu, vienetai atskirai)
+        fc = {}
+        for r in wu: fc[r["uf"]] = fc.get(r["uf"], 0) + 1
+        F = max(fc, key=fc.get); c = [r for r in wu if r["uf"] == F]
     val = (lambda r: r["u"]) if allu else (lambda r: r["price"])
     by = {}
     for r in c:

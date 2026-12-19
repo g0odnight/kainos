@@ -42,6 +42,9 @@ def holidays(y):
 
 
 def unit(name, price):
+    from menu_check import unit2
+    u = unit2(name, price)
+    if u and u[1] != "w": return f"{u[0]:.2f} €/{u[1]}"
     t = name.lower().replace(",", ".")
     m = re.search(r"(\d+(?:\.\d+)?)\s*(?:x\s*(\d+(?:\.\d+)?)\s*)?(kg|g|ml|l)\b", t)
     if not m or price is None: return ""
