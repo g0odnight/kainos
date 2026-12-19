@@ -1,0 +1,327 @@
+Powerbank Philips
+20 W | 10 000 mAh
+34,95 zł/szt.
+34
+95
+43,95
+*
+-20%
+* Najniższa cena z 30 dni przed obniżką
+Promocja tygodnia
+[ids] product-grid layout-page-content
+
+----
+Baterie guzikowe Varta CR2025
+5 sztuk
+1,39 zł/szt.
+6
+95
+7,95
+*
+-12%
+* Najniższa cena z 30 dni przed obniżką
+Promocja tygodnia
+[ids] product-grid layout-page-content
+
+----
+Dekoracje cukrowe
+130 gramów
+4.4 z 5
+(9)
+38,38 zł/kg
+4
+99
+6,99
+*
+-28%
+* Najniższa cena z 30 dni przed obniżką
+Promocja tygodnia
+[ids] product-grid layout-page-content
+
+----
+Patyczki do żucia dla psów Furry Friends
+100 sztuk
+5 z 5
+(3)
+15,61 zł/kg
+12
+49
+13,99
+*
+-10%
+* Najniższa cena z 30 dni przed obniżką
+Promocja tygodnia
+[ids] product-grid layout-page-content
+
+----
+Czekoladowy mikołaj
+60 gramów
+4.8 z 5
+(17)
+49,83 zł/kg
+2
+99
+3,99
+*
+-25%
+* Najniższa cena z 30 dni przed obniżką
+Promocja tygodnia
+[ids] product-grid layout-page-content
+
+----
+Przekąski dla psa Mr. Goodlad Kurczak
+300 gramów
+5 z 5
+(4)
+43,30 zł/kg
+12
+99
+14,99
+*
+-13%
+* Najniższa cena z 30 dni przed obniżką
+Promocja tygodnia
+[ids] product-grid layout-page-content
+
+----
+Zestaw do przygotowania gorącej czekolady
+3-częściowy | Różne warianty
+4.7 z 5
+(10)
+8,99 zł/szt.
+8
+99
+13,49
+*
+-33%
+* Najniższa cena z 30 dni przed obniżką
+Promocja tygodnia
+[ids] product-grid layout-page-content
+
+----
+Banknoty z czekolady
+150 g
+4.7 z 5
+(13)
+43,38 zł/kg
+5
+90
+6,69
+*
+-11%
+* Najniższa cena z 30 dni przed obniżką
+Promocja tygodnia
+[ids] product-grid layout-page-content
+
+----
+Czekoladowe monety euro
+150 g
+4.8 z 5
+(15)
+41,84 zł/kg
+5
+90
+6,69
+*
+-11%
+* Najniższa cena z 30 dni przed obniżką
+Promocja tygodnia
+[ids] product-grid layout-page-content
+
+----
+Czekoladowa moneta euro
+50 g
+4.6 z 5
+(9)
+59,80 zł/kg
+2
+99
+3,49
+*
+-14%
+* Najniższa cena z 30 dni przed obniżką
+Promocja tygodnia
+[ids] product-grid layout-page-content
+
+----
+Labirynt z piłką dla kotów Pet Dreamteam
+Różne warianty
+9,99 zł/szt.
+9
+99
+12,99
+*
+-23%
+* Najniższa cena z 30 dni przed obniżką
+Promocja tygodnia
+[ids] product-grid layout-page-content
+
+----
+Świąteczny papier do pakowania
+500 x 70 cm | Różne warianty
+4.8 z 5
+(54)
+1,14 zł/m2
+3
+99
+Promocja tygodnia
+[ids] product-grid layout-page-content
+
+----
+Dekoracja świąteczna ze światłem i dźwiękiem
+Różne warianty
+4 z 5
+(14)
+29,95 zł/szt.
+29
+95
+34,95
+*
+-14%
+* Najniższa cena z 30 dni przed obniżką
+Promocja tygodnia
+[ids] product-grid layout-page-content
+
+----
+Miniaturowe choinki
+9 elementów | różne warianty
+4.7 z 5
+(23)
+19,95 zł/szt.
+19
+95
+24,95
+*
+-20%
+* Najniższa cena z 30 dni przed obniżką
+Promocja tygodnia
+[ids] product-grid layout-page-content
+
+----
+Dwustronna poduszka z pianki zapamiętującej kształt Hotel Royal
+57 x 38 x 11 cm
+4.3 z 5
+(60)
+249,79 zł/m2
+59
+95
+69,90
+*
+-14%
+* Najniższa cena z 30 dni przed obniżką
+Promocja tygodnia
+[ids] product-grid layout-page-content
+
+----
+Baterie guzikowe Varta CR2032
+5 sztuk
+1,39 zł/szt.
+6
+95
+7,95
+*
+-12%
+* Najniższa cena z 30 dni przed obniżką
+Promocja tygodnia
+[ids] product-grid layout-page-content
+
+----
+Cukierki Eclairs
+350 gramów
+22,71 zł/kg
+7
+95
+8,99
+*
+-11%
+* Najniższa cena z 30 dni przed obniżką
+Promocja tygodnia
+[ids] product-grid layout-page-content
+
+----
+Ciasteczka w kształcie choinki z czekoladą
+200 gramów
+4.8 z 5
+(10)
+29,95 zł/kg
+5
+99
+7,49
+*
+-20%
+* Najniższa cena z 30 dni przed obniżką
+Promocja tygodnia
+[ids] product-grid layout-page-content
+
+----
+Eleganckie praliny Pralin Art
+200 g | różne warianty
+4.8 z 5
+(16)
+79,75 zł/kg
+15
+95
+17,95
+*
+-11%
+* Najniższa cena z 30 dni przed obniżką
+Promocja tygodnia
+[ids] product-grid layout-page-content
+
+----
+Trufle czekoladowe
+200 gramów | Różne warianty
+4.3 z 5
+(31)
+40,25 zł/kg
+8
+05
+11,29
+*
+-28%
+* Najniższa cena z 30 dni przed obniżką
+Promocja tygodnia
+[ids] product-grid layout-page-content
+
+----
+Miska na sałatkę Très Chic Golden Line
+Ø 23 cm | różne kolory
+4.3 z 5
+(3)
+21,95 zł/szt.
+21
+95
+29,95
+*
+-26%
+* Najniższa cena z 30 dni przed obniżką
+Promocja tygodnia
+[ids] product-grid layout-page-content
+
+----
+Haribo Chamallows Minis
+150 gramów
+38,60 zł/kg
+5
+79
+6,49
+*
+-10%
+* Najniższa cena z 30 dni przed obniżką
+Promocja tygodnia
+[ids] product-grid layout-page-content
+
+----
+Świeca zapachowa Treewick
+500 gramów | Różne warianty
+4.8 z 5
+(6)
+24,95 zł/szt.
+24
+95
+34,95
+*
+-28%
+* Najniższa cena z 30 dni przed obniżką
+Promocja tygodnia
+[ids] product-grid layout-page-content

@@ -1,0 +1,7033 @@
+Pomarańcze
+luzem
+1 kg
+-57%
+2,99
+6,99cena przed obniżką
+[ids] cat_0001_TopArticle
+
+----
+Morliny
+Kiełbasa śląska
+100 g
+-52%
+1,29
+2,69cena przed obniżką
+[ids] cat_0001_TopArticle
+
+----
+Polska marchew
+luzem
+1 kg
+-50%
+1,99
+3,99cena przed obniżką
+[ids] cat_0001_TopArticle
+
+----
+Flora
+Tłuszcz do smarowania
+400 g opakowanie
+(=1 kg 14,98)
+-49%
+5,99
+11,89cena przed obniżką
+[ids] cat_0001_TopArticle
+
+----
+Szynka wieprzowa
+1 kg
+(=1 kg 9,99)
+-44%
+9,99
+17,89cena przed obniżką
+[ids] cat_0001_TopArticle
+
+----
+Fantasia
+Jogurt kremowy
+118/104 g opakowanie
+(=1 kg 19,13)
+-42%
+1,99
+3,49cena przed obniżką
+[ids] cat_0001_TopArticle
+
+----
+K-Stoisko Mięsne
+Polski schab wieprzowy
+360 g opakowanie
+(=1 kg 19,42)
+-41%
+6,99
+11,99cena przed obniżką
+[ids] cat_0001_TopArticle
+
+----
+Fantasia
+Jogurt kremowy
+120-103 g opakowanie
+(=1 kg 24,92/28,75/29,03)
+-40%
+2,99
+4,99cena przed obniżką
+[ids] cat_0001_TopArticle
+
+----
+Cukry Nyskie
+Andruty
+210 g opakowanie
+(=100 g 1,42)
+-40%
+2,99
+4,99najniższa cena z 30 dni przed obniżką
+[ids] cat_0001_TopArticle
+
+----
+FantasiaJogurt kremowy118-99 g opakowanie(=1 kg 16,86/17,16/18,77/19,51/19,90/20,10)-39%1,99 3,29cena przed obniżką
+[ids] cat_0001_TopArticle
+
+----
+LurpakMasło200 g opakowanie(=100 g 3,50)-39%6,99 11,49cena przed obniżką
+[ids] cat_0001_TopArticle
+
+----
+KrakuskiCiastka w czekoladzie181-165 g opakowanie(=100 g 2,76/2,87/2,92/3,02)-37%4,99 7,99najniższa cena z 30 dni przed obniżką
+[ids] cat_0001_TopArticle
+
+----
+Crunchips X-CutChipsy karbowane130 g opakowanie(=100 g 3,84)-37%4,99 7,99najniższa cena z 30 dni przed obniżką
+[ids] cat_0001_TopArticle
+
+----
+KrakusKiełbasa krucha od Szwagra100 g(=1 kg 29,90)-36%2,99 4,69cena przed obniżką
+[ids] cat_0001_TopArticle
+
+----
+SokołówSzynka Basiuni148/140 g opakowanie(=1 kg 33,72/35,64)-36%4,99 7,89cena przed obniżką
+[ids] cat_0001_TopArticle
+
+----
+TarczyńskiKrakowska sucha330 g opakowanie(=1 kg 36,33)-36%11,99 18,99cena przed obniżką
+[ids] cat_0001_TopArticle
+
+----
+E.WedelPraliny czekoladowe117/114 g opakowanie(=100 g 11,10/11,39)-35%12,99 19,99najniższa cena z 30 dni przed obniżką
+[ids] cat_0001_TopArticle
+
+----
+DallmayrKawa mielona500 g opakowanie(=100 g 6,00)-34%29,99 45,99najniższa cena z 30 dni przed obniżką
+[ids] cat_0001_TopArticle
+
+----
+Jovi DuetNapój jogurtowy350 g butelka(=1 kg 5,69)-33%1,99 2,99cena przed obniżką
+[ids] cat_0001_TopArticle
+
+----
+GalbaniSer Mascarpone250/230 g opakowanie(=1 kg 31,96/34,74)-33%7,99 11,99cena przed obniżką
+[ids] cat_0001_TopArticle
+
+----
+Parkside Performance
+Zestaw narzędzi akumulatorowych 20V
+(=1 szt 599,00)
+Cena z kartą
+z Kaufland Card XTRA
+tylko
+599,00
+[ids] cat_0002_K-Card
+
+----
+Silvercrest
+Brytfanna żeliwna 29 x 22 x 11 cm
+(=1 szt 118,00)
+Cena z kartą
+z Kaufland Card XTRA
+tylko
+118,00
+[ids] cat_0002_K-Card
+
+----
+SilverCrest
+Brytfanna żeliwna 29 cm / 4,8 l
+(=1 szt 118,00)
+Cena z kartą
+z Kaufland Card XTRA
+tylko
+118,00
+[ids] cat_0002_K-Card
+
+----
+SilverCrest
+Garnek emaliowany żeliwny śr. 27 cm, poj. 5,6 l
+(=1 szt 118,00)
+Cena z kartą
+z Kaufland Card XTRA
+tylko
+118,00
+[ids] cat_0002_K-Card
+
+----
+SilverCrest
+Garnek emaliowany śr. 27 cm, poj. 5,6 l
+(=1 szt 118,00)
+Cena z kartą
+z Kaufland Card XTRA
+tylko
+118,00
+[ids] cat_0002_K-Card
+
+----
+SilverCrest
+Brytfanna żeliwna 24 x 20 x 9,5 cm
+(=1 szt 99,99)
+Cena z kartą
+z Kaufland Card XTRA
+tylko
+99,99
+[ids] cat_0002_K-Card
+
+----
+SilverCrest
+Brytfanna żeliwna 24 x 20 x 9,5 cm
+(=1 szt 99,99)
+Cena z kartą
+z Kaufland Card XTRA
+tylko
+99,99
+[ids] cat_0002_K-Card
+
+----
+Rozdrabniacz
+wym. 20 x 20 x 26 cm
+(=1 szt 109,00)
+Cena z kartą
+z Kaufland Card XTRA
+tylko
+109,00
+[ids] cat_0002_K-Card
+
+----
+Mikser ręczny
+wym. 10 x 20,6 x 20 cm
+(=1 szt 99,99)
+Cena z kartą
+z Kaufland Card XTRA
+tylko
+99,99
+[ids] cat_0002_K-Card
+
+----
+Mikser kielichowywym. 21,3 x 35 x 27,8 cm(=1 szt 129,00)Cena z kartąz Kaufland Card XTRAtylko129,00 
+[ids] cat_0002_K-Card
+
+----
+Maseczka LED(=1 szt 329,00)Cena z kartąz Kaufland Card XTRAtylko329,00 
+[ids] cat_0002_K-Card
+
+----
+CienSuszarka do włosów
+800 W(=1 szt 99,99)Cena z kartąz Kaufland Card XTRAtylko99,99 
+[ids] cat_0002_K-Card
+
+----
+CienSuszarka do włosów
+800 W(=1 szt 99,99)Cena z kartąz Kaufland Card XTRAtylko99,99 
+[ids] cat_0002_K-Card
+
+----
+Koc elektryczny(=1 szt 169,00)Cena z kartąz Kaufland Card XTRAtylko169,00 
+[ids] cat_0002_K-Card
+
+----
+Parkside PerformanceGrzechotka bezprzekładniowa
+bezprzekładniowa 1/2"(=1 szt 79,99)Cena z kartąz Kaufland Card XTRAtylko79,99 
+[ids] cat_0002_K-Card
+
+----
+Parkside PerformanceZestaw grzechotek(=1 szt 79,99)Cena z kartąz Kaufland Card XTRAtylko79,99 
+[ids] cat_0002_K-Card
+
+----
+PARKSIDEWalizka z wkrętarką akum.(=1 szt 89,99)Cena z kartąz Kaufland Card XTRAtylko89,99 
+[ids] cat_0002_K-Card
+
+----
+GrinchKapcieCena z kartąz Kaufland Card XTRAtylko24,99 
+[ids] cat_0002_K-Card
+
+----
+GrinchKapcieCena z kartąz Kaufland Card XTRAtylko24,99 
+[ids] cat_0002_K-Card
+
+----
+GrinchKapcieCena z kartąz Kaufland Card XTRAtylko24,99 
+[ids] cat_0002_K-Card
+
+----
+ArmaniT-shirt, 2 szt.Cena z kartąz Kaufland Card XTRAtylko149,00 
+[ids] cat_0002_K-Card
+
+----
+TracerWalkie Talkie Wideo(=1 szt 89,99)Cena z kartąz Kaufland Card XTRAtylko89,99 
+[ids] cat_0002_K-Card
+
+----
+CRIVITLuneta 20–60 x 60(=1 szt 99,99)Cena z kartąz Kaufland Card XTRAtylko99,99 
+[ids] cat_0002_K-Card
+
+----
+PalmoliveMydło w płynie1 l opakowanie(=100 ml 1,05)Cena z kartąz Kaufland Card XTRA-50%20,99 41,98najniższa cena z 30 dni przed obniżką
+[ids] cat_0002_K-Card
+
+----
+(=100 g 2,61)Cena z kartąz Kaufland Card XTRA-50%4,69 9,38najniższa cena z 30 dni przed obniżką
+[ids] cat_0002_K-Card
+
+----
+PalmoliveMydło w kostce90 g sztuka(=100 g 1,66)Cena z kartąz Kaufland Card XTRA-50%2,99 5,98najniższa cena z 30 dni przed obniżką
+[ids] cat_0002_K-Card
+
+----
+PalmoliveMydło w płynie750 ml opakowanie(=100 ml 1,13)Cena z kartąz Kaufland Card XTRA-50%16,99 33,98najniższa cena z 30 dni przed obniżką
+[ids] cat_0002_K-Card
+
+----
+(=100 g 1,66)Cena z kartąz Kaufland Card XTRA-50%2,99 5,98najniższa cena z 30 dni przed obniżką
+[ids] cat_0002_K-Card
+
+----
+PalmoliveMydło w płynie500/300 ml opakowanie(=100 ml 1,10/1,83)Cena z kartąz Kaufland Card XTRA-50%10,99 21,98najniższa cena z 30 dni przed obniżką
+[ids] cat_0002_K-Card
+
+----
+GourmetKarma dla kotów4 x 85 g opakowanie(=100 g 2,35)Cena z kartąz Kaufland Card XTRAtylko7,99 
+[ids] cat_0002_K-Card
+
+----
+Produktów biobójczych należy używać z zachowaniem środków ostrożności. Przed każdym użyciem należy przeczytać etykietę i informacje dotyczące produktu.DomestosPłyn do WC750 ml opakowanie(=1 l 9,32)Cena z kartąz Kaufland Card XTRA-36%6,99 10,99najniższa cena z 30 dni przed obniżką
+[ids] cat_0002_K-Card
+
+----
+MlekpolSer żółty w plastrach150 g opakowanie(=1 kg 26,60)Cena z kartąz Kaufland Card XTRA-33%3,99 5,99cena przed obniżką
+[ids] cat_0002_K-Card
+
+----
+TarczyńskiParówki2 x 220 g opakowanie(=1 kg 20,43)Cena z kartąz Kaufland Card XTRA-30%8,99 12,99cena przed obniżką
+[ids] cat_0002_K-Card
+
+----
+MlekpolSer Morski100 gCena z kartąz Kaufland Card XTRA-33%1,99 2,99cena przed obniżką
+[ids] cat_0002_K-Card
+
+----
+MazurySzynka staropolska100 gCena z kartąz Kaufland Card XTRA-31%2,99 4,39cena przed obniżką
+[ids] cat_0002_K-Card
+
+----
+Karczma BukówkaPierogi500 g opakowanie(=1 kg 14,98)Cena z kartąz Kaufland Card XTRA-31%7,49 10,99cena przed obniżką
+[ids] cat_0002_K-Card
+
+----
+Madej WróbelKiełbasa krucha z galaretką100 gCena z kartąz Kaufland Card XTRA-34%2,49 3,79cena przed obniżką
+[ids] cat_0002_K-Card
+
+----
+Mięso z nogipolskiego kurczaka1 kg(=1 kg 16,99)Cena z kartąz Kaufland Card XTRAtylko16,99 
+[ids] cat_0002_K-Card
+
+----
+GerlachZestaw garnków6 elem.(=1 szt 349,00)Cena z kartąz Kaufland Card XTRAtylko349,00 
+[ids] cat_0002_K-Card
+
+----
+Rozdrabniaczwym. 19 x 19 x 26,5 cm(=1 szt 99,99)Cena z kartąz Kaufland Card XTRAtylko99,99 
+[ids] cat_0002_K-Card
+
+----
+Switch onFrytkownica beztłuszczowa(=1 szt 189,00)Cena z kartąz Kaufland Card XTRAtylko189,00 
+[ids] cat_0002_K-Card
+
+----
+Calvin KleinPortfel damskiCena z kartąz Kaufland Card XTRAtylko149,00 
+[ids] cat_0002_K-Card
+
+----
+Tommy HilfigerPortfel damskiCena z kartąz Kaufland Card XTRAtylko149,00 
+[ids] cat_0002_K-Card
+
+----
+CATWalizka, poj. 66 lCena z kartąz Kaufland Card XTRAtylko169,00 
+[ids] cat_0002_K-Card
+
+----
+CATWalizka, poj. 66 lCena z kartąz Kaufland Card XTRAtylko169,00 
+[ids] cat_0002_K-Card
+
+----
+CATWalizka, poj. 32 lCena z kartąz Kaufland Card XTRAtylko149,00 
+[ids] cat_0002_K-Card
+
+----
+CATWalizka, poj. 32 lCena z kartąz Kaufland Card XTRAtylko149,00 
+[ids] cat_0002_K-Card
+
+----
+CATWalizka, poj. 100 lCena z kartąz Kaufland Card XTRAtylko199,00 
+[ids] cat_0002_K-Card
+
+----
+CATWalizka, poj. 100 lCena z kartąz Kaufland Card XTRAtylko199,00 
+[ids] cat_0002_K-Card
+
+----
+ULTIMATE SPEEDPowerbank z kompresorem
+4-funkcyjny powerbank(=1 szt 199,00)Cena z kartąz Kaufland Card XTRAtylko199,00 
+[ids] cat_0002_K-Card
+
+----
+PARKSIDE PERFORMANCEAkumulatorowa szlifierka
+precyzyjna 12V(=1 szt 149,00)Cena z kartąz Kaufland Card XTRAtylko149,00 
+[ids] cat_0002_K-Card
+
+----
+ViledaMop płaski Ultramax
++ miotełka(=1 szt 89,99)Cena z kartąz Kaufland Card XTRAtylko89,99 
+[ids] cat_0002_K-Card
+
+----
+Mop płaski(=1 szt 119,00)Cena z kartąz Kaufland Card XTRAtylko119,00 
+[ids] cat_0002_K-Card
+
+----
+Odkurzacz akumulatorowy(=1 szt 449,00)Cena z kartąz Kaufland Card XTRAtylko449,00 
+[ids] cat_0002_K-Card
+
+----
+LivarnoNarzuta
+wym. 200 x 220 cmCenia z kartąz Kaufland Card XTRAtylko49,99 
+[ids] cat_0002_K-Card
+
+----
+LivarnoNarzuta
+wym. 200 x 220 cmCenia z kartąz Kaufland Card XTRAtylko49,99 
+[ids] cat_0002_K-Card
+
+----
+LivarnoPościel satynowa
+wym. 140 x 200 cmCena z kartąz Kaufland Card XTRAtylko24,99 
+[ids] cat_0002_K-Card
+
+----
+LivarnoPościel satynowa
+wym.140 x 200 cmCena z kartąz Kaufland Card XTRAtylko24,99 
+[ids] cat_0002_K-Card
+
+----
+LivarnoPościel satynowa
+wym.140 x 200 cmCena z kartąz Kaufland Card XTRAtylko24,99 
+[ids] cat_0002_K-Card
+
+----
+LivarnoPościel satynowa
+wym. 160 x 200 cmCena z kartąz Kaufland Card XTRAtylko29,99 
+[ids] cat_0002_K-Card
+
+----
+LivarnoPościel satynowa
+wym. 160 x 200 cmCena z kartąz Kaufland Card XTRAtylko29,99 
+[ids] cat_0002_K-Card
+
+----
+LivarnoPościel satynowa
+wym. 160 x 200 cmCena z kartąz Kaufland Card XTRAtylko29,99 
+[ids] cat_0002_K-Card
+
+----
+Pomarańcze
+luzem
+1 kg
+-57%
+2,99
+6,99cena przed obniżką
+[ids] cat_02_Owoce__Warzywa__Rośliny
+
+----
+Polska marchew
+luzem
+1 kg
+-50%
+1,99
+3,99cena przed obniżką
+[ids] cat_02_Owoce__Warzywa__Rośliny
+
+----
+Gwiazda betlejemska
+z brokatem, śr. don. 10,5 cm
+śr. don. 10,5 cm
+tylko
+11,99
+[ids] cat_02_Owoce__Warzywa__Rośliny
+
+----
+Cyprys świąteczny
+śr. don. 9 cm
+sztuka
+tylko
+11,99
+[ids] cat_02_Owoce__Warzywa__Rośliny
+
+----
+Gwiazda betlejemska
+śr. don. 17 cm
+śr. don. 17 cm sztuka
+tylko
+24,99
+[ids] cat_02_Owoce__Warzywa__Rośliny
+
+----
+Gwiazda betlejemska
+wielopędowa
+śr. don. 14 cm sztuka
+(=1 szt 21,99)
+tylko
+21,99
+[ids] cat_02_Owoce__Warzywa__Rośliny
+
+----
+Gwiazda betlejemska
+śr. don. 10,5cm
+śr. don 10,5 cm
+(=1 szt 11,99)
+tylko
+11,99
+[ids] cat_02_Owoce__Warzywa__Rośliny
+
+----
+Grudnik
+śr. don. 9 cm
+sztuka
+(=1 szt 8,99)
+tylko
+8,99
+[ids] cat_02_Owoce__Warzywa__Rośliny
+
+----
+Krakus
+Polędwiczka Królewska
+100 g
+tylko
+4,49
+[ids] cat_01_Mięso__Drób__Wędliny
+
+----
+Z Przechlewa
+Boczek wędzony parzony
+100 g
+-22%
+2,19
+2,82cena przed obniżką
+[ids] cat_01_Mięso__Drób__Wędliny
+
+----
+Ligawa wołowa
+1 kg
+-8%
+54,90
+59,90cena przed obniżką
+[ids] cat_01_Mięso__Drób__Wędliny
+
+----
+Golonka wieprzowa tylna
+cięta od szynki
+1 kg
+-26%
+10,99
+14,99cena przed obniżką
+[ids] cat_01_Mięso__Drób__Wędliny
+
+----
+Boczek wieprzowy
+łuskany, bez kości, ze skórą
+1 kg
+-33%
+13,99
+20,89cena przed obniżką
+[ids] cat_01_Mięso__Drób__Wędliny
+
+----
+Żeberka schabowe
+krojone w paski
+1 kg
+-23%
+15,99
+20,90cena przed obniżką
+[ids] cat_01_Mięso__Drób__Wędliny
+
+----
+TANIO!
+Udo z indyka
+1 kg
+tylko
+18,99
+[ids] cat_01_Mięso__Drób__Wędliny
+
+----
+Filet z piersi kaczki
+bez kości ze skórą
+1 kg
+-25%
+29,99
+39,99cena przed obniżką
+[ids] cat_01_Mięso__Drób__Wędliny
+
+----
+Noga z kaczki1 kg-16%29,99 35,99cena przed obniżką
+[ids] cat_01_Mięso__Drób__Wędliny
+
+----
+K-Stąd Takie DobreKaczka faszerowana1 kg(=1 kg 15,99)-23%15,99 20,99cena przed obniżką
+[ids] cat_01_Mięso__Drób__Wędliny
+
+----
+K-Stąd Takie DobreFilet z piersi kurczaka1 kg(=1 kg 44,90)tylko44,90 
+[ids] cat_01_Mięso__Drób__Wędliny
+
+----
+IndykpolSztuka mięsa z indyka1 kg(=1 kg 23,99)tylko23,99 
+[ids] cat_01_Mięso__Drób__Wędliny
+
+----
+INDYKPOLUdo z indyka1 kgtylko25,99 
+[ids] cat_01_Mięso__Drób__Wędliny
+
+----
+KrakusSzynka od Szwagra100 g-33%2,79 4,19cena przed obniżką
+[ids] cat_01_Mięso__Drób__Wędliny
+
+----
+KrakusSzynka od Szwagra100 g-33%2,79 4,19cena przed obniżką
+[ids] cat_01_Mięso__Drób__Wędliny
+
+----
+SokołówSzynka jak u dziadka100 g-22%3,79 4,89cena przed obniżką
+[ids] cat_01_Mięso__Drób__Wędliny
+
+----
+SokołówKiełbasa z Sokołowa100 g-26%1,99 2,69cena przed obniżką
+[ids] cat_01_Mięso__Drób__Wędliny
+
+----
+KrakusKiełbasa krucha od Szwagra100 g(=1 kg 29,90)-36%2,99 4,69cena przed obniżką
+[ids] cat_01_Mięso__Drób__Wędliny
+
+----
+OlewnikSzynka z pieca100 g(=1 kg 29,90)-25%2,99 3,99cena przed obniżką
+[ids] cat_01_Mięso__Drób__Wędliny
+
+----
+KrakusBoczek od Szwagra100 g(=1 kg 36,90)-24%3,69 4,89cena przed obniżką
+[ids] cat_01_Mięso__Drób__Wędliny
+
+----
+DudaSzynka doskonała w smaku100 g(=1 kg 36,90)-24%3,69 4,89cena przed obniżką
+[ids] cat_01_Mięso__Drób__Wędliny
+
+----
+Madej WróbelFrankfurterki100 g-30%2,79 3,99cena przed obniżką
+[ids] cat_01_Mięso__Drób__Wędliny
+
+----
+KrakusSzynka w stylu włoskim100 g(=1 kg 37,90)-26%3,79 5,19cena przed obniżką
+[ids] cat_01_Mięso__Drób__Wędliny
+
+----
+IndykpolPierś wędzona100 g(=1 kg 31,90)-25%3,19 4,29cena przed obniżką
+[ids] cat_01_Mięso__Drób__Wędliny
+
+----
+SławaPolędwica łososiowa100 g-28%2,49 3,49cena przed obniżką
+[ids] cat_01_Mięso__Drób__Wędliny
+
+----
+KabanosKarczek Szefa, pieczony100 g(=1 kg 34,90)tylko3,49 
+[ids] cat_01_Mięso__Drób__Wędliny
+
+----
+DobrowolscySzynka podkarpacka100 g(=1 kg 34,90)tylko3,49 
+[ids] cat_01_Mięso__Drób__Wędliny
+
+----
+DudaFilet pieczony z kurczaka200 g opakowanie(=1 kg 34,95)-24%6,99 9,29cena przed obniżką
+[ids] cat_01_Mięso__Drób__Wędliny
+
+----
+OlewnikKiełbasa myśliwska
+lub jałowcowa180 g opakowanie(=1 kg 44,39)tylko7,99 
+[ids] cat_01_Mięso__Drób__Wędliny
+
+----
+SokołówSzynka Basiuni148/140 g opakowanie(=1 kg 33,72/35,64)-36%4,99 7,89cena przed obniżką
+[ids] cat_01_Mięso__Drób__Wędliny
+
+----
+SokołówBoczek wędzony surowy
+lub wędzony parzony100 g opakowanie(=1 kg 44,90)-25%4,49 5,99cena przed obniżką
+[ids] cat_01_Mięso__Drób__Wędliny
+
+----
+KrakusWędzonka krotoszyńska100 g-14%2,99 3,49cena przed obniżką
+[ids] cat_01_Mięso__Drób__Wędliny
+
+----
+Dolina dobraKiełbaski śniadaniowe200 g opakowanie(=1 kg 29,95)-33%5,99 8,99cena przed obniżką
+[ids] cat_01_Mięso__Drób__Wędliny
+
+----
+TarczyńskiKrakowska sucha330 g opakowanie(=1 kg 36,33)-36%11,99 18,99cena przed obniżką
+[ids] cat_01_Mięso__Drób__Wędliny
+
+----
+SławaKiełbasa peerelowska320 g opakowanie(=1 kg 37,47)-32%11,99 17,89cena przed obniżką
+[ids] cat_01_Mięso__Drób__Wędliny
+
+----
+Madej WróbelKiełbasa głogowska bez E400 g opakowanie(=1 kg 29,98)tylko11,99 
+[ids] cat_01_Mięso__Drób__Wędliny
+
+----
+OlewnikSucha krakowska z borowikami100 gtylko4,79 
+[ids] cat_01_Mięso__Drób__Wędliny
+
+----
+K-Stoisko MięsnePolski schab wieprzowy360 g opakowanie(=1 kg 19,42)-41%6,99 11,99cena przed obniżką
+[ids] cat_01_Mięso__Drób__Wędliny
+
+----
+K-Stoisko MięsnePolędwiczka wieprzowa1 kg-10%26,99 29,99cena przed obniżką
+[ids] cat_01_Mięso__Drób__Wędliny
+
+----
+K-FavouritesUdziec jagnięcy
+z kością1 kg(=1 kg 59,90)tylko59,90 
+[ids] cat_01_Mięso__Drób__Wędliny
+
+----
+MorlinyKiełbasa śląska100 g-52%1,29 2,69cena przed obniżką
+[ids] cat_01_Mięso__Drób__Wędliny
+
+----
+Szynka wieprzowa1 kg(=1 kg 9,99)-44%9,99 17,89cena przed obniżką
+[ids] cat_01_Mięso__Drób__Wędliny
+
+----
+Przepiórkibez podrobów320 g opakowanie(=1 kg 43,72)tylko13,99 
+[ids] cat_01_Mięso__Drób__Wędliny
+
+----
+Szponder wołowykrojony1 kg-8%32,99 35,99cena przed obniżką
+[ids] cat_01_Mięso__Drób__Wędliny
+
+----
+Karp wędzony
+dzwonko
+100 g
+tylko
+4,99
+[ids] cat_01a_Świeże_ryby
+
+----
+K-Stąd Takie Dobre
+Karp świeży, płat
+100 g
+(=1 kg 44,90)
+tylko
+4,49
+[ids] cat_01a_Świeże_ryby
+
+----
+K-Stąd Takie Dobre
+Karp świeży tusza
+100 g
+(=1 kg 42,90)
+tylko
+4,29
+[ids] cat_01a_Świeże_ryby
+
+----
+K-Stąd Takie Dobre
+Karp świeży dzwonko
+100 g
+(=1 kg 43,90)
+tylko
+4,39
+[ids] cat_01a_Świeże_ryby
+
+----
+Norso
+Krewetki Vannamei
+500 g opakowanie
+(=1 kg 55,98)
+-17%
+27,99
+33,99cena przed obniżką
+[ids] cat_01a_Świeże_ryby
+
+----
+K Blue Bay
+Filety z łososia
+8 x 125 g opakowanie
+(=1 kg 59,90)
+tylko
+59,90
+[ids] cat_01a_Świeże_ryby
+
+----
+Abramczyk
+Miruna nowozelandzka
+100 g
+(=1 kg 53,90)
+tylko
+5,39
+[ids] cat_01a_Świeże_ryby
+
+----
+Connoisseur
+Łosoś atlantycki
+100 g
+(=1 kg 34,90)
+tylko
+3,49
+[ids] cat_01a_Świeże_ryby
+
+----
+ConnoisseurŁosoś pocyficzny100 g(=1 kg 59,90)tylko5,99 
+[ids] cat_01a_Świeże_ryby
+
+----
+AbramczykDorsz atlantycki
+superpolędwica XXL100 gtylko9,99 
+[ids] cat_01a_Świeże_ryby
+
+----
+Karppatroszony100 g(=1 kg 19,90)tylko1,99 
+[ids] cat_01a_Świeże_ryby
+
+----
+Piątnica
+Twaróg sernikowy
+1 kg opakowanie
+(=1 kg 11,99)
+tylko
+11,99
+[ids] cat_03_Nabiał
+
+----
+Drożdże Babuni
+Drożdże do słodkich wypieków
+100 g opakowanie
+(=100 g 1,49)
+-25%
+1,49
+1,99cena przed obniżką
+[ids] cat_03_Nabiał
+
+----
+Piątnica
+Śmietanka 30% tł.
+400 ml opakowanie
+(=1 l 14,98)
+-21%
+5,99
+7,65cena przed obniżką
+[ids] cat_03_Nabiał
+
+----
+Fantasia
+Jogurt kremowy
+118-99 g opakowanie
+(=1 kg 16,86/17,16/18,77/19,51/19,90/20,10)
+-39%
+1,99
+3,29cena przed obniżką
+[ids] cat_03_Nabiał
+
+----
+Fantasia
+Jogurt kremowy
+118/104 g opakowanie
+(=1 kg 19,13)
+-42%
+1,99
+3,49cena przed obniżką
+[ids] cat_03_Nabiał
+
+----
+Serenada
+Ser Babumi
+100 g
+-27%
+2,89
+3,99cena przed obniżką
+[ids] cat_03_Nabiał
+
+----
+Fantasia
+Jogurt kremowy
+120-103 g opakowanie
+(=1 kg 24,92/28,75/29,03)
+-40%
+2,99
+4,99cena przed obniżką
+[ids] cat_03_Nabiał
+
+----
+TANIO!
+ALMETTE
+Puszysty serek twarogowy
+150 g opakowanie
+(=1 kg 29,93)
+tylko
+4,49
+[ids] cat_03_Nabiał
+
+----
+Turek Delikatny
+z niebieską pleśnią
+100 g
+-24%
+4,99
+6,59cena przed obniżką
+[ids] cat_03_Nabiał
+
+----
+SerenadaSer Salami100 g-25%2,99 3,99cena przed obniżką
+[ids] cat_03_Nabiał
+
+----
+RambolRolada serowa100 g-22%6,99 8,99cena przed obniżką
+[ids] cat_03_Nabiał
+
+----
+MlekpolTwaróg półtłusty100 g-26%1,69 2,29cena przed obniżką
+[ids] cat_03_Nabiał
+
+----
+Jovi DuetNapój jogurtowy350 g butelka(=1 kg 5,69)-33%1,99 2,99cena przed obniżką
+[ids] cat_03_Nabiał
+
+----
+PiątnicaSkyr jogurt
+deserowy150 g opakowanie(=1 kg 19,93)-23%2,99 3,89cena przed obniżką
+[ids] cat_03_Nabiał
+
+----
+RolmleczSerek homogenizowany200 g opakowanie(=1 kg 12,45)-24%2,49 3,29cena przed obniżką
+[ids] cat_03_Nabiał
+
+----
+MlekovitaMleko Polskie1 l butelka(=1 l 3,49)-20%3,49 4,39cena przed obniżką
+[ids] cat_03_Nabiał
+
+----
+ŁaciataŚmietana 18% tł.330 g opakowanie(=1 kg 12,09)-25%3,99 5,39cena przed obniżką
+[ids] cat_03_Nabiał
+
+----
+PiątnicaTwaróg wiejski250 g opakowanie(=1 kg 15,96)-31%3,99 5,79cena przed obniżką
+[ids] cat_03_Nabiał
+
+----
+PhiladelphiaSerek śmietankowy125 g opakowanie(=1 kg 39,92)-31%4,99 7,29cena przed obniżką
+[ids] cat_03_Nabiał
+
+----
+ValbonSer pleśniowy200/180 g opakowanie(=1 kg 39,95/44,39)-27%7,99 10,99cena przed obniżką
+[ids] cat_03_Nabiał
+
+----
+MlekpolMozzarella XXL500 g opakowanie(=1 kg 21,98)-31%10,99 15,99cena przed obniżką
+[ids] cat_03_Nabiał
+
+----
+K-ClassicMozzarella ser mini125 g opakowanie(=1 kg 27,92)-18%3,49 4,29cena przed obniżką
+[ids] cat_03_Nabiał
+
+----
+LactimaSer topiony w plastrach130 g opakowanie(=1 kg 23,00)-18%2,99 3,65cena przed obniżką
+[ids] cat_03_Nabiał
+
+----
+MlekovitaMasło klarowane500 g opakowanie(=100 g 3,20)-30%15,99 22,99cena przed obniżką
+[ids] cat_03_Nabiał
+
+----
+FloraTłuszcz do smarowania400 g opakowanie(=1 kg 14,98)-49%5,99 11,89cena przed obniżką
+[ids] cat_03_Nabiał
+
+----
+FloraTłuszcz do smarowania400 g opakowanie(=1 kg 14,98)-29%5,99 8,49cena przed obniżką
+[ids] cat_03_Nabiał
+
+----
+GalbaniSer Mascarpone250/230 g opakowanie(=1 kg 31,96/34,74)-33%7,99 11,99cena przed obniżką
+[ids] cat_03_Nabiał
+
+----
+DeliQSer półtwardy100 g-25%5,99 7,99cena przed obniżką
+[ids] cat_03_Nabiał
+
+----
+Wysoka GrzędaJaja BIO20 szt. opakowanie(=1 szt 1,00)tylko19,99 
+[ids] cat_03_Nabiał
+
+----
+LurpakMasło200 g opakowanie(=100 g 3,50)-39%6,99 11,49cena przed obniżką
+[ids] cat_03_Nabiał
+
+----
+Hortex
+Frytki
+600 g opakowanie
+(=1 kg 11,65)
+-32%
+6,99
+10,29cena przed obniżką
+[ids] cat_04_Mrożonki
+
+----
+TANIO!
+MyFood
+Krewetki
+300/250 g opakowanie
+(=1 kg 56,63/67,96)
+tylko
+16,99
+[ids] cat_04_Mrożonki
+
+----
+Hortex
+Mieszanka warzywna
+450 g opakowanie
+(=1 kg 11,09)
+-33%
+4,99
+7,49cena przed obniżką
+[ids] cat_04_Mrożonki
+
+----
+K-Stąd Takie Dobre
+Kartacze z mięsem
+500 g opakowanie
+(=1 kg 9,98)
+-28%
+4,99
+6,99cena przed obniżką
+[ids] cat_04_Mrożonki
+
+----
+TANIO!
+Bracia Koral
+Lody
+900 ml opakowanie
+(=100 ml 1,67)
+tylko
+14,99
+[ids] cat_04_Mrożonki
+
+----
+Frosta
+Złote paluszki rybne
+450 g opakowanie
+(=1 kg 31,09)
+-23%
+13,99
+18,39cena przed obniżką
+[ids] cat_04_Mrożonki
+
+----
+TANIO!
+Frosta
+Warzywa na patelnię
+400 g opakowanie
+(=1 kg 13,73)
+tylko
+5,49
+[ids] cat_04_Mrożonki
+
+----
+Proste Historie
+Pierogi
+450 g opakowanie
+(=1 kg 13,31)
+-33%
+5,99
+8,99cena przed obniżką
+[ids] cat_04_Mrożonki
+
+----
+K-Stąd Takie Dobre
+Pierogi ruskie
+1 kg opakowanie
+(=1 kg 5,99)
+-33%
+5,99
+8,99cena przed obniżką
+[ids] cat_04_Mrożonki
+
+----
+Proste HistorieZupa450 g opakowanie(=1 kg 12,20)-34%5,49 8,39cena przed obniżką
+[ids] cat_04_Mrożonki
+
+----
+Sokołów
+Szynka konserwowa
+455 g puszka
+(=100 g 2,20)
+tylko
+9,99
+[ids] cat_05_Garmażeria__Konserwy
+
+----
+Lisner
+Filety śledziowe
+500 g opakowanie
+(=1 kg 23,98)
+-14%
+11,99
+13,99cena przed obniżką
+[ids] cat_05_Garmażeria__Konserwy
+
+----
+Dega
+Sałatka jarzynowa
+1 kg opakowanie
+(=1 kg 8,99)
+-18%
+8,99
+10,99cena przed obniżką
+[ids] cat_05_Garmażeria__Konserwy
+
+----
+Dega
+Sałatka warzywna ze szczypiorkiem
+100 g
+-41%
+0,99
+1,69cena przed obniżką
+[ids] cat_05_Garmażeria__Konserwy
+
+----
+Dega
+Sałatka warzywna
+1 kg opakowanie
+(=1 kg 9,90)
+tylko
+9,90
+[ids] cat_05_Garmażeria__Konserwy
+
+----
+K-Stąd Takie Dobre
+Pierogi
+400 g opakowanie
+(=1 kg 14,98)
+-20%
+5,99
+7,49cena przed obniżką
+[ids] cat_05_Garmażeria__Konserwy
+
+----
+SmakMak
+Krokiety
+1 kg opakowanie
+(=1 kg 13,99)
+tylko
+13,99
+[ids] cat_05_Garmażeria__Konserwy
+
+----
+Nowy Wiśnicz
+Uszka
+400 g opakowanie
+(=1 kg 14,98)
+-25%
+5,99
+7,99cena przed obniżką
+[ids] cat_05_Garmażeria__Konserwy
+
+----
+Ryby z MazurKarp filet w galarecie450 g słoik(=1 kg 51,09)tylko22,99 
+[ids] cat_05_Garmażeria__Konserwy
+
+----
+MORSŚledzie po kołobrzesku800 g opakowanie(=1 kg 18,74)-16%14,99 17,99cena przed obniżką
+[ids] cat_05_Garmażeria__Konserwy
+
+----
+LisnerWiejskie filety śledziowe
+z cebulką375/600 g słoik(=1 kg 39,97)-21%14,99 18,99cena przed obniżką
+[ids] cat_05_Garmażeria__Konserwy
+
+----
+LisnerFilety śledziowe á la matias750 g opakowanie(=1 kg 26,65)-25%19,99 26,99cena przed obniżką
+[ids] cat_05_Garmażeria__Konserwy
+
+----
+ConnoisseurŁosoś wędzony100 g opakowanie(=1 kg 119,90)-24%11,99 15,79cena przed obniżką
+[ids] cat_05_Garmażeria__Konserwy
+
+----
+TANIO!KamisMusztarda185/180 g słoik(=100 g 1,62/1,66)tylko2,99 
+[ids] cat_05_Garmażeria__Konserwy
+
+----
+GraalFilety z makreli170 g puszka(=100 g 3,82)-27%6,49 8,99najniższa cena z 30 dni przed obniżką
+[ids] cat_05_Garmażeria__Konserwy
+
+----
+TANIO!K-ClassicAnanas w plastrach340/560 g puszka(=100 g 1,70)tylko5,79 
+[ids] cat_05_Garmażeria__Konserwy
+
+----
+TANIO!WielkopolskiOlej rzepakowy1 l butelka(=1 l 5,99)tylko5,99 
+[ids] cat_05_Garmażeria__Konserwy
+
+----
+UrbanekOgórki konserwowe430/920 g słoik(=100 g 1,51)-25%6,49 8,69najniższa cena z 30 dni przed obniżką
+[ids] cat_05_Garmażeria__Konserwy
+
+----
+TANIO!BonduelleKukurydza złocista285/340 g puszka(=100 g 1,54)tylko4,39 
+[ids] cat_05_Garmażeria__Konserwy
+
+----
+UrbanekSałatka jarzynowa860/570 g słoik(=100 g 1,14)tylko6,49 
+[ids] cat_05_Garmażeria__Konserwy
+
+----
+TANIO!PudliszkiKetchup700/630 g opakowanie(=100 g 1,00/1,11)tylko6,99 
+[ids] cat_05_Garmażeria__Konserwy
+
+----
+MoniniOliwa z oliwek500 ml butelka(=1 l 33,58)-33%16,79 25,19najniższa cena z 30 dni przed obniżką
+[ids] cat_05_Garmażeria__Konserwy
+
+----
+MoniniOliwa z oliwek0,5 l butelka(=1 l 33,58)-33%16,79 25,19najniższa cena z 30 dni przed obniżką
+[ids] cat_05_Garmażeria__Konserwy
+
+----
+PudliszkiGroszek konserwowy240/400 g puszka(=100 g 1,25)-14%2,99 3,49najniższa cena z 30 dni przed obniżką
+[ids] cat_05_Garmażeria__Konserwy
+
+----
+MuttiPomidory400 g puszka(=100 g 1,25)-20%4,99 6,29najniższa cena z 30 dni przed obniżką
+[ids] cat_05_Garmażeria__Konserwy
+
+----
+MuttiPomidory260/400 g puszka(=100 g 1,92)-20%4,99 6,29najniższa cena z 30 dni przed obniżką
+[ids] cat_05_Garmażeria__Konserwy
+
+----
+SmakMakŁazanki z kapustą i grzybami400 g opakowanie(=1 kg 13,73)-21%5,49 6,99cena przed obniżką
+[ids] cat_05_Garmażeria__Konserwy
+
+----
+TANIO!KamisMusztarda185/180 g słoik(=100 g 1,62)tylko2,99 
+[ids] cat_05_Garmażeria__Konserwy
+
+----
+Nowy WiśniczPierogi350 g opakownanie(=1 kg 19,97)tylko6,99 
+[ids] cat_05_Garmażeria__Konserwy
+
+----
+Nowy WiśniczPierogi350 g opakowanie(=1 kg 19,97)tylko6,99 
+[ids] cat_05_Garmażeria__Konserwy
+
+----
+Pszczelarz Kozacki
+Miód
+2,2 kg słoik
+(=100 g 1,59)
+tylko
+34,99
+[ids] cat_06_ABC_każdej_kuchni
+
+----
+Maggi
+Przyprawa w płynie
+960 g butelka
+(=100 g 1,04)
+tylko
+9,99
+[ids] cat_06_ABC_każdej_kuchni
+
+----
+DecoMorreno
+Kakao ciemne
+150 g opakowanie
+(=100 g 6,66)
+tylko
+9,99
+[ids] cat_06_ABC_każdej_kuchni
+
+----
+TANIO!
+K-Gold
+Spody biszkoptowe
+500 g opakowanie
+(=100 g 2,60)
+tylko
+12,99
+[ids] cat_06_ABC_każdej_kuchni
+
+----
+Mamut
+Bułka tarta wrocławska
+450 g opakowanie
+(=1 kg 9,98)
+-10%
+4,49
+4,99najniższa cena z 30 dni przed obniżką
+[ids] cat_06_ABC_każdej_kuchni
+
+----
+K-Stąd Takie Dobre
+Piernik z marmoladą
+500 g opakowanie
+(=100 g 1,00)
+-23%
+4,99
+6,49cena przed obniżką
+[ids] cat_06_ABC_każdej_kuchni
+
+----
+Cukiernia P. Chojecki
+Ciasto Miodownik
+100 g
+(=100 g 3,49)
+tylko
+3,49
+[ids] cat_06_ABC_każdej_kuchni
+
+----
+Cukiernia Michaś
+Seromakowiec
+100 g
+(=100 g 2,79)
+tylko
+2,79
+[ids] cat_06_ABC_każdej_kuchni
+
+----
+Cukiernia P. ChojeckiCiasto Opera100 g-25%2,99 3,99cena przed obniżką
+[ids] cat_06_ABC_każdej_kuchni
+
+----
+ŁowiczDżem450 g słoik(=100 g 1,55)-30%6,99 9,99najniższa cena z 30 dni przed obniżką
+[ids] cat_06_ABC_każdej_kuchni
+
+----
+BrześćSłomka ptysiowa z cynamonem200 g opakowanie(=100 g 3,00)tylko5,99 
+[ids] cat_06_ABC_każdej_kuchni
+
+----
+K-ClassicGofry250 g opakowanie(=100 g 2,00)tylko4,99 
+[ids] cat_06_ABC_każdej_kuchni
+
+----
+Chleb fitness330 g sztuka(=100 g 0,91)-25%2,99 3,99cena przed obniżką
+[ids] cat_06_ABC_każdej_kuchni
+
+----
+MamutSucharki230/225 g opakowanie(=100 g 3,04/3,11)tylko6,99 
+[ids] cat_06_ABC_każdej_kuchni
+
+----
+K-Stąd Takie DobreSernik w stylu wiedeńskim460 g opakowanie(=100 g 3,48)-5%15,99 16,99cena przed obniżką
+[ids] cat_06_ABC_każdej_kuchni
+
+----
+TANIO!KrakusBarszcz czerwony familijny1,5 l opakowanie(=1 l 4,66)tylko6,99 
+[ids] cat_06_ABC_każdej_kuchni
+
+----
+PudliszkiFasolka po bretońsku610/590 g słoik(=1 kg 13,10/13,54)tylko7,99 
+[ids] cat_06_ABC_każdej_kuchni
+
+----
+BasiaMąka tortowa extra1 kg opakowanie(=1 kg 3,49)tylko3,49 
+[ids] cat_06_ABC_każdej_kuchni
+
+----
+Bagietka ciemnastylu hiszpańskim130 g sztuka(=100 g 1,15)tylko1,49 
+[ids] cat_06_ABC_każdej_kuchni
+
+----
+KupiecWafle kukurydziane115/105 g opakowanie(=100 g 2,34/2,56)-18%2,69 3,29najniższa cena z 30 dni przed obniżką
+[ids] cat_06_ABC_każdej_kuchni
+
+----
+OskrobaMakowiec z kruszonką450 g opakowanie(=100 g 1,78)tylko7,99 
+[ids] cat_06_ABC_każdej_kuchni
+
+----
+Dan CakeBajgle Classic300 g opakowanie(=100 g 2,00)-14%5,99 6,99cena przed obniżką
+[ids] cat_06_ABC_każdej_kuchni
+
+----
+OskrobaStrucla bakaliowa
+450 g opakowanie450 g opakowanie(=100 g 1,78)tylko7,99 
+[ids] cat_06_ABC_każdej_kuchni
+
+----
+K-Stąd Takie DobreSernik z polewą czekoladową460 g opakowanie(=100 g 3,69)-5%16,99 17,99cena przed obniżką
+[ids] cat_06_ABC_każdej_kuchni
+
+----
+Donut Pizzaz nadzieniem serowym90 g sztuka(=100 g 3,66)tylko3,29 
+[ids] cat_06_ABC_każdej_kuchni
+
+----
+Donutz kawałkami ciastek
+korzennych58 g sztuka(=100 g 2,57)tylko1,49 
+[ids] cat_06_ABC_każdej_kuchni
+
+----
+Mieszko Cherrissimo
+Praliny
+285 g opakowanie
+(=100 g 5,61)
+-33%
+15,99
+23,99najniższa cena z 30 dni przed obniżką
+[ids] cat_07_Kawa__Herbata__Słodycze__Przekąski
+
+----
+Cukry Nyskie
+Andruty
+210 g opakowanie
+(=100 g 1,42)
+-40%
+2,99
+4,99najniższa cena z 30 dni przed obniżką
+[ids] cat_07_Kawa__Herbata__Słodycze__Przekąski
+
+----
+Jacobs Krönung
+Kawa mielona
+500 g opakowanie
+(=100 g 5,60)
+tylko
+27,99
+[ids] cat_07_Kawa__Herbata__Słodycze__Przekąski
+
+----
+TANIO!
+Milka
+Czekolada
+300-250 g opakowanie
+(=100 g 4,33/4,64/4,71/4,81/5,20)
+tylko
+12,99
+[ids] cat_07_Kawa__Herbata__Słodycze__Przekąski
+
+----
+TANIO!
+Delicje Szampańskie
+Biszkopty z galaretką
+294 g opakowanie
+(=100 g 2,38)
+tylko
+6,99
+[ids] cat_07_Kawa__Herbata__Słodycze__Przekąski
+
+----
+Ferrero
+Raffaello
+230 g opakowanie
+(=100 g 8,69)
+tylko
+19,99
+[ids] cat_07_Kawa__Herbata__Słodycze__Przekąski
+
+----
+TANIO!
+Toffifee
+Bomboniera
+250 g opakowanie
+(=100 g 6,40)
+tylko
+15,99
+[ids] cat_07_Kawa__Herbata__Słodycze__Przekąski
+
+----
+TANIO!
+Mieszko
+Trufle
+175 g opakowanie
+(=100 g 4,57)
+tylko
+7,99
+[ids] cat_07_Kawa__Herbata__Słodycze__Przekąski
+
+----
+TANIO!
+Solidarność
+Bomboniera
+192-187 g opakowanie
+(=100 g 7,81/7,89/8,02)
+tylko
+14,99
+[ids] cat_07_Kawa__Herbata__Słodycze__Przekąski
+
+----
+TANIO!WawelCzekolada252-235 g opakowanie(=100 g 3,96/4,00/4,08/4,16/4,25)tylko9,99 
+[ids] cat_07_Kawa__Herbata__Słodycze__Przekąski
+
+----
+Prince PoloWafelki367,5 g opakowanie(=100 g 4,08)tylko14,99 
+[ids] cat_07_Kawa__Herbata__Słodycze__Przekąski
+
+----
+TANIO!StudentskáCzekolada170/150 g opakowanie(=100 g 5,29/5,99)tylko8,99 
+[ids] cat_07_Kawa__Herbata__Słodycze__Przekąski
+
+----
+KrakuskiCiastka w czekoladzie181-165 g opakowanie(=100 g 2,76/2,87/2,92/3,02)-37%4,99 7,99najniższa cena z 30 dni przed obniżką
+[ids] cat_07_Kawa__Herbata__Słodycze__Przekąski
+
+----
+Cukry NyskiePetit Beurre
+Herbatniki200 g opakowanie(=100 g 1,50)-25%2,99 3,99najniższa cena z 30 dni przed obniżką
+[ids] cat_07_Kawa__Herbata__Słodycze__Przekąski
+
+----
+MilkaCiastka99,5 g opakowanie(=100 g 4,01)-33%3,99 5,99najniższa cena z 30 dni przed obniżką
+[ids] cat_07_Kawa__Herbata__Słodycze__Przekąski
+
+----
+DallmayrKawa mielona500 g opakowanie(=100 g 6,00)-34%29,99 45,99najniższa cena z 30 dni przed obniżką
+[ids] cat_07_Kawa__Herbata__Słodycze__Przekąski
+
+----
+TANIO!Jacobs KrönungKawa rozpuszczalna220/200 g opakowanie(=100 g 12,72/14,00)tylko27,99 
+[ids] cat_07_Kawa__Herbata__Słodycze__Przekąski
+
+----
+Woseba Mocca Fix GoldKawa ziarnista1 kg opakowanie(=100 g 5,00)-26%49,99 67,99najniższa cena z 30 dni przed obniżką
+[ids] cat_07_Kawa__Herbata__Słodycze__Przekąski
+
+----
+TANIO!DilmahHerbata czarna20 x 1,5 g opakowanie(=100 g 18,64/23,30)tylko6,99 
+[ids] cat_07_Kawa__Herbata__Słodycze__Przekąski
+
+----
+TANIO!TetHerbata czarna100 x 2 g opakowanie(=100 g 6,50)tylko12,99 
+[ids] cat_07_Kawa__Herbata__Słodycze__Przekąski
+
+----
+Crunchips X-CutChipsy karbowane130 g opakowanie(=100 g 3,84)-37%4,99 7,99najniższa cena z 30 dni przed obniżką
+[ids] cat_07_Kawa__Herbata__Słodycze__Przekąski
+
+----
+CheetosChrupki kukurydziane165-130 g opakowanie(=100 g 3,02/3,12/3,33/3,84)-28%4,99 6,99najniższa cena z 30 dni przed obniżką
+[ids] cat_07_Kawa__Herbata__Słodycze__Przekąski
+
+----
+TANIO!FelixOrzeszki ziemne150/140 g opakowanie(=100 g 3,99/4,28)tylko5,99 
+[ids] cat_07_Kawa__Herbata__Słodycze__Przekąski
+
+----
+TANIO!Nic NacsOrzeszki ziemne125/110 g opakowanie(=100 g 4,39/4,99)tylko5,49 
+[ids] cat_07_Kawa__Herbata__Słodycze__Przekąski
+
+----
+TANIO!ŁapsyPrażynki120/110 g opakowanie(=100 g 3,33/3,63)tylko3,99 
+[ids] cat_07_Kawa__Herbata__Słodycze__Przekąski
+
+----
+TANIO!LajkonikPaluszki180/150 g opakowanie(=100 g 2,05/2,46)tylko3,69 
+[ids] cat_07_Kawa__Herbata__Słodycze__Przekąski
+
+----
+MONSTER MUNCHChrupki100/90 g opakowanie(=100 g 4,99/5,54)-28%4,99 6,99najniższa cena z 30 dni przed obniżką
+[ids] cat_07_Kawa__Herbata__Słodycze__Przekąski
+
+----
+Ahmad TeaHerbata liściasta100 g opakowanie(=100 g 9,99)-33%9,99 14,99najniższa cena z 30 dni przed obniżką
+[ids] cat_07_Kawa__Herbata__Słodycze__Przekąski
+
+----
+Milka Kulki czekoladoweróżne rodzaje86/82 g opakowanie(=100 g 11,62/12,18)tylko9,99 
+[ids] cat_07_Kawa__Herbata__Słodycze__Przekąski
+
+----
+Ahmad TeaHerbata czarna liściasta100 g opakowanie(=100 g 9,99)-33%9,99 14,99najniższa cena z 30 dni przed obniżką
+[ids] cat_07_Kawa__Herbata__Słodycze__Przekąski
+
+----
+GoplanaPraliny mleczne109/106 g opakowanie(=100 g 7,33/7,54)tylko7,99 
+[ids] cat_07_Kawa__Herbata__Słodycze__Przekąski
+
+----
+E.WedelPraliny czekoladowe117/114 g opakowanie(=100 g 11,10/11,39)-35%12,99 19,99najniższa cena z 30 dni przed obniżką
+[ids] cat_07_Kawa__Herbata__Słodycze__Przekąski
+
+----
+Pepsi, Pepsi Zero
+Napój gazowany
+4 x 2 l opakowanie
+(=1 l 3,25)
+tylko
+25,96
+[ids] cat_08_Napoje
+
+----
+TANIO!
+Hortex
+Sok 100% jabłkowy
+1 l opakowanie
+(=1 l 2,99)
+tylko
+2,99
+[ids] cat_08_Napoje
+
+----
+TANIO!
+TYMBARK
+Napój niegazowany
+2 l butelka
+(=1 l 1,75)
+tylko
+3,49
+[ids] cat_08_Napoje
+
+----
+Lipton Ice Tea
+Napój niegazowany
+1,5 l butelka
+(=1 l 3,33)
+tylko
+4,99
+[ids] cat_08_Napoje
+
+----
+TANIO!
+Herbapol
+Syrop
+420 ml butelka
+(=1 l 13,07)
+tylko
+5,49
+[ids] cat_08_Napoje
+
+----
+Trele Morele
+Napój dla dzieci
+0,75 l butelka
+(=1 l 7,99)
+-33%
+5,99
+8,99najniższa cena z 30 dni przed obniżką
+[ids] cat_08_Napoje
+
+----
+TANIO!
+Zbyszko
+Napój gazowany
+1,75 l butelka
+(=1 l 1,99)
+tylko
+3,49
+[ids] cat_08_Napoje
+
+----
+TANIO!
+Hellena
+Napój gazowany
+1,25 l butelka
+(=1 l 2,39)
+tylko
+2,99
+[ids] cat_08_Napoje
+
+----
+TANIO!
+Schweppes, Dr Pepper,
+Orangina Napój gazowany
+1,4/1,35 l butelka
+(=1 l 3,92/4,07)
+tylko
+5,49
+[ids] cat_08_Napoje
+
+----
+TANIO!OsheeNapój izotoniczny0,75 l butelka(=1 l 3,99)tylko2,99 
+[ids] cat_08_Napoje
+
+----
+TANIO!MonsterNapój energetyzujący0,5 l puszka(=1 l 8,98)tylko4,49 
+[ids] cat_08_Napoje
+
+----
+1/2 LITRA PIWA ZAWIERA 25 GRAMÓW CZYSTEGO ALKOHOLU ETYLOWEGO.SPRZEDAŻ ALKOHOLU OSOBOM DO LAT 18 JEST PRZESTĘPSTWEM.TANIO!Captain JackPiwo 6%, 8% alk.0,4 l butelka bezzwrotna(=1 l 9,98)tylko3,99 
+[ids] cat_08_Napoje
+
+----
+TANIO!NałęczowiankaWoda mineralna6 x 1,5 l opakowanie(=1 l 1,13)tylko10,14 
+[ids] cat_08_Napoje
+
+----
+1/2 LITRA PIWA ZAWIERA 25 GRAMÓW CZYSTEGO ALKOHOLU ETYLOWEGO.SPRZEDAŻ ALKOHOLU OSOBOM DO LAT 18 JEST PRZESTĘPSTWEM.ŻubrPiwo 6% alk.6 x 0,5 l puszka 3 l opakowanie(=1 l 5,78)tylko17,34 
+[ids] cat_08_Napoje
+
+----
+1/2 LITRA PIWA ZAWIERA 25 GRAMÓW CZYSTEGO ALKOHOLU ETYLOWEGO.SPRZEDAŻ ALKOHOLU OSOBOM DO LAT 18 JEST PRZESTĘPSTWEM.TANIO!KasztelanPiwo 4,6%, 5,7% alk.4 x 0,5 l puszka 2 l opakowanie(=1 l 5,98)tylko11,96 
+[ids] cat_08_Napoje
+
+----
+1/2 LITRA PIWA ZAWIERA 25 GRAMÓW CZYSTEGO ALKOHOLU ETYLOWEGO.SPRZEDAŻ ALKOHOLU OSOBOM DO LAT 18 JEST PRZESTĘPSTWEM.Kronenbourg Blanc 1664Piwo 5%, 0% alk.0,33 l butelka bezzwrotna(=1 l 12,09)-27%3,99 5,49najniższa cena z 30 dni przed obniżką
+[ids] cat_08_Napoje
+
+----
+1/2 LITRA PIWA ZAWIERA 25 GRAMÓW CZYSTEGO ALKOHOLU ETYLOWEGO.SPRZEDAŻ ALKOHOLU OSOBOM DO LAT 18 JEST PRZESTĘPSTWEM.WarkaPiwo jasne pełne 5,2% alk.4 x 0,5 l puszka 2 l opakowanie(=1 l 5,98)-30%11,96 17,16najniższa cena z 30 dni przed obniżką
+[ids] cat_08_Napoje
+
+----
+1/2 LITRA PIWA ZAWIERA 25 GRAMÓW CZYSTEGO ALKOHOLU ETYLOWEGO.SPRZEDAŻ ALKOHOLU OSOBOM DO LAT 18 JEST PRZESTĘPSTWEM.Tyskie GroniePiwo 5,2% alk.4 x 0,5 l puszka 2 l opakowanie(=1 l 5,98)-31%11,96 17,39najniższa cena z 30 dni przed obniżką
+[ids] cat_08_Napoje
+
+----
+1/2 LITRA PIWA ZAWIERA 25 GRAMÓW CZYSTEGO ALKOHOLU ETYLOWEGO.SPRZEDAŻ ALKOHOLU OSOBOM DO LAT 18 JEST PRZESTĘPSTWEM.Namysłów PilsPiwo 6% alk.4 x 0,5 l puszka 2 l opakowanie(=1 l 5,98)-9%11,96 13,16najniższa cena z 30 dni przed obniżką
+[ids] cat_08_Napoje
+
+----
+1/2 LITRA PIWA ZAWIERA 25 GRAMÓW CZYSTEGO ALKOHOLU ETYLOWEGO.SPRZEDAŻ ALKOHOLU OSOBOM DO LAT 18 JEST PRZESTĘPSTWEM.GaragePiwo 4,6%, 4,5% alk.0,4 l butelka bezzwrotna(=1 l 11,23)-25%4,49 5,99najniższa cena z 30 dni przed obniżką
+[ids] cat_08_Napoje
+
+----
+TymbarkSok owocowy
+2 x jabłko, 1 x pomarańcza3 x 1 l butelka(=1 l 4,49)tylko13,47 
+[ids] cat_08_Napoje
+
+----
+TANIO!GrappaNapój gazowany1,5 l butelka(=1 l 1,99)tylko2,99 
+[ids] cat_08_Napoje
+
+----
+Cisowianka PerlageWoda musująca0,7 l butelka(=1 l 2,84)-20%1,99 2,49najniższa cena z 30 dni przed obniżką
+[ids] cat_08_Napoje
+
+----
+1/2 LITRA PIWA ZAWIERA 25 GRAMÓW CZYSTEGO ALKOHOLU ETYLOWEGO.SPRZEDAŻ ALKOHOLU OSOBOM DO LAT 18 JEST PRZESTĘPSTWEM.TatraPiwo 6% alk.4 x 0,5 l puszka 2 l opakowanie(=1 l 5,98)-25%11,96 15,96najniższa cena z 30 dni przed obniżką
+[ids] cat_08_Napoje
+
+----
+1/2 LITRA PIWA ZAWIERA 25 GRAMÓW CZYSTEGO ALKOHOLU ETYLOWEGO.SPRZEDAŻ ALKOHOLU OSOBOM DO LAT 18 JEST PRZESTĘPSTWEM.Leffe Blonde, BrunePiwo 6,6%, 6,5% alk.0,33 l butelka bezzwrotna(=1 l 14,52)-20%4,79 5,99najniższa cena z 30 dni przed obniżką
+[ids] cat_08_Napoje
+
+----
+1/2 LITRA PIWA ZAWIERA 25 GRAMÓW CZYSTEGO ALKOHOLU ETYLOWEGO.SPRZEDAŻ ALKOHOLU OSOBOM DO LAT 18 JEST PRZESTĘPSTWEM.PerłaPiwo 0% alk.4 x 0,5 l puszka 2 l opakowanie(=1 l 7,98)tylko15,96 
+[ids] cat_08_Napoje
+
+----
+1/2 LITRA PIWA ZAWIERA 25 GRAMÓW CZYSTEGO ALKOHOLU ETYLOWEGO.SPRZEDAŻ ALKOHOLU OSOBOM DO LAT 18 JEST PRZESTĘPSTWEM.TANIO!ŽateckýPiwo 5%, 3,8%, 0% alk.4 x 0,5 l puszka 2 l opakowanie(=1 l 5,98)tylko11,96 
+[ids] cat_08_Napoje
+
+----
+1/2 LITRA PIWA ZAWIERA 25 GRAMÓW CZYSTEGO ALKOHOLU ETYLOWEGO.SPRZEDAŻ ALKOHOLU OSOBOM DO LAT 18 JEST PRZESTĘPSTWEM.TANIO!KsiążęcePiwo 0%-7% alk.4 x 0,5 l puszka 2 l opakowanie(=1 l 8,98)tylko17,96 
+[ids] cat_08_Napoje
+
+----
+1/2 LITRA PIWA ZAWIERA 25 GRAMÓW CZYSTEGO ALKOHOLU ETYLOWEGO.SPRZEDAŻ ALKOHOLU OSOBOM DO LAT 18 JEST PRZESTĘPSTWEM.TANIO!ŻywiecPiwo 5,5%, 5%, 0% alk.4 x 0,5 l puszka 2 l opakowanie(=1 l 5,98)tylko11,96 
+[ids] cat_08_Napoje
+
+----
+SodaStreamSyrop Pepsi Max0,44 l opakowanie(=1 l 40,89)tylko17,99 
+[ids] cat_08_Napoje
+
+----
+Dafi
+Koncentrat o smaku wina poj. 0,5 l
+(=1 szt 14,99)
+tylko
+14,99
+[ids] cat_08_Napoje
+
+----
+Dafi
+Koncentrat malina-róża poj. 0,5 l
+(=1 l 29,98)
+tylko
+14,99
+[ids] cat_08_Napoje
+
+----
+Dafi
+Koncentrat syropu
+(=1 l 29,98)
+tylko
+14,99
+[ids] cat_08_Napoje
+
+----
+Dafi
+Koncentrat syropu
+(=1 l 29,98)
+tylko
+14,99
+[ids] cat_08_Napoje
+
+----
+Dafi
+Koncentrat napoju
+(=1 szt 14,99)
+tylko
+14,99
+[ids] cat_08_Napoje
+
+----
+Dafi
+Koncentrat napoju arbuz
+(=1 szt 14,99)
+tylko
+14,99
+[ids] cat_08_Napoje
+
+----
+Friskies Mini Menu
+Sucha karma dla psów
+1,5 kg opakowanie
+(=1 kg 9,99)
+-45%
+14,99
+27,29najniższa cena z 30 dni przed obniżką
+[ids] cat_09_Kosmetyki__Chemia
+
+----
+Nivea
+Balsam lub Mleczko do ciała
+625 ml opakowanie
+(=100 ml 3,84)
+-45%
+23,99
+43,99najniższa cena z 30 dni przed obniżką
+[ids] cat_09_Kosmetyki__Chemia
+
+----
+TANIO!
+Elmex
+Pasta do zębów
+75 ml opakowanie
+(=100 ml 17,32)
+tylko
+12,99
+[ids] cat_09_Kosmetyki__Chemia
+
+----
+Luksja
+Mydło w płynie
+5 l opakowanie
+(=100 ml 0,50)
+tylko
+24,99
+[ids] cat_09_Kosmetyki__Chemia
+
+----
+TANIO!
+Palmolive
+Żel pod prysznic
+500 ml opakowanie
+(=100 ml 2,00/9,99)
+tylko
+9,99
+[ids] cat_09_Kosmetyki__Chemia
+
+----
+Gillette Blue II Plus
+Maszynka do golenia
+10 + 4 sztuki
+(=1 szt 1,79)
+-36%
+24,99
+39,49najniższa cena z 30 dni przed obniżką
+[ids] cat_09_Kosmetyki__Chemia
+
+----
+Pantene
+Szampon do włosów
+400/360 ml opakowanie
+(=100 ml 3,50)
+-26%
+13,99
+18,99najniższa cena z 30 dni przed obniżką
+[ids] cat_09_Kosmetyki__Chemia
+
+----
+Pantene
+Odżywka do włosów
+275 ml opakowanie
+(=100 ml 5,09)
+-15%
+13,99
+16,49najniższa cena z 30 dni przed obniżką
+[ids] cat_09_Kosmetyki__Chemia
+
+----
+Loreal
+Casting Farba do włosów
+opakowanie
+(=1 szt 22,99)
+-34%
+22,99
+34,99najniższa cena z 30 dni przed obniżką
+[ids] cat_09_Kosmetyki__Chemia
+
+----
+TANIO!Garnier Color NaturalsFarba do włosów1 sztuka opakowanie(=1 szt 14,99)tylko14,99 
+[ids] cat_09_Kosmetyki__Chemia
+
+----
+Joanna Power MenFarba do włosówopakowanie(=1 szt 8,99)-41%8,99 15,49najniższa cena z 30 dni przed obniżką
+[ids] cat_09_Kosmetyki__Chemia
+
+----
+Joanna NaturiaFarba do włosówopakowanie(=1 szt 7,49)-23%7,49 9,79najniższa cena z 30 dni przed obniżką
+[ids] cat_09_Kosmetyki__Chemia
+
+----
+PaletteFarba do włosów1 szt. opakowanie(=1 szt 12,99)-27%12,99 17,99najniższa cena z 30 dni przed obniżką
+[ids] cat_09_Kosmetyki__Chemia
+
+----
+TANIO!PERSILŻel do prania2,475/2,25 l opakowanie(=1 l 16,16/17,77)tylko39,99 
+[ids] cat_09_Kosmetyki__Chemia
+
+----
+PersilProszek
+lub Kapsułki do prania2,75/2,475 kg/35-27 szt. opakowanie(=1 szt 1,14/1,18/1,25/1,48/14,54/16,16)-11%39,99 44,99najniższa cena z 30 dni przed obniżką
+[ids] cat_09_Kosmetyki__Chemia
+
+----
+TANIO!EProszek, Żel lub Kapsułki3-2,7 kg/2,7 l/48/44 szt. opakowanie(=1 kg 0,77/0,84/11,21/12,33/12,45/13,70)tylko36,99 
+[ids] cat_09_Kosmetyki__Chemia
+
+----
+SILANPłyn do płukania2,86/2,772 l opakowanie(=1 l 8,74/9,02/9,02)tylko24,99 
+[ids] cat_09_Kosmetyki__Chemia
+
+----
+AjaxPłyn uniwersalny1 l opakowanie(=1 l 5,99)-33%5,99 8,99najniższa cena z 30 dni przed obniżką
+[ids] cat_09_Kosmetyki__Chemia
+
+----
+FairyPłyn do mycia naczyń1350 ml opakowanie(=1 l 1,44/9,62)tylko12,99 
+[ids] cat_09_Kosmetyki__Chemia
+
+----
+TANIO!Glanz MeisterTabletki do zmywarki90/70 szt. opakowanie(=1 szt 0,39/0,50)tylko34,99 
+[ids] cat_09_Kosmetyki__Chemia
+
+----
+TANIO!LudwikPłyn do mycia naczyń900 g opakowanie(=1 kg 6,66)tylko5,99 
+[ids] cat_09_Kosmetyki__Chemia
+
+----
+Aquafresh SplashPasta dla dzieci50 ml opakowanie(=100 ml 11,98)-33%5,99 8,99najniższa cena z 30 dni przed obniżką
+[ids] cat_09_Kosmetyki__Chemia
+
+----
+VelvetPapier toaletowy
+nawilżany48 szt. opakowanie(=1 szt 0,10/0,12)-33%4,99 7,49najniższa cena z 30 dni przed obniżką
+[ids] cat_09_Kosmetyki__Chemia
+
+----
+SwifferChusteczki mokre10 sztuk(=1 szt 1,30)-13%12,99 14,99najniższa cena z 30 dni przed obniżką
+[ids] cat_09_Kosmetyki__Chemia
+
+----
+Jan NiezbędnyPapier do pieczenia30 szt. opakowanie(=1 szt 0,40)tylko11,99 
+[ids] cat_09_Kosmetyki__Chemia
+
+----
+TANIO!K-ClassicPapier toaletowy10 szt. opakowanie(=1 szt 1,30)tylko12,99 
+[ids] cat_09_Kosmetyki__Chemia
+
+----
+WhiskasKarma dla kotów40 x 85 g opakowanie(=100 g 1,47)tylko49,99 
+[ids] cat_09_Kosmetyki__Chemia
+
+----
+PedigreeKarma dla psów40 x 100 g opakowanie(=100 g 1,25)tylko49,99 
+[ids] cat_09_Kosmetyki__Chemia
+
+----
+K-ClassicŻwirek dla kotów5 kg opakowanie(=1 kg 1,60)tylko7,99 
+[ids] cat_09_Kosmetyki__Chemia
+
+----
+CoccolinoKoncentrat do płukania1,288 l opakowanie(=1 l 8,81/11,64)-45%14,99 27,49najniższa cena z 30 dni przed obniżką
+[ids] cat_09_Kosmetyki__Chemia
+
+----
+Dual PowerSkoncentrowany płyn
+do mycia naczyń1000 ml opakowanie(=1 l 9,99)tylko9,99 
+[ids] cat_09_Kosmetyki__Chemia
+
+----
+PHILIPS
+Odkurzacz PowerUp XC2213/10
+(=1 szt 700,00)
+tylko
+700,00
+[ids] cat_10_Artykuły_elektro__Biuro__Media
+
+----
+Rozdrabniacz
+wym. 20 x 20 x 26 cm
+(=1 szt 129,00)
+tylko
+129,00
+[ids] cat_10_Artykuły_elektro__Biuro__Media
+
+----
+Mikser ręczny
+wym. 10 x 20,6 x 20 cm
+(=1 szt 119,00)
+tylko
+119,00
+[ids] cat_10_Artykuły_elektro__Biuro__Media
+
+----
+Mikser kielichowy
+wym. 21,3 x 35 x 27,8 cm
+(=1 szt 159,00)
+tylko
+159,00
+[ids] cat_10_Artykuły_elektro__Biuro__Media
+
+----
+CTC Clatronic
+Blender PC-SMS 1226
+(=1 szt 99,99)
+tylko
+99,99
+[ids] cat_10_Artykuły_elektro__Biuro__Media
+
+----
+GP Batteries
+Bateria alkaliczna AA 20 szt
+(=1 szt 1,00)
+tylko
+19,99
+[ids] cat_10_Artykuły_elektro__Biuro__Media
+
+----
+GP Batteries
+Bateria alklaliczna AAA 20 szt
+(=1 szt 1,00)
+tylko
+19,99
+[ids] cat_10_Artykuły_elektro__Biuro__Media
+
+----
+Wkład zalewany
+3 sztuki
+(=1 szt 9,99)
+-33%
+9,99
+14,99najniższa cena z 30 dni przed obniżką
+[ids] cat_10_Artykuły_elektro__Biuro__Media
+
+----
+TracerWalkie Talkie Wideo(=1 szt 129,00)tylko129,00 
+[ids] cat_10_Artykuły_elektro__Biuro__Media
+
+----
+Switch OnSzybka ładowarka USB-C(=1 szt 59,99)tylko59,99 
+[ids] cat_10_Artykuły_elektro__Biuro__Media
+
+----
+SilverCrestFrytkownica beztłuszczowa
+poj. 8 l(=1 szt 159,00)tylko159,00 
+[ids] cat_10_Artykuły_elektro__Biuro__Media
+
+----
+PHILIPSEkspres do kawy(=1 szt 899,00)tylko899,00 
+[ids] cat_10_Artykuły_elektro__Biuro__Media
+
+----
+TRONICGłośnik Bluetooth
+Beżowy(=1 szt 89,99)tylko89,99 
+[ids] cat_10_Artykuły_elektro__Biuro__Media
+
+----
+TRONICGłośnik Bluetooth
+Zielony(=1 szt 89,99)tylko89,99 
+[ids] cat_10_Artykuły_elektro__Biuro__Media
+
+----
+TRONICGłośnik Bluetooth
+Czarny(=1 szt 89,99)tylko89,99 
+[ids] cat_10_Artykuły_elektro__Biuro__Media
+
+----
+Ciśnieniomierz naramienny84115(=1 szt 39,99)tylko39,99 
+[ids] cat_10_Artykuły_elektro__Biuro__Media
+
+----
+Poduszka do masażu  XLmoc 18 W(=1 szt 109,00)tylko109,00 
+[ids] cat_10_Artykuły_elektro__Biuro__Media
+
+----
+Szczoteczka do twarzy(=1 szt 149,00)tylko149,00 
+[ids] cat_10_Artykuły_elektro__Biuro__Media
+
+----
+Masażer karku(=1 szt 119,00)tylko119,00 
+[ids] cat_10_Artykuły_elektro__Biuro__Media
+
+----
+Soniczny masażer do twarzy(=1 szt 149,00)tylko149,00 
+[ids] cat_10_Artykuły_elektro__Biuro__Media
+
+----
+Maseczka LED(=1 szt 369,00)tylko369,00 
+[ids] cat_10_Artykuły_elektro__Biuro__Media
+
+----
+CienSuszarka do włosów
+800 W(=1 szt 199,00)tylko199,00 
+[ids] cat_10_Artykuły_elektro__Biuro__Media
+
+----
+CienSuszarka do włosów
+800 W(=1 szt 199,00)tylko199,00 
+[ids] cat_10_Artykuły_elektro__Biuro__Media
+
+----
+TRONICŁadowarka do akumulatorków(=1 szt 49,99)tylko49,99 
+[ids] cat_10_Artykuły_elektro__Biuro__Media
+
+----
+BraunGolarka elektryczna(=1 szt 599,00)tylko599,00 
+[ids] cat_10_Artykuły_elektro__Biuro__Media
+
+----
+Masażer karkuSSNM 2 E2(=1 szt 99,99)tylko99,99 
+[ids] cat_10_Artykuły_elektro__Biuro__Media
+
+----
+Parownica PC-DG 3124(=1 szt 79,99)tylko79,99 
+[ids] cat_10_Artykuły_elektro__Biuro__Media
+
+----
+Ocieplacz do stóp(=1 szt 99,99)tylko99,99 
+[ids] cat_10_Artykuły_elektro__Biuro__Media
+
+----
+Koc elektryczny(=1 szt 199,00)tylko199,00 
+[ids] cat_10_Artykuły_elektro__Biuro__Media
+
+----
+Kołnierz rozgrzewający(=1 szt 99,99)tylko99,99 
+[ids] cat_10_Artykuły_elektro__Biuro__Media
+
+----
+TRACERRadio FM RTX200(=1 szt 69,99)tylko69,99 
+[ids] cat_10_Artykuły_elektro__Biuro__Media
+
+----
+WeinbergerCiśnieniomierz nadgarstkowy(=1 szt 39,99)tylko39,99 
+[ids] cat_10_Artykuły_elektro__Biuro__Media
+
+----
+PhilipsMaszynka
+do strzyżenia włosów(=1 szt 89,99)tylko89,99 
+[ids] cat_10_Artykuły_elektro__Biuro__Media
+
+----
+ClatronicŻelazko DB 3703(=1 szt 49,99)tylko49,99 
+[ids] cat_10_Artykuły_elektro__Biuro__Media
+
+----
+CRIVITLuneta 20–60 x 60(=1 szt 149,00)tylko149,00 
+[ids] cat_10_Artykuły_elektro__Biuro__Media
+
+----
+(=1 szt 19,99)tylko19,99 
+[ids] cat_10_Artykuły_elektro__Biuro__Media
+
+----
+TracerRadiobudzik(=1 szt 39,99)tylko39,99 
+[ids] cat_10_Artykuły_elektro__Biuro__Media
+
+----
+TracerRadiobudzik(=1 szt 39,99)tylko39,99 
+[ids] cat_10_Artykuły_elektro__Biuro__Media
+
+----
+CRIVITMikroskop cyfrowy USB(=1 szt 49,99)tylko49,99 
+[ids] cat_10_Artykuły_elektro__Biuro__Media
+
+----
+TracerElektroniczna niania Senko+(=1 szt 179,00)tylko179,00 
+[ids] cat_10_Artykuły_elektro__Biuro__Media
+
+----
+Clatronic
+Mikser HM 6054 CB
+(=1 szt 79,99)
+tylko
+79,99
+[ids] cat_10_Artykuły_elektro__Biuro__Media
+
+----
+VARTA
+Baterie alkaliczne Longlife AAA
+12 sztuk
+(=1 szt 1,25)
+tylko
+14,99
+[ids] cat_10_Artykuły_elektro__Biuro__Media
+
+----
+Crelando
+Długopisy żelowe
+48 sztuki
+(=1 szt 0,27)
+tylko
+12,73
+[ids] cat_10_Artykuły_elektro__Biuro__Media
+
+----
+Grand Theft Auto VI
+z dodatkiem Vintage Vice Cit wersja Code in a Box
+(=1 szt 329,00)
+tylko
+329,00
+[ids] cat_10_Artykuły_elektro__Biuro__Media
+
+----
+Sony
+Kontroler DualSense do konsoli PlayStation 5
+(=1 szt 229,00)
+tylko
+229,00
+[ids] cat_10_Artykuły_elektro__Biuro__Media
+
+----
+Gerlach
+Zestaw noży Comfort
+(=1 szt 139,00)
+tylko
+139,00
+[ids] cat_10_Artykuły_elektro__Biuro__Media
+
+----
+Tracer
+Stacja multimedialna CR-PLAY 10.2
+(=1 szt 299,00)
+tylko
+299,00
+[ids] cat_10_Artykuły_elektro__Biuro__Media
+
+----
+VARTA
+Baterie alkaliczne Longlife AA
+12 sztuk
+(=1 szt 1,25)
+tylko
+14,99
+[ids] cat_10_Artykuły_elektro__Biuro__Media
+
+----
+Rozdrabniaczwym. 19 x 19 x 26,5 cm(=1 szt 119,00)tylko119,00 
+[ids] cat_10_Artykuły_elektro__Biuro__Media
+
+----
+Switch onFrytkownica beztłuszczowa(=1 szt 249,00)tylko249,00 
+[ids] cat_10_Artykuły_elektro__Biuro__Media
+
+----
+Odkurzacz akumulatorowy(=1 szt 499,00)tylko499,00 
+[ids] cat_10_Artykuły_elektro__Biuro__Media
+
+----
+BOSCHMaszynka do mielenia
+SmartPower MFW2510W(=1 szt 349,00)tylko349,00 
+[ids] cat_10_Artykuły_elektro__Biuro__Media
+
+----
+Zestaw garnków
+8 elementów
+(=1 szt 111,00)
+tylko
+111,00
+[ids] cat_11_Artykuły_AGD
+
+----
+Gerlach
+Patelnia stalowa śr. 28 cm
+(=1 szt 139,00)
+tylko
+139,00
+[ids] cat_11_Artykuły_AGD
+
+----
+Gerlach
+Patelnia stalowa
+(=1 szt 119,00)
+tylko
+119,00
+[ids] cat_11_Artykuły_AGD
+
+----
+Silvercrest
+Szpatułka do ciasta 2 elementy
+(=1 szt 5,99)
+tylko
+5,99
+[ids] cat_11_Artykuły_AGD
+
+----
+Silvercrest
+Trzepaczka silikonowa
+(=1 szt 5,99)
+tylko
+5,99
+[ids] cat_11_Artykuły_AGD
+
+----
+Silvercrest
+Pędzelek kuchenny silikonowa
+(=1 szt 5,99)
+tylko
+5,99
+[ids] cat_11_Artykuły_AGD
+
+----
+Silvercrest
+Szpatułka do ciasta silikonowa
+(=1 szt 5,99)
+tylko
+5,99
+[ids] cat_11_Artykuły_AGD
+
+----
+Silvercrest
+Szpatułka do ciasta silikonowa
+(=1 szt 5,99)
+tylko
+5,99
+[ids] cat_11_Artykuły_AGD
+
+----
+Silvercrest
+Trzepaczka
+(=1 szt 5,99)
+tylko
+5,99
+[ids] cat_11_Artykuły_AGD
+
+----
+SilverCrestPojemnik na żywność
+0,25/0,55/1/2 L(=1 szt 21,99)tylko21,99 
+[ids] cat_11_Artykuły_AGD
+
+----
+SilverCrestPojemnik na żywność
+0,25/0,55/1/2L(=1 szt 21,99)tylko21,99 
+[ids] cat_11_Artykuły_AGD
+
+----
+SilverCrestTalerz
+21 x 19 x 3 cm(=1 szt 19,99)tylko19,99 
+[ids] cat_11_Artykuły_AGD
+
+----
+SilverCrestTalerz
+25 x 16,5 x 3 cm(=1 szt 19,99)tylko19,99 
+[ids] cat_11_Artykuły_AGD
+
+----
+SilverCrestTalerz
+21,5 x 18,5 x 3 cm(=1 szt 19,99)tylko19,99 
+[ids] cat_11_Artykuły_AGD
+
+----
+SilverCrestTalerz
+25 x 19,5 x 3 cm(=1 szt 19,99)tylko19,99 
+[ids] cat_11_Artykuły_AGD
+
+----
+SilvercrestForma silikon
+29,5 x 17,2 x 1,5 cm(=1 szt 5,99)tylko5,99 
+[ids] cat_11_Artykuły_AGD
+
+----
+SilvercrestForma silikonowa
+25 x 25 x 5,4 cm(=1 szt 5,99)tylko5,99 
+[ids] cat_11_Artykuły_AGD
+
+----
+SilvercrestForma silikon
+24,7 x 14,8 x 3,5 cm(=1 szt 5,99)tylko5,99 
+[ids] cat_11_Artykuły_AGD
+
+----
+SilvercrestForma silikon
+29x20x5,4 cm(=1 szt 5,99)tylko5,99 
+[ids] cat_11_Artykuły_AGD
+
+----
+bolsiusŚwieca w szkle(=1 szt 12,99)-35%12,99 19,99najniższa cena z 30 dni przed obniżką
+[ids] cat_11_Artykuły_AGD
+
+----
+Bulionówkaporcelanowa(=1 szt 6,99)tylko6,99 
+[ids] cat_11_Artykuły_AGD
+
+----
+Spodek porcelanowyśr. 15 cm(=1 szt 4,99)tylko4,99 
+[ids] cat_11_Artykuły_AGD
+
+----
+GrinchKapcietylko39,99 
+[ids] cat_11_Artykuły_AGD
+
+----
+ArmaniT-shirt, 2 szt.tylko199,00 
+[ids] cat_11_Artykuły_AGD
+
+----
+Waza do zupypoj. 2,5 l(=1 szt 49,99)tylko49,99 
+[ids] cat_11_Artykuły_AGD
+
+----
+Talerz deserowyMilanośr. 17,5 cm(=1 szt 2,99)tylko2,99 
+[ids] cat_11_Artykuły_AGD
+
+----
+Talerz płytkiMilano(=1 szt 5,99)tylko5,99 
+[ids] cat_11_Artykuły_AGD
+
+----
+SalaterkaMilano
+śr. 14 cm(=1 szt 3,99)tylko3,99 
+[ids] cat_11_Artykuły_AGD
+
+----
+Talerz głębokiMilano(=1 szt 5,99)tylko5,99 
+[ids] cat_11_Artykuły_AGD
+
+----
+Salaterkaśr. 24 cm(=1 szt 14,99)tylko14,99 
+[ids] cat_11_Artykuły_AGD
+
+----
+Salaterkaśr. 16 cmśr. 16 cm(=1 szt 8,99)tylko8,99 
+[ids] cat_11_Artykuły_AGD
+
+----
+Patera szklanaśr. 26 cm(=1 szt 34,99)tylko34,99 
+[ids] cat_11_Artykuły_AGD
+
+----
+Naczyniedo zapiekania(=1 szt 29,99)tylko29,99 
+[ids] cat_11_Artykuły_AGD
+
+----
+Naczyniedo zapiekania
+poj. 2,5 l(=1 szt 29,99)tylko29,99 
+[ids] cat_11_Artykuły_AGD
+
+----
+Szklanka6 sztuk
+poj. 0,31 l(=1 szt 24,99)tylko24,99 
+[ids] cat_11_Artykuły_AGD
+
+----
+Kieliszek do szampanapoj. 0,21 l6 sztuk(=1 szt 34,99)tylko34,99 
+[ids] cat_11_Artykuły_AGD
+
+----
+Kieliszek do wina6 sztuk, poj. 0,36 l6 sztuk(=1 szt 39,99)tylko39,99 
+[ids] cat_11_Artykuły_AGD
+
+----
+Kieliszek do wina6 sztuk, poj. 0,3 l6 sztuk(=1 szt 34,99)tylko34,99 
+[ids] cat_11_Artykuły_AGD
+
+----
+Szklankapoj. 0,43 l6 sztuk(=1 szt 24,99)tylko24,99 
+[ids] cat_11_Artykuły_AGD
+
+----
+Miska porcelanowaśr. 17 cm
+poj. 0,7 l(=1 szt 9,99)tylko9,99 
+[ids] cat_11_Artykuły_AGD
+
+----
+Pojemnikna żywność
+poj. 0,95 l(=1 szt 21,99)tylko21,99 
+[ids] cat_11_Artykuły_AGD
+
+----
+Naczyniedo zapiekania
+poj. 2,3 lpoj. 2,3 l(=1 szt 49,99)tylko49,99 
+[ids] cat_11_Artykuły_AGD
+
+----
+KubekMilano
+poj. 0,35 lpoj. 0,35 l(=1 szt 6,99)tylko6,99 
+[ids] cat_11_Artykuły_AGD
+
+----
+MG HomeSztućce ze stali24 elementy(=1 szt 79,99)tylko79,99 
+[ids] cat_11_Artykuły_AGD
+
+----
+SilverCrestBrytfanna żeliwna
+24 x 20 x 9,5 cm(=1 szt 182,00)tylko182,00 
+[ids] cat_11_Artykuły_AGD
+
+----
+SilverCrestBrytfanna żeliwna
+24 x 20 x 9,5 cm(=1 szt 182,00)tylko182,00 
+[ids] cat_11_Artykuły_AGD
+
+----
+SilvercrestBrytfanna żeliwna
+29 x 22 x 11 cm(=1 szt 215,00)tylko215,00 
+[ids] cat_11_Artykuły_AGD
+
+----
+SilverCrestBrytfanna żeliwna
+29 cm / 4,8 l(=1 szt 215,00)tylko215,00 
+[ids] cat_11_Artykuły_AGD
+
+----
+SilverCrestGarnek emaliowany
+śr. 27 cm, poj. 5,6 l(=1 szt 215,00)tylko215,00 
+[ids] cat_11_Artykuły_AGD
+
+----
+SilverCrestGarnek emaliowany żeliwny
+śr. 27 cm, poj. 5,6 l(=1 szt 215,00)tylko215,00 
+[ids] cat_11_Artykuły_AGD
+
+----
+NóżSantoku
+dł. 17,5 cm(=1 szt 19,99)tylko19,99 
+[ids] cat_11_Artykuły_AGD
+
+----
+Liv&BoWaga łazienkowa(=1 szt 34,99)tylko34,99 
+[ids] cat_11_Artykuły_AGD
+
+----
+Liv&BoWaga łazienkowa(=1 szt 34,99)tylko34,99 
+[ids] cat_11_Artykuły_AGD
+
+----
+ParksideOzdoby choinkowe 2 szt.tylko15,99 
+[ids] cat_11_Artykuły_AGD
+
+----
+ParksideOzdoby choinkowe 2 szt.tylko15,99 
+[ids] cat_11_Artykuły_AGD
+
+----
+ParksideBombki 4 szt.tylko15,99 
+[ids] cat_11_Artykuły_AGD
+
+----
+Pasek męski(=1 szt 14,99)tylko14,99 
+[ids] cat_11_Artykuły_AGD
+
+----
+Vileda
+Suszarka na pranie Magnum dł. linek do suszenia 24 m
+(=1 szt 144,00)
+tylko
+144,00
+[ids] cat_11_Artykuły_AGD
+
+----
+K-Classic
+Deska do prasowania
+(=1 szt 89,99)
+tylko
+89,99
+[ids] cat_11_Artykuły_AGD
+
+----
+K-Classic
+Deska do prasowania
+(=1 szt 89,99)
+tylko
+89,99
+[ids] cat_11_Artykuły_AGD
+
+----
+Suszarka na pranie
+20 m
+(=1 szt 89,99)
+tylko
+89,99
+[ids] cat_11_Artykuły_AGD
+
+----
+Zestaw obiadowy
+18 elementów
+(=1 szt 249,00)
+tylko
+249,00
+[ids] cat_11_Artykuły_AGD
+
+----
+EASYmaxx
+Wózek na zakupy
+tylko
+89,99
+[ids] cat_11_Artykuły_AGD
+
+----
+Mata do zlewu
+28 x 28 cm
+(=1 szt 4,99)
+tylko
+4,99
+[ids] cat_11_Artykuły_AGD
+
+----
+Fackelmann
+Termometr
+(=1 szt 5,99)
+tylko
+5,99
+[ids] cat_11_Artykuły_AGD
+
+----
+Fackelmann
+Szczotka do mycia naczyń
+(=1 szt 7,99)
+tylko
+7,99
+[ids] cat_11_Artykuły_AGD
+
+----
+ViledaMop płaski Ultramax
++ miotełka(=1 szt 119,00)tylko119,00 
+[ids] cat_11_Artykuły_AGD
+
+----
+SilverCrestForma do pieczenia
+42 x 29 x 4 cm(=1 szt 14,99)tylko14,99 
+[ids] cat_11_Artykuły_AGD
+
+----
+SilvercrestForma do pieczenia
+41 x 26,5 x 6 cm(=1 szt 14,99)tylko14,99 
+[ids] cat_11_Artykuły_AGD
+
+----
+BrioPatelnia naleśnikowa(=1 szt 29,99)tylko29,99 
+[ids] cat_11_Artykuły_AGD
+
+----
+Patelnia aluminiowaśr. 22 cm(=1 szt 19,99)tylko19,99 
+[ids] cat_11_Artykuły_AGD
+
+----
+Patelnia aluminiowaśr. 28 cm(=1 szt 29,99)tylko29,99 
+[ids] cat_11_Artykuły_AGD
+
+----
+Patelnia aluminiowaśr. 24 cm(=1 szt 24,99)tylko24,99 
+[ids] cat_11_Artykuły_AGD
+
+----
+Patelnia aluminiowaśr. 20 cm(=1 szt 19,99)tylko19,99 
+[ids] cat_11_Artykuły_AGD
+
+----
+Szklankapoj. 0,3 l(=1 szt 3,99)tylko3,99 
+[ids] cat_11_Artykuły_AGD
+
+----
+Kieliszekdo wina(=1 szt 5,99)tylko5,99 
+[ids] cat_11_Artykuły_AGD
+
+----
+Kieliszekdo czerwonego wina(=1 szt 5,99)tylko5,99 
+[ids] cat_11_Artykuły_AGD
+
+----
+BrioPatelnia wok(=1 szt 44,99)tylko44,99 
+[ids] cat_11_Artykuły_AGD
+
+----
+BrioPatelnia aluminiowana(=1 szt 39,99)tylko39,99 
+[ids] cat_11_Artykuły_AGD
+
+----
+Forma do pieczenia3D Bałwan(=1 szt 49,99)tylko49,99 
+[ids] cat_11_Artykuły_AGD
+
+----
+Garnek z pokrywkąśr. 26 cm(=1 szt 49,99)tylko49,99 
+[ids] cat_11_Artykuły_AGD
+
+----
+Garnek z pokrywkąśr. 22 cm(=1 szt 39,99)tylko39,99 
+[ids] cat_11_Artykuły_AGD
+
+----
+BrioPatelnia aluminiowa(=1 szt 29,99)tylko29,99 
+[ids] cat_11_Artykuły_AGD
+
+----
+Pojemnikz tworzywa sztucznego(=1 szt 5,99)tylko5,99 
+[ids] cat_11_Artykuły_AGD
+
+----
+Pojemnikz tworzywa sztucznego(=1 szt 5,99)tylko5,99 
+[ids] cat_11_Artykuły_AGD
+
+----
+Pojemniki na żywnośćpoj. 0,5; 0,9; 1,5; 2,4 l(=1 szt 24,99)tylko24,99 
+[ids] cat_11_Artykuły_AGD
+
+----
+Pojemniki na żywnośćpoj. 0,4; 0,8; 1,4; 2,3 l(=1 szt 24,99)tylko24,99 
+[ids] cat_11_Artykuły_AGD
+
+----
+Garnek żeliwnywym. 22 x 31 x 10,7 cm(=1 szt 109,00)tylko109,00 
+[ids] cat_11_Artykuły_AGD
+
+----
+Pojemnikz tworzywa sztucznego(=1 szt 5,99)tylko5,99 
+[ids] cat_11_Artykuły_AGD
+
+----
+Forma do pieczenia3D Choinka(=1 szt 49,99)tylko49,99 
+[ids] cat_11_Artykuły_AGD
+
+----
+Zestaw pojemnikówdo przechowywania żywności(=1 szt 16,99)tylko16,99 
+[ids] cat_11_Artykuły_AGD
+
+----
+Pojemniki do przechowywaniażywności 3 sztukitylko6,99 
+[ids] cat_11_Artykuły_AGD
+
+----
+Pojemnik na żywnośćdo mikrofalipoj. 1 l(=1 szt 4,99)tylko4,99 
+[ids] cat_11_Artykuły_AGD
+
+----
+Pojemnik na żywnośćdo mikrofalipoj. 1 l(=1 szt 4,99)tylko4,99 
+[ids] cat_11_Artykuły_AGD
+
+----
+Pojemnik na żywnośćdo mikrofalipoj. 1,5 l(=1 szt 5,99)tylko5,99 
+[ids] cat_11_Artykuły_AGD
+
+----
+SodaStreamButelka MOB ICY BLUE(=1 szt 39,99)-20%39,99 49,99najniższa cena z 30 dni przed obniżką
+[ids] cat_11_Artykuły_AGD
+
+----
+Pojemnikna artykuły sypkie 3 el.(=1 szt 14,99)tylko14,99 
+[ids] cat_11_Artykuły_AGD
+
+----
+Rękawiczki skórzanemęskie(=1 szt 29,99)tylko29,99 
+[ids] cat_11_Artykuły_AGD
+
+----
+Pasek skórzanyrozm. M-XL(=1 szt 39,99)tylko39,99 
+[ids] cat_11_Artykuły_AGD
+
+----
+W5Kosz na pranie z uchwytami(=1 szt 14,99)tylko14,99 
+[ids] cat_11_Artykuły_AGD
+
+----
+W5Kosz na pranie z uchwytami(=1 szt 14,99)tylko14,99 
+[ids] cat_11_Artykuły_AGD
+
+----
+W5Szczotka do paznokci
+z twardym włosiem(=1 szt 4,49)tylko4,49 
+[ids] cat_11_Artykuły_AGD
+
+----
+W5 Szczotka do myciaz twardym włosiem(=1 szt 4,49)tylko4,49 
+[ids] cat_11_Artykuły_AGD
+
+----
+W5Szczotka do garnków
+z twardym włosiem(=1 szt 4,49)tylko4,49 
+[ids] cat_11_Artykuły_AGD
+
+----
+W5Mop ręczny
+z efektem przyciągania kurzu(=1 szt 4,99)tylko4,99 
+[ids] cat_11_Artykuły_AGD
+
+----
+W5Rolki czyszczące2 sztuki(=1 szt 7,99)tylko7,99 
+[ids] cat_11_Artykuły_AGD
+
+----
+W5Miotełka do kurzu(=1 szt 7,99)tylko7,99 
+[ids] cat_11_Artykuły_AGD
+
+----
+Mop płaski(=1 szt 149,00)tylko149,00 
+[ids] cat_11_Artykuły_AGD
+
+----
+ViledaWkład do mopa Ultramax Extra(=1 szt 29,99)tylko29,99 
+[ids] cat_11_Artykuły_AGD
+
+----
+ViledaDeska do prasowania(=1 szt 149,00)tylko149,00 
+[ids] cat_11_Artykuły_AGD
+
+----
+ViledaMop ze spryskiwaczem(=1 szt 98,99)tylko98,99 
+[ids] cat_11_Artykuły_AGD
+
+----
+Kosz do segregacjipoj. 20 ltylko39,99 
+[ids] cat_11_Artykuły_AGD
+
+----
+Kosz na odpadyorganiczne poj. 5 l
+wym. 25 x 20 x19 cmpoj. 5 l(=1 szt 17,99)tylko17,99 
+[ids] cat_11_Artykuły_AGD
+
+----
+Kosz na odpadypoj. 10 l(=1 szt 19,99)tylko19,99 
+[ids] cat_11_Artykuły_AGD
+
+----
+LonsdaleBluza męska
+M-XXL(=1 szt 59,99)tylko59,99 
+[ids] cat_11_Artykuły_AGD
+
+----
+SilvercrestZestaw noży do masła4 sztuki(=1 szt 9,99)tylko9,99 
+[ids] cat_11_Artykuły_AGD
+
+----
+SilvercrestZestaw noży do masła4 sztuki(=1 szt 9,99)tylko9,99 
+[ids] cat_11_Artykuły_AGD
+
+----
+SilvercrestZestaw łyżeczek do espresso6 sztuk(=1 szt 9,99)tylko9,99 
+[ids] cat_11_Artykuły_AGD
+
+----
+SilverCrestZestaw łyżeczek espresso
+11,5 cm(=1 szt 9,99)tylko9,99 
+[ids] cat_11_Artykuły_AGD
+
+----
+SilvercrestZestaw łyżeczek do koktajli6 sztuk(=1 szt 9,99)tylko9,99 
+[ids] cat_11_Artykuły_AGD
+
+----
+SilvercrestZestaw łyżeczek6 sztuk(=1 szt 9,99)tylko9,99 
+[ids] cat_11_Artykuły_AGD
+
+----
+SilvercrestSztućce do sałatek
+23,2 cm(=1 szt 9,99)tylko9,99 
+[ids] cat_11_Artykuły_AGD
+
+----
+SilvercrestSztućce do sałatek2 elementy(=1 szt 9,99)tylko9,99 
+[ids] cat_11_Artykuły_AGD
+
+----
+SilvercrestZestaw łopatek do tortu(=1 szt 9,99)tylko9,99 
+[ids] cat_11_Artykuły_AGD
+
+----
+SilvercrestZestaw łopatek(=1 szt 9,99)tylko9,99 
+[ids] cat_11_Artykuły_AGD
+
+----
+GerlachZestaw garnków6 elem.(=1 szt 499,00)tylko499,00 
+[ids] cat_11_Artykuły_AGD
+
+----
+Garnek z pokrywkąśr. 28 cm(=1 szt 59,99)tylko59,99 
+[ids] cat_11_Artykuły_AGD
+
+----
+Brytfanna żeliwnawym. 25 x 40 x 13,5 cm(=1 szt 139,00)tylko139,00 
+[ids] cat_11_Artykuły_AGD
+
+----
+Garnek aluminiowyz pokrywką
+śr. 16 cm(=1 szt 79,99)tylko79,99 
+[ids] cat_11_Artykuły_AGD
+
+----
+GerlachGarnek aluminiowy
+śr. 20 cm(=1 szt 89,99)tylko89,99 
+[ids] cat_11_Artykuły_AGD
+
+----
+GerlachGarnek aluminiowy
+śr. 24 cm(=1 szt 99,99)tylko99,99 
+[ids] cat_11_Artykuły_AGD
+
+----
+GerlachPatelnia aluminiowa
+śr. 26 cm(=1 szt 79,99)tylko79,99 
+[ids] cat_11_Artykuły_AGD
+
+----
+GerlachPatelnia aluminiowa
+śr. 28 cm(=1 szt 89,99)tylko89,99 
+[ids] cat_11_Artykuły_AGD
+
+----
+GerlachZestaw sztućców Tunea24 elementy(=1 szt 169,00)tylko169,00 
+[ids] cat_11_Artykuły_AGD
+
+----
+GerlachZestaw sztućców Mango24 elementy(=1 szt 169,00)tylko169,00 
+[ids] cat_11_Artykuły_AGD
+
+----
+Dzbanek szklanypoj. 1,25 l(=1 szt 7,99)tylko7,99 
+[ids] cat_11_Artykuły_AGD
+
+----
+Pojemnik na ciastopiętrowypoj. 2 x 7 l(=1 szt 24,99)tylko24,99 
+[ids] cat_11_Artykuły_AGD
+
+----
+Esmara Men
+Piżama
+tylko
+29,99
+[ids] cat_12_Tekstylia__Artykuły_samochodowe__Artykuły_sezonowe__Zabawki
+
+----
+Esmara Men
+Piżama
+tylko
+29,99
+[ids] cat_12_Tekstylia__Artykuły_samochodowe__Artykuły_sezonowe__Zabawki
+
+----
+Esmara Men
+Piżama polarowa
+tylko
+39,99
+[ids] cat_12_Tekstylia__Artykuły_samochodowe__Artykuły_sezonowe__Zabawki
+
+----
+Esmara Men
+Piżama polarowa
+tylko
+39,99
+[ids] cat_12_Tekstylia__Artykuły_samochodowe__Artykuły_sezonowe__Zabawki
+
+----
+Poduszka
+Wygodna z Natury
+(=1 szt 29,99)
+tylko
+29,99
+[ids] cat_12_Tekstylia__Artykuły_samochodowe__Artykuły_sezonowe__Zabawki
+
+----
+Poduszka
+Wygodna z Natury
+(=1 szt 39,99)
+tylko
+39,99
+[ids] cat_12_Tekstylia__Artykuły_samochodowe__Artykuły_sezonowe__Zabawki
+
+----
+Poduszka
+Wygodna z Natury
+(=1 szt 12,99)
+tylko
+12,99
+[ids] cat_12_Tekstylia__Artykuły_samochodowe__Artykuły_sezonowe__Zabawki
+
+----
+CAT
+Walizka, poj. 66 l
+tylko
+249,00
+[ids] cat_12_Tekstylia__Artykuły_samochodowe__Artykuły_sezonowe__Zabawki
+
+----
+CAT
+Walizka, poj. 32 l
+tylko
+199,00
+[ids] cat_12_Tekstylia__Artykuły_samochodowe__Artykuły_sezonowe__Zabawki
+
+----
+CATWalizka, poj. 100 ltylko290,00 
+[ids] cat_12_Tekstylia__Artykuły_samochodowe__Artykuły_sezonowe__Zabawki
+
+----
+CATWalizka, poj. 32 ltylko199,00 
+[ids] cat_12_Tekstylia__Artykuły_samochodowe__Artykuły_sezonowe__Zabawki
+
+----
+CATWalizka, poj. 66 ltylko249,00 
+[ids] cat_12_Tekstylia__Artykuły_samochodowe__Artykuły_sezonowe__Zabawki
+
+----
+CATWalizka, poj. 100 ltylko290,00 
+[ids] cat_12_Tekstylia__Artykuły_samochodowe__Artykuły_sezonowe__Zabawki
+
+----
+Liv&BoKocyk pluszowy
+140x180 cmtylko44,99 
+[ids] cat_12_Tekstylia__Artykuły_samochodowe__Artykuły_sezonowe__Zabawki
+
+----
+Liv&BoKocyk pluszowy
+140x180 cmtylko44,99 
+[ids] cat_12_Tekstylia__Artykuły_samochodowe__Artykuły_sezonowe__Zabawki
+
+----
+Liv&BoKocyk pluszowy
+140x180 cmtylko44,99 
+[ids] cat_12_Tekstylia__Artykuły_samochodowe__Artykuły_sezonowe__Zabawki
+
+----
+Lampa ostrzegawczaFlara Led(=1 szt 29,99)tylko29,99 
+[ids] cat_12_Tekstylia__Artykuły_samochodowe__Artykuły_sezonowe__Zabawki
+
+----
+Kapcie dziecięcerozm. 30-35tylko39,99 
+[ids] cat_12_Tekstylia__Artykuły_samochodowe__Artykuły_sezonowe__Zabawki
+
+----
+LupiluDrewniana piekarnia 2 w 1
+33 el.(=1 szt 59,98)tylko59,98 
+[ids] cat_12_Tekstylia__Artykuły_samochodowe__Artykuły_sezonowe__Zabawki
+
+----
+LupiluDrewniany zestaw kolejowy
+XL Europa(=1 szt 96,74)tylko96,74 
+[ids] cat_12_Tekstylia__Artykuły_samochodowe__Artykuły_sezonowe__Zabawki
+
+----
+LupiluZestaw kolejowy XL
+drewniany World Wide(=1 szt 96,74)tylko96,74 
+[ids] cat_12_Tekstylia__Artykuły_samochodowe__Artykuły_sezonowe__Zabawki
+
+----
+LupiluDrewniany grill stołowy 2w1
+32 el.(=1 szt 39,98)tylko39,98 
+[ids] cat_12_Tekstylia__Artykuły_samochodowe__Artykuły_sezonowe__Zabawki
+
+----
+Wóz strażacki(=1 szt 44,98)tylko44,98 
+[ids] cat_12_Tekstylia__Artykuły_samochodowe__Artykuły_sezonowe__Zabawki
+
+----
+Konsola mini(=1 szt 9,98)tylko9,98 
+[ids] cat_12_Tekstylia__Artykuły_samochodowe__Artykuły_sezonowe__Zabawki
+
+----
+LupiluZestaw z naleśnikiem(=1 szt 12,48)tylko12,48 
+[ids] cat_12_Tekstylia__Artykuły_samochodowe__Artykuły_sezonowe__Zabawki
+
+----
+LupiluZestaw kuchenny(=1 szt 12,48)tylko12,48 
+[ids] cat_12_Tekstylia__Artykuły_samochodowe__Artykuły_sezonowe__Zabawki
+
+----
+LupiluEkspres do kawy(=1 szt 12,48)tylko12,48 
+[ids] cat_12_Tekstylia__Artykuły_samochodowe__Artykuły_sezonowe__Zabawki
+
+----
+LupiluPluszak 100 cm
+Żółw(=1 szt 37,48)tylko37,48 
+[ids] cat_12_Tekstylia__Artykuły_samochodowe__Artykuły_sezonowe__Zabawki
+
+----
+LupiluPluszak 100 cm
+Rekin(=1 szt 37,48)tylko37,48 
+[ids] cat_12_Tekstylia__Artykuły_samochodowe__Artykuły_sezonowe__Zabawki
+
+----
+LupiluPluszak 50 cm
+Panda(=1 szt 19,98)tylko19,98 
+[ids] cat_12_Tekstylia__Artykuły_samochodowe__Artykuły_sezonowe__Zabawki
+
+----
+LupiluPluszak 50 cm
+Żyrafa(=1 szt 19,98)tylko19,98 
+[ids] cat_12_Tekstylia__Artykuły_samochodowe__Artykuły_sezonowe__Zabawki
+
+----
+LupiluPluszowa sowa
+30 cm(=1 szt 12,48)tylko12,48 
+[ids] cat_12_Tekstylia__Artykuły_samochodowe__Artykuły_sezonowe__Zabawki
+
+----
+LupiluPluszowy jednorożec
+30 cm(=1 szt 12,48)tylko12,48 
+[ids] cat_12_Tekstylia__Artykuły_samochodowe__Artykuły_sezonowe__Zabawki
+
+----
+MinecraftŁamigłówka(=1 szt 44,98)tylko44,98 
+[ids] cat_12_Tekstylia__Artykuły_samochodowe__Artykuły_sezonowe__Zabawki
+
+----
+RavensburgerMinecraft Explorers(=1 szt 29,98)tylko29,98 
+[ids] cat_12_Tekstylia__Artykuły_samochodowe__Artykuły_sezonowe__Zabawki
+
+----
+Carotina babyGrzechotka(=1 szt 14,98)tylko14,98 
+[ids] cat_12_Tekstylia__Artykuły_samochodowe__Artykuły_sezonowe__Zabawki
+
+----
+LupiluZestaw do zabawy
+różne rodzaje(=1 szt 9,98)tylko9,98 
+[ids] cat_12_Tekstylia__Artykuły_samochodowe__Artykuły_sezonowe__Zabawki
+
+----
+LupiluZestaw do zabawy
+różne rodzaje(=1 szt 9,98)tylko9,98 
+[ids] cat_12_Tekstylia__Artykuły_samochodowe__Artykuły_sezonowe__Zabawki
+
+----
+LupiluZestaw do zabawy
+różne rodzaje(=1 szt 9,98)tylko9,98 
+[ids] cat_12_Tekstylia__Artykuły_samochodowe__Artykuły_sezonowe__Zabawki
+
+----
+LupiluZestaw do zabawy
+różne rodzaje(=1 szt 9,98)tylko9,98 
+[ids] cat_12_Tekstylia__Artykuły_samochodowe__Artykuły_sezonowe__Zabawki
+
+----
+LupiluZestaw do zabawy
+różne rodzaje(=1 szt 9,98)tylko9,98 
+[ids] cat_12_Tekstylia__Artykuły_samochodowe__Artykuły_sezonowe__Zabawki
+
+----
+Domekz akcesoriami(=1 szt 44,98)tylko44,98 
+[ids] cat_12_Tekstylia__Artykuły_samochodowe__Artykuły_sezonowe__Zabawki
+
+----
+Parking miejskiz resorakami
+różne rodzaje(=1 szt 34,98)tylko34,98 
+[ids] cat_12_Tekstylia__Artykuły_samochodowe__Artykuły_sezonowe__Zabawki
+
+----
+Lalka BobasOla lub Adaś(=1 szt 59,98)tylko59,98 
+[ids] cat_12_Tekstylia__Artykuły_samochodowe__Artykuły_sezonowe__Zabawki
+
+----
+(=1 szt 34,98)tylko34,98 
+[ids] cat_12_Tekstylia__Artykuły_samochodowe__Artykuły_sezonowe__Zabawki
+
+----
+K-Pop Demon HuntersLight Stick
+Różdżka(=1 szt 44,98)tylko44,98 
+[ids] cat_12_Tekstylia__Artykuły_samochodowe__Artykuły_sezonowe__Zabawki
+
+----
+LupiluZestaw do herbaty(=1 szt 12,48)tylko12,48 
+[ids] cat_12_Tekstylia__Artykuły_samochodowe__Artykuły_sezonowe__Zabawki
+
+----
+LupiluToster(=1 szt 12,48)tylko12,48 
+[ids] cat_12_Tekstylia__Artykuły_samochodowe__Artykuły_sezonowe__Zabawki
+
+----
+K-Pop Demon HuntersMonopoly Deal
+Gra karciana(=1 szt 37,48)tylko37,48 
+[ids] cat_12_Tekstylia__Artykuły_samochodowe__Artykuły_sezonowe__Zabawki
+
+----
+LupiluTor kulkowy(=1 szt 19,98)tylko19,98 
+[ids] cat_12_Tekstylia__Artykuły_samochodowe__Artykuły_sezonowe__Zabawki
+
+----
+LupiluTor wyścigowy(=1 szt 19,98)tylko19,98 
+[ids] cat_12_Tekstylia__Artykuły_samochodowe__Artykuły_sezonowe__Zabawki
+
+----
+LupiluTor wyścigowy(=1 szt 19,98)tylko19,98 
+[ids] cat_12_Tekstylia__Artykuły_samochodowe__Artykuły_sezonowe__Zabawki
+
+----
+LupiluTor wyścigowy(=1 szt 19,98)tylko19,98 
+[ids] cat_12_Tekstylia__Artykuły_samochodowe__Artykuły_sezonowe__Zabawki
+
+----
+LupiluLupiBlox
+Samochód holowniczy 436 el.(=1 szt 34,98)tylko34,98 
+[ids] cat_12_Tekstylia__Artykuły_samochodowe__Artykuły_sezonowe__Zabawki
+
+----
+LupiluLupiBlox
+Helikopter 396 el.(=1 szt 34,98)tylko34,98 
+[ids] cat_12_Tekstylia__Artykuły_samochodowe__Artykuły_sezonowe__Zabawki
+
+----
+LupiluLupiBlox
+Ciężarówka policyjna 489 el.(=1 szt 34,98)tylko34,98 
+[ids] cat_12_Tekstylia__Artykuły_samochodowe__Artykuły_sezonowe__Zabawki
+
+----
+LupiluKlocki magnetyczne
+Miasto 50 el.(=1 szt 34,98)tylko34,98 
+[ids] cat_12_Tekstylia__Artykuły_samochodowe__Artykuły_sezonowe__Zabawki
+
+----
+LupiluKlocki magnetyczne
+Budynki 30 el.(=1 szt 34,98)tylko34,98 
+[ids] cat_12_Tekstylia__Artykuły_samochodowe__Artykuły_sezonowe__Zabawki
+
+----
+LupiluKlocki magnetyczne
+Świat lodu 30 el.(=1 szt 34,98)tylko34,98 
+[ids] cat_12_Tekstylia__Artykuły_samochodowe__Artykuły_sezonowe__Zabawki
+
+----
+LupiluLupiBlox
+Wóz strażacki 306 el.(=1 szt 34,98)tylko34,98 
+[ids] cat_12_Tekstylia__Artykuły_samochodowe__Artykuły_sezonowe__Zabawki
+
+----
+LupiluSamochodziki RC2 sztuki(=1 szt 29,99)tylko59,98 
+[ids] cat_12_Tekstylia__Artykuły_samochodowe__Artykuły_sezonowe__Zabawki
+
+----
+Maskotka świątecznaróżne rodzaje(=1 szt 7,48)tylko7,48 
+[ids] cat_12_Tekstylia__Artykuły_samochodowe__Artykuły_sezonowe__Zabawki
+
+----
+Fisher-PricePianinko Szczeniaczka(=1 szt 74,98)tylko74,98 
+[ids] cat_12_Tekstylia__Artykuły_samochodowe__Artykuły_sezonowe__Zabawki
+
+----
+Tomy John DeereŁadowarka Buddy(=1 szt 34,98)tylko34,98 
+[ids] cat_12_Tekstylia__Artykuły_samochodowe__Artykuły_sezonowe__Zabawki
+
+----
+LupiluKlocki magnetyczne
+Tor kulkowy(=1 szt 34,98)tylko34,98 
+[ids] cat_12_Tekstylia__Artykuły_samochodowe__Artykuły_sezonowe__Zabawki
+
+----
+LupiluUrządzenia kuchenne
+Mikser i robot kuchenny(=1 szt 24,98)tylko24,98 
+[ids] cat_12_Tekstylia__Artykuły_samochodowe__Artykuły_sezonowe__Zabawki
+
+----
+LupiluUrządzenia kuchenne
+Ekspres do kawy i toster(=1 szt 24,98)tylko24,98 
+[ids] cat_12_Tekstylia__Artykuły_samochodowe__Artykuły_sezonowe__Zabawki
+
+----
+LupiluZabawkowy warsztat Parkside
+77 elementy(=1 szt 111,74)tylko111,74 
+[ids] cat_12_Tekstylia__Artykuły_samochodowe__Artykuły_sezonowe__Zabawki
+
+----
+LupiluKuchnia do zabawy 35 el.
+56 x 100 x 35 cm(=1 szt 111,74)tylko111,74 
+[ids] cat_12_Tekstylia__Artykuły_samochodowe__Artykuły_sezonowe__Zabawki
+
+----
+LupiluZestaw kawiarniany(=1 szt 29,98)tylko29,98 
+[ids] cat_12_Tekstylia__Artykuły_samochodowe__Artykuły_sezonowe__Zabawki
+
+----
+LupiluKasa fiskalna
+do zabawy(=1 szt 44,98)tylko44,98 
+[ids] cat_12_Tekstylia__Artykuły_samochodowe__Artykuły_sezonowe__Zabawki
+
+----
+LupiluDeska do krojenia
+Z owocami(=1 szt 9,98)tylko9,98 
+[ids] cat_12_Tekstylia__Artykuły_samochodowe__Artykuły_sezonowe__Zabawki
+
+----
+LupiluAkcesoria kuchenne
+Patelnia i garnek(=1 szt 9,98)tylko9,98 
+[ids] cat_12_Tekstylia__Artykuły_samochodowe__Artykuły_sezonowe__Zabawki
+
+----
+LupiluDeska do krojenia
+Z warzywami(=1 szt 9,98)tylko9,98 
+[ids] cat_12_Tekstylia__Artykuły_samochodowe__Artykuły_sezonowe__Zabawki
+
+----
+Zamek KsiężniczkiDream Castle(=1 szt 24,98)tylko24,98 
+[ids] cat_12_Tekstylia__Artykuły_samochodowe__Artykuły_sezonowe__Zabawki
+
+----
+BarbieLalka Klara(=1 szt 74,98)tylko74,98 
+[ids] cat_12_Tekstylia__Artykuły_samochodowe__Artykuły_sezonowe__Zabawki
+
+----
+Fisher-PriceAparat Malucha(=1 szt 44,98)tylko44,98 
+[ids] cat_12_Tekstylia__Artykuły_samochodowe__Artykuły_sezonowe__Zabawki
+
+----
+Puzzle 3D(=1 szt 67,48)tylko67,48 
+[ids] cat_12_Tekstylia__Artykuły_samochodowe__Artykuły_sezonowe__Zabawki
+
+----
+Puzzle 3D(=1 szt 67,48)tylko67,48 
+[ids] cat_12_Tekstylia__Artykuły_samochodowe__Artykuły_sezonowe__Zabawki
+
+----
+Gravi Trax Jr OceanZestaw startowy do gry(=1 szt 111,74)tylko111,74 
+[ids] cat_12_Tekstylia__Artykuły_samochodowe__Artykuły_sezonowe__Zabawki
+
+----
+LITTLE CHEFTOYSINN(=1 szt 18,73)tylko18,73 
+[ids] cat_12_Tekstylia__Artykuły_samochodowe__Artykuły_sezonowe__Zabawki
+
+----
+Zestaw do tworzenia obrazówz drewna(=1 szt 37,48)tylko37,48 
+[ids] cat_12_Tekstylia__Artykuły_samochodowe__Artykuły_sezonowe__Zabawki
+
+----
+Triominos ClassicGra logiczna(=1 szt 52,48)tylko52,48 
+[ids] cat_12_Tekstylia__Artykuły_samochodowe__Artykuły_sezonowe__Zabawki
+
+----
+Lalka z akcesoriami(=1 szt 74,98)tylko74,98 
+[ids] cat_12_Tekstylia__Artykuły_samochodowe__Artykuły_sezonowe__Zabawki
+
+----
+Kapibara świątecznaMaskotka
+różne rodzaje(=1 szt 14,98)tylko14,98 
+[ids] cat_12_Tekstylia__Artykuły_samochodowe__Artykuły_sezonowe__Zabawki
+
+----
+LupiluDrewniane pojazdy rolnicze
+6 szt.(=1 szt 12,48)tylko12,48 
+[ids] cat_12_Tekstylia__Artykuły_samochodowe__Artykuły_sezonowe__Zabawki
+
+----
+ZuruPets Alive
+Kapibara z dziećmi(=1 szt 96,74)tylko96,74 
+[ids] cat_12_Tekstylia__Artykuły_samochodowe__Artykuły_sezonowe__Zabawki
+
+----
+Głowa lalkido stylizacji(=1 szt 29,98)tylko29,98 
+[ids] cat_12_Tekstylia__Artykuły_samochodowe__Artykuły_sezonowe__Zabawki
+
+----
+Magic MomentsFigurka Śnieżni Przyjaciele
+różne rodzaje(=1 szt 9,98)-50%9,98 19,99najniższa cena z 30 dni przed obniżką
+[ids] cat_12_Tekstylia__Artykuły_samochodowe__Artykuły_sezonowe__Zabawki
+
+----
+Paly-DohBlender do smoothies(=1 szt 37,48)tylko37,48 
+[ids] cat_12_Tekstylia__Artykuły_samochodowe__Artykuły_sezonowe__Zabawki
+
+----
+FurbyK-Pop Demon Hunters
+Tygrys Derpy(=1 szt 52,48)tylko52,48 
+[ids] cat_12_Tekstylia__Artykuły_samochodowe__Artykuły_sezonowe__Zabawki
+
+----
+FurbyK-Pop Demon Hunters
+Demon Saja Boys(=1 szt 52,48)tylko52,48 
+[ids] cat_12_Tekstylia__Artykuły_samochodowe__Artykuły_sezonowe__Zabawki
+
+----
+Play-DohPączkarnia(=1 szt 67,48)tylko67,48 
+[ids] cat_12_Tekstylia__Artykuły_samochodowe__Artykuły_sezonowe__Zabawki
+
+----
+Play-DohMałe przysmaki z cukierni(=1 szt 37,48)tylko37,48 
+[ids] cat_12_Tekstylia__Artykuły_samochodowe__Artykuły_sezonowe__Zabawki
+
+----
+NERF Elite Rebel OpsWyrzutnia(=1 szt 24,98)tylko24,98 
+[ids] cat_12_Tekstylia__Artykuły_samochodowe__Artykuły_sezonowe__Zabawki
+
+----
+InterdrukPuzzle250 elementów(=1 szt 12,48)tylko12,48 
+[ids] cat_12_Tekstylia__Artykuły_samochodowe__Artykuły_sezonowe__Zabawki
+
+----
+InterdrukPuzzle500 elementów(=1 szt 14,98)tylko14,98 
+[ids] cat_12_Tekstylia__Artykuły_samochodowe__Artykuły_sezonowe__Zabawki
+
+----
+InterdrukPuzzle1000 elementów(=1 szt 14,98)tylko14,98 
+[ids] cat_12_Tekstylia__Artykuły_samochodowe__Artykuły_sezonowe__Zabawki
+
+----
+InterdrukPuzzle502 elementy(=1 szt 12,48)tylko12,48 
+[ids] cat_12_Tekstylia__Artykuły_samochodowe__Artykuły_sezonowe__Zabawki
+
+----
+InterdrukPuzzle49 elementy(=1 szt 4,98)tylko4,98 
+[ids] cat_12_Tekstylia__Artykuły_samochodowe__Artykuły_sezonowe__Zabawki
+
+----
+InterdrukPuzzle200 elementów(=1 szt 12,48)tylko12,48 
+[ids] cat_12_Tekstylia__Artykuły_samochodowe__Artykuły_sezonowe__Zabawki
+
+----
+InterdrukPuzzle 1000 el. Houses mix
+BN 2026(=1 szt 14,98)tylko14,98 
+[ids] cat_12_Tekstylia__Artykuły_samochodowe__Artykuły_sezonowe__Zabawki
+
+----
+InterdrukPuzzle Wild Animal(=1 szt 17,48)tylko17,48 
+[ids] cat_12_Tekstylia__Artykuły_samochodowe__Artykuły_sezonowe__Zabawki
+
+----
+InterdrukPuzzle Botanic Fruits mix
+1000 el.(=1 szt 17,48)tylko17,48 
+[ids] cat_12_Tekstylia__Artykuły_samochodowe__Artykuły_sezonowe__Zabawki
+
+----
+InterdrukPuzzle1000 elementów(=1 szt 14,98)tylko14,98 
+[ids] cat_12_Tekstylia__Artykuły_samochodowe__Artykuły_sezonowe__Zabawki
+
+----
+InterdrukPuzzle box1000 elementów(=1 szt 14,98)tylko14,98 
+[ids] cat_12_Tekstylia__Artykuły_samochodowe__Artykuły_sezonowe__Zabawki
+
+----
+WellySamochód PRL(=1 szt 19,98)tylko19,98 
+[ids] cat_12_Tekstylia__Artykuły_samochodowe__Artykuły_sezonowe__Zabawki
+
+----
+LupiluGra drewniana
+10 w 1(=1 szt 67,48)tylko67,48 
+[ids] cat_12_Tekstylia__Artykuły_samochodowe__Artykuły_sezonowe__Zabawki
+
+----
+Fuggler BaddiesPluszak
+różne rodzaje(=1 szt 39,98)tylko39,98 
+[ids] cat_12_Tekstylia__Artykuły_samochodowe__Artykuły_sezonowe__Zabawki
+
+----
+KlockiMagnetyczne61 elementów(=1 szt 29,98)tylko29,98 
+[ids] cat_12_Tekstylia__Artykuły_samochodowe__Artykuły_sezonowe__Zabawki
+
+----
+Science4YouFabryka kul do kąpieli(=1 szt 59,98)tylko59,98 
+[ids] cat_12_Tekstylia__Artykuły_samochodowe__Artykuły_sezonowe__Zabawki
+
+----
+MINI SHOPTOYSINN(=1 szt 14,98)tylko14,98 
+[ids] cat_12_Tekstylia__Artykuły_samochodowe__Artykuły_sezonowe__Zabawki
+
+----
+Koszulka DIY(=1 szt 37,48)tylko37,48 
+[ids] cat_12_Tekstylia__Artykuły_samochodowe__Artykuły_sezonowe__Zabawki
+
+----
+Obraz do wyklejania(=1 szt 44,98)tylko44,98 
+[ids] cat_12_Tekstylia__Artykuły_samochodowe__Artykuły_sezonowe__Zabawki
+
+----
+Sequence ClassicGra rodzinna(=1 szt 74,98)tylko74,98 
+[ids] cat_12_Tekstylia__Artykuły_samochodowe__Artykuły_sezonowe__Zabawki
+
+----
+Lokomotywaedukacyjna e-edu(=1 szt 17,48)tylko17,48 
+[ids] cat_12_Tekstylia__Artykuły_samochodowe__Artykuły_sezonowe__Zabawki
+
+----
+Zestaw do tworzeniabiżiterii Natalia(=1 szt 14,98)tylko14,98 
+[ids] cat_12_Tekstylia__Artykuły_samochodowe__Artykuły_sezonowe__Zabawki
+
+----
+Formuła 1Skala 1:64
+zestaw(=1 szt 29,98)tylko29,98 
+[ids] cat_12_Tekstylia__Artykuły_samochodowe__Artykuły_sezonowe__Zabawki
+
+----
+LupiluStacja przeładunkowa
+26 elementów(=1 szt 34,98)tylko34,98 
+[ids] cat_12_Tekstylia__Artykuły_samochodowe__Artykuły_sezonowe__Zabawki
+
+----
+LupiluDźwig załadunkowy
+17 elementów(=1 szt 34,98)tylko34,98 
+[ids] cat_12_Tekstylia__Artykuły_samochodowe__Artykuły_sezonowe__Zabawki
+
+----
+LupiluDworzec kolejowy
+23 elementy(=1 szt 34,98)tylko34,98 
+[ids] cat_12_Tekstylia__Artykuły_samochodowe__Artykuły_sezonowe__Zabawki
+
+----
+LupiluLokomotywa elektryczna
+strażacka z przyczepą(=1 szt 19,98)tylko19,98 
+[ids] cat_12_Tekstylia__Artykuły_samochodowe__Artykuły_sezonowe__Zabawki
+
+----
+LupiluLokomotywa elektryczna
+z dwoma wagonikami(=1 szt 19,98)tylko19,98 
+[ids] cat_12_Tekstylia__Artykuły_samochodowe__Artykuły_sezonowe__Zabawki
+
+----
+LupiluLokomotywa elektr.
+w stylu spalinowym z wagonem(=1 szt 19,98)tylko19,98 
+[ids] cat_12_Tekstylia__Artykuły_samochodowe__Artykuły_sezonowe__Zabawki
+
+----
+LupiluParowozownia
+24 elementy(=1 szt 34,98)tylko34,98 
+[ids] cat_12_Tekstylia__Artykuły_samochodowe__Artykuły_sezonowe__Zabawki
+
+----
+LupiluLokomotywa elektryczna
+świeci w ciemności + wagonik(=1 szt 19,98)tylko19,98 
+[ids] cat_12_Tekstylia__Artykuły_samochodowe__Artykuły_sezonowe__Zabawki
+
+----
+Carotina Baby20 gier edukacyjnych(=1 szt 44,98)tylko44,98 
+[ids] cat_12_Tekstylia__Artykuły_samochodowe__Artykuły_sezonowe__Zabawki
+
+----
+LiscianiAkademia Mangi
+Studio artystyczne(=1 szt 59,98)tylko59,98 
+[ids] cat_12_Tekstylia__Artykuły_samochodowe__Artykuły_sezonowe__Zabawki
+
+----
+Carotina BabyMinistolik edukacyjny(=1 szt 19,98)tylko19,98 
+[ids] cat_12_Tekstylia__Artykuły_samochodowe__Artykuły_sezonowe__Zabawki
+
+----
+Geomag MagicubeBloki do układania(=1 szt 4,50)tylko44,98 
+[ids] cat_12_Tekstylia__Artykuły_samochodowe__Artykuły_sezonowe__Zabawki
+
+----
+Blisterzawiera 250 koralików(=1 szt 18,73)tylko18,73 
+[ids] cat_12_Tekstylia__Artykuły_samochodowe__Artykuły_sezonowe__Zabawki
+
+----
+HAMABlister(=1 szt 7,48)tylko7,48 
+[ids] cat_12_Tekstylia__Artykuły_samochodowe__Artykuły_sezonowe__Zabawki
+
+----
+LupiluZestaw drewnianych miniatur(=1 szt 12,48)tylko12,48 
+[ids] cat_12_Tekstylia__Artykuły_samochodowe__Artykuły_sezonowe__Zabawki
+
+----
+LupiluZestaw drewnianych miniatur(=1 szt 12,48)tylko12,48 
+[ids] cat_12_Tekstylia__Artykuły_samochodowe__Artykuły_sezonowe__Zabawki
+
+----
+LupiluZestaw drewnianych miniatur(=1 szt 12,48)tylko12,48 
+[ids] cat_12_Tekstylia__Artykuły_samochodowe__Artykuły_sezonowe__Zabawki
+
+----
+LupiluZestaw drewnianych miniatur(=1 szt 12,48)tylko12,48 
+[ids] cat_12_Tekstylia__Artykuły_samochodowe__Artykuły_sezonowe__Zabawki
+
+----
+LupiluDrewniany robot kuchenny(=1 szt 39,98)tylko39,98 
+[ids] cat_12_Tekstylia__Artykuły_samochodowe__Artykuły_sezonowe__Zabawki
+
+----
+LupiluDrewniany garnek
+ze składnikami(=1 szt 39,98)tylko39,98 
+[ids] cat_12_Tekstylia__Artykuły_samochodowe__Artykuły_sezonowe__Zabawki
+
+----
+LupiluZestaw drewnianych miniatur(=1 szt 12,48)tylko12,48 
+[ids] cat_12_Tekstylia__Artykuły_samochodowe__Artykuły_sezonowe__Zabawki
+
+----
+LupiluDrewniany ekspres do kawy(=1 szt 39,98)tylko39,98 
+[ids] cat_12_Tekstylia__Artykuły_samochodowe__Artykuły_sezonowe__Zabawki
+
+----
+LupiluDrewniany airfryer
++ jedzenie(=1 szt 39,98)tylko39,98 
+[ids] cat_12_Tekstylia__Artykuły_samochodowe__Artykuły_sezonowe__Zabawki
+
+----
+LupiluDrewniane pojazdy miejskie
+6 szt.(=1 szt 2,08)tylko12,48 
+[ids] cat_12_Tekstylia__Artykuły_samochodowe__Artykuły_sezonowe__Zabawki
+
+----
+LupiluDrewniany zestaw piknik XL
+25 el.(=1 szt 17,48)tylko17,48 
+[ids] cat_12_Tekstylia__Artykuły_samochodowe__Artykuły_sezonowe__Zabawki
+
+----
+LupiluDrewniany zestaw śniadaniowy
+17 el.(=1 szt 17,48)tylko17,48 
+[ids] cat_12_Tekstylia__Artykuły_samochodowe__Artykuły_sezonowe__Zabawki
+
+----
+LupiluDrewniane pojazdy ratownicze
+6 szt.(=1 szt 2,08)tylko12,48 
+[ids] cat_12_Tekstylia__Artykuły_samochodowe__Artykuły_sezonowe__Zabawki
+
+----
+LupiluDrewniane pojazdy budowlane
+6 szt.(=1 szt 2,08)tylko12,48 
+[ids] cat_12_Tekstylia__Artykuły_samochodowe__Artykuły_sezonowe__Zabawki
+
+----
+LupiluDrewniany zestaw
+Pociąg Montessori(=1 szt 34,98)tylko34,98 
+[ids] cat_12_Tekstylia__Artykuły_samochodowe__Artykuły_sezonowe__Zabawki
+
+----
+LiscianiGry planszowe(=1 szt 37,48)tylko37,48 
+[ids] cat_12_Tekstylia__Artykuły_samochodowe__Artykuły_sezonowe__Zabawki
+
+----
+LupiluDrewniany zestaw
+Kolejka podwodna(=1 szt 34,98)tylko34,98 
+[ids] cat_12_Tekstylia__Artykuły_samochodowe__Artykuły_sezonowe__Zabawki
+
+----
+LiscianiSzkoła rysowania(=1 szt 89,24)tylko89,24 
+[ids] cat_12_Tekstylia__Artykuły_samochodowe__Artykuły_sezonowe__Zabawki
+
+----
+Maskotka(=1 szt 19,98)tylko19,98 
+[ids] cat_12_Tekstylia__Artykuły_samochodowe__Artykuły_sezonowe__Zabawki
+
+----
+Fisher PriceKsiążeczka z wierszykami(=1 szt 74,98)tylko74,98 
+[ids] cat_12_Tekstylia__Artykuły_samochodowe__Artykuły_sezonowe__Zabawki
+
+----
+TreflGra Skoczki(=1 szt 37,48)tylko37,48 
+[ids] cat_12_Tekstylia__Artykuły_samochodowe__Artykuły_sezonowe__Zabawki
+
+----
+BarbieBąbelkowa syrenka(=1 szt 74,98)tylko74,98 
+[ids] cat_12_Tekstylia__Artykuły_samochodowe__Artykuły_sezonowe__Zabawki
+
+----
+Rainbocorns PuppycornNiespodziadka z pluszakiem
+różne rodzaje(=1 szt 67,48)tylko67,48 
+[ids] cat_12_Tekstylia__Artykuły_samochodowe__Artykuły_sezonowe__Zabawki
+
+----
+Geomag MagicubeBloki do układania4 sztuki(=1 szt 9,37)tylko37,48 
+[ids] cat_12_Tekstylia__Artykuły_samochodowe__Artykuły_sezonowe__Zabawki
+
+----
+CarotinaTablica LED(=1 szt 81,74)tylko81,74 
+[ids] cat_12_Tekstylia__Artykuły_samochodowe__Artykuły_sezonowe__Zabawki
+
+----
+Trefl Connect SquadPuzzle(=1 szt 14,98)tylko14,98 
+[ids] cat_12_Tekstylia__Artykuły_samochodowe__Artykuły_sezonowe__Zabawki
+
+----
+LupiluDinozaury XL(=1 szt 24,98)tylko24,98 
+[ids] cat_12_Tekstylia__Artykuły_samochodowe__Artykuły_sezonowe__Zabawki
+
+----
+LupiluDinozaury XL(=1 szt 24,98)tylko24,98 
+[ids] cat_12_Tekstylia__Artykuły_samochodowe__Artykuły_sezonowe__Zabawki
+
+----
+LupiluDinozaury XL(=1 szt 24,98)tylko24,98 
+[ids] cat_12_Tekstylia__Artykuły_samochodowe__Artykuły_sezonowe__Zabawki
+
+----
+LupiluDinozaury XL(=1 szt 24,98)tylko24,98 
+[ids] cat_12_Tekstylia__Artykuły_samochodowe__Artykuły_sezonowe__Zabawki
+
+----
+LupiluZestaw akcesoriów
+różne rodzaje(=1 szt 14,98)tylko14,98 
+[ids] cat_12_Tekstylia__Artykuły_samochodowe__Artykuły_sezonowe__Zabawki
+
+----
+LupiluZestaw akcesoriów
+różne rodzaje(=1 szt 14,98)tylko14,98 
+[ids] cat_12_Tekstylia__Artykuły_samochodowe__Artykuły_sezonowe__Zabawki
+
+----
+LupiluZestaw akcesoriów
+różne rodzaje(=1 szt 14,98)tylko14,98 
+[ids] cat_12_Tekstylia__Artykuły_samochodowe__Artykuły_sezonowe__Zabawki
+
+----
+LupiluDrewniane jedzenie do zabawy(=1 szt 24,98)tylko24,98 
+[ids] cat_12_Tekstylia__Artykuły_samochodowe__Artykuły_sezonowe__Zabawki
+
+----
+LupiluDrewniane jedzenie do zabawy(=1 szt 24,98)tylko24,98 
+[ids] cat_12_Tekstylia__Artykuły_samochodowe__Artykuły_sezonowe__Zabawki
+
+----
+LupiluZestaw Fast Food(=1 szt 24,98)tylko24,98 
+[ids] cat_12_Tekstylia__Artykuły_samochodowe__Artykuły_sezonowe__Zabawki
+
+----
+LupiluDomek dla lalek(=1 szt 74,98)tylko74,98 
+[ids] cat_12_Tekstylia__Artykuły_samochodowe__Artykuły_sezonowe__Zabawki
+
+----
+LupiluTablica stojąca(=1 szt 52,48)tylko52,48 
+[ids] cat_12_Tekstylia__Artykuły_samochodowe__Artykuły_sezonowe__Zabawki
+
+----
+Brick TrickUkładanka 3D(=1 szt 37,48)tylko37,48 
+[ids] cat_12_Tekstylia__Artykuły_samochodowe__Artykuły_sezonowe__Zabawki
+
+----
+Science4YouFabryka sztuczek(=1 szt 52,48)tylko52,48 
+[ids] cat_12_Tekstylia__Artykuły_samochodowe__Artykuły_sezonowe__Zabawki
+
+----
+Autobus miejski 1:16(=1 szt 19,98)tylko19,98 
+[ids] cat_12_Tekstylia__Artykuły_samochodowe__Artykuły_sezonowe__Zabawki
+
+----
+LupiluPieczenie ciasta
+drewniany zestaw(=1 szt 12,48)tylko12,48 
+[ids] cat_12_Tekstylia__Artykuły_samochodowe__Artykuły_sezonowe__Zabawki
+
+----
+LupiluZestaw lody
+drewniany(=1 szt 12,48)tylko12,48 
+[ids] cat_12_Tekstylia__Artykuły_samochodowe__Artykuły_sezonowe__Zabawki
+
+----
+LupiluPieczenie pizzy
+drewniany zestaw(=1 szt 12,48)tylko12,48 
+[ids] cat_12_Tekstylia__Artykuły_samochodowe__Artykuły_sezonowe__Zabawki
+
+----
+TreflGra planszowa Kury(=1 szt 52,48)tylko52,48 
+[ids] cat_12_Tekstylia__Artykuły_samochodowe__Artykuły_sezonowe__Zabawki
+
+----
+TreflGra Yappa(=1 szt 67,48)tylko67,48 
+[ids] cat_12_Tekstylia__Artykuły_samochodowe__Artykuły_sezonowe__Zabawki
+
+----
+TreflGra Klucz do opowieści(=1 szt 59,98)tylko59,98 
+[ids] cat_12_Tekstylia__Artykuły_samochodowe__Artykuły_sezonowe__Zabawki
+
+----
+TreflGra Bet the Music(=1 szt 67,48)tylko67,48 
+[ids] cat_12_Tekstylia__Artykuły_samochodowe__Artykuły_sezonowe__Zabawki
+
+----
+TreflPuzzle Premium + Kids(=1 szt 18,73)tylko18,73 
+[ids] cat_12_Tekstylia__Artykuły_samochodowe__Artykuły_sezonowe__Zabawki
+
+----
+TreflPuzzle Premium + Kids4 x 88 elementów(=1 szt 22,48)tylko22,48 
+[ids] cat_12_Tekstylia__Artykuły_samochodowe__Artykuły_sezonowe__Zabawki
+
+----
+LupiluWózek z lodami(=1 szt 39,98)tylko39,98 
+[ids] cat_12_Tekstylia__Artykuły_samochodowe__Artykuły_sezonowe__Zabawki
+
+----
+LupiluSklep ze słodyczami(=1 szt 39,98)tylko39,98 
+[ids] cat_12_Tekstylia__Artykuły_samochodowe__Artykuły_sezonowe__Zabawki
+
+----
+GravitraxZestaw startowy
+Spiderman(=1 szt 141,74)tylko141,74 
+[ids] cat_12_Tekstylia__Artykuły_samochodowe__Artykuły_sezonowe__Zabawki
+
+----
+RexusNaklejki świąteczne(=1 szt 2,48)tylko2,48 
+[ids] cat_12_Tekstylia__Artykuły_samochodowe__Artykuły_sezonowe__Zabawki
+
+----
+RexusZestaw artystyczny53 elementy(=1 szt 19,98)tylko19,98 
+[ids] cat_12_Tekstylia__Artykuły_samochodowe__Artykuły_sezonowe__Zabawki
+
+----
+RexusList do Św. Mikołaja(=1 szt 3,48)tylko3,48 
+[ids] cat_12_Tekstylia__Artykuły_samochodowe__Artykuły_sezonowe__Zabawki
+
+----
+Kalambury jak z obrazkaGra towarzyska(=1 szt 44,98)tylko44,98 
+[ids] cat_12_Tekstylia__Artykuły_samochodowe__Artykuły_sezonowe__Zabawki
+
+----
+(=1 szt 44,98)tylko44,98 
+[ids] cat_12_Tekstylia__Artykuły_samochodowe__Artykuły_sezonowe__Zabawki
+
+----
+Ekipa BudowlanaGra planszowa(=1 szt 44,98)tylko44,98 
+[ids] cat_12_Tekstylia__Artykuły_samochodowe__Artykuły_sezonowe__Zabawki
+
+----
+Toi-ToysCiężarówka(=1 szt 9,98)tylko9,98 
+[ids] cat_12_Tekstylia__Artykuły_samochodowe__Artykuły_sezonowe__Zabawki
+
+----
+InterdrukPuzzle mix nature250 elementów(=1 szt 9,98)tylko9,98 
+[ids] cat_12_Tekstylia__Artykuły_samochodowe__Artykuły_sezonowe__Zabawki
+
+----
+Puzzle tuba1000 elementów(=1 szt 17,48)tylko17,48 
+[ids] cat_12_Tekstylia__Artykuły_samochodowe__Artykuły_sezonowe__Zabawki
+
+----
+PrzytulankaHuggy Paws(=1 szt 29,98)tylko29,98 
+[ids] cat_12_Tekstylia__Artykuły_samochodowe__Artykuły_sezonowe__Zabawki
+
+----
+BRUSHMEMalowanie po numerach
+wym. 40 x 50 cm(=1 szt 22,48)tylko22,48 
+[ids] cat_12_Tekstylia__Artykuły_samochodowe__Artykuły_sezonowe__Zabawki
+
+----
+Monster HighUkryte sekrety
+lalka(=1 szt 67,48)tylko67,48 
+[ids] cat_12_Tekstylia__Artykuły_samochodowe__Artykuły_sezonowe__Zabawki
+
+----
+Zestaw do stylizacjipaznokci
+dla dzieci(=1 szt 14,98)tylko14,98 
+[ids] cat_12_Tekstylia__Artykuły_samochodowe__Artykuły_sezonowe__Zabawki
+
+----
+KolejkaBożonarodzeniowa
+z lokomotywą parową(=1 szt 89,24)tylko89,24 
+[ids] cat_12_Tekstylia__Artykuły_samochodowe__Artykuły_sezonowe__Zabawki
+
+----
+4 PixelsKlocki400 elementów(=1 szt 52,48)tylko52,48 
+[ids] cat_12_Tekstylia__Artykuły_samochodowe__Artykuły_sezonowe__Zabawki
+
+----
+Zwierzątko interaktywnefryzjer lub lekarz(=1 szt 67,48)tylko67,48 
+[ids] cat_12_Tekstylia__Artykuły_samochodowe__Artykuły_sezonowe__Zabawki
+
+----
+Tor wielopoziomowyz mostem
+193 elementy(=1 szt 64,48)tylko64,48 
+[ids] cat_12_Tekstylia__Artykuły_samochodowe__Artykuły_sezonowe__Zabawki
+
+----
+City TruckAuta(=1 szt 52,48)tylko52,48 
+[ids] cat_12_Tekstylia__Artykuły_samochodowe__Artykuły_sezonowe__Zabawki
+
+----
+Middle TruckAuta(=1 szt 52,48)tylko52,48 
+[ids] cat_12_Tekstylia__Artykuły_samochodowe__Artykuły_sezonowe__Zabawki
+
+----
+KookyloosFairytale(=1 szt 5,83)tylko34,98 
+[ids] cat_12_Tekstylia__Artykuły_samochodowe__Artykuły_sezonowe__Zabawki
+
+----
+Malowaniepo numerach(=1 szt 37,48)tylko37,48 
+[ids] cat_12_Tekstylia__Artykuły_samochodowe__Artykuły_sezonowe__Zabawki
+
+----
+Hot WheelsColor Shifters(=1 szt 22,48)tylko22,48 
+[ids] cat_12_Tekstylia__Artykuły_samochodowe__Artykuły_sezonowe__Zabawki
+
+----
+TreflGra Spy Guy(=1 szt 29,98)tylko29,98 
+[ids] cat_12_Tekstylia__Artykuły_samochodowe__Artykuły_sezonowe__Zabawki
+
+----
+Carotina 10 GierGra edukacyjna
+sztuka(=1 szt 19,98)tylko19,98 
+[ids] cat_12_Tekstylia__Artykuły_samochodowe__Artykuły_sezonowe__Zabawki
+
+----
+Carotina 1000 pytańGra edukacyjna
+sztuka(=1 szt 24,98)tylko24,98 
+[ids] cat_12_Tekstylia__Artykuły_samochodowe__Artykuły_sezonowe__Zabawki
+
+----
+Dickie ToysSamochód ciężarowy(=1 szt 22,48)tylko22,48 
+[ids] cat_12_Tekstylia__Artykuły_samochodowe__Artykuły_sezonowe__Zabawki
+
+----
+CarotinaZestaw 50 gier(=1 szt 44,98)tylko44,98 
+[ids] cat_12_Tekstylia__Artykuły_samochodowe__Artykuły_sezonowe__Zabawki
+
+----
+TreflPuzzle100 elementów(=1 szt 9,98)tylko9,98 
+[ids] cat_12_Tekstylia__Artykuły_samochodowe__Artykuły_sezonowe__Zabawki
+
+----
+Pierre CardinTorebka damska(=1 szt 129,00)tylko129,00 
+[ids] cat_12_Tekstylia__Artykuły_samochodowe__Artykuły_sezonowe__Zabawki
+
+----
+Naf nafTorebka damska(=1 szt 129,00)tylko129,00 
+[ids] cat_12_Tekstylia__Artykuły_samochodowe__Artykuły_sezonowe__Zabawki
+
+----
+Pierre CardinBokserki 2 parytylko29,99 
+[ids] cat_12_Tekstylia__Artykuły_samochodowe__Artykuły_sezonowe__Zabawki
+
+----
+TRACERWideorejestrator
+PANO 2D / SPECTRA 2D(=1 szt 89,99)tylko89,99 
+[ids] cat_12_Tekstylia__Artykuły_samochodowe__Artykuły_sezonowe__Zabawki
+
+----
+Under speedNakładka na siedzenie sam.(=1 szt 29,99)tylko29,99 
+[ids] cat_12_Tekstylia__Artykuły_samochodowe__Artykuły_sezonowe__Zabawki
+
+----
+Ultimate speedNakładka na siedzenie sam.(=1 szt 29,99)tylko29,99 
+[ids] cat_12_Tekstylia__Artykuły_samochodowe__Artykuły_sezonowe__Zabawki
+
+----
+Ultimate speedNakładka na siedzenie sam.(=1 szt 29,99)tylko29,99 
+[ids] cat_12_Tekstylia__Artykuły_samochodowe__Artykuły_sezonowe__Zabawki
+
+----
+TracerAlkomat
+Clarix EZ-4(=1 szt 149,00)tylko149,00 
+[ids] cat_12_Tekstylia__Artykuły_samochodowe__Artykuły_sezonowe__Zabawki
+
+----
+ULTIMATE SPEEDŻarówki samochodowe H72 sztuki(=1 szt 12,50)tylko24,99 
+[ids] cat_12_Tekstylia__Artykuły_samochodowe__Artykuły_sezonowe__Zabawki
+
+----
+ULTIMATE SPEEDŻarówki zapasowe samochodowe
+i bezpieczniki H711 elementów(=1 szt 24,99)tylko24,99 
+[ids] cat_12_Tekstylia__Artykuły_samochodowe__Artykuły_sezonowe__Zabawki
+
+----
+ULTIMATE SPEEDBagażnik na relingi
+dł. 135 cm(=1 szt 199,00)tylko199,00 
+[ids] cat_12_Tekstylia__Artykuły_samochodowe__Artykuły_sezonowe__Zabawki
+
+----
+ULTIMATE SPEEDBagażnik na relingi
+dł. 120 cm(=1 szt 199,00)tylko199,00 
+[ids] cat_12_Tekstylia__Artykuły_samochodowe__Artykuły_sezonowe__Zabawki
+
+----
+ULTIMATE SPEEDPowerbank z kompresorem
+4-funkcyjny powerbank(=1 szt 299,00)tylko299,00 
+[ids] cat_12_Tekstylia__Artykuły_samochodowe__Artykuły_sezonowe__Zabawki
+
+----
+CESAREZapach
+RED CHERRY SPARKLE(=1 szt 14,99)-11%14,99 16,99najniższa cena z 30 dni przed obniżką
+[ids] cat_12_Tekstylia__Artykuły_samochodowe__Artykuły_sezonowe__Zabawki
+
+----
+CESAREZapach
+GOLD CINNAMON GLOW(=1 szt 14,99)-11%14,99 16,99najniższa cena z 30 dni przed obniżką
+[ids] cat_12_Tekstylia__Artykuły_samochodowe__Artykuły_sezonowe__Zabawki
+
+----
+Gaśnica samochodowa 1 kgproszkowa TYGP-1z ABC(=1 szt 34,99)tylko34,99 
+[ids] cat_12_Tekstylia__Artykuły_samochodowe__Artykuły_sezonowe__Zabawki
+
+----
+Apteczka pierwszej pomocyDIN 13164-2022
+zestaw zabiegowy(=1 szt 19,99)-45%19,99 36,99najniższa cena z 30 dni przed obniżką
+[ids] cat_12_Tekstylia__Artykuły_samochodowe__Artykuły_sezonowe__Zabawki
+
+----
+TRACER KompresorRES-07BEL
+Moc 40W(=1 szt 99,99)tylko99,99 
+[ids] cat_12_Tekstylia__Artykuły_samochodowe__Artykuły_sezonowe__Zabawki
+
+----
+BoschWycieraczka(=1 szt 24,99)-41%24,99 42,99najniższa cena z 30 dni przed obniżką
+[ids] cat_12_Tekstylia__Artykuły_samochodowe__Artykuły_sezonowe__Zabawki
+
+----
+BoschWycieraczka(=1 szt 34,99)-31%34,99 50,99najniższa cena z 30 dni przed obniżką
+[ids] cat_12_Tekstylia__Artykuły_samochodowe__Artykuły_sezonowe__Zabawki
+
+----
+Bosch Wycieraczka(=1 szt 34,99)-35%34,99 53,99najniższa cena z 30 dni przed obniżką
+[ids] cat_12_Tekstylia__Artykuły_samochodowe__Artykuły_sezonowe__Zabawki
+
+----
+Bosch Wycieraczka(=1 szt 34,99)-28%34,99 48,99najniższa cena z 30 dni przed obniżką
+[ids] cat_12_Tekstylia__Artykuły_samochodowe__Artykuły_sezonowe__Zabawki
+
+----
+Bosch Wycieraczka(=1 szt 34,99)-35%34,99 53,99najniższa cena z 30 dni przed obniżką
+[ids] cat_12_Tekstylia__Artykuły_samochodowe__Artykuły_sezonowe__Zabawki
+
+----
+Bosch Wycieraczka(=1 szt 34,99)-36%34,99 55,49najniższa cena z 30 dni przed obniżką
+[ids] cat_12_Tekstylia__Artykuły_samochodowe__Artykuły_sezonowe__Zabawki
+
+----
+(=1 szt 39,99)-33%39,99 59,99najniższa cena z 30 dni przed obniżką
+[ids] cat_12_Tekstylia__Artykuły_samochodowe__Artykuły_sezonowe__Zabawki
+
+----
+BoschWycieraczka AEROECO NOE(=1 szt 39,99)-25%39,99 53,99najniższa cena z 30 dni przed obniżką
+[ids] cat_12_Tekstylia__Artykuły_samochodowe__Artykuły_sezonowe__Zabawki
+
+----
+Bosch Wycieraczka(=1 szt 29,99)-30%29,99 42,99najniższa cena z 30 dni przed obniżką
+[ids] cat_12_Tekstylia__Artykuły_samochodowe__Artykuły_sezonowe__Zabawki
+
+----
+Bosch Wycieraczka(=1 szt 39,99)-40%39,99 66,99najniższa cena z 30 dni przed obniżką
+[ids] cat_12_Tekstylia__Artykuły_samochodowe__Artykuły_sezonowe__Zabawki
+
+----
+Bosch Wycieraczka(=1 szt 34,99)-30%34,99 50,49najniższa cena z 30 dni przed obniżką
+[ids] cat_12_Tekstylia__Artykuły_samochodowe__Artykuły_sezonowe__Zabawki
+
+----
+BottariGaśnica(=1 szt 34,99)tylko34,99 
+[ids] cat_12_Tekstylia__Artykuły_samochodowe__Artykuły_sezonowe__Zabawki
+
+----
+TANIO!Odmrażacz do szybPIT STOPpoj. 1 l(=1 l 11,99)tylko11,99 
+[ids] cat_12_Tekstylia__Artykuły_samochodowe__Artykuły_sezonowe__Zabawki
+
+----
+Apteczka(=1 szt 19,99)-45%19,99 36,99najniższa cena z 30 dni przed obniżką
+[ids] cat_12_Tekstylia__Artykuły_samochodowe__Artykuły_sezonowe__Zabawki
+
+----
+Płyn do chłodnicCAR STUFFpoj. 5 l(=1 l 5,00)tylko24,99 
+[ids] cat_12_Tekstylia__Artykuły_samochodowe__Artykuły_sezonowe__Zabawki
+
+----
+Car StuffPłyn zimowy(=1 l 3,33)tylko9,99 
+[ids] cat_12_Tekstylia__Artykuły_samochodowe__Artykuły_sezonowe__Zabawki
+
+----
+ParksideOdkurzacz kominkowy(=1 szt 199,00)tylko199,00 
+[ids] cat_12_Tekstylia__Artykuły_samochodowe__Artykuły_sezonowe__Zabawki
+
+----
+ParksideOdkurzacz piorący(=1 szt 249,00)tylko249,00 
+[ids] cat_12_Tekstylia__Artykuły_samochodowe__Artykuły_sezonowe__Zabawki
+
+----
+PARKSIDE PERFORMANCEAkumulatorowa szlifierka
+precyzyjna 12V(=1 szt 249,00)tylko249,00 
+[ids] cat_12_Tekstylia__Artykuły_samochodowe__Artykuły_sezonowe__Zabawki
+
+----
+Parkside PerformanceŁadowarka akumulatorowa
+20V/12V, złącze USB-C(=1 szt 199,00)tylko199,00 
+[ids] cat_12_Tekstylia__Artykuły_samochodowe__Artykuły_sezonowe__Zabawki
+
+----
+ParksideZestaw szczypiec
+do mechaniki precyzyjnej(=1 szt 29,99)tylko29,99 
+[ids] cat_12_Tekstylia__Artykuły_samochodowe__Artykuły_sezonowe__Zabawki
+
+----
+PARKSIDEZestaw śrubokrętów i bitów101 elementów w zestawie(=1 szt 0,79)tylko79,99 
+[ids] cat_12_Tekstylia__Artykuły_samochodowe__Artykuły_sezonowe__Zabawki
+
+----
+ParksidePiła do cięcia PZKS 2000 C3(=1 szt 399,00)tylko399,00 
+[ids] cat_12_Tekstylia__Artykuły_samochodowe__Artykuły_sezonowe__Zabawki
+
+----
+PARKSIDEPiła szablasta(=1 szt 129,00)tylko129,00 
+[ids] cat_12_Tekstylia__Artykuły_samochodowe__Artykuły_sezonowe__Zabawki
+
+----
+ParksideZestaw kluczy
+płasko-oczkowych - 25 elem.(=1 szt 99,99)tylko99,99 
+[ids] cat_12_Tekstylia__Artykuły_samochodowe__Artykuły_sezonowe__Zabawki
+
+----
+ParksideMłotowiertarka udarowa(=1 szt 129,00)tylko129,00 
+[ids] cat_12_Tekstylia__Artykuły_samochodowe__Artykuły_sezonowe__Zabawki
+
+----
+ParksideWiertarko-wkrętarka
+akumulatorowa PABS 20-Li G8(=1 szt 229,00)tylko229,00 
+[ids] cat_12_Tekstylia__Artykuły_samochodowe__Artykuły_sezonowe__Zabawki
+
+----
+Ręcznik bawełniany70x140 cm(=1 szt 29,99)tylko29,99 
+[ids] cat_12_Tekstylia__Artykuły_samochodowe__Artykuły_sezonowe__Zabawki
+
+----
+Ręcznik bawełniany50x90 cm(=1 szt 14,99)tylko14,99 
+[ids] cat_12_Tekstylia__Artykuły_samochodowe__Artykuły_sezonowe__Zabawki
+
+----
+LivarnoMaterac składanytylko99,99 
+[ids] cat_12_Tekstylia__Artykuły_samochodowe__Artykuły_sezonowe__Zabawki
+
+----
+WendrePoduszka Blommenslystwym. 70 x 80 cm(=1 szt 39,99)tylko39,99 
+[ids] cat_12_Tekstylia__Artykuły_samochodowe__Artykuły_sezonowe__Zabawki
+
+----
+WendreKołdra Blommenslyst
+wym. 160 x 200 cm(=1 szt 59,99)tylko59,99 
+[ids] cat_12_Tekstylia__Artykuły_samochodowe__Artykuły_sezonowe__Zabawki
+
+----
+WendreKołdra Blommenslyst
+wym. 220 x 200 cm(=1 szt 79,99)tylko79,99 
+[ids] cat_12_Tekstylia__Artykuły_samochodowe__Artykuły_sezonowe__Zabawki
+
+----
+WendrePoduszka Blommenslystwym. 40 x 40 cm(=1 szt 14,99)tylko14,99 
+[ids] cat_12_Tekstylia__Artykuły_samochodowe__Artykuły_sezonowe__Zabawki
+
+----
+WendrePoduszka Blommenslystwym. 50 x 60 cm(=1 szt 29,99)tylko29,99 
+[ids] cat_12_Tekstylia__Artykuły_samochodowe__Artykuły_sezonowe__Zabawki
+
+----
+QBRICK SYSTEMSkrzynka narzędziowa
+TWO SET 3w1(=1 szt 289,00)tylko289,00 
+[ids] cat_12_Tekstylia__Artykuły_samochodowe__Artykuły_sezonowe__Zabawki
+
+----
+Drabina aluminiowawielofunkcyjna(=1 szt 279,00)tylko279,00 
+[ids] cat_12_Tekstylia__Artykuły_samochodowe__Artykuły_sezonowe__Zabawki
+
+----
+TracerLampa warsztatowa
+LED TR-WL02(=1 szt 79,99)tylko79,99 
+[ids] cat_12_Tekstylia__Artykuły_samochodowe__Artykuły_sezonowe__Zabawki
+
+----
+TracerMini Dmuchawa
+DustBlaster(=1 szt 129,00)tylko129,00 
+[ids] cat_12_Tekstylia__Artykuły_samochodowe__Artykuły_sezonowe__Zabawki
+
+----
+Autoland NaturalChusteczki do kokpitu
+antystatyczne, matowe(=1 szt 0,28)-41%6,99 11,99najniższa cena z 30 dni przed obniżką
+[ids] cat_12_Tekstylia__Artykuły_samochodowe__Artykuły_sezonowe__Zabawki
+
+----
+Autoland NaturalChusteczki do kokpitu25 szt. opakowanie(=1 szt 0,28)-39%6,99 11,49najniższa cena z 30 dni przed obniżką
+[ids] cat_12_Tekstylia__Artykuły_samochodowe__Artykuły_sezonowe__Zabawki
+
+----
+AutolandChusteczki do szyb(=1 szt 0,28)-41%6,99 11,99najniższa cena z 30 dni przed obniżką
+[ids] cat_12_Tekstylia__Artykuły_samochodowe__Artykuły_sezonowe__Zabawki
+
+----
+MORAJRajstopy bodyshape(=1 szt 19,99)tylko19,99 
+[ids] cat_12_Tekstylia__Artykuły_samochodowe__Artykuły_sezonowe__Zabawki
+
+----
+MORAJRajstopy 80 den(=1 szt 19,99)tylko19,99 
+[ids] cat_12_Tekstylia__Artykuły_samochodowe__Artykuły_sezonowe__Zabawki
+
+----
+MORAJRajstopy bodyconture(=1 szt 19,99)tylko19,99 
+[ids] cat_12_Tekstylia__Artykuły_samochodowe__Artykuły_sezonowe__Zabawki
+
+----
+Torebka damska(=1 szt 59,99)tylko59,99 
+[ids] cat_12_Tekstylia__Artykuły_samochodowe__Artykuły_sezonowe__Zabawki
+
+----
+amwPoduszka jasiek z pierzemwym. 40 x 40 cm(=1 szt 12,99)tylko12,99 
+[ids] cat_12_Tekstylia__Artykuły_samochodowe__Artykuły_sezonowe__Zabawki
+
+----
+amwPoduszka jasiek, pierzewym. 50 x 60 cm(=1 szt 29,99)tylko29,99 
+[ids] cat_12_Tekstylia__Artykuły_samochodowe__Artykuły_sezonowe__Zabawki
+
+----
+amwKołdra pierze(=1 szt 119,00)tylko119,00 
+[ids] cat_12_Tekstylia__Artykuły_samochodowe__Artykuły_sezonowe__Zabawki
+
+----
+amwKołdra Eko pierzewym. 220 x 200 cm(=1 szt 149,00)tylko149,00 
+[ids] cat_12_Tekstylia__Artykuły_samochodowe__Artykuły_sezonowe__Zabawki
+
+----
+LivarnoDywanik łazienkowy 2 szt.
+wym. 50x80 cmtylko29,99 
+[ids] cat_12_Tekstylia__Artykuły_samochodowe__Artykuły_sezonowe__Zabawki
+
+----
+LivarnoDywanik łazienkowy
+wym. 50x80 cmtylko29,99 
+[ids] cat_12_Tekstylia__Artykuły_samochodowe__Artykuły_sezonowe__Zabawki
+
+----
+LivarnoDywanik łazienkowy
+wym. 50x80 cmtylko29,99 
+[ids] cat_12_Tekstylia__Artykuły_samochodowe__Artykuły_sezonowe__Zabawki
+
+----
+LivarnoPoduszka pod kark
+wym.55x35cmtylko29,99 
+[ids] cat_12_Tekstylia__Artykuły_samochodowe__Artykuły_sezonowe__Zabawki
+
+----
+Hugo BossBokserki męskie3 parytylko129,00 
+[ids] cat_12_Tekstylia__Artykuły_samochodowe__Artykuły_sezonowe__Zabawki
+
+----
+Kapcie męskierozm. 41-46(=1 szt 19,99)tylko19,99 
+[ids] cat_12_Tekstylia__Artykuły_samochodowe__Artykuły_sezonowe__Zabawki
+
+----
+Kapcie damskierozm. 37-41(=1 szt 19,99)tylko19,99 
+[ids] cat_12_Tekstylia__Artykuły_samochodowe__Artykuły_sezonowe__Zabawki
+
+----
+Calvin KleinPortfel damskitylko189,00 
+[ids] cat_12_Tekstylia__Artykuły_samochodowe__Artykuły_sezonowe__Zabawki
+
+----
+Tommy HilfigerPortfel damskitylko189,00 
+[ids] cat_12_Tekstylia__Artykuły_samochodowe__Artykuły_sezonowe__Zabawki
+
+----
+Plecak laptopowypremium(=1 szt 99,99)tylko99,99 
+[ids] cat_12_Tekstylia__Artykuły_samochodowe__Artykuły_sezonowe__Zabawki
+
+----
+Plecak laptopowystudent(=1 szt 59,99)tylko59,99 
+[ids] cat_12_Tekstylia__Artykuły_samochodowe__Artykuły_sezonowe__Zabawki
+
+----
+Pierre CardinSzlafrok męski(=1 szt 49,99)tylko49,99 
+[ids] cat_12_Tekstylia__Artykuły_samochodowe__Artykuły_sezonowe__Zabawki
+
+----
+Rękawiczki skórzanedamskie(=1 szt 29,99)tylko29,99 
+[ids] cat_12_Tekstylia__Artykuły_samochodowe__Artykuły_sezonowe__Zabawki
+
+----
+TANIO!ParksideZestaw nasadek
+i bitów 1/4"(=1 szt 34,99)tylko34,99 
+[ids] cat_12_Tekstylia__Artykuły_samochodowe__Artykuły_sezonowe__Zabawki
+
+----
+PARKSIDEWiertarka udarowa
+750 W(=1 szt 99,99)tylko99,99 
+[ids] cat_12_Tekstylia__Artykuły_samochodowe__Artykuły_sezonowe__Zabawki
+
+----
+PARKSIDEPlecak na narzędzia(=1 szt 69,99)tylko69,99 
+[ids] cat_12_Tekstylia__Artykuły_samochodowe__Artykuły_sezonowe__Zabawki
+
+----
+K-ClassicDrabina składana 2-stopniowa(=1 szt 59,99)tylko59,99 
+[ids] cat_12_Tekstylia__Artykuły_samochodowe__Artykuły_sezonowe__Zabawki
+
+----
+K-ClassicDrabina 3 stopniowa składana(=1 szt 79,99)tylko79,99 
+[ids] cat_12_Tekstylia__Artykuły_samochodowe__Artykuły_sezonowe__Zabawki
+
+----
+MetalkasRegał metalowy(=1 szt 59,99)tylko59,99 
+[ids] cat_12_Tekstylia__Artykuły_samochodowe__Artykuły_sezonowe__Zabawki
+
+----
+ParksideWózek transportowymaks. nośność 150 kg(=1 szt 199,00)tylko199,00 
+[ids] cat_12_Tekstylia__Artykuły_samochodowe__Artykuły_sezonowe__Zabawki
+
+----
+PARKSIDEWkrętarka akumulatorowa 4 V
+PASS 4 A1(=1 szt 69,99)tylko69,99 
+[ids] cat_12_Tekstylia__Artykuły_samochodowe__Artykuły_sezonowe__Zabawki
+
+----
+PARKSIDEWózek transportowy
+Obciążenie: maks. 250 kg(=1 szt 79,99)tylko79,99 
+[ids] cat_12_Tekstylia__Artykuły_samochodowe__Artykuły_sezonowe__Zabawki
+
+----
+ParksideWkrętak z grzechotką
+i bitami, 81 elem.81 elementów w zestawie(=1 szt 39,99)tylko39,99 
+[ids] cat_12_Tekstylia__Artykuły_samochodowe__Artykuły_sezonowe__Zabawki
+
+----
+Drabina aluminiowatylko299,00 
+[ids] cat_12_Tekstylia__Artykuły_samochodowe__Artykuły_sezonowe__Zabawki
+
+----
+LivarnoPrześcieradło
+wym. 140-160 x 200 cmtylko19,99 
+[ids] cat_12_Tekstylia__Artykuły_samochodowe__Artykuły_sezonowe__Zabawki
+
+----
+LivarnoPrześcieradło
+wym. 140-160 x 200 cmtylko19,99 
+[ids] cat_12_Tekstylia__Artykuły_samochodowe__Artykuły_sezonowe__Zabawki
+
+----
+LivarnoNarzuta
+wym. 200 x 220 cmtylko69,99 
+[ids] cat_12_Tekstylia__Artykuły_samochodowe__Artykuły_sezonowe__Zabawki
+
+----
+LivarnoNarzuta
+wym. 200 x 220 cmtylko69,99 
+[ids] cat_12_Tekstylia__Artykuły_samochodowe__Artykuły_sezonowe__Zabawki
+
+----
+EsmaraPiżama pluszowa
+rozm. S-Ltylko39,99 
+[ids] cat_12_Tekstylia__Artykuły_samochodowe__Artykuły_sezonowe__Zabawki
+
+----
+EsmaraPiżama pluszowa
+r.S-Ltylko39,99 
+[ids] cat_12_Tekstylia__Artykuły_samochodowe__Artykuły_sezonowe__Zabawki
+
+----
+LivarnoPościel satynowa
+wym. 160 x 200 cmtylko49,99 
+[ids] cat_12_Tekstylia__Artykuły_samochodowe__Artykuły_sezonowe__Zabawki
+
+----
+LivarnoPościel satynowa
+wym. 160 x 200 cmtylko49,99 
+[ids] cat_12_Tekstylia__Artykuły_samochodowe__Artykuły_sezonowe__Zabawki
+
+----
+EsmaraLegginsy
+rozm. S-Ltylko19,99 
+[ids] cat_12_Tekstylia__Artykuły_samochodowe__Artykuły_sezonowe__Zabawki
+
+----
+EsmaraLegginsy
+rozm. S-Ltylko19,99 
+[ids] cat_12_Tekstylia__Artykuły_samochodowe__Artykuły_sezonowe__Zabawki
+
+----
+EsmaraSpodnie polarowe
+rozm. S -Ltylko29,99 
+[ids] cat_12_Tekstylia__Artykuły_samochodowe__Artykuły_sezonowe__Zabawki
+
+----
+EsmaraSpodnie polarowe
+rozm. S-Ltylko29,99 
+[ids] cat_12_Tekstylia__Artykuły_samochodowe__Artykuły_sezonowe__Zabawki
+
+----
+EsmaraKombinezon pluszowy
+rozm. S-Ltylko39,99 
+[ids] cat_12_Tekstylia__Artykuły_samochodowe__Artykuły_sezonowe__Zabawki
+
+----
+EsmaraKombinezon pluszowy
+rozm. S-Ltylko39,99 
+[ids] cat_12_Tekstylia__Artykuły_samochodowe__Artykuły_sezonowe__Zabawki
+
+----
+EsmaraKombinezon pluszowy
+rozm. S-Ltylko39,99 
+[ids] cat_12_Tekstylia__Artykuły_samochodowe__Artykuły_sezonowe__Zabawki
+
+----
+EsmaraBluza oversizerozm. S-XLtylko29,99 
+[ids] cat_12_Tekstylia__Artykuły_samochodowe__Artykuły_sezonowe__Zabawki
+
+----
+EsmaraBluza oversizerozm. S-XLtylko29,99 
+[ids] cat_12_Tekstylia__Artykuły_samochodowe__Artykuły_sezonowe__Zabawki
+
+----
+EsmaraSweter polarowy
+rozm. S-Ltylko29,99 
+[ids] cat_12_Tekstylia__Artykuły_samochodowe__Artykuły_sezonowe__Zabawki
+
+----
+EsmaraSweter polarowy
+rozm. S-Ltylko29,99 
+[ids] cat_12_Tekstylia__Artykuły_samochodowe__Artykuły_sezonowe__Zabawki
+
+----
+LivarnoPościel satynowa
+wym.140 x 200 cmtylko39,99 
+[ids] cat_12_Tekstylia__Artykuły_samochodowe__Artykuły_sezonowe__Zabawki
+
+----
+LivarnoPościel satynowa
+wym.140 x 200 cmtylko39,99 
+[ids] cat_12_Tekstylia__Artykuły_samochodowe__Artykuły_sezonowe__Zabawki
+
+----
+LivarnoPościel satynowa
+wym. 140 x 200 cmtylko39,99 
+[ids] cat_12_Tekstylia__Artykuły_samochodowe__Artykuły_sezonowe__Zabawki
+
+----
+LivarnoPościel satynowa
+wym. 160 x 200 cmtylko49,99 
+[ids] cat_12_Tekstylia__Artykuły_samochodowe__Artykuły_sezonowe__Zabawki
+
+----
+MORAJRajstopy 130 den(=1 szt 19,99)tylko19,99 
+[ids] cat_12_Tekstylia__Artykuły_samochodowe__Artykuły_sezonowe__Zabawki
+
+----
+Parkside Performance
+Grzechotka bezprzekładniowa bezprzekładniowa 1/2"
+(=1 szt 119,00)
+tylko
+119,00
+[ids] cat_12_Tekstylia__Artykuły_samochodowe__Artykuły_sezonowe__Zabawki
+
+----
+Liv&Bo
+Pościel flanelowa
+tylko
+69,99
+[ids] cat_12_Tekstylia__Artykuły_samochodowe__Artykuły_sezonowe__Zabawki
+
+----
+Liv&Bo
+Pościel flanelowa
+tylko
+69,99
+[ids] cat_12_Tekstylia__Artykuły_samochodowe__Artykuły_sezonowe__Zabawki
+
+----
+Liv&Bo
+Pościel flanelowa
+tylko
+69,99
+[ids] cat_12_Tekstylia__Artykuły_samochodowe__Artykuły_sezonowe__Zabawki
+
+----
+Liv&Bo
+Pościel flanelowa
+tylko
+89,99
+[ids] cat_12_Tekstylia__Artykuły_samochodowe__Artykuły_sezonowe__Zabawki
+
+----
+Liv&Bo
+Pościel flanelowa
+tylko
+89,99
+[ids] cat_12_Tekstylia__Artykuły_samochodowe__Artykuły_sezonowe__Zabawki
+
+----
+Liv&Bo
+Pościel flanelowa
+tylko
+89,99
+[ids] cat_12_Tekstylia__Artykuły_samochodowe__Artykuły_sezonowe__Zabawki
+
+----
+Liv&Bo
+Pościel flanelowa
+tylko
+89,99
+[ids] cat_12_Tekstylia__Artykuły_samochodowe__Artykuły_sezonowe__Zabawki
+
+----
+Liv&Bo
+Pościel flanelowa
+tylko
+69,99
+[ids] cat_12_Tekstylia__Artykuły_samochodowe__Artykuły_sezonowe__Zabawki
+
+----
+Liv&BoPościel flanelowatylko49,99 
+[ids] cat_12_Tekstylia__Artykuły_samochodowe__Artykuły_sezonowe__Zabawki
+
+----
+Liv&BoPościel flanelowatylko49,99 
+[ids] cat_12_Tekstylia__Artykuły_samochodowe__Artykuły_sezonowe__Zabawki
+
+----
+Liv&BoPościel flanelowatylko49,99 
+[ids] cat_12_Tekstylia__Artykuły_samochodowe__Artykuły_sezonowe__Zabawki
+
+----
+Liv&BoPościel flanelowatylko49,99 
+[ids] cat_12_Tekstylia__Artykuły_samochodowe__Artykuły_sezonowe__Zabawki
+
+----
+TANIO!Kuferek kosmetycznyróżne rodzaje(=1 szt 39,99)tylko39,99 
+[ids] cat_12_Tekstylia__Artykuły_samochodowe__Artykuły_sezonowe__Zabawki
+
+----
+Odkurzacz interaktywny(=1 szt 49,99)-28%49,99 69,99najniższa cena z 30 dni przed obniżką
+[ids] cat_12_Tekstylia__Artykuły_samochodowe__Artykuły_sezonowe__Zabawki
+
+----
+Toys for BoysAuta sterowane
+2 sztuki(=1 szt 49,99)-28%49,99 69,99najniższa cena z 30 dni przed obniżką
+[ids] cat_12_Tekstylia__Artykuły_samochodowe__Artykuły_sezonowe__Zabawki
+
+----
+DREAM HORSEKucyk z akcesoriami
+różne rodzaje(=1 szt 19,99)-33%19,99 29,99najniższa cena z 30 dni przed obniżką
+[ids] cat_12_Tekstylia__Artykuły_samochodowe__Artykuły_sezonowe__Zabawki
+
+----
+Polly PocketBlindbox(=1 szt 29,99)-25%29,99 39,99najniższa cena z 30 dni przed obniżką
+[ids] cat_12_Tekstylia__Artykuły_samochodowe__Artykuły_sezonowe__Zabawki
+
+----
+Koci Domek GabiAparat zabawkowy(=1 szt 39,99)-33%39,99 59,99najniższa cena z 30 dni przed obniżką
+[ids] cat_12_Tekstylia__Artykuły_samochodowe__Artykuły_sezonowe__Zabawki
+
+----
+Auto 1:24zdalnie sterowane
+różne rodzaje(=1 szt 89,99)-35%89,99 139,99najniższa cena z 30 dni przed obniżką
+[ids] cat_12_Tekstylia__Artykuły_samochodowe__Artykuły_sezonowe__Zabawki
+
+----
+TANIO!Parkside PerformanceAkumulatorowy klucz
+udarowy(=1 szt 299,00)tylko299,00 
+[ids] cat_12_Tekstylia__Artykuły_samochodowe__Artykuły_sezonowe__Zabawki
+
+----
+ParksideKlucze nasadowe 94 elementy(=1 szt 199,00)tylko199,00 
+[ids] cat_12_Tekstylia__Artykuły_samochodowe__Artykuły_sezonowe__Zabawki
+
+----
+ParksideSkarpetki 2 parytylko9,99 
+[ids] cat_12_Tekstylia__Artykuły_samochodowe__Artykuły_sezonowe__Zabawki
+
+----
+ParksideSkarpetki 2 parytylko9,99 
+[ids] cat_12_Tekstylia__Artykuły_samochodowe__Artykuły_sezonowe__Zabawki
+
+----
+ParksideBokserki 2 parytylko19,99 
+[ids] cat_12_Tekstylia__Artykuły_samochodowe__Artykuły_sezonowe__Zabawki
+
+----
+ParksideBokserki 2 parytylko19,99 
+[ids] cat_12_Tekstylia__Artykuły_samochodowe__Artykuły_sezonowe__Zabawki
+
+----
+PARKSIDEWalizka z wkrętarką akum.(=1 szt 129,00)tylko129,00 
+[ids] cat_12_Tekstylia__Artykuły_samochodowe__Artykuły_sezonowe__Zabawki
+
+----
+PARKSIDEAkumulatorowy wkrętak 4V(=1 szt 59,99)tylko59,99 
+[ids] cat_12_Tekstylia__Artykuły_samochodowe__Artykuły_sezonowe__Zabawki
+
+----
+Parkside PerformanceZestaw kluczy i bitów21 elementów(=1 szt 2,38)tylko49,99 
+[ids] cat_12_Tekstylia__Artykuły_samochodowe__Artykuły_sezonowe__Zabawki
+
+----
+TANIO!Parkside PerformanceAkum. piła szablasta(=1 szt 179,00)tylko179,00 
+[ids] cat_12_Tekstylia__Artykuły_samochodowe__Artykuły_sezonowe__Zabawki
+
+----
+TANIO!Parkside PerformanceAkumulatorowy młot kombi(=1 szt 349,00)tylko349,00 
+[ids] cat_12_Tekstylia__Artykuły_samochodowe__Artykuły_sezonowe__Zabawki
+
+----
+Parkside PerformenceAkumulatorowa szlifierka(=1 szt 149,00)tylko149,00 
+[ids] cat_12_Tekstylia__Artykuły_samochodowe__Artykuły_sezonowe__Zabawki
+
+----
+Parkside PerformanceWkrętarka udarowa(=1 szt 149,00)tylko149,00 
+[ids] cat_12_Tekstylia__Artykuły_samochodowe__Artykuły_sezonowe__Zabawki
+
+----
+GrinchKapcietylko39,99 
+[ids] cat_12_Tekstylia__Artykuły_samochodowe__Artykuły_sezonowe__Zabawki
+
+----
+GrinchKapcietylko39,99 
+[ids] cat_12_Tekstylia__Artykuły_samochodowe__Artykuły_sezonowe__Zabawki
+
+----
+GrinchPiżama męskatylko39,99 
+[ids] cat_12_Tekstylia__Artykuły_samochodowe__Artykuły_sezonowe__Zabawki
+
+----
+GrinchPiżama damskatylko39,99 
+[ids] cat_12_Tekstylia__Artykuły_samochodowe__Artykuły_sezonowe__Zabawki
+
+----
+GrinchPiżama dziewczęcatylko29,99 
+[ids] cat_12_Tekstylia__Artykuły_samochodowe__Artykuły_sezonowe__Zabawki
+
+----
+GrinchPiżama chłopięcatylko29,99 
+[ids] cat_12_Tekstylia__Artykuły_samochodowe__Artykuły_sezonowe__Zabawki
+
+----
+GrinchSkarpetytylko9,99 
+[ids] cat_12_Tekstylia__Artykuły_samochodowe__Artykuły_sezonowe__Zabawki
+
+----
+ArmaniBokserki męskie 3 pary3 parytylko119,00 
+[ids] cat_12_Tekstylia__Artykuły_samochodowe__Artykuły_sezonowe__Zabawki
+
+----
+CrivitCyfrowa tarcza do darta(=1 szt 99,99)tylko99,99 
+[ids] cat_12_Tekstylia__Artykuły_samochodowe__Artykuły_sezonowe__Zabawki
+
+----
+CrivitCyfrowa tarcza do darta(=1 szt 99,99)tylko99,99 
+[ids] cat_12_Tekstylia__Artykuły_samochodowe__Artykuły_sezonowe__Zabawki
+
+----
+CrivitGruszka bokserska
+z rękawicami 78-120cm(=1 szt 59,99)tylko59,99 
+[ids] cat_12_Tekstylia__Artykuły_samochodowe__Artykuły_sezonowe__Zabawki
+
+----
+CrivitWorek treningowy(=1 szt 59,99)tylko59,99 
+[ids] cat_12_Tekstylia__Artykuły_samochodowe__Artykuły_sezonowe__Zabawki
+
+----
+Flet prostySopranowy(=1 szt 49,99)tylko49,99 
+[ids] cat_12_Tekstylia__Artykuły_samochodowe__Artykuły_sezonowe__Zabawki
+
+----
+Ukulele(=1 szt 49,99)tylko49,99 
+[ids] cat_12_Tekstylia__Artykuły_samochodowe__Artykuły_sezonowe__Zabawki
+
+----
+LEGO CREATORFLAKON PERFUM Z KWIATOWĄ OZD
+31383(=1 szt 89,99)-55%89,99 199,99najniższa cena z 30 dni przed obniżką
+[ids] cat_12_Tekstylia__Artykuły_samochodowe__Artykuły_sezonowe__Zabawki
+
+----
+LEGO MINECRAFTBLADY OGRÓD
+21586(=1 szt 59,99)-25%59,99 79,99najniższa cena z 30 dni przed obniżką
+[ids] cat_12_Tekstylia__Artykuły_samochodowe__Artykuły_sezonowe__Zabawki
+
+----
+LEGO BOTANICALSKlon palmowy bonsai
+10348(=1 szt 189,00)tylko189,00 
+[ids] cat_12_Tekstylia__Artykuły_samochodowe__Artykuły_sezonowe__Zabawki
+
+----
+LEGO NINJAGOZILVAR I SMOCZA BESTIA GRIMT
+71863(=1 szt 59,99)-29%59,99 84,99najniższa cena z 30 dni przed obniżką
+[ids] cat_12_Tekstylia__Artykuły_samochodowe__Artykuły_sezonowe__Zabawki
+
+----
+Parkside PerformanceWiertła diamentowe, 2 sztuki(=1 szt 40,00)tylko79,99 
+[ids] cat_12_Tekstylia__Artykuły_samochodowe__Artykuły_sezonowe__Zabawki
+
+----
+Parkside PerformanceWiertła diamentowe, 2 sztuki(=1 szt 40,00)tylko79,99 
+[ids] cat_12_Tekstylia__Artykuły_samochodowe__Artykuły_sezonowe__Zabawki
+
+----
+Parkside PerformanceWiertła diamentowe, 4 sztuki(=1 szt 20,00)tylko79,99 
+[ids] cat_12_Tekstylia__Artykuły_samochodowe__Artykuły_sezonowe__Zabawki
+
+----
+Parkside PerformanceWiertła diamentowe, 5 sztuk(=1 szt 16,00)tylko79,99 
+[ids] cat_12_Tekstylia__Artykuły_samochodowe__Artykuły_sezonowe__Zabawki
+
+----
+Parkside PerformanceZestaw grzechotek(=1 szt 119,00)tylko119,00 
+[ids] cat_12_Tekstylia__Artykuły_samochodowe__Artykuły_sezonowe__Zabawki
+
+----
+Parkside PerformanceOpalarka akumulatorowa 20V(=1 szt 89,99)-30%89,99 129,99najniższa cena z 30 dni przed obniżką
+[ids] cat_12_Tekstylia__Artykuły_samochodowe__Artykuły_sezonowe__Zabawki
+
+----
+Parkside PerformanceAkumulator inteligentny 20V(=1 szt 129,00)tylko129,00 
+[ids] cat_12_Tekstylia__Artykuły_samochodowe__Artykuły_sezonowe__Zabawki
+
+----
+Parkside PerformanceInteligentny akumulator 20 Vtylko199,00 
+[ids] cat_12_Tekstylia__Artykuły_samochodowe__Artykuły_sezonowe__Zabawki
+
+----
+Parkside Performance20 V Akumulator Smart(=1 szt 299,00)tylko299,00 
+[ids] cat_12_Tekstylia__Artykuły_samochodowe__Artykuły_sezonowe__Zabawki
+
+----
+Parkside PerformanceZestaw bitów Impact(=1 szt 39,99)-11%39,99 44,99najniższa cena z 30 dni przed obniżką
+[ids] cat_12_Tekstylia__Artykuły_samochodowe__Artykuły_sezonowe__Zabawki
+
+----
+Parkside PerformanceZestaw gwintowników(=1 szt 199,00)tylko199,00 
+[ids] cat_12_Tekstylia__Artykuły_samochodowe__Artykuły_sezonowe__Zabawki
+
+----
+autolandZimowy płyn do spryskiwaczypoj. 4 l(=1 l 5,00)-33%19,99 29,99najniższa cena z 30 dni przed obniżką
+[ids] cat_12_Tekstylia__Artykuły_samochodowe__Artykuły_sezonowe__Zabawki
+
+----
+Parkside PerformanceAkumulator Smart(=1 szt 129,00)tylko129,00 
+[ids] cat_12_Tekstylia__Artykuły_samochodowe__Artykuły_sezonowe__Zabawki
+
+----
+Parkside PerformanceŁadowarka akumulatorowa(=1 szt 129,00)tylko129,00 
+[ids] cat_12_Tekstylia__Artykuły_samochodowe__Artykuły_sezonowe__Zabawki
+
+----
+Parkside PerformanceInteligentny akumulator(=1 szt 199,00)tylko199,00 
+[ids] cat_12_Tekstylia__Artykuły_samochodowe__Artykuły_sezonowe__Zabawki
+
+----
+Parkside PerformanceAkumulator Smart PAPS 204 A1(=1 szt 129,00)tylko129,00 
+[ids] cat_12_Tekstylia__Artykuły_samochodowe__Artykuły_sezonowe__Zabawki
+
+----
+Plecak ewakuacyjnyz wyposażeniem(=1 szt 129,00)tylko129,00 
+[ids] cat_12_Tekstylia__Artykuły_samochodowe__Artykuły_sezonowe__Zabawki
+
+----
+Parasol składanyróżne rodzaje(=1 szt 19,99)tylko19,99 
+[ids] cat_12_Tekstylia__Artykuły_samochodowe__Artykuły_sezonowe__Zabawki
+
+----
+Parasol składanyróżne rodzaje(=1 szt 19,99)tylko19,99 
+[ids] cat_12_Tekstylia__Artykuły_samochodowe__Artykuły_sezonowe__Zabawki
+
+----
+Parasol dużyróżne rodzaje(=1 szt 19,99)tylko19,99 
+[ids] cat_12_Tekstylia__Artykuły_samochodowe__Artykuły_sezonowe__Zabawki
+
+----
+Parasol dużyróżne rodzaje(=1 szt 19,99)tylko19,99 
+[ids] cat_12_Tekstylia__Artykuły_samochodowe__Artykuły_sezonowe__Zabawki
+
+----
+Torba zakupowa na kółkach(=1 szt 49,99)tylko49,99 
+[ids] cat_12_Tekstylia__Artykuły_samochodowe__Artykuły_sezonowe__Zabawki
+
+----
+CATSkarpetki
+3 pary, 39-463 parytylko15,99 
+[ids] cat_12_Tekstylia__Artykuły_samochodowe__Artykuły_sezonowe__Zabawki
+
+----
+Make it U!Zestaw do dekoracji
+długopisów(=1 szt 49,99)-28%49,99 69,99najniższa cena z 30 dni przed obniżką
+[ids] cat_12_Tekstylia__Artykuły_samochodowe__Artykuły_sezonowe__Zabawki
+
+----
+K-Pop Demon HunterŚpiewająca lalka
+32 cm Różne rodzaje(=1 szt 129,00)tylko129,00 
+[ids] cat_12_Tekstylia__Artykuły_samochodowe__Artykuły_sezonowe__Zabawki
+
+----
+TANIO!Hot Wheels cityWyrzutnia nemezis
+1 : 64(=1 szt 29,99)tylko29,99 
+[ids] cat_12_Tekstylia__Artykuły_samochodowe__Artykuły_sezonowe__Zabawki
+
+----
+Parkside PerformanceZestaw narzędzi
+akumulatorowych 20V(=1 szt 999,00)tylko999,00 
+[ids] cat_12_Tekstylia__Artykuły_samochodowe__Artykuły_sezonowe__Zabawki
+
+----
+Walizka kabinowa ABSpoj. 41 l(=1 szt 99,99)tylko99,99 
+[ids] cat_12_Tekstylia__Artykuły_samochodowe__Artykuły_sezonowe__Zabawki
+
+----
+Plecak samolotowypoj. 24 l(=1 szt 69,99)tylko69,99 
+[ids] cat_12_Tekstylia__Artykuły_samochodowe__Artykuły_sezonowe__Zabawki
+
+----
+Portfel skórzanydamski(=1 szt 59,99)tylko59,99 
+[ids] cat_12_Tekstylia__Artykuły_samochodowe__Artykuły_sezonowe__Zabawki
+
+----
+Portfel skórzanymęski(=1 szt 39,99)tylko39,99 
+[ids] cat_12_Tekstylia__Artykuły_samochodowe__Artykuły_sezonowe__Zabawki
+
+----
+Psi PatrolZestaw akcesoriów
+do misji(=1 szt 24,99)tylko24,99 
+[ids] cat_12_Tekstylia__Artykuły_samochodowe__Artykuły_sezonowe__Zabawki
+
+----
+OyandaTorba na zakupywym. 10,5 x 32 x 39 cmtylko34,99 
+[ids] cat_12_Tekstylia__Artykuły_samochodowe__Artykuły_sezonowe__Zabawki
+
+----
+Pampers Premium Care
+Pieluchy
+50 szt. opakowanie
+(=1 szt 1,00)
+-50%
+49,99
+99,99najniższa cena z 30 dni przed obniżką
+[ids] cat_13_Artykuły_dla_dzieci
+
+----
+TANIO!
+Bebiko
+Formula na bazie mleka
+550 g opakowanie
+(=100 g 5,45)
+tylko
+29,99
+[ids] cat_13_Artykuły_dla_dzieci
+
+----
+TANIO!
+Kindii
+Chusteczki nawilżane dla dzieci
+60/50 szt. opakowanie
+(=1 szt 0,08/9,98)
+tylko
+4,99
+[ids] cat_13_Artykuły_dla_dzieci
+
+----
+Pampers
+Chusteczki nawilżane
+3 x 80/3 x 60 sztuk opakowanie
+(=1 szt 0,10/0,14)
+tylko
+24,99
+[ids] cat_13_Artykuły_dla_dzieci
+
+----
+TANIO!
+Bobovita
+Mus dla dzieci
+100 g opakowanie
+(=100 g 3,99)
+tylko
+3,99
+[ids] cat_13_Artykuły_dla_dzieci
+
+----
+Bobovita
+Mus dla dzieci
+100 g opakowanie
+(=100 g 3,99)
+-20%
+3,99
+4,99najniższa cena z 30 dni przed obniżką
+[ids] cat_13_Artykuły_dla_dzieci
+
+----
+Bebilon
+Formuła na bazie mleka
+1 kg opakowanie
+(=100 g 6,00)
+tylko
+59,99
+[ids] cat_13_Artykuły_dla_dzieci
+
+----
+LEGO BOTANICALS
+Kosmosy 11514
+(=1 szt 49,99)
+-12%
+49,99
+56,99najniższa cena z 30 dni przed obniżką
+[ids] cat_20261105_Katalog_Zabawka_cz.1
+
+----
+Piłeczki sensoryczne
+do kąpieli
+(=1 szt 9,99)
+tylko
+9,99
+[ids] cat_20261105_Katalog_Zabawka_cz.1
+
+----
+TM Toys
+Rummikub
+(=1 szt 119,00)
+tylko
+119,00
+[ids] cat_20261105_Katalog_Zabawka_cz.1
+
+----
+Lupilu
+Drewniana kuchnia z akcesoriami
+(=1 szt 159,00)
+tylko
+159,00
+[ids] cat_20261105_Katalog_Zabawka_cz.1
+
+----
+Koci Domek Gabi
+Kuchnia Łakotka
+(=1 szt 59,99)
+-33%
+59,99
+89,99najniższa cena z 30 dni przed obniżką
+[ids] cat_20261105_Katalog_Zabawka_cz.1
+
+----
+Eppe
+Świecące dekorożce
+(=1 szt 69,99)
+-22%
+69,99
+89,99najniższa cena z 30 dni przed obniżką
+[ids] cat_20261105_Katalog_Zabawka_cz.1
+
+----
+Projekt Plusz
+Smok
+(=1 szt 139,00)
+-30%
+139,00
+199,99najniższa cena z 30 dni przed obniżką
+[ids] cat_20261105_Katalog_Zabawka_cz.1
+
+----
+Energizer
+Bateria CR2032 Ultimate Lithium
+4 sztuki
+(=1 szt 3,75)
+tylko
+14,99
+[ids] cat_20261105_Katalog_Zabawka_cz.1
+
+----
+LEGOPojemnik do przechowywania
+12,5 x 12,5 x 18 cm(=1 szt 24,99)tylko24,99 
+[ids] cat_20261105_Katalog_Zabawka_cz.1
+
+----
+LEGOPojemnik do przechowywania
+wym. 16 x 19,3 cm(=1 szt 29,99)tylko29,99 
+[ids] cat_20261105_Katalog_Zabawka_cz.1
+
+----
+LEGOPojemnik do przechowywania(=1 szt 19,99)tylko19,99 
+[ids] cat_20261105_Katalog_Zabawka_cz.1
+
+----
+TracerSłuchawki(=1 szt 29,99)tylko29,99 
+[ids] cat_20261105_Katalog_Zabawka_cz.1
+
+----
+EnchantimalsLalka ze zwierzątkiem
+różne rodzaje(=1 szt 49,99)-16%49,99 59,99najniższa cena z 30 dni przed obniżką
+[ids] cat_20261105_Katalog_Zabawka_cz.1
+
+----
+Hot WheelsSzybcy i wściekli
+Samochodzikskala 1:64(=1 szt 14,99)-16%14,99 17,99najniższa cena z 30 dni przed obniżką
+[ids] cat_20261105_Katalog_Zabawka_cz.1
+
+----
+Xtrem Bots RC Robot BionicRobot zdalnie sterowany(=1 szt 99,99)-16%99,99 119,99najniższa cena z 30 dni przed obniżką
+[ids] cat_20261105_Katalog_Zabawka_cz.1
+
+----
+LEGO RecreateKarty wyzwań
+32 karty; 25 klocków(=1 szt 29,99)tylko29,99 
+[ids] cat_20261105_Katalog_Zabawka_cz.1
+
+----
+LEGO MINECRAFTMISJA "WITHER"
+Zestaw(=1 szt 34,99)tylko34,99 
+[ids] cat_20261105_Katalog_Zabawka_cz.1
+
+----
+LEGO Zwierzaki SłodziakZestaw z książką,
+papierowe akcesoria(=1 szt 34,99)tylko34,99 
+[ids] cat_20261105_Katalog_Zabawka_cz.1
+
+----
+Kolorowankaz paletą farb
+i pędzelkiem(=1 szt 16,99)tylko16,99 
+[ids] cat_20261105_Katalog_Zabawka_cz.1
+
+----
+LEGO MINECRAFTKsiążka z zadaniami
+32 strony + naklejki(=1 szt 16,99)tylko16,99 
+[ids] cat_20261105_Katalog_Zabawka_cz.1
+
+----
+Malowankaz diamencikami(=1 szt 16,99)tylko16,99 
+[ids] cat_20261105_Katalog_Zabawka_cz.1
+
+----
+LEGO Buduj i baw sięzestaw z książką,
+naklejkami, klockami(=1 szt 34,99)tylko34,99 
+[ids] cat_20261105_Katalog_Zabawka_cz.1
+
+----
+MATTEL HOT WHEELSKsiążja z modelem
+samochodu, zadaniami(=1 szt 16,99)tylko16,99 
+[ids] cat_20261105_Katalog_Zabawka_cz.1
+
+----
+Pojemnikdo przechowywania(=1 szt 19,99)tylko19,99 
+[ids] cat_20261105_Katalog_Zabawka_cz.1
+
+----
+Pojemnikdo przechowywania
+4,5 L(=1 szt 14,99)tylko14,99 
+[ids] cat_20261105_Katalog_Zabawka_cz.1
+
+----
+Pojemnikdo przechowywania
+12,5 l(=1 szt 24,99)tylko24,99 
+[ids] cat_20261105_Katalog_Zabawka_cz.1
+
+----
+Pojemnikdo przechowywania
+60 L(=1 szt 44,99)tylko44,99 
+[ids] cat_20261105_Katalog_Zabawka_cz.1
+
+----
+Pojemnikdo przechowywania
+40 L(=1 szt 39,99)tylko39,99 
+[ids] cat_20261105_Katalog_Zabawka_cz.1
+
+----
+Książkiróżne rodzaje(=1 szt 16,99)tylko16,99 
+[ids] cat_20261105_Katalog_Zabawka_cz.1
+
+----
+PaladoneLampka Mario Blok
+Z kultowymi dźwiękami(=1 szt 69,99)tylko69,99 
+[ids] cat_20261105_Katalog_Zabawka_cz.1
+
+----
+PaladoneLampka Mario Grzybek
+wysokość 12 cm(=1 szt 69,99)tylko69,99 
+[ids] cat_20261105_Katalog_Zabawka_cz.1
+
+----
+LEGO FRIENDSFrajda w parku wodnym
+42676(=1 szt 99,99)tylko99,99 
+[ids] cat_20261105_Katalog_Zabawka_cz.1
+
+----
+HITSTERGra planszowa
+różne rodzaje(=1 szt 99,99)-16%99,99 119,99najniższa cena z 30 dni przed obniżką
+[ids] cat_20261105_Katalog_Zabawka_cz.1
+
+----
+Mini Furry TailsPluszowy jednorożec
+różne rodzaje(=1 szt 29,99)-14%29,99 34,99najniższa cena z 30 dni przed obniżką
+[ids] cat_20261105_Katalog_Zabawka_cz.1
+
+----
+LEGO SPEED CHAMPIONSZygzak McQueen
+77255(=1 szt 99,99)tylko99,99 
+[ids] cat_20261105_Katalog_Zabawka_cz.1
+
+----
+LEGO MINECRAFTLoch Zombie
+21587(=1 szt 99,99)-16%99,99 119,99najniższa cena z 30 dni przed obniżką
+[ids] cat_20261105_Katalog_Zabawka_cz.1
+
+----
+LEGO TECHNICMONSTER JAM GRAVE DIGGER
+42219(=1 szt 99,99)-9%99,99 109,90najniższa cena z 30 dni przed obniżką
+[ids] cat_20261105_Katalog_Zabawka_cz.1
+
+----
+TANIO!LEGO DUPLO TOWNMASZYNY BUDOWLANE 3 W 1
+10475(=1 szt 99,99)tylko99,99 
+[ids] cat_20261105_Katalog_Zabawka_cz.1
+
+----
+Piasek kinetyczny500 g(=1 szt 19,99)-33%19,99 29,99najniższa cena z 30 dni przed obniżką
+[ids] cat_20261105_Katalog_Zabawka_cz.1
+
+----
+GravitraxZestaw startowy Fusion(=1 szt 199,00)-33%199,00 299,99najniższa cena z 30 dni przed obniżką
+[ids] cat_20261105_Katalog_Zabawka_cz.1
+
+----
+GrannaGra Superfarmer Deluxe(=1 szt 99,99)-23%99,99 129,99najniższa cena z 30 dni przed obniżką
+[ids] cat_20261105_Katalog_Zabawka_cz.1
+
+----
+GrannaGra Limpopo(=1 szt 99,99)-33%99,99 149,99najniższa cena z 30 dni przed obniżką
+[ids] cat_20261105_Katalog_Zabawka_cz.1
+
+----
+Książkiróżne rodzaje(=1 szt 19,99)tylko19,99 
+[ids] cat_20261105_Katalog_Zabawka_cz.1
+
+----
+Miś opwiadającybajki(=1 szt 89,99)tylko89,99 
+[ids] cat_20261105_Katalog_Zabawka_cz.1
+
+----
+TreflPuzzle500 elementów(=1 szt 34,99)-22%34,99 44,99najniższa cena z 30 dni przed obniżką
+[ids] cat_20261105_Katalog_Zabawka_cz.1
+
+----
+PicturaTorba prezentowa
+X88(=1 szt 12,99)tylko12,99 
+[ids] cat_20261105_Katalog_Zabawka_cz.1
+
+----
+PicturaTorba prezentowa
+X87(=1 szt 7,99)tylko7,99 
+[ids] cat_20261105_Katalog_Zabawka_cz.1
+
+----
+PicturaTorba prezentowa
+X84(=1 szt 5,99)tylko5,99 
+[ids] cat_20261105_Katalog_Zabawka_cz.1
+
+----
+LEGO CITYŻółta taksówka
+60487(=1 szt 49,99)-16%49,99 59,99najniższa cena z 30 dni przed obniżką
+[ids] cat_20261105_Katalog_Zabawka_cz.1
+
+----
+TANIO!Głowa do stylizacjiz akcesoriami(=1 szt 39,99)tylko39,99 
+[ids] cat_20261105_Katalog_Zabawka_cz.1
+
+----
+TANIO!Gra planszowaBeczka Śmiechu(=1 szt 79,99)tylko79,99 
+[ids] cat_20261105_Katalog_Zabawka_cz.1
+
+----
+PicturaKarnet okolicznościowyróżne rodzaje(=1 szt 4,99)tylko4,99 
+[ids] cat_20261105_Katalog_Zabawka_cz.1
+
+----
+Karnet okolicznościowyróżne wzorysztuka(=1 szt 5,99)tylko5,99 
+[ids] cat_20261105_Katalog_Zabawka_cz.1
+
+----
+Karnet okolicznościowyróżne rodzajeróżne rodzajetylko7,99 
+[ids] cat_20261105_Katalog_Zabawka_cz.1
+
+----
+TANIO!PicturaTorba prezentowatylko6,99 
+[ids] cat_20261105_Katalog_Zabawka_cz.1
+
+----
+Kartka świątecznaróżne rodzaje(=1 szt 9,99)tylko9,99 
+[ids] cat_20261105_Katalog_Zabawka_cz.1
+
+----
+PicturaZestaw prezentowy(=1 szt 1,67)tylko9,99 
+[ids] cat_20261105_Katalog_Zabawka_cz.1
+
+----
+PicturaPapier prezentowywym. 200 x 70 cm(=1 m 4,00)tylko7,99 
+[ids] cat_20261105_Katalog_Zabawka_cz.1
+
+----
+TreflPuzzle 4 w 1(=1 szt 19,99)-33%19,99 29,99najniższa cena z 30 dni przed obniżką
+[ids] cat_20261105_Katalog_Zabawka_cz.1
+
+----
+TANIO!EnergizerBaterie AA/LR64 sztuki(=1 szt 2,50)tylko9,99 
+[ids] cat_20261105_Katalog_Zabawka_cz.1
+
+----
+TANIO!EnergizerBaterie maximum4 sztuki(=1 szt 2,50)tylko9,99 
+[ids] cat_20261105_Katalog_Zabawka_cz.1
+
+----
+WellySamochód osobowy
+w skali 1:34(=1 szt 19,99)-25%19,99 26,99najniższa cena z 30 dni przed obniżką
+[ids] cat_20261105_Katalog_Zabawka_cz.1
+
+----
+Hot WheelsSamochodzik
+różne rodzaje(=1 szt 9,99)-9%9,99 10,99najniższa cena z 30 dni przed obniżką
+[ids] cat_20261105_Katalog_Zabawka_cz.1
+
+----
+Hot WheelsSamochodzik
+1:64, 5 sztuk(=1 szt 8,00)-42%39,99 69,99najniższa cena z 30 dni przed obniżką
+[ids] cat_20261105_Katalog_Zabawka_cz.1
+
+----
+Hot Wheels AutoPullBack Speeders
+z funkcją otwierania drzwi(=1 szt 39,99)-27%39,99 54,99najniższa cena z 30 dni przed obniżką
+[ids] cat_20261105_Katalog_Zabawka_cz.1
+
+----
+Majorette
+Pojazd wyścigowy 1:64
+(=1 szt 14,99)
+tylko
+14,99
+[ids] cat_20261119_Katalog_Zabawka_cz.2
+
+----
+Pluszak
+(=1 szt 59,99)
+-25%
+59,99
+79,99najniższa cena z 30 dni przed obniżką
+[ids] cat_20261119_Katalog_Zabawka_cz.2
+
+----
+Jada
+Fast & Furious Ford Mustang
+(=1 szt 109,00)
+-27%
+109,00
+149,99najniższa cena z 30 dni przed obniżką
+[ids] cat_20261119_Katalog_Zabawka_cz.2
+
+----
+Jada
+Fast & Furious Porche
+(=1 szt 109,00)
+-27%
+109,00
+149,99najniższa cena z 30 dni przed obniżką
+[ids] cat_20261119_Katalog_Zabawka_cz.2
+
+----
+Jada
+Fast&Furious
+(=1 szt 109,00)
+-27%
+109,00
+149,99najniższa cena z 30 dni przed obniżką
+[ids] cat_20261119_Katalog_Zabawka_cz.2
+
+----
+Jada
+Fast & Furious
+(=1 szt 109,00)
+-27%
+109,00
+149,99najniższa cena z 30 dni przed obniżką
+[ids] cat_20261119_Katalog_Zabawka_cz.2
+
+----
+Majorette
+5-pak autek BMW
+(=1 szt 69,99)
+-30%
+69,99
+99,99najniższa cena z 30 dni przed obniżką
+[ids] cat_20261119_Katalog_Zabawka_cz.2
+
+----
+Majorette
+5-pak autek Black edition
+(=1 szt 69,99)
+-30%
+69,99
+99,99najniższa cena z 30 dni przed obniżką
+[ids] cat_20261119_Katalog_Zabawka_cz.2
+
+----
+Majorette5-pak autek Graffti(=1 szt 69,99)-30%69,99 99,99najniższa cena z 30 dni przed obniżką
+[ids] cat_20261119_Katalog_Zabawka_cz.2
+
+----
+Majorette5-pak autek Porsche(=1 szt 69,99)-30%69,99 99,99najniższa cena z 30 dni przed obniżką
+[ids] cat_20261119_Katalog_Zabawka_cz.2
+
+----
+Zestaw sztuczek magicznych(=1 szt 24,99)-16%24,99 29,99najniższa cena z 30 dni przed obniżką
+[ids] cat_20261119_Katalog_Zabawka_cz.2
+
+----
+MattelKPop Demon Hunters
+Lalka(=1 szt 149,00)-35%149,00 229,99najniższa cena z 30 dni przed obniżką
+[ids] cat_20261119_Katalog_Zabawka_cz.2
+
+----
+Pluszak(=1 szt 39,99)-20%39,99 49,99najniższa cena z 30 dni przed obniżką
+[ids] cat_20261119_Katalog_Zabawka_cz.2
+
+----
+4 PixelsKlocki166-200 elementów(=1 szt 29,99)-25%29,99 39,99najniższa cena z 30 dni przed obniżką
+[ids] cat_20261119_Katalog_Zabawka_cz.2
+
+----
+K-POP Demon HuntersFigurka Blind box
+różne rodzaje(=1 szt 25,00)tylko25,00 
+[ids] cat_20261119_Katalog_Zabawka_cz.2
+
+----
+UNO Toy StoryGra karciana(=1 szt 15,00)tylko15,00 
+[ids] cat_20261119_Katalog_Zabawka_cz.2
+
+----
+UNO No MercyGra karciana(=1 szt 20,00)tylko20,00 
+[ids] cat_20261119_Katalog_Zabawka_cz.2
+
+----
+UNO Lilo i StitchGra karciana(=1 szt 15,00)tylko15,00 
+[ids] cat_20261119_Katalog_Zabawka_cz.2
+
+----
+UNO Junior Koci Domek Gabi!Gra karciana(=1 szt 15,00)tylko15,00 
+[ids] cat_20261119_Katalog_Zabawka_cz.2
+
+----
+BARBIEColor Reveal
+różne rodzaje(=1 szt 69,99)-22%69,99 89,99najniższa cena z 30 dni przed obniżką
+[ids] cat_20261119_Katalog_Zabawka_cz.2
+
+----
+Koci Domek GabiWalizeczka kociej artystki(=1 szt 129,00)-24%129,00 169,99najniższa cena z 30 dni przed obniżką
+[ids] cat_20261119_Katalog_Zabawka_cz.2
+
+----
+Naklejkomat 3DZestaw kreatywny(=1 szt 109,00)-35%109,00 169,99najniższa cena z 30 dni przed obniżką
+[ids] cat_20261119_Katalog_Zabawka_cz.2
+
+----
+Tor wielopoziomowy118 elementów(=1 szt 49,99)-44%49,99 89,99najniższa cena z 30 dni przed obniżką
+[ids] cat_20261119_Katalog_Zabawka_cz.2
+
+----
+UNOGra karciana
+Elite Formuła 1 2025Gra karciana(=1 szt 49,99)-50%49,99 99,99najniższa cena z 30 dni przed obniżką
+[ids] cat_20261119_Katalog_Zabawka_cz.2
+
+----
+Pluszowy kotek(=1 szt 14,99)-25%14,99 19,99najniższa cena z 30 dni przed obniżką
+[ids] cat_20261119_Katalog_Zabawka_cz.2
+
+----
+MinecraftPuzzle 2D100 elementów(=1 szt 39,99)-42%39,99 69,99najniższa cena z 30 dni przed obniżką
+[ids] cat_20261119_Katalog_Zabawka_cz.2
+
+----
+MinecraftPuzzle 2D3 x 49 elementów(=1 szt 34,99)-30%34,99 49,99najniższa cena z 30 dni przed obniżką
+[ids] cat_20261119_Katalog_Zabawka_cz.2
+
+----
+Kpop Demon HuntersPuzzle 2D300 elementów(=1 szt 39,99)-42%39,99 69,99najniższa cena z 30 dni przed obniżką
+[ids] cat_20261119_Katalog_Zabawka_cz.2
+
+----
+K-Pop Demon HuntersKula 3D72 elementy(=1 szt 49,99)-28%49,99 69,99najniższa cena z 30 dni przed obniżką
+[ids] cat_20261119_Katalog_Zabawka_cz.2
+
+----
+K-Pop Demon HuntersLabyrinth(=1 szt 119,00)-40%119,00 199,99najniższa cena z 30 dni przed obniżką
+[ids] cat_20261119_Katalog_Zabawka_cz.2
+
+----
+MinecraftLabyrinth(=1 szt 109,00)-45%109,00 199,99najniższa cena z 30 dni przed obniżką
+[ids] cat_20261119_Katalog_Zabawka_cz.2
+
+----
+Funko PopFigurka(=1 szt 34,99)-22%34,99 44,99najniższa cena z 30 dni przed obniżką
+[ids] cat_20261119_Katalog_Zabawka_cz.2
+
+----
+Projekt ModaZestaw kreatywny
+wym. 34 x 31 x 8 cm(=1 szt 139,00)tylko139,00 
+[ids] cat_20261119_Katalog_Zabawka_cz.2
+
+----
+K-Pop Demon HuntersPuzzle 2D150 elementów(=1 szt 39,99)-42%39,99 69,99najniższa cena z 30 dni przed obniżką
+[ids] cat_20261119_Katalog_Zabawka_cz.2
+
+----
+ZuruPets Alive
+Kotek(=1 szt 79,99)tylko79,99 
+[ids] cat_20261119_Katalog_Zabawka_cz.2
+
+----
+LITTLEST PET SHOPFigurka z akcesoriami(=1 szt 20,00)-33%39,99 59,99najniższa cena z 30 dni przed obniżką
+[ids] cat_20261119_Katalog_Zabawka_cz.2
+
+----
+TY Beanie BoosPluszowa Maskotka(=1 szt 24,99)-28%24,99 34,99najniższa cena z 30 dni przed obniżką
+[ids] cat_20261119_Katalog_Zabawka_cz.2
+
+----
+Funko Pop PremiumFigurka(=1 szt 7,78)-22%69,99 89,99najniższa cena z 30 dni przed obniżką
+[ids] cat_20261119_Katalog_Zabawka_cz.2
+
+----
+Smashers SLAM Heroes(=1 szt 39,99)-33%39,99 59,99najniższa cena z 30 dni przed obniżką
+[ids] cat_20261119_Katalog_Zabawka_cz.2
+
+----
+BburagoSamochodzik 1:64(=1 szt 29,99)-33%29,99 44,99najniższa cena z 30 dni przed obniżką
+[ids] cat_20261119_Katalog_Zabawka_cz.2
+
+----
+Wyścigówka R/C 2.4GHz(=1 szt 99,99)-28%99,99 139,99najniższa cena z 30 dni przed obniżką
+[ids] cat_20261119_Katalog_Zabawka_cz.2
+
+----
+Tor Audi, 2 auta(=1 szt 79,99)-33%79,99 119,99najniższa cena z 30 dni przed obniżką
+[ids] cat_20261119_Katalog_Zabawka_cz.2
+
+----
+Bolid RC 1:20Illusion Color(=1 szt 49,99)-37%49,99 79,99najniższa cena z 30 dni przed obniżką
+[ids] cat_20261119_Katalog_Zabawka_cz.2
+
+----
+Play&SquishPociąg i klocki(=1 szt 49,99)-37%49,99 79,99najniższa cena z 30 dni przed obniżką
+[ids] cat_20261119_Katalog_Zabawka_cz.2
+
+----
+PiratixKraken Ship
+Statek piracki(=1 szt 64,50)-41%129,00 219,99najniższa cena z 30 dni przed obniżką
+[ids] cat_20261119_Katalog_Zabawka_cz.2
+
+----
+(=1 szt 13,33)-27%79,99 109,99najniższa cena z 30 dni przed obniżką
+[ids] cat_20261119_Katalog_Zabawka_cz.2
+
+----
+SuperThingsBite Attack
+Pojazd z figurką(=1 szt 25,00)-33%99,99 149,99najniższa cena z 30 dni przed obniżką
+[ids] cat_20261119_Katalog_Zabawka_cz.2
+
+----
+BburagoSamochodzik(=1 szt 9,99)-33%9,99 14,99najniższa cena z 30 dni przed obniżką
+[ids] cat_20261119_Katalog_Zabawka_cz.2
+
+----
+Minecraft BasicZabawka pluszowa
+21 cm(=1 szt 69,99)tylko69,99 
+[ids] cat_20261119_Katalog_Zabawka_cz.2
+
+----
+Piłki do basenuśr. 60 mm100 sztuk(=1 szt 0,30)-25%29,99 39,99najniższa cena z 30 dni przed obniżką
+[ids] cat_20261119_Katalog_Zabawka_cz.2
+
+----
+Studio Rysunku
+Projektor do rysowania
+(=1 szt 49,99)
+-28%
+49,99
+69,99najniższa cena z 30 dni przed obniżką
+[ids] cat_20261130_Katalog_Zabawka_cz.3
+
+----
+Puzzle 3D
+różne rodzaje
+(=1 szt 16,99)
+-15%
+16,99
+19,99najniższa cena z 30 dni przed obniżką
+[ids] cat_20261130_Katalog_Zabawka_cz.3
+
+----
+Puzzle 3D
+200 elementów
+(=1 szt 39,99)
+-20%
+39,99
+49,99najniższa cena z 30 dni przed obniżką
+[ids] cat_20261130_Katalog_Zabawka_cz.3
+
+----
+Squishy masło
+28 cm
+(=1 szt 29,99)
+tylko
+29,99
+[ids] cat_20261130_Katalog_Zabawka_cz.3
+
+----
+Natalia
+Lalka z samochodem
+(=1 szt 39,99)
+tylko
+39,99
+[ids] cat_20261130_Katalog_Zabawka_cz.3
+
+----
+MONOPOLY MEGA Gold
+Gra planszowa
+(=1 szt 149,00)
+-25%
+149,00
+199,99najniższa cena z 30 dni przed obniżką
+[ids] cat_20261130_Katalog_Zabawka_cz.3
+
+----
+Aqua Gelz
+Zestaw kreatywny
+(=1 szt 49,99)
+-28%
+49,99
+69,99najniższa cena z 30 dni przed obniżką
+[ids] cat_20261130_Katalog_Zabawka_cz.3
+
+----
+Obrusy DIY
+2 sztuki
+(=1 szt 15,00)
+-25%
+29,99
+39,99najniższa cena z 30 dni przed obniżką
+[ids] cat_20261130_Katalog_Zabawka_cz.3
+
+----
+SPA ŚWIECE I KULE
+TOYSINN
+(=1 szt 39,99)
+-33%
+39,99
+59,99najniższa cena z 30 dni przed obniżką
+[ids] cat_20261130_Katalog_Zabawka_cz.3
+
+----
+BOUQET STOKROTKITOYSINN(=1 szt 39,99)-33%39,99 59,99najniższa cena z 30 dni przed obniżką
+[ids] cat_20261130_Katalog_Zabawka_cz.3
+
+----
+ColorinoKredki do kąpieli5 kolorów(=1 szt 2,60)-23%12,99 16,99najniższa cena z 30 dni przed obniżką
+[ids] cat_20261130_Katalog_Zabawka_cz.3
+
+----
+ColorinoKlej brokatowy6 sztuk(=1 szt 1,67)-23%9,99 12,99najniższa cena z 30 dni przed obniżką
+[ids] cat_20261130_Katalog_Zabawka_cz.3
+
+----
+ColorinoMagiczny długopis(=1 szt 8,99)-10%8,99 9,99najniższa cena z 30 dni przed obniżką
+[ids] cat_20261130_Katalog_Zabawka_cz.3
+
+----
+ColorinoDługopis UV
+Pompon(=1 szt 8,99)-10%8,99 9,99najniższa cena z 30 dni przed obniżką
+[ids] cat_20261130_Katalog_Zabawka_cz.3
+
+----
+ColorinoKlej brokatowy(=1 szt 9,99)tylko9,99 
+[ids] cat_20261130_Katalog_Zabawka_cz.3
+
+----
+ColorinoPastele do włosów5 kolorów(=1 szt 5,00)tylko24,99 
+[ids] cat_20261130_Katalog_Zabawka_cz.3
+
+----
+ColorinoKredki do twarzy5 kolorów(=1 szt 5,00)tylko24,99 
+[ids] cat_20261130_Katalog_Zabawka_cz.3
+
+----
+ColorinoKredki do twarzy5 kolorów(=1 szt 5,00)tylko24,99 
+[ids] cat_20261130_Katalog_Zabawka_cz.3
+
+----
+Ktoś Ty?Gra planszowa(=1 szt 39,99)-20%39,99 49,99najniższa cena z 30 dni przed obniżką
+[ids] cat_20261130_Katalog_Zabawka_cz.3
+
+----
+Grzybobranie 3DGra planszowa(=1 szt 59,99)-25%59,99 79,99najniższa cena z 30 dni przed obniżką
+[ids] cat_20261130_Katalog_Zabawka_cz.3
+
+----
+(=1 szt 59,99)-25%59,99 79,99najniższa cena z 30 dni przed obniżką
+[ids] cat_20261130_Katalog_Zabawka_cz.3
+
+----
+Capi-CapiKapibary Karciary(=1 szt 59,99)-14%59,99 69,99najniższa cena z 30 dni przed obniżką
+[ids] cat_20261130_Katalog_Zabawka_cz.3
+
+----
+100 gierZestaw gier planszowych(=1 szt 99,99)-23%99,99 129,99najniższa cena z 30 dni przed obniżką
+[ids] cat_20261130_Katalog_Zabawka_cz.3
+
+----
+Świąteczna misjaGra planszowa(=1 szt 29,99)-14%29,99 34,99najniższa cena z 30 dni przed obniżką
+[ids] cat_20261130_Katalog_Zabawka_cz.3
+
+----
+Mały konstruktor5 w 1(=1 szt 79,99)-11%79,99 89,99najniższa cena z 30 dni przed obniżką
+[ids] cat_20261130_Katalog_Zabawka_cz.3
+
+----
+MOCHSŚlizg śnieżnytylko19,99 
+[ids] cat_20261130_Katalog_Zabawka_cz.3
+
+----
+LEGO ICONSICONS 11380
+11380(=1 szt 399,00)tylko399,00 
+[ids] cat_20261130_Katalog_Zabawka_cz.3
+
+----
+LEGO TECHNICSAMOCHÓD WYŚCIGOWY 1966 FORD
+42223(=1 szt 239,00)tylko239,00 
+[ids] cat_20261130_Katalog_Zabawka_cz.3
+
+----
+PuzzlePremium Plus(=1 szt 29,99)tylko29,99 
+[ids] cat_20261130_Katalog_Zabawka_cz.3
+
+----
+LEGO POKÉMONARCANINE
+72160(=1 szt 329,00)tylko329,00 
+[ids] cat_20261130_Katalog_Zabawka_cz.3
+
+----
+LEGO ARCHITECTUREARCHITECTURE 21066
+21066(=1 szt 469,00)tylko469,00 
+[ids] cat_20261130_Katalog_Zabawka_cz.3
+
+----
+LEGO BOTANICALSGałązki magnolii
+11510(=1 szt 169,00)tylko169,00 
+[ids] cat_20261130_Katalog_Zabawka_cz.3
+
+----
+LEGO BOTANICALSSTOKROTKI
+11508(=1 szt 49,99)tylko49,99 
+[ids] cat_20261130_Katalog_Zabawka_cz.3
+
+----
+LEGO BOTANICALSSłoneczniki
+11502(=1 szt 199,00)-23%199,00 259,99najniższa cena z 30 dni przed obniżką
+[ids] cat_20261130_Katalog_Zabawka_cz.3
+
+----
+LEGO SW TMPOPIERSIE DARTHA VADERA™
+75439(=1 szt 169,00)tylko169,00 
+[ids] cat_20261130_Katalog_Zabawka_cz.3
+
+----
+LEGO SC65 FORD MUSTANG HOONICORN V1
+77262(=1 szt 89,99)tylko89,99 
+[ids] cat_20261130_Katalog_Zabawka_cz.3
+
+----
+LEGO TECHNICSAMOCHÓD FAST AND FURIOUS MI
+42229(=1 szt 219,00)-18%219,00 269,99najniższa cena z 30 dni przed obniżką
+[ids] cat_20261130_Katalog_Zabawka_cz.3
+
+----
+LEGO SW TMPIERNIKOWA MASZYNA KROCZĄCA
+40806(=1 szt 199,00)tylko199,00 
+[ids] cat_20261130_Katalog_Zabawka_cz.3
+
+----
+The FloorGra planszowa(=1 szt 119,00)tylko119,00 
+[ids] cat_20261130_Katalog_Zabawka_cz.3
+
+----
+LEGO BOTANICALSBukiet tulipanów
+11501(=1 szt 199,00)tylko199,00 
+[ids] cat_20261130_Katalog_Zabawka_cz.3
+
+----
+LEGO SCSAMOCHÓD SPORTOWY FERRARI SF
+77254(=1 szt 89,99)-21%89,99 114,99najniższa cena z 30 dni przed obniżką
+[ids] cat_20261130_Katalog_Zabawka_cz.3
+
+----
+LumiPuffPoduszka świecąca(=1 szt 69,99)-12%69,99 79,99najniższa cena z 30 dni przed obniżką
+[ids] cat_20261130_Katalog_Zabawka_cz.3
+
+----
+Lotti KarottiGra planszowa(=1 szt 99,99)-44%99,99 179,99najniższa cena z 30 dni przed obniżką
+[ids] cat_20261130_Katalog_Zabawka_cz.3
+
+----
+Puzzle 3D(=1 szt 99,99)-44%99,99 179,99najniższa cena z 30 dni przed obniżką
+[ids] cat_20261130_Katalog_Zabawka_cz.3
+
+----
+LEGO SCSZYBCY I WŚCIEKLI TOYOTA SUP
+77260(=1 szt 89,99)-21%89,99 114,00najniższa cena z 30 dni przed obniżką
+[ids] cat_20261130_Katalog_Zabawka_cz.3
+
+----
+GrannaGra Mafia(=1 szt 39,99)-33%39,99 59,99najniższa cena z 30 dni przed obniżką
+[ids] cat_20261130_Katalog_Zabawka_cz.3
+
+----
+Squishy ser9 cm(=1 szt 19,99)tylko19,99 
+[ids] cat_20261130_Katalog_Zabawka_cz.3
+
+----
+Squishy truskawka15 cm(=1 szt 24,99)tylko24,99 
+[ids] cat_20261130_Katalog_Zabawka_cz.3
+
+----
+HUGGY LUVInteraktywna lalka(=1 szt 129,00)-35%129,00 199,99najniższa cena z 30 dni przed obniżką
+[ids] cat_20261130_Katalog_Zabawka_cz.3
+
+----
+LEGO SCLamborghini Revuelto
+77238(=1 szt 169,00)tylko169,00 
+[ids] cat_20261130_Katalog_Zabawka_cz.3
+
+----
+Fuggler Baby BaddiesBrelok
+różne rodzaje(=1 szt 39,99)-33%39,99 59,99najniższa cena z 30 dni przed obniżką
+[ids] cat_20261130_Katalog_Zabawka_cz.3
+
+----
+Robo Alive Dino DNADinozaur
+figurka do złożenia(=1 szt 59,99)-33%59,99 89,99najniższa cena z 30 dni przed obniżką
+[ids] cat_20261130_Katalog_Zabawka_cz.3
+
+----
+Pluszowe zwierzątkointeraktywne(=1 szt 29,99)tylko29,99 
+[ids] cat_20261130_Katalog_Zabawka_cz.3
+
+----
+Carotina BabyZabawka interaktywna(=1 szt 69,99)-22%69,99 89,99najniższa cena z 30 dni przed obniżką
+[ids] cat_20261130_Katalog_Zabawka_cz.3
+
+----
+Zielona SowaOzdabiam naklejkami(=1 szt 17,99)tylko17,99 
+[ids] cat_20261130_Katalog_Zabawka_cz.3
+
+----
+Zielona SowaDekoruję na święta(=1 szt 14,99)tylko14,99 
+[ids] cat_20261130_Katalog_Zabawka_cz.3
+
+----
+Zielona SowaDobranoc, maluszku!(=1 szt 26,99)tylko26,99 
+[ids] cat_20261130_Katalog_Zabawka_cz.3
+
+----
+Zielona Sowa160 naklejek(=1 szt 12,99)tylko12,99 
+[ids] cat_20261130_Katalog_Zabawka_cz.3
+
+----
+Zielona SowaDobranocki Jadzi Pętelki(=1 szt 32,99)tylko32,99 
+[ids] cat_20261130_Katalog_Zabawka_cz.3
+
+----
+LEGO BOTANICALSBukiet różowych róż
+10374(=1 szt 199,00)tylko199,00 
+[ids] cat_20261130_Katalog_Zabawka_cz.3
+
+----
+LEGO ICONSFerrari F2004 i Michael Schu
+11375(=1 szt 299,00)tylko299,00 
+[ids] cat_20261130_Katalog_Zabawka_cz.3
+
+----
+Keyboard 37 klawiszy(=1 szt 49,99)-28%49,99 69,99najniższa cena z 30 dni przed obniżką
+[ids] cat_20261130_Katalog_Zabawka_cz.3
+
+----
+StitchZestaw artystyczny34 elementy(=1 szt 49,99)-28%49,99 69,99najniższa cena z 30 dni przed obniżką
+[ids] cat_20261130_Katalog_Zabawka_cz.3
+
+----
+Zielona SowaŚwiateczne kolorowanki(=1 szt 8,99)tylko8,99 
+[ids] cat_20261130_Katalog_Zabawka_cz.3
+
+----
+BBURAGOBolid Formuła 1(=1 szt 129,00)-13%129,00 149,99najniższa cena z 30 dni przed obniżką
+[ids] cat_20261130_Katalog_Zabawka_cz.3
+
+----
+BburagoCiężarówka 1:24(=1 szt 79,99)-20%79,99 99,99najniższa cena z 30 dni przed obniżką
+[ids] cat_20261130_Katalog_Zabawka_cz.3
+
+----
+La CucarachaGra familijna(=1 szt 129,00)tylko129,00 
+[ids] cat_20261130_Katalog_Zabawka_cz.3
+
+----
+Rubble i jego ekipaPojazd(=1 szt 69,99)-30%69,99 99,99najniższa cena z 30 dni przed obniżką
+[ids] cat_20261130_Katalog_Zabawka_cz.3
+
+----
+Lego IconsBukiet róż
+10328(=1 szt 199,00)-20%199,00 249,90najniższa cena z 30 dni przed obniżką
+[ids] cat_20261130_Katalog_Zabawka_cz.3
+
+----
+Psi PatrolPojazd z figurką-20%59,99 74,99najniższa cena z 30 dni przed obniżką
+[ids] cat_20261130_Katalog_Zabawka_cz.3
+
+----
+Ślizg śnieżnyduży(=1 szt 9,99)-33%9,99 14,99najniższa cena z 30 dni przed obniżką
+[ids] cat_20261130_Katalog_Zabawka_cz.3
+
+----
+Sanki plastikowe(=1 szt 39,99)-20%39,99 49,99najniższa cena z 30 dni przed obniżką
+[ids] cat_20261130_Katalog_Zabawka_cz.3
+
+----
+Kabanos
+Szynka tradycyjna od Kojsa
+100 g
+-43%
+3,29
+5,79cena przed obniżką
+[ids] cat_20261210_Katalog_Boże_Narodzenie
+
+----
+Sokołów
+Pasztet z boczkiem
+100 g
+(=1 kg 19,90)
+-26%
+1,99
+2,69cena przed obniżką
+[ids] cat_20261210_Katalog_Boże_Narodzenie
+
+----
+Kabanos
+Kiełbasa dymem kopcona
+100 g
+-28%
+2,99
+4,19cena przed obniżką
+[ids] cat_20261210_Katalog_Boże_Narodzenie
+
+----
+Gzella
+Kiełbasa polska ekstra
+100 g
+-25%
+2,99
+3,99cena przed obniżką
+[ids] cat_20261210_Katalog_Boże_Narodzenie
+
+----
+Gzella
+Karkówka ze śliwką
+100 g
+(=1 kg 34,90)
+tylko
+3,49
+[ids] cat_20261210_Katalog_Boże_Narodzenie
+
+----
+Olewnik
+Kiełbasa myśliwska
+100 g
+-33%
+2,99
+4,49cena przed obniżką
+[ids] cat_20261210_Katalog_Boże_Narodzenie
+
+----
+Krakus
+Schab od Szwagra
+100 g
+tylko
+3,29
+[ids] cat_20261210_Katalog_Boże_Narodzenie
+
+----
+Kabanos
+Boczek rolowany pieczony
+100 g
+-33%
+2,99
+4,49cena przed obniżką
+[ids] cat_20261210_Katalog_Boże_Narodzenie
+
+----
+Sława
+Polędwiczka łososiowa
+100 g
+-12%
+3,49
+3,99cena przed obniżką
+[ids] cat_20261210_Katalog_Boże_Narodzenie
+
+----
+TANIO!KrakusBoczek klasyczny100 gtylko2,99 
+[ids] cat_20261210_Katalog_Boże_Narodzenie
+
+----
+SławaKiełbasa270 g opakowanie(=1 kg 44,41)-20%11,99 14,99cena przed obniżką
+[ids] cat_20261210_Katalog_Boże_Narodzenie
+
+----
+BalcerzakZestaw Konesera miks wędlin120 g opakowanie(=1 kg 58,25)-22%6,99 8,99cena przed obniżką
+[ids] cat_20261210_Katalog_Boże_Narodzenie
+
+----
+SławaSzynka krucha100 g-12%3,49 3,99cena przed obniżką
+[ids] cat_20261210_Katalog_Boże_Narodzenie
+
+----
+SokołówSzynka lub Bekon
+pieczone, w plastrach200 g opakowanie(=1 kg 49,95)tylko9,99 
+[ids] cat_20261210_Katalog_Boże_Narodzenie
+
+----
+TarczyńskiKrakowska sucha z szynki550 g opakowanie(=1 kg 36,35)-33%19,99 29,99cena przed obniżką
+[ids] cat_20261210_Katalog_Boże_Narodzenie
+
+----
+Nowy WiśniczBigos z kiełbasą
+Bigos z boczniakami400 g opakowanie(=1 kg 21,23)tylko8,49 
+[ids] cat_20261210_Katalog_Boże_Narodzenie
+
+----
+Nowy WiśniczPierogi350 g opakowanie(=1 kg 21,40)tylko7,49 
+[ids] cat_20261210_Katalog_Boże_Narodzenie
+
+----
+Nowy WiśniczPierogi350 g opakowanie(=1 kg 21,40)tylko7,49 
+[ids] cat_20261210_Katalog_Boże_Narodzenie
+
+----
+SolidarnośćŚliwka Nałęczowska490/365 g opakowanie(=100 g 10,20/13,70)-28%49,99 69,99najniższa cena z 30 dni przed obniżką
+[ids] cat_20261210_Katalog_Boże_Narodzenie
+
+----
+Lazur ZłocistySer pleśniowy100 gtylko3,99 
+[ids] cat_20261210_Katalog_Boże_Narodzenie
+
+----
+SierpcSer Książęcy100 gtylko2,99 
+[ids] cat_20261210_Katalog_Boże_Narodzenie
+
+----
+Skarby SerowaraSer twardy180 g opakowanie(=1 kg 49,94)-25%8,99 11,99cena przed obniżką
+[ids] cat_20261210_Katalog_Boże_Narodzenie
+
+----
+TANIO!Skarby SerowaraSer twardy
+półklinek180 g opakowanie(=1 kg 49,94)tylko8,99 
+[ids] cat_20261210_Katalog_Boże_Narodzenie
+
+----
+OSM PszczynaTwaróg półtłusty100 gtylko1,59 
+[ids] cat_20261210_Katalog_Boże_Narodzenie
+
+----
+Karczma BukówkaPierogi z kapustą i grzybami100 g-25%1,79 2,39cena przed obniżką
+[ids] cat_20261210_Katalog_Boże_Narodzenie
+
+----
+DelverdeMakaron Lingue500 g opakowanie(=1 kg 11,98)tylko5,99 
+[ids] cat_20261210_Katalog_Boże_Narodzenie
+
+----
+DelverdeMakaron500 g opakowanie(=1 kg 11,98)tylko5,99 
+[ids] cat_20261210_Katalog_Boże_Narodzenie
+
+----
+DelverdeMakaron500 g opakowanie(=1 kg 11,98)tylko5,99 
+[ids] cat_20261210_Katalog_Boże_Narodzenie
+
+----
+TaurusBigos100 g(=1 kg 14,90)-25%1,49 1,99cena przed obniżką
+[ids] cat_20261210_Katalog_Boże_Narodzenie
+
+----
+SmakMakUszka z kapustą i grzybami100 g-21%1,79 2,29cena przed obniżką
+[ids] cat_20261210_Katalog_Boże_Narodzenie
+
+----
+Zielone oliwkiz migdałami100 g-31%3,99 5,79cena przed obniżką
+[ids] cat_20261210_Katalog_Boże_Narodzenie
+
+----
+Suszone pomidoryw oleju ziołowym100 g-21%2,99 3,79cena przed obniżką
+[ids] cat_20261210_Katalog_Boże_Narodzenie
+
+----
+Pikantne papryczkiz serkiem100 g-28%3,99 5,59cena przed obniżką
+[ids] cat_20261210_Katalog_Boże_Narodzenie
+
+----
+Oliwki czarne i zielonez serem100 g-32%3,99 5,89cena przed obniżką
+[ids] cat_20261210_Katalog_Boże_Narodzenie
+
+----
+KinderBatoniki Pół Metra300 g opakowanie(=100 g 5,66)tylko16,99 
+[ids] cat_20261210_Katalog_Boże_Narodzenie
+
+----
+TANIO!LindtCzekolada300 g opakowanie(=100 g 10,00)tylko29,99 
+[ids] cat_20261210_Katalog_Boże_Narodzenie
+
+----
+TANIO!Ferrero RocherPraliny orzechowe200 g opakowanie(=100 g 13,00)tylko25,99 
+[ids] cat_20261210_Katalog_Boże_Narodzenie
+
+----
+RaffaelloPraliny kokosowe300 g opakowanie(=100 g 10,00)tylko29,99 
+[ids] cat_20261210_Katalog_Boże_Narodzenie
+
+----
+TANIO!GrycanLody1100/900 ml opakowanie(=100 ml 1,54/1,89)tylko16,99 
+[ids] cat_20261210_Katalog_Boże_Narodzenie
+
+----
+(=1 kg 29,98)-25%34,48 45,98cena przed obniżką
+[ids] cat_20261210_Katalog_Boże_Narodzenie
+
+----
+(=1 kg 29,98)-25%37,48 49,98cena przed obniżką
+[ids] cat_20261210_Katalog_Boże_Narodzenie
+
+----
+Lisner Premium SelectionFilety śledziowe300 g słoik(=1 kg 33,30)tylko9,99 
+[ids] cat_20261210_Katalog_Boże_Narodzenie
+
+----
+Ryby z MazurSzczupak filet450 g opakowanie(=1 kg 44,42)tylko19,99 
+[ids] cat_20261210_Katalog_Boże_Narodzenie
+
+----
+Ryby z MazurSum z pieca450 g opakowanie(=1 kg 44,42)tylko19,99 
+[ids] cat_20261210_Katalog_Boże_Narodzenie
+
+----
+Jesiotr dzwonko100 gtylko6,99 
+[ids] cat_20261210_Katalog_Boże_Narodzenie
+
+----
+Ryby z MazurSum filet wędzony100 gtylko6,99 
+[ids] cat_20261210_Katalog_Boże_Narodzenie
+
+----
+Pstrąg łososiowy100 g(=1 kg 54,90)tylko5,49 
+[ids] cat_20261210_Katalog_Boże_Narodzenie
+
+----
+K-ClassicStrudel600/500 g opakowanie(=1 kg 13,32/15,98)-20%7,99 9,99cena przed obniżką
+[ids] cat_20261210_Katalog_Boże_Narodzenie
+
+----
+K-Gold EditionDeser Tiramisu2 x 100 g opakowanie(=1 g 0,03)tylko6,99 
+[ids] cat_20261210_Katalog_Boże_Narodzenie
+
+----
+Coppenrath & WieseTort Sachera500 g opakowanie(=1 kg 51,98)-13%25,99 29,99cena przed obniżką
+[ids] cat_20261210_Katalog_Boże_Narodzenie
+
+----
+Suska SechlońskaTradycyjny susz owocowy250 g opakowanie(=100 g 3,20)-20%7,99 9,99najniższa cena z 30 dni przed obniżką
+[ids] cat_20261210_Katalog_Boże_Narodzenie
+
+----
+TANIO!Pszczelarz KozackiMiód1300 g słoik(=100 g 2,31)tylko29,99 
+[ids] cat_20261210_Katalog_Boże_Narodzenie
+
+----
+Jacobs KronungKawa1000 g opakowanie(=100 g 5,99)tylko59,90 
+[ids] cat_20261210_Katalog_Boże_Narodzenie
+
+----
+UniqueMomentsCynamon w laskach150 g słoik(=100 g 9,99)tylko14,99 
+[ids] cat_20261210_Katalog_Boże_Narodzenie
+
+----
+UniqueMomentsMieszanka zimowa150 g słoik(=100 g 9,99)tylko14,99 
+[ids] cat_20261210_Katalog_Boże_Narodzenie
+
+----
+Basilur Winter FestivalHerbata w puszce75 g opakowanie(=100 g 74,65)tylko55,99 
+[ids] cat_20261210_Katalog_Boże_Narodzenie
+
+----
+DilmahHerbata liściasta125 g opakowanie(=100 g 19,99)-21%24,99 31,99najniższa cena z 30 dni przed obniżką
+[ids] cat_20261210_Katalog_Boże_Narodzenie
+
+----
+NescaféKawa rozpuszczalna200 g opakowanie(=100 g 17,50)-22%34,99 44,99najniższa cena z 30 dni przed obniżką
+[ids] cat_20261210_Katalog_Boże_Narodzenie
+
+----
+TANIO!TchiboKawa ziarnista1,1-1 kg opakowanie(=100 g 5,91)tylko64,99 
+[ids] cat_20261210_Katalog_Boże_Narodzenie
+
+----
+Dallmayr Home BaristaKawa ziarnista1 kg opakowanie(=100 g 6,00)-25%59,99 79,99najniższa cena z 30 dni przed obniżką
+[ids] cat_20261210_Katalog_Boże_Narodzenie
+
+----
+K-Stąd Takie DobreMakowiec premium500 g opakowanie(=100 g 3,40)tylko16,99 
+[ids] cat_20261210_Katalog_Boże_Narodzenie
+
+----
+Granatsztuka(=1 szt 3,49)-12%3,49 3,99cena przed obniżką
+[ids] cat_20261210_Katalog_Boże_Narodzenie
+
+----
+Awokado zielonesztuka(=1 szt 3,99)tylko3,99 
+[ids] cat_20261210_Katalog_Boże_Narodzenie
+
+----
+Borówki amerykańskie Sekoya150 g opakowanie(=1 kg 66,60)-28%9,99 13,99cena przed obniżką
+[ids] cat_20261210_Katalog_Boże_Narodzenie
+
+----
+San LucarAnanas złotysztuka(=1 szt 11,99)-20%11,99 14,99cena przed obniżką
+[ids] cat_20261210_Katalog_Boże_Narodzenie
+
+----
+San LucarKokos Drink & Eatsztuka(=1 szt 11,99)tylko11,99 
+[ids] cat_20261210_Katalog_Boże_Narodzenie
+
+----
+Kapusta kiszona2,2/3 kg opakowanie(=1 kg 4,54)-47%9,99 18,99cena przed obniżką
+[ids] cat_20261210_Katalog_Boże_Narodzenie
+
+----
+Ogórki kiszone1,7/3 kg opakowanie(=1 kg 9,99)-26%16,99 22,99cena przed obniżką
+[ids] cat_20261210_Katalog_Boże_Narodzenie
+
+----
+Marakujasztuka(=1 szt 3,99)-20%3,99 4,99cena przed obniżką
+[ids] cat_20261210_Katalog_Boże_Narodzenie
+
+----
+Pitajasztuka(=1 szt 19,99)tylko19,99 
+[ids] cat_20261210_Katalog_Boże_Narodzenie
+
+----
+Mangosztuka(=1 szt 4,99)-16%4,99 5,99cena przed obniżką
+[ids] cat_20261210_Katalog_Boże_Narodzenie
+
+----
+Kiwi czerwone300 g opakowanie(=1 kg 39,97)tylko11,99 
+[ids] cat_20261210_Katalog_Boże_Narodzenie
+
+----
+Mandarynkiw jutowym worku1,5 kg opakowanie(=1 kg 9,33)-22%13,99 17,99cena przed obniżką
+[ids] cat_20261210_Katalog_Boże_Narodzenie
+
+----
+Physalis100 g opakowanie(=1 kg 89,90)-10%8,99 9,99cena przed obniżką
+[ids] cat_20261210_Katalog_Boże_Narodzenie
+
+----
+Kiwi gold3 szt. opakowanie(=1 szt 3,33)tylko9,99 
+[ids] cat_20261210_Katalog_Boże_Narodzenie
+
+----
+Figasztuka(=1 szt 2,99)tylko2,99 
+[ids] cat_20261210_Katalog_Boże_Narodzenie
+
+----
+Kiwanosztuka(=1 szt 7,99)tylko7,99 
+[ids] cat_20261210_Katalog_Boże_Narodzenie
+
+----
+Podgrzybki brunatne suszone20 g opakowanie(=100 g 39,95)-20%7,99 9,99cena przed obniżką
+[ids] cat_20261210_Katalog_Boże_Narodzenie
+
+----
+Orzechy włoskie100 gtylko1,99 
+[ids] cat_20261210_Katalog_Boże_Narodzenie
+
+----
+Pistacje100 gtylko4,99 
+[ids] cat_20261210_Katalog_Boże_Narodzenie
+
+----
+Orzechy ziemne100 gtylko1,49 
+[ids] cat_20261210_Katalog_Boże_Narodzenie
+
+----
+MyfoodMintaj450 g opakowanie(=1 kg 39,98)-21%17,99 22,99cena przed obniżką
+[ids] cat_20261210_Katalog_Boże_Narodzenie
+
+----
+YbarraOliwa Classic500 ml opakowanie(=1 l 47,98)-20%23,99 29,99najniższa cena z 30 dni przed obniżką
+[ids] cat_20261210_Katalog_Boże_Narodzenie
+
+----
+GelimaKrewetki czerwone450 g opakowanie(=1 kg 99,98)tylko44,99 
+[ids] cat_20261210_Katalog_Boże_Narodzenie
+
+----
+SM MichowiankaSer Hipokryta100 gtylko3,69 
+[ids] cat_20261210_Katalog_Boże_Narodzenie
+
+----
+WARMIAFilet z gęsi400 g opakowanie(=1 kg 99,98)tylko39,99 
+[ids] cat_20261210_Katalog_Boże_Narodzenie
+
+----
+OlewnikKabanosy Staropolskie170 g opakowanie(=1 kg 52,88)tylko8,99 
+[ids] cat_20261210_Katalog_Boże_Narodzenie
+
+----
+Szaszłyki ze śliwkąz wędzonego łososia100 g(=1 kg 79,90)tylko7,99 
+[ids] cat_20261210_Katalog_Boże_Narodzenie
+
+----
+TANIO!NescafeKawa rozpuszczalna180 g opakowanie(=100 g 19,44)tylko34,99 
+[ids] cat_20261210_Katalog_Boże_Narodzenie
+
+----
+K-Gold EditionZestaw makaroników144 g opakowanie(=1 kg 97,15)tylko13,99 
+[ids] cat_20261210_Katalog_Boże_Narodzenie
+
+----
+Dan CakeRolada świąteczna370 g opakowanie(=100 g 3,51)tylko12,99 
+[ids] cat_20261210_Katalog_Boże_Narodzenie
+
+----
+AbramczykMorszczuk argentyński  XXL900 g opakowanie(=1 kg 33,22)tylko29,90 
+[ids] cat_20261210_Katalog_Boże_Narodzenie
+
+----
+MagnumLody440 ml opakowanie(=100 ml 4,09)-25%17,99 23,99cena przed obniżką
+[ids] cat_20261210_Katalog_Boże_Narodzenie
+
+----
+TANIO!K-ClassicLody na patyku Maxx6x100 ml opakowanie(=100 ml 2,33)tylko13,99 
+[ids] cat_20261210_Katalog_Boże_Narodzenie
+
+----
+TANIO!Algida Carte D'orLody1000-825 ml opakowanie(=100 ml 1,50/1,67/1,82/2,00)tylko14,99 
+[ids] cat_20261210_Katalog_Boże_Narodzenie
+
+----
+LisnerSałatka śledziowa z grzybami500 g opakowanie(=1 kg 17,98)tylko8,99 
+[ids] cat_20261210_Katalog_Boże_Narodzenie
+
+----
+ArcticFishPolędwica z łososia125 g opakowanie(=1 kg 135,92)tylko16,99 
+[ids] cat_20261210_Katalog_Boże_Narodzenie
+
+----
+Schab ze śliwkądo zapieczenia1 kg(=1 kg 28,99)tylko28,99 
+[ids] cat_20261210_Katalog_Boże_Narodzenie
+
+----
+Indyk mrożonyw różnej wadze3,4 kg(=1 kg 19,99)-23%67,96 88,36cena przed obniżką
+[ids] cat_20261210_Katalog_Boże_Narodzenie
+
+----
+Indyk mrożonyw różnej wadze3,8 kg(=1 kg 19,99)-23%75,96 98,76cena przed obniżką
+[ids] cat_20261210_Katalog_Boże_Narodzenie
+
+----
+Indyk mrożonyw różnej wadze3 kg(=1 kg 19,99)-23%59,97 77,97cena przed obniżką
+[ids] cat_20261210_Katalog_Boże_Narodzenie
+
+----
+Pierś z gęsimrożona800 g(=1 kg 59,99)-14%47,99 55,99cena przed obniżką
+[ids] cat_20261210_Katalog_Boże_Narodzenie
+
+----
+Pierś z gęsiz kością i ze skórą750 g(=1 kg 59,99)-14%44,99 52,49cena przed obniżką
+[ids] cat_20261210_Katalog_Boże_Narodzenie
+
+----
+Pierś z gęsi mrożona1,05 kg(=1 kg 59,98)-14%62,98 73,48cena przed obniżką
+[ids] cat_20261210_Katalog_Boże_Narodzenie
+
+----
+CedrobPierś z gęsi z kością1200 g(=1 kg 59,98)-14%71,98 83,98cena przed obniżką
+[ids] cat_20261210_Katalog_Boże_Narodzenie
+
+----
+CedrobPierś z gęsi1 kg(=1 kg 59,99)-14%59,99 69,99cena przed obniżką
+[ids] cat_20261210_Katalog_Boże_Narodzenie
+
+----
+Pierś z gęsimrożona1,1 kg(=1 kg 59,98)-14%65,98 76,98cena przed obniżką
+[ids] cat_20261210_Katalog_Boże_Narodzenie
+
+----
+Noga z gęsimrożona800 g(=1 kg 59,99)-14%47,99 55,99cena przed obniżką
+[ids] cat_20261210_Katalog_Boże_Narodzenie
+
+----
+Noga z gęsimrożona
+w różnej wadze0,9 kg(=1 kg 59,99)-14%53,99 62,99cena przed obniżką
+[ids] cat_20261210_Katalog_Boże_Narodzenie
+
+----
+CedrobNoga z gęsi850 g(=1 kg 59,99)-14%50,99 59,49cena przed obniżką
+[ids] cat_20261210_Katalog_Boże_Narodzenie
+
+----
+Noga z gęsi1 kg(=1 kg 59,99)-14%59,99 69,99cena przed obniżką
+[ids] cat_20261210_Katalog_Boże_Narodzenie
+
+----
+Wątroba z gęsimrożona500g(=1 kg 21,98)-26%10,99 14,99cena przed obniżką
+[ids] cat_20261210_Katalog_Boże_Narodzenie
+
+----
+Perliczka tuszka1,1 kg(=1 kg 29,98)-25%32,98 43,98cena przed obniżką
+[ids] cat_20261210_Katalog_Boże_Narodzenie
+
+----
+Perliczka tuszkamrożona1200 g(=1 kg 29,98)-25%35,98 47,98cena przed obniżką
+[ids] cat_20261210_Katalog_Boże_Narodzenie
+
+----
+Gęś młoda, mrożonaw różnej wadze3 kg(=1 kg 29,99)-25%89,97 119,97cena przed obniżką
+[ids] cat_20261210_Katalog_Boże_Narodzenie
+
+----
+Gęś tuszkamłoda, mrożona
+w różnej wadze2,8 kg(=1 kg 29,99)-25%83,97 111,97cena przed obniżką
+[ids] cat_20261210_Katalog_Boże_Narodzenie
+
+----
+Gęśmrożona3,6 kg(=1 kg 29,99)-25%107,96 143,96cena przed obniżką
+[ids] cat_20261210_Katalog_Boże_Narodzenie
+
+----
+Gęśmrożona
+w różnej wadze4 kg(=1 kg 29,99)-25%119,96 159,96cena przed obniżką
+[ids] cat_20261210_Katalog_Boże_Narodzenie
+
+----
+Gęś tuszka4,8 kg(=1 kg 29,99)-25%143,95 191,95cena przed obniżką
+[ids] cat_20261210_Katalog_Boże_Narodzenie
+
+----
+Gęś tuszka5 kg(=1 kg 29,99)-25%149,95 199,95cena przed obniżką
+[ids] cat_20261210_Katalog_Boże_Narodzenie
+
+----
+Perliczka tuszka1 kg(=1 kg 29,99)-25%50,98 67,98cena przed obniżką
+[ids] cat_20261210_Katalog_Boże_Narodzenie
+
+----
+DrosChrzan z Osjakowa220 g słoik(=100 g 2,50)tylko5,49 
+[ids] cat_20261210_Katalog_Boże_Narodzenie
+
+----
+DrosĆwikła z chrzanem240 g słoik(=100 g 2,29)tylko5,49 
+[ids] cat_20261210_Katalog_Boże_Narodzenie
+
+----
+K-Stąd Takie DobreFarsz kapuściano-grzybowy
+lub Kapusta zasmażana670 g słoik(=100 g 1,04)tylko6,99 
+[ids] cat_20261210_Katalog_Boże_Narodzenie
+
+----
+K-Stąd Takie DobreChrzan190 g słoik(=100 g 1,31)tylko2,49 
+[ids] cat_20261210_Katalog_Boże_Narodzenie
+
+----
+K-Stąd Takie DobreMieszanka warzywna570 g/860 g słoik(=100 g 1,05)tylko5,99 
+[ids] cat_20261210_Katalog_Boże_Narodzenie
+
+----
+KrakusZupa grzybowa280 ml opakowanie(=1 l 35,68)tylko9,99 
+[ids] cat_20261210_Katalog_Boże_Narodzenie
+
+----
+KrakusSzynka konserwowa455 g puszka(=100 g 2,85)-16%12,99 15,59najniższa cena z 30 dni przed obniżką
+[ids] cat_20261210_Katalog_Boże_Narodzenie
+
+----
+Rio MareTuńczyk w kawałkach w oliwie104/160 g opakowanie(=100 g 8,92/9,61)-26%9,99 13,59najniższa cena z 30 dni przed obniżką
+[ids] cat_20261210_Katalog_Boże_Narodzenie
+
+----
+BornierMusztarda210 g opakowanie(=100 g 3,33)-20%6,99 8,78najniższa cena z 30 dni przed obniżką
+[ids] cat_20261210_Katalog_Boże_Narodzenie
+
+----
+BornierMusztarda210 g opakowanie(=100 g 3,33)-20%6,99 8,78najniższa cena z 30 dni przed obniżką
+[ids] cat_20261210_Katalog_Boże_Narodzenie
+
+----
+BornierMusztarda miodowa235 g opakowanie(=100 g 2,97)-33%6,99 10,49najniższa cena z 30 dni przed obniżką
+[ids] cat_20261210_Katalog_Boże_Narodzenie
+
+----
+Ser Rolada koziaz miodem100 g-20%5,99 7,49cena przed obniżką
+[ids] cat_20261210_Katalog_Boże_Narodzenie
+
+----
+TaurusKapusta z grzybami400 g opakowanie(=1 kg 17,48)tylko6,99 
+[ids] cat_20261210_Katalog_Boże_Narodzenie
+
+----
+TaurusKrokiety450 g opakowanie(=1 kg 24,42)tylko10,99 
+[ids] cat_20261210_Katalog_Boże_Narodzenie
+
+----
+TaurusKrokiety z kapustą100 g-28%2,49 3,49cena przed obniżką
+[ids] cat_20261210_Katalog_Boże_Narodzenie
+
+----
+ContimaxŚledzie od serca220/300 g, 240/300 g opakowanie(=1 kg 35,38/38,59)-15%8,49 9,99cena przed obniżką
+[ids] cat_20261210_Katalog_Boże_Narodzenie
+
+----
+Costa d'OroOliwa z oliwek EV500 ml butelka(=1 l 39,98)-20%19,99 24,99najniższa cena z 30 dni przed obniżką
+[ids] cat_20261210_Katalog_Boże_Narodzenie
+
+----
+KętrzyńskiMajonez klasyczny460 g słoik(=100 g 1,74)-22%7,99 10,29najniższa cena z 30 dni przed obniżką
+[ids] cat_20261210_Katalog_Boże_Narodzenie
+
+----
+MainaPanettone Tiramisu750 g opakowanie(=100 g 4,00)tylko29,99 
+[ids] cat_20261210_Katalog_Boże_Narodzenie
+
+----
+K-Winter EditionStrucla marcepanowa1000 g opakowanie(=100 g 2,00)tylko19,99 
+[ids] cat_20261210_Katalog_Boże_Narodzenie
+
+----
+Gran-PikPiernik brzozowski300 g opakowanie(=100 g 2,33)-12%6,99 7,99cena przed obniżką
+[ids] cat_20261210_Katalog_Boże_Narodzenie
+
+----
+Maina Gran PanettoneBabka drożdżowa500 g opakowanie(=100 g 5,00)tylko24,99 
+[ids] cat_20261210_Katalog_Boże_Narodzenie
+
+----
+AMIFilet kaczki430 g opakowanie(=1 kg 46,49)-20%19,99 24,99cena przed obniżką
+[ids] cat_20261210_Katalog_Boże_Narodzenie
+
+----
+DROSEDŻołądki z gęsi400 g opakowanie(=1 kg 37,48)tylko14,99 
+[ids] cat_20261210_Katalog_Boże_Narodzenie
+
+----
+K-Stąd Takie DobreBorówka lub Żurawina320 g słoik(=100 g 2,18)tylko6,99 
+[ids] cat_20261210_Katalog_Boże_Narodzenie
+
+----
+AmiNogi z kaczki510 g opakowanie(=1 kg 39,20)-25%19,99 26,99cena przed obniżką
+[ids] cat_20261210_Katalog_Boże_Narodzenie
+
+----
+K-Gold EditionDeser w słoiku60 g opakowanie(=1 kg 74,83)tylko4,49 
+[ids] cat_20261210_Katalog_Boże_Narodzenie
+
+----
+LiptonHerbata czarna92 torebki x 2,75 g opakowanie(=100 g 617,37)tylko16,99 
+[ids] cat_20261210_Katalog_Boże_Narodzenie
+
+----
+LazurSer pleśniowy100 g opakowanie(=1 kg 39,90)-27%3,99 5,49cena przed obniżką
+[ids] cat_20261210_Katalog_Boże_Narodzenie
+
+----
+K-Gold EditionŁosoś szkocki300 g opakowanie(=1 kg 99,97)tylko29,99 
+[ids] cat_20261210_Katalog_Boże_Narodzenie
+
+----
+K-Gold EditionŁosoś wędzony dziki100 g opakowanie(=1 kg 159,90)-7%15,99 17,29cena przed obniżką
+[ids] cat_20261210_Katalog_Boże_Narodzenie
+
+----
+Zarzeccy Sp. z o.o.Ser koryciński100 g opakowanietylko64,90 
+[ids] cat_20261210_Katalog_Boże_Narodzenie
+
+----
+OSM MiedzybórzTwarożek półtłusty270 g opakowanie(=1 kg 33,30)-22%8,99 11,60cena przed obniżką
+[ids] cat_20261210_Katalog_Boże_Narodzenie
+
+----
+DeliQSer Derby Wine100 g-25%5,99 7,99cena przed obniżką
+[ids] cat_20261210_Katalog_Boże_Narodzenie
+
+----
+SonkoRyż jaśminowy300 g opakowanie(=1 kg 16,63)-16%4,99 5,99najniższa cena z 30 dni przed obniżką
+[ids] cat_20261210_Katalog_Boże_Narodzenie
+
+----
+Filety śledziowe100 gtylko2,69 
+[ids] cat_20261210_Katalog_Boże_Narodzenie
+
+----
+BergaderSer Bonifaz100 gtylko5,99 
+[ids] cat_20261210_Katalog_Boże_Narodzenie
+
+----
+Piekarnia Familijna
+Chleb pełen ziaren krojony
+600 g sztuka
+(=100 g 1,07)
+-21%
+5,89
+7,49cena przed obniżką
+[ids] cat_20261210_Oferta_regionalna
+
+----
+Dobrowolscy
+Schab kruchy
+100 g
+(=1 kg 39,90)
+-20%
+3,99
+4,99cena przed obniżką
+[ids] cat_20261210_Oferta_regionalna
+
+----
+1/2 LITRA PIWA ZAWIERA 25 GRAMÓW CZYSTEGO ALKOHOLU ETYLOWEGO.
+SPRZEDAŻ ALKOHOLU OSOBOM DO LAT 18 JEST PRZESTĘPSTWEM.
+Pinta Beskidy
+Piwo 6% alk. pszeniczne
+0,5 l butelka bezzwrotna
+(=1 l 15,98)
+-11%
+7,99
+8,99najniższa cena z 30 dni przed obniżką
+[ids] cat_20261210_Oferta_regionalna
+
+----
+Polonaise
+Chrzan tarty
+180 g słoik
+(=100 g 2,22)
+tylko
+3,99
+[ids] cat_20261210_Oferta_regionalna
+
+----
+Międzybórz
+Ser twarogowy półtłusty
+100 g
+-18%
+1,79
+2,19cena przed obniżką
+[ids] cat_20261210_Oferta_regionalna
+
+----
+Parkside Performance
+Zestaw narzędzi akumulatorowych 20V
+(=1 szt 599,00)
+Cena z kartą
+z Kaufland Card XTRA
+tylko
+599,00
+[ids] cat_20261210_Tanio_z_Kaufland_Card_XTRA
+
+----
+Silvercrest
+Brytfanna żeliwna 29 x 22 x 11 cm
+(=1 szt 118,00)
+Cena z kartą
+z Kaufland Card XTRA
+tylko
+118,00
+[ids] cat_20261210_Tanio_z_Kaufland_Card_XTRA
+
+----
+SilverCrest
+Brytfanna żeliwna 29 cm / 4,8 l
+(=1 szt 118,00)
+Cena z kartą
+z Kaufland Card XTRA
+tylko
+118,00
+[ids] cat_20261210_Tanio_z_Kaufland_Card_XTRA
+
+----
+SilverCrest
+Garnek emaliowany żeliwny śr. 27 cm, poj. 5,6 l
+(=1 szt 118,00)
+Cena z kartą
+z Kaufland Card XTRA
+tylko
+118,00
+[ids] cat_20261210_Tanio_z_Kaufland_Card_XTRA
+
+----
+SilverCrest
+Garnek emaliowany śr. 27 cm, poj. 5,6 l
+(=1 szt 118,00)
+Cena z kartą
+z Kaufland Card XTRA
+tylko
+118,00
+[ids] cat_20261210_Tanio_z_Kaufland_Card_XTRA
+
+----
+SilverCrest
+Brytfanna żeliwna 24 x 20 x 9,5 cm
+(=1 szt 99,99)
+Cena z kartą
+z Kaufland Card XTRA
+tylko
+99,99
+[ids] cat_20261210_Tanio_z_Kaufland_Card_XTRA
+
+----
+SilverCrest
+Brytfanna żeliwna 24 x 20 x 9,5 cm
+(=1 szt 99,99)
+Cena z kartą
+z Kaufland Card XTRA
+tylko
+99,99
+[ids] cat_20261210_Tanio_z_Kaufland_Card_XTRA
+
+----
+Rozdrabniacz
+wym. 20 x 20 x 26 cm
+(=1 szt 109,00)
+Cena z kartą
+z Kaufland Card XTRA
+tylko
+109,00
+[ids] cat_20261210_Tanio_z_Kaufland_Card_XTRA
+
+----
+Mikser ręczny
+wym. 10 x 20,6 x 20 cm
+(=1 szt 99,99)
+Cena z kartą
+z Kaufland Card XTRA
+tylko
+99,99
+[ids] cat_20261210_Tanio_z_Kaufland_Card_XTRA
+
+----
+Mikser kielichowywym. 21,3 x 35 x 27,8 cm(=1 szt 129,00)Cena z kartąz Kaufland Card XTRAtylko129,00 
+[ids] cat_20261210_Tanio_z_Kaufland_Card_XTRA
+
+----
+Maseczka LED(=1 szt 329,00)Cena z kartąz Kaufland Card XTRAtylko329,00 
+[ids] cat_20261210_Tanio_z_Kaufland_Card_XTRA
+
+----
+CienSuszarka do włosów
+800 W(=1 szt 99,99)Cena z kartąz Kaufland Card XTRAtylko99,99 
+[ids] cat_20261210_Tanio_z_Kaufland_Card_XTRA
+
+----
+CienSuszarka do włosów
+800 W(=1 szt 99,99)Cena z kartąz Kaufland Card XTRAtylko99,99 
+[ids] cat_20261210_Tanio_z_Kaufland_Card_XTRA
+
+----
+Koc elektryczny(=1 szt 169,00)Cena z kartąz Kaufland Card XTRAtylko169,00 
+[ids] cat_20261210_Tanio_z_Kaufland_Card_XTRA
+
+----
+Parkside PerformanceGrzechotka bezprzekładniowa
+bezprzekładniowa 1/2"(=1 szt 79,99)Cena z kartąz Kaufland Card XTRAtylko79,99 
+[ids] cat_20261210_Tanio_z_Kaufland_Card_XTRA
+
+----
+Parkside PerformanceZestaw grzechotek(=1 szt 79,99)Cena z kartąz Kaufland Card XTRAtylko79,99 
+[ids] cat_20261210_Tanio_z_Kaufland_Card_XTRA
+
+----
+PARKSIDEWalizka z wkrętarką akum.(=1 szt 89,99)Cena z kartąz Kaufland Card XTRAtylko89,99 
+[ids] cat_20261210_Tanio_z_Kaufland_Card_XTRA
+
+----
+GrinchKapcieCena z kartąz Kaufland Card XTRAtylko24,99 
+[ids] cat_20261210_Tanio_z_Kaufland_Card_XTRA
+
+----
+GrinchKapcieCena z kartąz Kaufland Card XTRAtylko24,99 
+[ids] cat_20261210_Tanio_z_Kaufland_Card_XTRA
+
+----
+GrinchKapcieCena z kartąz Kaufland Card XTRAtylko24,99 
+[ids] cat_20261210_Tanio_z_Kaufland_Card_XTRA
+
+----
+ArmaniT-shirt, 2 szt.Cena z kartąz Kaufland Card XTRAtylko149,00 
+[ids] cat_20261210_Tanio_z_Kaufland_Card_XTRA
+
+----
+TracerWalkie Talkie Wideo(=1 szt 89,99)Cena z kartąz Kaufland Card XTRAtylko89,99 
+[ids] cat_20261210_Tanio_z_Kaufland_Card_XTRA
+
+----
+CRIVITLuneta 20–60 x 60(=1 szt 99,99)Cena z kartąz Kaufland Card XTRAtylko99,99 
+[ids] cat_20261210_Tanio_z_Kaufland_Card_XTRA
+
+----
+Polskie pieczarki
+luzem
+1 kg
+-37%
+9,99
+15,99cena przed obniżką
+[ids] cat_20261217_SUPERWEEKEND
+
+----
+TANIO!
+Velvet
+Papier toaletowy
+16 szt. opakowanie
+(=1 szt 1,00)
+tylko
+15,99
+[ids] cat_20261217_SUPERWEEKEND
+
+----
+MK Cafe Premium
+Kawa rozpuszczalna
+175 g słoik
+(=100 g 11,42)
+-42%
+19,99
+34,99najniższa cena z 30 dni przed obniżką
+[ids] cat_20261217_SUPERWEEKEND
+
+----
+Palmolive
+Mydło w płynie
+1 l opakowanie
+(=100 ml 1,05)
+Cena z kartą
+z Kaufland Card XTRA
+-50%
+20,99
+41,98najniższa cena z 30 dni przed obniżką
+[ids] cat_20261217_Tanio_z_Kaufland_Card_XTRA
+
+----
+(=100 g 2,61)
+Cena z kartą
+z Kaufland Card XTRA
+-50%
+4,69
+9,38najniższa cena z 30 dni przed obniżką
+[ids] cat_20261217_Tanio_z_Kaufland_Card_XTRA
+
+----
+Palmolive
+Mydło w kostce
+90 g sztuka
+(=100 g 1,66)
+Cena z kartą
+z Kaufland Card XTRA
+-50%
+2,99
+5,98najniższa cena z 30 dni przed obniżką
+[ids] cat_20261217_Tanio_z_Kaufland_Card_XTRA
+
+----
+Palmolive
+Mydło w płynie
+750 ml opakowanie
+(=100 ml 1,13)
+Cena z kartą
+z Kaufland Card XTRA
+-50%
+16,99
+33,98najniższa cena z 30 dni przed obniżką
+[ids] cat_20261217_Tanio_z_Kaufland_Card_XTRA
+
+----
+(=100 g 1,66)
+Cena z kartą
+z Kaufland Card XTRA
+-50%
+2,99
+5,98najniższa cena z 30 dni przed obniżką
+[ids] cat_20261217_Tanio_z_Kaufland_Card_XTRA
+
+----
+Palmolive
+Mydło w płynie
+500/300 ml opakowanie
+(=100 ml 1,10/1,83)
+Cena z kartą
+z Kaufland Card XTRA
+-50%
+10,99
+21,98najniższa cena z 30 dni przed obniżką
+[ids] cat_20261217_Tanio_z_Kaufland_Card_XTRA
+
+----
+Gourmet
+Karma dla kotów
+4 x 85 g opakowanie
+(=100 g 2,35)
+Cena z kartą
+z Kaufland Card XTRA
+tylko
+7,99
+[ids] cat_20261217_Tanio_z_Kaufland_Card_XTRA
+
+----
+Produktów biobójczych należy używać z zachowaniem środków ostrożności. Przed każdym użyciem należy przeczytać etykietę i informacje dotyczące produktu.
+Domestos
+Płyn do WC
+750 ml opakowanie
+(=1 l 9,32)
+Cena z kartą
+z Kaufland Card XTRA
+-36%
+6,99
+10,99najniższa cena z 30 dni przed obniżką
+[ids] cat_20261217_Tanio_z_Kaufland_Card_XTRA
+
+----
+Mlekpol
+Ser żółty w plastrach
+150 g opakowanie
+(=1 kg 26,60)
+Cena z kartą
+z Kaufland Card XTRA
+-33%
+3,99
+5,99cena przed obniżką
+[ids] cat_20261217_Tanio_z_Kaufland_Card_XTRA
+
+----
+TarczyńskiParówki2 x 220 g opakowanie(=1 kg 20,43)Cena z kartąz Kaufland Card XTRA-30%8,99 12,99cena przed obniżką
+[ids] cat_20261217_Tanio_z_Kaufland_Card_XTRA
+
+----
+MlekpolSer Morski100 gCena z kartąz Kaufland Card XTRA-33%1,99 2,99cena przed obniżką
+[ids] cat_20261217_Tanio_z_Kaufland_Card_XTRA
+
+----
+MazurySzynka staropolska100 gCena z kartąz Kaufland Card XTRA-31%2,99 4,39cena przed obniżką
+[ids] cat_20261217_Tanio_z_Kaufland_Card_XTRA
+
+----
+Karczma BukówkaPierogi500 g opakowanie(=1 kg 14,98)Cena z kartąz Kaufland Card XTRA-31%7,49 10,99cena przed obniżką
+[ids] cat_20261217_Tanio_z_Kaufland_Card_XTRA
+
+----
+Madej WróbelKiełbasa krucha z galaretką100 gCena z kartąz Kaufland Card XTRA-34%2,49 3,79cena przed obniżką
+[ids] cat_20261217_Tanio_z_Kaufland_Card_XTRA
+
+----
+Mięso z nogipolskiego kurczaka1 kg(=1 kg 16,99)Cena z kartąz Kaufland Card XTRAtylko16,99 
+[ids] cat_20261217_Tanio_z_Kaufland_Card_XTRA
+
+----
+GerlachZestaw garnków6 elem.(=1 szt 349,00)Cena z kartąz Kaufland Card XTRAtylko349,00 
+[ids] cat_20261217_Tanio_z_Kaufland_Card_XTRA
+
+----
+Rozdrabniaczwym. 19 x 19 x 26,5 cm(=1 szt 99,99)Cena z kartąz Kaufland Card XTRAtylko99,99 
+[ids] cat_20261217_Tanio_z_Kaufland_Card_XTRA
+
+----
+Switch onFrytkownica beztłuszczowa(=1 szt 189,00)Cena z kartąz Kaufland Card XTRAtylko189,00 
+[ids] cat_20261217_Tanio_z_Kaufland_Card_XTRA
+
+----
+Calvin KleinPortfel damskiCena z kartąz Kaufland Card XTRAtylko149,00 
+[ids] cat_20261217_Tanio_z_Kaufland_Card_XTRA
+
+----
+Tommy HilfigerPortfel damskiCena z kartąz Kaufland Card XTRAtylko149,00 
+[ids] cat_20261217_Tanio_z_Kaufland_Card_XTRA
+
+----
+CATWalizka, poj. 66 lCena z kartąz Kaufland Card XTRAtylko169,00 
+[ids] cat_20261217_Tanio_z_Kaufland_Card_XTRA
+
+----
+CATWalizka, poj. 66 lCena z kartąz Kaufland Card XTRAtylko169,00 
+[ids] cat_20261217_Tanio_z_Kaufland_Card_XTRA
+
+----
+CATWalizka, poj. 32 lCena z kartąz Kaufland Card XTRAtylko149,00 
+[ids] cat_20261217_Tanio_z_Kaufland_Card_XTRA
+
+----
+CATWalizka, poj. 32 lCena z kartąz Kaufland Card XTRAtylko149,00 
+[ids] cat_20261217_Tanio_z_Kaufland_Card_XTRA
+
+----
+CATWalizka, poj. 100 lCena z kartąz Kaufland Card XTRAtylko199,00 
+[ids] cat_20261217_Tanio_z_Kaufland_Card_XTRA
+
+----
+CATWalizka, poj. 100 lCena z kartąz Kaufland Card XTRAtylko199,00 
+[ids] cat_20261217_Tanio_z_Kaufland_Card_XTRA
+
+----
+ULTIMATE SPEEDPowerbank z kompresorem
+4-funkcyjny powerbank(=1 szt 199,00)Cena z kartąz Kaufland Card XTRAtylko199,00 
+[ids] cat_20261217_Tanio_z_Kaufland_Card_XTRA
+
+----
+PARKSIDE PERFORMANCEAkumulatorowa szlifierka
+precyzyjna 12V(=1 szt 149,00)Cena z kartąz Kaufland Card XTRAtylko149,00 
+[ids] cat_20261217_Tanio_z_Kaufland_Card_XTRA
+
+----
+ViledaMop płaski Ultramax
++ miotełka(=1 szt 89,99)Cena z kartąz Kaufland Card XTRAtylko89,99 
+[ids] cat_20261217_Tanio_z_Kaufland_Card_XTRA
+
+----
+Mop płaski(=1 szt 119,00)Cena z kartąz Kaufland Card XTRAtylko119,00 
+[ids] cat_20261217_Tanio_z_Kaufland_Card_XTRA
+
+----
+Odkurzacz akumulatorowy(=1 szt 449,00)Cena z kartąz Kaufland Card XTRAtylko449,00 
+[ids] cat_20261217_Tanio_z_Kaufland_Card_XTRA
+
+----
+LivarnoNarzuta
+wym. 200 x 220 cmCenia z kartąz Kaufland Card XTRAtylko49,99 
+[ids] cat_20261217_Tanio_z_Kaufland_Card_XTRA
+
+----
+LivarnoNarzuta
+wym. 200 x 220 cmCenia z kartąz Kaufland Card XTRAtylko49,99 
+[ids] cat_20261217_Tanio_z_Kaufland_Card_XTRA
+
+----
+LivarnoPościel satynowa
+wym. 140 x 200 cmCena z kartąz Kaufland Card XTRAtylko24,99 
+[ids] cat_20261217_Tanio_z_Kaufland_Card_XTRA
+
+----
+LivarnoPościel satynowa
+wym.140 x 200 cmCena z kartąz Kaufland Card XTRAtylko24,99 
+[ids] cat_20261217_Tanio_z_Kaufland_Card_XTRA
+
+----
+LivarnoPościel satynowa
+wym.140 x 200 cmCena z kartąz Kaufland Card XTRAtylko24,99 
+[ids] cat_20261217_Tanio_z_Kaufland_Card_XTRA
+
+----
+LivarnoPościel satynowa
+wym. 160 x 200 cmCena z kartąz Kaufland Card XTRAtylko29,99 
+[ids] cat_20261217_Tanio_z_Kaufland_Card_XTRA
+
+----
+LivarnoPościel satynowa
+wym. 160 x 200 cmCena z kartąz Kaufland Card XTRAtylko29,99 
+[ids] cat_20261217_Tanio_z_Kaufland_Card_XTRA
+
+----
+LivarnoPościel satynowa
+wym. 160 x 200 cmCena z kartąz Kaufland Card XTRAtylko29,99 
+[ids] cat_20261217_Tanio_z_Kaufland_Card_XTRA
+
+----
+Dafi
+Butelka do saturatora poj. 0,5 l
+(=1 szt 29,99)
+tylko
+29,99
+[ids] cat_default_Pozostałe
+
+----
+Gerlach
+Kubkek termiczny
+(=1 szt 94,99)
+-43%
+94,99
+169,00najniższa cena z 30 dni przed obniżką
+[ids] cat_default_Pozostałe
+
+----
+Dafi
+Dzbanek szklany Prisma unimax, poj. 2,5 l
+(=1 szt 139,00)
+tylko
+139,00
+[ids] cat_default_Pozostałe
+
+----
+TANIO!
+Dafi Dzbanek
+szklany Crystal LED poj. 2 l
+(=1 szt 79,99)
+tylko
+79,99
+[ids] cat_default_Pozostałe
+
+----
+Bugatti
+Portfel damski
+(=1 szt 49,99)
+tylko
+49,99
+[ids] cat_default_Pozostałe
+
+----
+Gerlach Granitex
+Czajnik
+(=1 szt 59,99)
+tylko
+59,99
+[ids] cat_default_Pozostałe
+
+----
+SodaStream
+Butelka MOB BLACK
+(=1 szt 39,99)
+-20%
+39,99
+49,99najniższa cena z 30 dni przed obniżką
+[ids] cat_default_Pozostałe
+
+----
+SodaStream
+Butelka MOB PINK
+(=1 szt 39,99)
+-20%
+39,99
+49,99najniższa cena z 30 dni przed obniżką
+[ids] cat_default_Pozostałe
+
+----
+Soda Stream
+Butelka Badger/Raccoon 2 szt
+(=1 szt 27,50)
+-31%
+54,99
+79,99najniższa cena z 30 dni przed obniżką
+[ids] cat_default_Pozostałe
+
+----
+Dafi
+Zestaw filtrów 5+1
+(=1 szt 59,99)
+tylko
+59,99
+[ids] cat_default_Pozostałe
+
+----
+Dafi
+Zestaw filtrów 6 Classic + 1 Mg
+(=1 szt 59,99)
+tylko
+59,99
+[ids] cat_default_Pozostałe
+
+----
+-34%
+1,89
+2,89najniższa cena z 30 dni przed obniżką
+[ids] cat_default_Pozostałe
+
+----
+TANIO!
+Roshen
+Cukierki Milky Splash Toffi
+100 g
+tylko
+1,89
+[ids] cat_default_Pozostałe
+
+----
+Roshen
+Rurki waflowe, białe/ciemne
+100 g
+-34%
+1,89
+2,89najniższa cena z 30 dni przed obniżką
+[ids] cat_default_Pozostałe

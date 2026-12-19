@@ -1,0 +1,5 @@
+https://www.maxima.lt/leidiniai/x685_pasiulymai
+frames=['https://viewer.ipaper.io/maxima/kk-savaitgalis/x685_pasiulymai/?Page=3']
+pdf=[]
+imgs=['https://cdn.ipaper.io/iPaper/Papers/9a8ca6f6-4d47-47b6-9299-6804195f66af/Pages/1/Zoom.jpg?token=HS256-uufVCdDUZtGtL2-TJYMRubsvXYrEcikYP-1Cnh7GMtk&token_ignore_params=true&token_path=%2fiPaper%2fPapers%2f9a8ca6f6-4d47-47b6-9299-6804195f66af%2fPages%2f&expires=1797736296', 'https://cdn.ipaper.io/iPaper/Papers/9a8ca6f6-4d47-47b6-9299-6804195f66af/Pages/1/Zoom.jpg?token=HS256-DgMfmRON4vq_hCLhCE90DlUP-oiWHBv6fAo2hU2Q6cY&token_ignore_params=true&token_path=%2fiPaper%2fPapers%2f9a8ca6f6-4d47-47b6-9299-6804195f66af%2fPages%2f&expires=1797740102']
+json_items=0

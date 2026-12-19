@@ -1,0 +1,25 @@
+200 text/html; charset=utf-8 https://www.lidl.pl/l/pl/gazetki/katalog-alkoholi-mocnych-i-win-katalog-od-30-11/ar/0
+200 text/css https://lidl.leaflets.schwarz/assets/index-28475274.css
+200 application/x-javascript https://lidl.leaflets.schwarz/assets/index-db1e7dc5.js
+200 application/json https://endpoints.leaflets.schwarz/v4/flyer?flyer_identifier=katalog-alkoholi-mocnych-i-win-katalog-od-30-11&region_id=0&region_code=0
+200 application/json https://asset.schwarz/track/manifest.json
+200 application/javascript https://cdn.cookielaw.org/scripttemplates/otSDKStub.js
+200 application/json https://cdn.cookielaw.org/consent/14f2fc80-ea18-45d5-84d9-6d75df894fc3/14f2fc80-ea18-45d5-84d9-6d75df894fc3.json
+200 text/javascript https://asset.schwarz/track/index.3b37851c.min.js
+200 application/json https://geolocation.onetrust.com/cookieconsentpub/v1/geo/location
+200 application/javascript https://cdn.cookielaw.org/scripttemplates/202604.2.0/otBannerSdk.js
+200 application/json https://cdn.cookielaw.org/consent/14f2fc80-ea18-45d5-84d9-6d75df894fc3/01a0fbee-6279-7ae8-a85a-0e693a2fe3fe/pl-pl.json
+200 application/json https://cdn.cookielaw.org/vendorlist/iab2V2Data.json
+200 application/javascript https://cdn.cookielaw.org/scripttemplates/202604.2.0/otTCF.js
+200 application/json https://endpoints.leaflets.schwarz/v4/translations?domain_url=https%3A%2F%2Fwww.lidl.pl%2Fl%2Fpl%2Fgazetki&client_locale=lidl%2Fpl-PL
+200 image/svg+xml https://lidl.leaflets.schwarz/assets/brand_lidl-f71bd0e6.svg
+200 font/woff2 https://lidl.leaflets.schwarz/assets/LidlFontCondPro-Regular-486d086e.woff2
+200 font/woff2 https://lidl.leaflets.schwarz/assets/LidlFontCondPro-Bold-d7efa7aa.woff2
+200 application/json https://cdn.cookielaw.org/consent/14f2fc80-ea18-45d5-84d9-6d75df894fc3/01a0fbee-6279-7ae8-a85a-0e693a2fe3fe/bLayout-pl-pl.json
+200 application/json https://cdn.cookielaw.org/scripttemplates/202604.2.0/assets/v2/otPcCenter.json
+200 text/css https://cdn.cookielaw.org/scripttemplates/202604.2.0/assets/otCommonStyles.css
+200 font/woff2 https://lidl.leaflets.schwarz/assets/LidlFontCondPro-Semibold-6ffa1ebe.woff2
+200 image/png https://cdn.cookielaw.org/logos/static/ot_company_logo.png
+200 image/svg+xml https://cdn.cookielaw.org/logos/static/powered_by_logo.svg
+200 image/svg+xml https://cdn.cookielaw.org/logos/static/ot_guard_logo.svg
+200 image/webp https://imgproxy.leaflets.schwarz/mAYmPrmsN1Wv6c3dIfXPI423yLQPxrNS9TBMKwjzgK8/rs:fit:1200:1200:1/g:no/czM6Ly9sZWFmbGV0cy9pbWFnZXMvMDFhMjJiNTUtNzYwYy03MjU2LWI1MTItZGNmYTQwMDM1NTVhL3BhZ2UtMV9hMTA3N2EyMzM2MjZlOTViNTUzY2Q4ZD
