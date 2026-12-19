@@ -286,10 +286,10 @@ def crawl_lidl(ctx):
     return list(out.values())
 
 
-def crawl_biedronka(ctx):
+def crawl_biedronka(ctx, shard=None):
     import biedronka
     out = []
-    for x in biedronka.crawl(ctx, img_dir=os.path.join(ROOT, "pl_img", "b")):
+    for x in biedronka.crawl(ctx, img_dir=os.path.join(ROOT, "pl_img", "b"), shard=shard):
         it = {"name": x["name"], "price": x["price"], "old": x.get("old"), "from": x["frm"], "until": x["until"], "deal": x["deal"] or "",
               "img": x.get("img", ""), "link": x.get("page", "")}
         if it["price"] is None and not it["deal"]: continue
@@ -318,25 +318,56 @@ def classify_pl(name, lt, store="", vocab=None):
     return pl_cat.classify(name, vocab, categories.classify(lt.split(" · ")[0]) if lt else None, store)
 
 
-def main():
-    ap = argparse.ArgumentParser(); ap.add_argument("--store"); a = ap.parse_args()
-    only = [s.strip() for s in a.store.split(",")] if a.store else None
-    if only and any(x.upper() == "PL" for x in only): only = None
-    try: old = json.loads(OUT.read_text(encoding="utf-8"))
-    except Exception: old = {"stores": [], "items": [], "status": {}}
+def scrape(only, shard=None):
     results, status = {}, {}
     with sync_playwright() as p:
         b = p.chromium.launch(); ctx = b.new_context(locale="pl-PL", user_agent=UA, viewport={"width": 1280, "height": 1000})
         for store in STORES:
             if only and store not in only: continue
             t0 = time.time(); print("==", store)
-            try: res = crawl_lidl(ctx) if store == "Lidl PL" else crawl_biedronka(ctx) if store == "Biedronka" else crawl_tiles(ctx, store)
+            try: res = crawl_lidl(ctx) if store == "Lidl PL" else crawl_biedronka(ctx, shard) if store == "Biedronka" else crawl_tiles(ctx, store)
             except Exception as e: print("   klaida:", e); res = []
             if res:
                 results[store] = res
                 status[store] = {"leaflets": len(res), "found": len(res), "parsed": len(res), "seconds": round(time.time() - t0), "sources": [STORES[store]["info"].split(" iš ")[-1].rstrip(".")]}
             print(f"   {store}: {len(res)} prekių ({time.time() - t0:.0f} s)")
         b.close()
+    return results, status
+
+
+# Lygiagretus rinkimas: kiekvienas darbas įrašo savo parduotuvių dalį (--part), sujungimo darbas (--merge)
+# sudeda dalis (Biedronka – kelios dalys, po kelis leidinio puslapius), išverčia ir įrašo prices_pl.json.
+def save_part(path, results, status):
+    path = __import__("pathlib").Path(path); path.parent.mkdir(parents=True, exist_ok=True)
+    path.write_text(json.dumps({"results": results, "status": status}, ensure_ascii=False), encoding="utf-8")
+    print("dalis įrašyta:", path, {k: len(v) for k, v in results.items()})
+
+
+def load_parts(folder):
+    import pathlib
+    results, status = {}, {}
+    files = sorted(pathlib.Path(folder).glob("pl-*.json"))
+    for f in files:
+        x = json.loads(f.read_text(encoding="utf-8"))
+        for s, rs in x["results"].items():
+            if s not in results: results[s] = rs; status[s] = x["status"].get(s, {}); continue
+            # ta pati parduotuvė keliose dalyse (Biedronkos puslapiai): sujungiam kaip vieno rinkimo metu
+            seen = {(r["name"], r.get("from"), r.get("until")): r for r in results[s]}
+            for r in rs:
+                k = (r["name"], r.get("from"), r.get("until")); f0 = seen.get(k)
+                if not f0: results[s].append(r); seen[k] = r; continue
+                for fld in ("img", "link", "price", "old", "deal"):
+                    if not f0.get(fld) and r.get(fld): f0[fld] = r[fld]
+            st, s2 = status[s], x["status"].get(s, {})
+            st["seconds"] = max(st.get("seconds", 0), s2.get("seconds", 0))
+            st["leaflets"] = st["found"] = st["parsed"] = len(results[s])
+    print("sujungiama dalių:", len(files), {k: len(v) for k, v in results.items()})
+    return results, status
+
+
+def finalize(results, status, only=None):
+    try: old = json.loads(OUT.read_text(encoding="utf-8"))
+    except Exception: old = {"stores": [], "items": [], "status": {}}
     # seni duomenys parduotuvių, kurios nerinktos ar nepavyko
     for i in old.get("items", []):
         s = old["stores"][i[0]]
@@ -397,6 +428,28 @@ def main():
     except Exception as e: print("   istorija:", e)
     OUT.write_text(json.dumps(out, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
     print("PL iš viso:", len(items), {s: sum(1 for i in items if stores[i[0]] == s) for s in stores}, "kursas", rate)
+
+
+
+
+def main():
+    ap = argparse.ArgumentParser(); ap.add_argument("--store")
+    ap.add_argument("--part", help="tik surinkti ir įrašyti dalį (lygiagrečiam rinkimui)")
+    ap.add_argument("--merge", help="aplankas su dalimis pl-*.json -> prices_pl.json")
+    ap.add_argument("--shard", help="Biedronka: kuri dalis iš kelių, pvz. 0/3")
+    a = ap.parse_args()
+    only = [s.strip() for s in a.store.split(",")] if a.store else None
+    if only and any(x.upper() == "PL" for x in only): only = None
+    if a.merge:
+        results, status = load_parts(a.merge)
+        finalize(results, status)
+        return
+    shard = tuple(int(v) for v in a.shard.split("/")) if a.shard else None
+    results, status = scrape(only, shard)
+    if a.part:
+        save_part(a.part, results, status)
+        return
+    finalize(results, status)
 
 
 if __name__ == "__main__":

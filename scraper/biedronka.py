@@ -366,8 +366,10 @@ def parse_page(png_bytes, year=None):
     return res
 
 
-def crawl(ctx, max_pages=700, log=print, img_dir=None):
-    """Visi galiojantys Biedronkos leidiniai -> [dict(name, price, old, deal, frm, until)]."""
+def crawl(ctx, max_pages=700, log=print, img_dir=None, shard=None):
+    """Visi galiojantys Biedronkos leidiniai -> [dict(name, price, old, deal, frm, until)].
+    shard=(i, n): lygiagrečiam rinkimui – visi puslapiai atsisiunčiami ir atrenkami vienodai (tie patys dublikatai),
+    bet OCR daromas tik kas n-tam puslapiui (i, i+n, …); dalis sujungia scrape_pl.py --merge."""
     from concurrent.futures import ThreadPoolExecutor
     import os, time
     os.environ["OMP_THREAD_LIMIT"] = "1"   # kitaip lygiagretūs tesseract dusina vienas kitą
@@ -381,7 +383,7 @@ def crawl(ctx, max_pages=700, log=print, img_dir=None):
     links = [l for l in links if "home-od" not in l and "nie-do-wyrzucenia" not in l and "/pressadult" not in l]   # Biedronka Home – tik internetinė parduotuvė
     links.sort(key=lambda l: (0 if "codziennie" in l else 1 if "hity" in l else 3 if "zabawek" in l else 2))
     log(f"   Biedronka leidinių: {len(links)}")
-    found, done, seen_img, seen_h = {}, 0, set(), []
+    found, done, seen_img, seen_h, gidx = {}, 0, set(), [], 0
     def phash(b):   # beveik vienodi puslapiai (variantuose skiriasi tik keli puslapiai)
         g = np.asarray(Image.open(io.BytesIO(b)).convert("L").resize((48, 72))).astype(np.int16)
         return (g > g.mean()).ravel()
@@ -409,10 +411,20 @@ def crawl(ctx, max_pages=700, log=print, img_dir=None):
         pg.close()
         imgs = [x for x in dict.fromkeys(imgs) if x not in seen_img][:max(0, min(140, max_pages - done))]
         seen_img |= set(imgs)
+        # paveikslėliai siunčiami po 8 vienu metu (anksčiau po vieną – tai užtrukdavo kelias minutes)
+        def fetch(iu):
+            import urllib.request
+            try:
+                rq = urllib.request.Request(iu, headers={"Referer": "https://www.biedronka.pl/", "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0 Safari/537.36"})
+                return urllib.request.urlopen(rq, timeout=60).read()
+            except Exception: return None
+        with ThreadPoolExecutor(8) as ex: got = list(ex.map(fetch, imgs))
         bodies, burls = [], []
-        for iu in imgs:
-            try: bodies.append(ctx.request.get(iu, headers={"Referer": "https://www.biedronka.pl/"}, timeout=60000).body()); burls.append(iu)
-            except Exception as e: log("   paveikslėlis:", str(e)[:80])
+        for iu, body in zip(imgs, got):
+            if body is None:   # atsarginis būdas – per naršyklę
+                try: body = ctx.request.get(iu, headers={"Referer": "https://www.biedronka.pl/"}, timeout=60000).body()
+                except Exception as e: log("   paveikslėlis:", str(e)[:80]); continue
+            bodies.append(body); burls.append(iu)
         keep = []
         for body, iu in zip(bodies, burls):
             try: hsh = phash(body)
@@ -422,6 +434,11 @@ def crawl(ctx, max_pages=700, log=print, img_dir=None):
             keep.append((body, iu))
         if len(keep) < len(bodies): log(f"   pasikartojančių puslapių praleista: {len(bodies) - len(keep)}")
         bodies, burls = [k[0] for k in keep], [k[1] for k in keep]
+        allb = len(bodies)
+        if shard:
+            own = [j for j in range(allb) if (gidx + j) % shard[1] == shard[0]]
+            bodies, burls = [bodies[j] for j in own], [burls[j] for j in own]
+        gidx += allb
         def work(b):
             if time.time() > t_end: return []
             try: return parse_page(b)
@@ -450,6 +467,6 @@ def crawl(ctx, max_pages=700, log=print, img_dir=None):
                     if x["price"] and not f.get("price"): f["price"] = x["price"]
                     if x.get("old") and not f.get("old"): f["old"] = x["old"]
                     if x["deal"] and x["deal"] not in (f.get("deal") or ""): f["deal"] = ", ".join(filter(None, [f.get("deal"), x["deal"]]))
-        done += len(bodies)
-        log(f"   {u[-60:]}: puslapių {len(bodies)}, prekių +{len(found) - n0}")
+        done += allb
+        log(f"   {u[-60:]}: puslapių {len(bodies)}{f' iš {allb}' if shard else ''}, prekių +{len(found) - n0}")
     return list(found.values())

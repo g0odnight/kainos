@@ -379,9 +379,14 @@ def crawl_rimi_offers(page, url):
         u = f"{url}?currentPage={n + 1}&pageSize=100" if n else f"{url}?pageSize=100"
         try:
             page.goto(u, wait_until="domcontentloaded", timeout=90000)
-            try: page.wait_for_load_state("networkidle", timeout=12000)
+            # kortelės ateina su HTML – nelaukiam, kol nurims visi analitikos užklausimai (taip buvo ~4 s kiekvienam puslapiui)
+            try: page.wait_for_selector(".js-product-container", timeout=15000)
             except Exception: pass
             cards = page.evaluate(RIMI_JS)
+            if len(cards) < 100:   # ne pilnas puslapis – gal dar kraunasi (arba tiesiog paskutinis)
+                try: page.wait_for_load_state("networkidle", timeout=12000)
+                except Exception: pass
+                cards = page.evaluate(RIMI_JS)
         except Exception as e:
             print("   Rimi akcijų klaida:", e); break
         new = [c for c in cards if c["id"] not in seen]
@@ -757,60 +762,69 @@ def cat_of(n, u):
     if c == "kita" and len(u) > 4 and u[4]: c = categories.classify_hint(u[4])
     return c
 
-def main():
-    ap = argparse.ArgumentParser()
-    ap.add_argument("--store"); ap.add_argument("--probe"); ap.add_argument("--pdf")
-    ap.add_argument("--local", action="store_true", help="tavo kompiuteryje: tikras Chrome langas")
-    a = ap.parse_args()
-    if a.pdf:
-        res, mode = leaflets.parse_pdf(a.pdf)
-        print(mode, len(res))
-        for r in res[:40]: print(r)
-        return
-    cfg = {k: v for k, v in json.load(open(HERE / "stores.json", encoding="utf-8")).items() if not k.startswith("_")}
-    with sync_playwright() as pw:
-        if a.local:
-            try: br = pw.chromium.launch(channel="chrome", headless=False)
-            except Exception: br = pw.chromium.launch(headless=False)
-        else:
-            br = pw.chromium.launch(headless=True)
-        ctx = br.new_context(user_agent=UA, locale="lt-LT")
-        page = ctx.new_page()
-        if a.probe:
-            sel = cfg.get(a.store, {}).get("catalog", {}).get("selectors")
-            res = scrape_page(page, a.probe, sel, "probe")
-            print(f"Rasta {len(res)} prekių:")
-            for n, p in res[:15]: print("  ", p, n)
-            pp, vv = find_pdfs(page, a.probe, ".*"); print("PDF:", sorted(pp)[:10]); print("Nuorodos:", sorted(vv)[:40])
-            print("Žr. scraper/debug/probe.*"); return
-        try: old = json.load(open(ROOT / "prices.json", encoding="utf-8"))
-        except Exception: old = {"stores": [], "items": []}
-        if old.get("v") not in (10, 11): old = {"stores": [], "items": []}   # seni (šlamštiniai) duomenys nebelaikomi
-        oldmap, oldimg = {}, {}
-        for i in old["items"]:
-            if len(i) > 11 and i[11]: oldimg[(old["stores"][i[0]], i[1], i[2])] = (i[11], i[12] if len(i) > 12 else "")
-            s, n, p, k = old["stores"][i[0]], i[1], i[2], i[3]; u = (i[4] if len(i) > 4 else "", i[5] if len(i) > 5 else "", i[6] if len(i) > 6 else None, i[8] if len(i) > 8 else "")
-            oldmap.setdefault((s, k), {})[(n, p)] = u
-        stores = list(cfg)
-        new, status = {}, {}
-        for store, c in cfg.items():
-            if a.store and store not in a.store.split(","): continue
-            st = {}; CUR["store"] = store; t0 = time.time()
-            for kind, key, fn in (("e", "catalog", lambda: crawl_catalog(page, store, c["catalog"])),
-                                  ("l", "leaflets", lambda: crawl_leaflets(ctx, page, store, c["leaflets"]))):
-                if not c.get(key, {}).get("enabled"): continue
-                try: got = fn()
-                except Exception as e: got = {}; print(store, key, "klaida:", e)
-                prev = oldmap.get((store, kind), {})
-                if prev and len(got) < 0.3 * len(prev):
-                    st["warn"] = f"rasta tik {len(got)} (anksčiau {len(prev)}) – palikti ankstesni duomenys"; st[key] = len(prev); got = prev
-                else:
-                    st[key] = len(got)
-                new[(store, kind)] = got
-            st.update(STATS.get(store, {})); st["seconds"] = round(time.time() - t0)
-            if c.get("info"): st["info"] = c["info"]
-            status[store] = st
-        br.close()
+def load_old():
+    try: old = json.load(open(ROOT / "prices.json", encoding="utf-8"))
+    except Exception: old = {"stores": [], "items": []}
+    if old.get("v") not in (10, 11): old = {"stores": [], "items": []}   # seni (šlamštiniai) duomenys nebelaikomi
+    oldmap, oldimg = {}, {}
+    for i in old["items"]:
+        if len(i) > 11 and i[11]: oldimg[(old["stores"][i[0]], i[1], i[2])] = (i[11], i[12] if len(i) > 12 else "")
+        s, n, p, k = old["stores"][i[0]], i[1], i[2], i[3]; u = (i[4] if len(i) > 4 else "", i[5] if len(i) > 5 else "", i[6] if len(i) > 6 else None, i[8] if len(i) > 8 else "")
+        oldmap.setdefault((s, k), {})[(n, p)] = u
+    return old, oldmap, oldimg
+
+
+def scrape_stores(ctx, page, cfg, only, oldmap):
+    new, status = {}, {}
+    for store, c in cfg.items():
+        if only and store not in only.split(","): continue
+        st = {}; CUR["store"] = store; t0 = time.time()
+        for kind, key, fn in (("e", "catalog", lambda: crawl_catalog(page, store, c["catalog"])),
+                              ("l", "leaflets", lambda: crawl_leaflets(ctx, page, store, c["leaflets"]))):
+            if not c.get(key, {}).get("enabled"): continue
+            try: got = fn()
+            except Exception as e: got = {}; print(store, key, "klaida:", e)
+            prev = oldmap.get((store, kind), {})
+            if prev and len(got) < 0.3 * len(prev):
+                st["warn"] = f"rasta tik {len(got)} (anksčiau {len(prev)}) – palikti ankstesni duomenys"; st[key] = len(prev); got = prev
+            else:
+                st[key] = len(got)
+            new[(store, kind)] = got
+        st.update(STATS.get(store, {})); st["seconds"] = round(time.time() - t0)
+        if c.get("info"): st["info"] = c["info"]
+        status[store] = st
+    return new, status
+
+
+# Lygiagretus rinkimas (GitHub Actions): kiekvienas darbas surenka savo parduotuves į dalį (--part),
+# o sujungimo darbas (--merge) iš visų dalių sudaro prices.json – lygiai taip pat kaip vieno paleidimo metu.
+def save_part(path, new, status):
+    path = pathlib.Path(path); path.parent.mkdir(parents=True, exist_ok=True)
+    data = {"kinds": [[s, k] for (s, k) in new],
+            "new": [[s, k, n, p, list(u)] for (s, k), d in new.items() for (n, p), u in d.items()],
+            "status": status,
+            "img": [[s, n, p, im, pl] for (s, n, p), (im, pl) in IMG.items()],
+            "akimg": {s: [[sorted(t), sorted(ps), im, pl] for t, ps, im, pl in L] for s, L in AKIMG.items()}}
+    path.write_text(json.dumps(data, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
+    print("dalis įrašyta:", path, {f"{s}/{k}": len(d) for (s, k), d in new.items()})
+
+
+def load_parts(folder):
+    new, status = {}, {}
+    files = sorted(pathlib.Path(folder).glob("lt-*.json"))
+    for f in files:
+        x = json.loads(f.read_text(encoding="utf-8"))
+        for s, k in x["kinds"]: new.setdefault((s, k), {})
+        for s, k, n, p, u in x["new"]: new[(s, k)][(n, p)] = tuple(u)
+        status.update(x["status"])
+        for s, n, p, im, pl in x["img"]: IMG[(s, n, p)] = (im, pl)
+        for s, L in x["akimg"].items(): AKIMG.setdefault(s, []).extend((set(t), set(ps), im, pl) for t, ps, im, pl in L)
+    print("sujungiama dalių:", len(files), sorted(status))
+    return new, status
+
+
+def finalize(cfg, new, status, old, oldmap, oldimg):
+    stores = list(cfg)
     out_items = []
     # OCR taisymai (raidės, nuotrupos, dublikatai) – tik parduotuvėms, kurių duomenys šįkart gauti per OCR
     OCR = {st for st in stores if any("OCR" in x for x in status.get(st, {}).get("sources", []))}
@@ -841,6 +855,48 @@ def main():
     except Exception as e: print("   istorija:", e)
     (ROOT / "prices.json").write_text(json.dumps(out, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
     print(json.dumps(status, ensure_ascii=False, indent=1), "iš viso:", len(out_items))
+
+
+def main():
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--store"); ap.add_argument("--probe"); ap.add_argument("--pdf")
+    ap.add_argument("--part", help="tik surinkti ir įrašyti dalį (lygiagrečiam rinkimui)")
+    ap.add_argument("--merge", help="aplankas su dalimis lt-*.json -> prices.json")
+    ap.add_argument("--local", action="store_true", help="tavo kompiuteryje: tikras Chrome langas")
+    a = ap.parse_args()
+    if a.pdf:
+        res, mode = leaflets.parse_pdf(a.pdf)
+        print(mode, len(res))
+        for r in res[:40]: print(r)
+        return
+    cfg = {k: v for k, v in json.load(open(HERE / "stores.json", encoding="utf-8")).items() if not k.startswith("_")}
+    if a.merge:
+        old, oldmap, oldimg = load_old()
+        new, status = load_parts(a.merge)
+        finalize(cfg, new, status, old, oldmap, oldimg)
+        return
+    with sync_playwright() as pw:
+        if a.local:
+            try: br = pw.chromium.launch(channel="chrome", headless=False)
+            except Exception: br = pw.chromium.launch(headless=False)
+        else:
+            br = pw.chromium.launch(headless=True)
+        ctx = br.new_context(user_agent=UA, locale="lt-LT")
+        page = ctx.new_page()
+        if a.probe:
+            sel = cfg.get(a.store, {}).get("catalog", {}).get("selectors")
+            res = scrape_page(page, a.probe, sel, "probe")
+            print(f"Rasta {len(res)} prekių:")
+            for n, p in res[:15]: print("  ", p, n)
+            pp, vv = find_pdfs(page, a.probe, ".*"); print("PDF:", sorted(pp)[:10]); print("Nuorodos:", sorted(vv)[:40])
+            print("Žr. scraper/debug/probe.*"); return
+        old, oldmap, oldimg = load_old()
+        new, status = scrape_stores(ctx, page, cfg, a.store, oldmap)
+        br.close()
+    if a.part:
+        save_part(a.part, new, status)
+        return
+    finalize(cfg, new, status, old, oldmap, oldimg)
 
 if __name__ == "__main__":
     main()
