@@ -1,54 +1,54 @@
 {
- "updated": "2026-12-21T06:36:40.899347+00:00",
+ "updated": "2026-12-21T20:54:19.342341+00:00",
  "cc": "PL",
  "watch_count": 0,
  "watch": [],
  "top": [
   {
-   "s": "Aldi",
-   "name": "Dešrelės su kumpio, 440 g",
-   "price": 2.59,
-   "eur": 0.58,
-   "old": 12.99,
-   "off": 80,
+   "s": "Biedronka",
+   "name": "Mandarinas, pakuotė",
+   "price": 2.99,
+   "eur": 0.68,
+   "old": 8.99,
+   "off": 67,
+   "until": "2026-12-21"
+  },
+  {
+   "s": "Kaufland",
+   "name": "Rūkytas kumpis, 100 g · Olewnik",
+   "price": 1.99,
+   "eur": 0.45,
+   "old": 4.99,
+   "off": 60,
    "until": "2026-12-23"
   },
   {
-   "s": "Aldi",
-   "name": "Sviestas klarowane, 500 g",
-   "price": 4.99,
-   "eur": 1.12,
-   "old": 22.99,
-   "off": 78,
+   "s": "POLOmarket",
+   "name": "Mandarinai, 1 kg",
+   "price": 3.99,
+   "eur": 0.9,
+   "old": 9.99,
+   "off": 60,
    "until": ""
   },
   {
-   "s": "Aldi",
-   "name": "Sūris mocarela tarty, 250 g · MILSANI",
-   "price": 2.69,
-   "eur": 0.61,
-   "old": 8.29,
-   "off": 68,
-   "until": "2026-12-23"
-  },
-  {
-   "s": "Aldi",
-   "name": "Sūrelis twarogowy, 200 g · MILSANI",
-   "price": 1.99,
-   "eur": 0.45,
-   "old": 5.99,
-   "off": 67,
+   "s": "Kaufland",
+   "name": "Citrinos biri, 1 kg",
+   "price": 4.99,
+   "eur": 1.13,
+   "old": 11.99,
+   "off": 58,
    "until": "2026-12-23"
   },
   {
    "s": "Biedronka",
-   "name": "Mandarinas, pakuotė",
+   "name": "Bananų svoris",
    "price": 2.99,
-   "eur": 0.67,
-   "old": 8.99,
-   "off": 67,
+   "eur": 0.68,
+   "old": 6.99,
+   "off": 57,
    "until": "2026-12-21"
   }
  ],
- "say": "Stebimų prekių akcijose nėra. Geriausia šiandien: Dešrelės su kumpio – Aldi, 2,59 zlotų; Sviestas klarowane – Aldi, 4,99 zlotų."
+ "say": "Stebimų prekių akcijose nėra. Geriausia šiandien: Mandarinas – Biedronka, 2,99 zlotų; Rūkytas kumpis – Kaufland, 1,99 zlotų."
 }
