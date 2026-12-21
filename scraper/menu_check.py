@@ -17,11 +17,35 @@ def norm(s):
     return re.sub(r"['’`´]", "", s).replace(",", ".")
 
 
+# kaip programėlėje (index.html INFL, AMB, SYN, term2): linksniai, sutrumpinimai („višt.“), sinonimai
+INFL = ("iuose|iomis|uose|iams|iais|imis|omis|emis|umis|ioms|iose|iems|ams|ais|iai|iui|ius|ims|ies|ios|oje|oms|ose|eje|ems|ese|"
+        "yje|yse|aus|umi|uje|ums|imi|as|ai|ui|us|is|io|iu|ys|os|es|ei|am|ia|ie|o|a|u|e|i|y")
+AMB = {"saus", "sald", "kons", "salt", "virt", "make", "mine", "kald"}
+SYN = [(r"^led(ai|u|ams|us|ais)?$", r"(^|[^a-z])(plomb|eskimo|sorbet|gelat|ledin(iai|is) desert)"),
+       (r"^vistien", r"(^|[^a-z])(visciuk|broiler)"), (r"^visciuk", r"(^|[^a-z])(vistien|broiler)"),
+       (r"^(malt(a|os|ai|oji|osios)?|fars(as|o|ai|u)?|smulkint(a|os|ai|as|i)?)$", r"(^|[^a-z])(malt|smulkint|fars)"),
+       (r"^mes(a|os|ai|oje)$", r"(^|[^a-z])(kiaulien|jautien|vistien|kalakutien|avien|erien|triusien|antien|zasien|versien|fars|visciuk|broiler|kiaul\.|jaut\.|vist\.|kalak\.)"),
+       (r"^sauskeln", r"(^|[^a-z])(sausk\.|sauskel)"), (r"^(cipsai|cipsu|cips)$", r"(^|[^a-z])(traskuc|chips)"),
+       (r"^traskuc", r"(^|[^a-z])(cips|chips)"), (r"^vand(uo|ens|eni|eniu)$", r"(^|[^a-z])vanden"),
+       (r"^sult(ys|ims|is)$", r"(^|[^a-z])sulc(iu|ia)"), (r"^dezodorant", r"(^|[^a-z])(dez\.|dezodor)")]
+
+
+class _Or:
+    def __init__(self, *rx): self.rx = rx
+    def search(self, s): return next((m for m in (r.search(s) for r in self.rx) if m), None)
+
+
 def term(w):
     m = len(w) >= 4 and re.match(r"^([a-z0-9]{3,}?)(" + END + r")$", w)
-    if not m: return re.compile(r"(^|[^a-z0-9])" + re.escape(w))
-    tail = "(?:" + PLT + ")" if re.match(r"^(iai|ai|ys)$", m.group(2)) else "[a-z]{1,4}"
-    return re.compile(r"(^|[^a-z0-9])(" + re.escape(m.group(1)) + tail + r"(?![a-z])|" + re.escape(w) + ")")
+    ab = [w[:k] for k in range(4, len(w))] if len(w) >= 5 and re.fullmatch(r"[a-z]+", w) else []
+    ab = [x for x in ab if x not in AMB]
+    abr = ("|(?:" + "|".join(map(re.escape, ab)) + r")\.") if ab else ""
+    if not m: r = re.compile(r"(^|[^a-z0-9])(" + re.escape(w) + abr + ")")
+    else:
+        tail = "(?:" + PLT + ")" if re.match(r"^(iai|ai|ys)$", m.group(2)) else "(?:" + INFL + ")"
+        r = re.compile(r"(^|[^a-z0-9])(" + re.escape(m.group(1)) + tail + r"(?![a-z])|" + re.escape(w) + abr + ")")
+    sy = next((re.compile(b) for a, b in SYN if re.match(a, w)), None)
+    return _Or(r, sy) if sy else r
 
 
 CNT = re.compile(r"(\d+)\s*(?:x\s*(\d+)\s*)?(vnt|rit|ritin\w*|skalb\w*|tab|tabl\w*|kaps\w*)\.?(?![a-z])")
