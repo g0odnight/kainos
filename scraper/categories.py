@@ -32,6 +32,18 @@ META = [
 # (kategorija, regex) – tikrinimo tvarka
 RULES = [
     # tikslūs išimčių atvejai (prieš bendras taisykles)
+    # 2026-12 peržiūra: dažnos klaidos (prieš bendras taisykles)
+    ("kosmetika", r"(micelin|valom\w*\.? ?tonik|gaivin\w*\.? ?tonik|veido tonik|\btonikas (veid|odai))"),
+    ("vaikai", r"(slaim|\bnuo \d+ ?men|\b\d+ ?men\.? ?\+|kudikiu|\bsemper\b)"),
+    ("gyvunai", r"(\bed\. kat|kons\. ed|ed\. sun|\bedal)"),
+    ("namai", r"(\bbokal|\busb\b|adapter|ikrovikl|ikrov\.? ?laid|kabel|galvuciu rinkin|atsuktuv|indu (biriems|rinkin|komplekt)|maisto produktams rinkin)"),
+    ("alkoholis", r"(krupnik)"),
+    ("konditerija", r"(cannoli|kanoli)"),
+    ("vaisiai", r"(salotu misin)"),
+    ("zuvis", r"(silki\w* fil|silkes fil)"),
+    ("mesa", r"(visiuk|saltien|viščiuk)"),
+    ("gerimai", r"kisiel.*\b\d+([.,]\d+)? ?l\b"),     # skystas kisielius buteliuose
+    ("bakaleja", r"(kisiel)"),
     # pavadinime yra „maisto“ žodis, bet prekė ne ta (2026-11 peržiūra)
     ("namai", r"(zvak|zvakut|kepsnine\b|spaustuv|smulkintuv|skustukas|\bindelis\b|pjaustykl|in\.? ?sviestui|sviestuv|kekso forma|kiaurasamt|silik\. forma|dekor\.? vais|uogu sakel|kavamal|kostium|decoris|kilimelis susiu|\bgrandikl)"),
     ("namai", r"^(?!.*(tesl|misin|\d+ ?g\b)).*kepimo (rinkin|rink\.|indas|irank)"),
@@ -158,6 +170,53 @@ TOP = {"vaisiai, darzoves ir geles": "vaisiai", "augaliniai produktai": "bakalej
        "rimi konditerija ir kulinarija": "kulinarija", "vaiku ir kudikiu prekes": "vaikai", "saldumynai ir uzkandziai": "saldumynai",
        "gerimai": "gerimai", "alkoholiniai ir nealkoholiniai gerimai": "alkoholis", "kosmetika ir higiena": "kosmetika",
        "buitines chemijos ir valymo priemones": "buitine", "gyvunu prekes": "gyvunai", "namu ukio ir laisvalaikio prekes": "namai"}
+
+# Rimi e. parduotuvės skyriai (1–2 lygis, kartais 3) -> mūsų kategorija. Patikimiau nei spėti iš pavadinimo
+# („Micelinis vanduo“ – ne gėrimas, „Kalendorius KATĖS“ – ne gyvūnų prekė), todėl Rimi prekėms taikoma pirmiausia.
+PATH = {
+    "namu ukio ir laisvalaikio prekes": "namai",
+    "namu ukio ir laisvalaikio prekes>knygos ir zurnalai>knygos vaikams": "vaikai",
+    "namu ukio ir laisvalaikio prekes>knygos ir zurnalai>spalvinimo knygos": "vaikai",
+    "vaiku ir kudikiu prekes": "vaikai",
+    "kosmetika ir higiena": "kosmetika",
+    "kosmetika ir higiena>pedkelnes, kojines ir apatinis trikotazas": "namai",
+    "meso ir zuvis": "mesa", "mesa ir zuvis": "mesa",
+    "mesa ir zuvis>apdorotos zuvies gaminiai": "zuvis",
+    "mesa ir zuvis>sviezios zuvys ir juru gerybes": "zuvis",
+    "buitines chemijos ir valymo priemones": "buitine",
+    "saldumynai ir uzkandziai": "saldumynai",
+    "saldumynai ir uzkandziai>dziovinti vaisiai ir riesutai": "uzkandziai",
+    "saldumynai ir uzkandziai>uzkandziai": "uzkandziai",
+    "gerimai": "gerimai",
+    "bakaleja": "bakaleja",
+    "bakaleja>konservuotas maistas": "konservai",
+    "bakaleja>padazai, garstycios, krienai": "konservai",
+    "bakaleja>kava ir kakava": "kava",
+    "bakaleja>arbata": "kava",
+    "pieno produktai ir kiausiniai": "pienas",
+    "pieno produktai ir kiausiniai>majonezas": "konservai",
+    "saldytas maistas": "saldyta",
+    "gyvunu prekes": "gyvunai",
+    "duonos gaminiai": "duona",
+    "alkoholiniai ir nealkoholiniai gerimai": "alkoholis",
+    "alkoholiniai ir nealkoholiniai gerimai>nealkoholiniai gerimai": "gerimai",
+    "vaisiai, darzoves ir geles": "vaisiai",
+    "vaisiai, darzoves ir geles>geles": "augalai",
+    "rimi konditerija ir kulinarija": "kulinarija",
+    "rimi konditerija ir kulinarija>konditerijos gaminiai": "konditerija",
+    "augaliniai produktai": "pienas",
+}
+
+
+def classify_path(path):
+    """Tiksliausias žinomas skyrius (3, 2 ar 1 lygio) -> kategorija; None – nežinomas."""
+    ks = [norm(x).strip() for x in (path or [])[:3]]
+    for n in (3, 2, 1):
+        if len(ks) >= n:
+            c = PATH.get(">".join(ks[:n]))
+            if c: return c
+    return None
+
 
 def classify_hint(path):
     """path – Rimi skyrių pavadinimai nuo bendriausio iki tiksliausio."""

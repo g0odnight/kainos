@@ -169,12 +169,17 @@ def p_aldi(t, ids=""):
     unit = L[i + 1] if i + 1 < len(L) else ""
     size = re.sub(r"^(sztuka|opak\.|litr|zestaw|para|słoik|butelka|puszka|kubek|tacka|siatka|pęczek|karton)\s*", "", unit, flags=re.I) if SIZE.search(unit) and "=" not in unit else ""
     if not size and re.search(r"cena za kg|^kg$", unit, re.I): size = "1 kg"
+    size = re.sub(r"^(.+?)\.?\s*-\s*\1\.?$", r"\1", size, flags=re.I)   # „400 g - 400 g“ → „400 g“
     deal = []
     hd = " ".join(L[j:nums[0]])
     if re.search(r"(\d+)\s*\+\s*(\d+)\s*GRATIS", hd): deal.append(re.search(r"\d+\s*\+\s*\d+", hd).group(0).replace(" ", "") + " gratis")
     mq = re.search(r"PRZY ZAKUPIE (\d+) SZT", hd, re.I)
     if mq: deal.append(f"perkant {mq.group(1)} vnt.")
-    if re.search(r"CO DRUGA", hd, re.I): deal.append("antrai prekei " + (re.search(r"-?\d+%", hd).group(0) if re.search(r"-?\d+%", hd) else "nuolaida"))
+    mcd = re.search(r"(\d+)%\s*CO DRUGA", t, re.I)
+    if mcd or re.search(r"CO DRUGA", hd, re.I):
+        # nurodyta antros prekės kaina – rodom vidutinę vienos kainą perkant 2 (kaip „1+1“ Lietuvoje)
+        if old and price and old > price: price = round((old + price) / 2, 2)
+        deal.append(f"perkant 2 vnt. (antrai −{mcd.group(1)} %)" if mcd else "perkant 2 vnt. (antrai nuolaida)")
     nm = (brand + " " if brand else "") + name
     m = re.search(r"(\d{1,2})-(\d{1,2})-(\d{1,2})\b", ids)   # sekcijos id „pon--niedz--14-20-12-…“
     frm = until = ""

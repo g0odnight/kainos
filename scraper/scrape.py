@@ -758,8 +758,13 @@ def dedupe(items, only=()):
     return rest + list(best.values())
 
 def cat_of(n, u):
+    path = u[4] if len(u) > 4 and u[4] else None
+    if path:                                   # Rimi e. parduotuvė: jos skyriai patikimesni už spėjimą iš pavadinimo
+        c = categories.classify_path(path)
+        if c == "mesa" and categories.classify(n) == "zuvis": return "zuvis"   # „Marinuota mėsa ir žuvis“ ir pan.
+        if c: return c
     c = categories.classify(n)
-    if c == "kita" and len(u) > 4 and u[4]: c = categories.classify_hint(u[4])
+    if c == "kita" and path: c = categories.classify_hint(path)
     return c
 
 def load_old():

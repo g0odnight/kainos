@@ -41,5 +41,9 @@ def restore(name, vocab):
     return WORD.sub(fix, name)
 
 
+# leidinio triukšmas: įspėjimas apie alkoholį, sugadinti simboliai (PDF teksto sluoksnis)
+NOISE = re.compile(r"rizikuojate savo sveikat|visuomenės gerove|\ufffd", re.I)
+
+
 def is_fragment(name):
-    return bool(FRAGMENT.match(name.strip()))
+    return bool(FRAGMENT.match(name.strip()) or NOISE.search(name))
