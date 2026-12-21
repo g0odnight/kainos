@@ -114,4 +114,36 @@ def apply(out, country, day=None, save=True):
     if save:
         hist["_meta"] = meta
         path.write_text(json.dumps(hist, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
+        (HERE.parent / f"ph_{country}.json").write_text(json.dumps(app_series(hist, keys, day), separators=(",", ":")), encoding="utf-8")
     return out
+
+
+def hkey(k):
+    """Trumpas raktas programėlei: FNV-1a (32 b.) nuo „parduotuvė|pavadinimas“ (UTF-8), 36-ainiu – tas pats JS (index.html phk)."""
+    h = 0x811C9DC5
+    for b in k.encode("utf-8"):
+        h ^= b; h = (h * 0x01000193) & 0xFFFFFFFF
+    s = ""
+    while True:
+        h, r = divmod(h, 36); s = "0123456789abcdefghijklmnopqrstuvwxyz"[r] + s
+        if not h: return s
+
+
+def app_series(hist, keys, day):
+    """Kainų grafikui programėlėje (ph_lt.json / ph_pl.json): dabartinėms prekėms, kurių kaina keitėsi arba kurios
+    akcijoje buvo ir anksčiau. Dienos – nuo d0 (prieš WIN d.): {"d0", "h": {raktas: [[d, kaina, …], [nuo, iki, …]]}}."""
+    d0 = day - datetime.timedelta(days=WIN)
+    D = lambda s: (_d(s) - d0).days
+    res = {}
+    for k in dict.fromkeys(keys):
+        h = hist.get(k)
+        if not h or not h.get("p"): continue
+        eps = [e for e in h.get("e", []) + [[h["s"], h["l"]]] if D(e[1]) >= 0]
+        if len(h["p"]) < 2 and len(eps) < 2: continue
+        pts = []
+        for d, p in h["p"]:
+            dd = max(0, D(d))
+            if pts and pts[-2] == dd: pts[-1] = p     # iki lango pradžios – tik paskutinė kaina
+            else: pts += [dd, p]
+        res[hkey(k)] = [pts, [x for a, b in eps for x in (max(0, D(a)), D(b))]]
+    return {"v": 1, "d0": d0.isoformat(), "day": day.isoformat(), "h": res}

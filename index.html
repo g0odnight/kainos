@@ -19,8 +19,14 @@ h1{font-size:26px;margin:0;letter-spacing:-.6px;font-weight:850}h1 span{color:va
 .steps{font-size:14px;line-height:1.5;padding-left:20px;margin:8px 0}.steps a{color:var(--ac2)}
 .prog{background:var(--card);border-radius:16px;padding:14px;margin:10px 0;font-size:14px}.prog b{display:block;font-size:15px;margin-bottom:4px}
 .pill i{width:8px;height:8px;border-radius:50%;background:var(--ac)}.pill.old i{background:#e3a008}
-.top{position:sticky;top:0;z-index:6;background:var(--bg);margin:0 -16px;padding:8px 16px 6px;transition:box-shadow .2s}
-.top.stuck{box-shadow:0 8px 16px -14px rgba(0,0,0,.35)}
+.top{position:sticky;top:0;z-index:6;margin:0 -16px;padding:8px 16px 6px}
+/* fonas – atskiras sluoksnis: slenkant žemyn juostos paslepiamos (fonas lieka tik po paieška), turinys nešokinėja */
+.top::before{content:"";position:absolute;left:0;right:0;top:0;height:100%;background:var(--bg);z-index:-1;transition:height .22s ease,box-shadow .2s}
+.top.stuck::before{box-shadow:0 8px 16px -14px rgba(0,0,0,.35)}
+.top.mini::before{height:var(--sbh,72px)}
+.top #stores,.top #cats{transition:opacity .16s ease,transform .22s ease}
+.top.mini{pointer-events:none}.top.mini .sb{pointer-events:auto}
+.top.mini #stores,.top.mini #cats{opacity:0;transform:translateY(-16px)}
 .sb{display:flex;align-items:center;background:var(--card);border:1.5px solid var(--bd);border-radius:18px;box-shadow:var(--sh);padding:0 6px 0 14px}
 .sb:focus-within{border-color:var(--ac)}
 .sb svg{flex:none;color:var(--mu)}
@@ -155,6 +161,39 @@ h3.mh{font-size:16px;margin:18px 2px 6px}
 .malt{background:var(--card);border:2px solid transparent;border-radius:16px;padding:11px 13px;margin:8px 0;box-shadow:var(--sh);cursor:pointer}.malt.on{border-color:var(--ac)}.malt:active{transform:scale(.99)}
 .malt .mt{display:flex;justify-content:space-between;align-items:center;gap:8px;font-size:12px;color:var(--mu);font-weight:700}.malt .mn{font-size:15px;font-weight:720;margin-top:3px;line-height:1.3}
 .sim .st{flex:none}.sim .lo{color:var(--ac2);font-weight:750}.sim .hi{color:var(--mu)}
+/* ---------- „Šiandien verta“ ir tinklelis ---------- */
+.home{margin:6px 0 2px}
+.hm{margin:8px 0 4px}.hmh{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:14px 2px 6px}
+.hmh b{font-size:16.5px;letter-spacing:-.2px}.hmh small{display:block;font-size:12px;color:var(--mu);font-weight:500;letter-spacing:0}
+.lnk{border:0;background:transparent;color:var(--ac2);font-weight:750;font-size:14px;padding:6px 2px;white-space:nowrap}
+.hmr{display:flex;gap:10px;overflow-x:auto;scroll-snap-type:x proximity;scrollbar-width:none;margin:0 -16px;padding:2px 16px 10px}.hmr::-webkit-scrollbar{display:none}
+.hmr .tile{flex:none;width:150px;scroll-snap-align:start}
+.tile{position:relative;background:var(--card);border-radius:18px;box-shadow:var(--sh);overflow:hidden;cursor:pointer;display:flex;flex-direction:column;border:1.5px solid transparent;transition:transform .08s}
+.tile:active{transform:scale(.98)}.tile.best{border-color:var(--ac)}
+.ti{position:relative;aspect-ratio:1/1;background:#fff;display:grid;place-items:center;overflow:hidden}
+.ti img{width:100%;height:100%;object-fit:contain;padding:8px;display:block}
+.ti.e{background:color-mix(in srgb,var(--c) 13%,var(--card))}.te{font-size:50px;line-height:1}
+.ti .off{position:absolute;top:8px;left:8px;font-size:12.5px;padding:2px 7px}.ti .bt{position:absolute;top:8px;left:8px}
+.ti .st{position:absolute;left:8px;bottom:8px}.ti .tg{position:absolute;right:8px;bottom:8px;font-size:11px}
+.tn{font-size:13.5px;font-weight:620;line-height:1.3;padding:8px 10px 0;overflow:hidden;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;min-height:calc(2.6em + 8px)}
+.tp{padding:3px 10px 0;display:flex;align-items:baseline;gap:6px;flex-wrap:wrap}.tp b{font-size:18px;letter-spacing:-.4px}.tp s{font-size:12px;color:var(--mu)}.tp .eq{width:100%}
+.tm{padding:2px 10px 10px;font-size:11.5px;color:var(--mu);display:flex;gap:6px;flex-wrap:wrap;align-items:center}.tm .deal{font-size:10.5px}
+.tile .add{position:absolute;right:8px;top:8px;width:36px;height:36px;border-radius:12px;font-size:21px;box-shadow:0 2px 8px rgba(0,0,0,.12)}
+#res.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(156px,1fr));gap:10px;margin-top:10px;align-items:start}
+#res.grid>:not(.tile){grid-column:1/-1}
+.vbtn{flex:none;border:1.5px solid var(--bd);background:var(--card);color:var(--tx);border-radius:12px;width:40px;height:38px;font-size:17px;display:grid;place-items:center;padding:0}
+.bar .sel{margin-left:auto}
+/* ---------- kainų grafikas ---------- */
+.phc{background:var(--card);border:1px solid var(--bd);border-radius:14px;padding:10px 10px 6px;margin:8px 0 10px}
+.phc .h{display:flex;justify-content:space-between;align-items:center;font-size:13px;font-weight:750;margin:0 2px 4px}.phc .h small{font-weight:600;color:var(--mu);font-size:11.5px}
+.phc .h i{display:inline-block;width:10px;height:10px;border-radius:3px;background:var(--acs);border:1px solid color-mix(in srgb,var(--ac) 40%,transparent);vertical-align:-1px;margin-right:4px}
+.phc svg{display:block;width:100%;height:auto}.phc text{fill:var(--mu);font-size:10.5px;font-family:inherit}
+.phc .ep{font-size:12px;color:var(--mu);margin:2px 2px 2px;line-height:1.45}.phc .ep b{color:var(--tx)}
+/* ---------- pranešimai ---------- */
+.ntf{background:var(--bg);border-radius:14px;padding:11px 12px;margin-top:10px;font-size:13.5px}
+.ntf ol{margin:6px 0 0;padding-left:20px;line-height:1.6}.ntf code{background:var(--card);border:1px solid var(--bd);border-radius:7px;padding:1px 6px;font-size:12.5px;user-select:all}
+.ntf .row{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}.ntf .row .btn{width:auto;flex:1 1 auto;padding:10px 12px;font-size:13.5px;border-radius:12px;text-align:center;text-decoration:none}
+.ntf a{color:var(--ac2)}.ntf a.btn{color:#fff}
 </style></head><body>
 <header><div style="display:flex;align-items:center;gap:10px"><button class="pill mb" id="menu" aria-label="Meniu">☰</button><h1>Kainos<span>.</span></h1></div><div style="display:flex;gap:8px;align-items:center"><div class="ccs" id="ccs" role="group" aria-label="Šalis"><button data-cc="LT">LT</button><button data-cc="PL">PL</button></div><button class="pill" id="fresh"><i></i><span>…</span></button><button class="pill rf" id="rf" aria-label="Atnaujinti kainas dabar" title="Atnaujinti kainas dabar"><span>↻</span></button></div></header>
 
@@ -166,7 +205,7 @@ h3.mh{font-size:16px;margin:18px 2px 6px}
   <div class="hs" id="cats"></div>
  </div>
  <div class="bar"><div class="sum" id="sum"></div>
-  <select class="sel" id="sort" aria-label="Rūšiuoti"></select></div>
+  <select class="sel" id="sort" aria-label="Rūšiuoti"></select><button class="vbtn" id="vw" aria-label="Vaizdas: sąrašas ar tinklelis" title="Sąrašas / tinklelis">▦</button></div>
  <div id="res"></div><div id="sentinel"></div>
 </main>
 <main id="v2" hidden><div id="cart"></div></main>
@@ -426,6 +465,29 @@ function card(r,best){const inc=inCart(r),ct=catOf(r.c);
  <div class="mid"><div class="nm">${esc(ttl(r))}</div>${r.tr?`<div class="trn">${esc(sub(r))}</div>`:""}<div class="meta"><span class="st" style="background:${col(r.s)}">${r.s}</span>${isNew(r)?`<span class="tg new">Nauja</span>`:""}${apTag(r)}${r.sz?`<span class="tg sz">⚖ ${esc(r.sz)}</span>`:""}${r.u?`<span class="tg">${money(r.u.v)}/${r.u.l}</span>`:""}${valid(r)}</div></div>
  <div class="pr">${r.grp?(r.off?`<b class="gp">−${r.off} %<small class="pn">grupei</small></b>${gdeal(r.deal)?`<span class="deal">${esc(gdeal(r.deal))}</span>`:""}`:`<b class="gp" style="font-size:16px;max-width:120px;text-align:right">${esc(r.deal)}</b>`):`${best?'<span class="bt">PIGIAUSIA</span>':r.off>=5?`<span class="off">−${r.off}%</span>`:""}<b>${money(r.price)}${pnote(r)?`<small class="pn">${pnote(r)}</small>`:""}</b>${eqv(r.price)}${r.deal?`<span class="deal">${esc(r.deal)}</span>`:""}${r.old?`<s>${money(r.old)}</s>`:""}`}</div>
  <button class="add ${inc?"in":""}" data-add="${r.id}" aria-label="Į krepšelį">${inc?"✓"+(inc.n>1?inc.n:""):"+"}</button></div>`}
+// plytelė: didelė nuotrauka (ar ikona), nuolaida, parduotuvė, kaina – tinkleliui ir „Šiandien verta“ juostoms
+function tile(r,best){const inc=inCart(r),ic=iconOf(r);
+ return `<div class="tile ${best?"best":""}" data-id="${r.id}"><div class="ti ${r.img?"":"e"}" style="--c:${col(r.s)}">${r.img?`<img src="${esc(r.img)}" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer" data-ic="${ic}" onerror="const s=document.createElement('span');s.className='te';s.textContent=this.dataset.ic;this.parentNode.classList.add('e');this.replaceWith(s)">`:`<span class="te">${ic}</span>`}
+  ${best?'<span class="bt">PIGIAUSIA</span>':r.off>=5?`<span class="off">−${r.off}%</span>`:""}<span class="st" style="background:${col(r.s)}">${r.s}</span>${isNew(r)?`<span class="tg new">Nauja</span>`:r.ap&&r.ap[2]&&!r.grp?`<span class="tg hot">🔥</span>`:""}</div>
+  <div class="tn">${esc(ttl(r))}</div>
+  <div class="tp">${r.grp?`<b class="gp" style="font-size:16px">${r.off?"−"+r.off+" % grupei":esc(r.deal)}</b>`:`<b>${money(r.price)}${pnote(r)?`<small class="pn">${pnote(r)}</small>`:""}</b>${r.old?`<s>${money(r.old)}</s>`:""}${eqv(r.price)}`}</div>
+  <div class="tm">${r.deal&&!(r.grp&&!r.off)?`<span class="deal">${esc(r.grp?gdeal(r.deal)||"":r.deal)}</span>`:""}${r.u?`<span>${money(r.u.v)}/${r.u.l}</span>`:""}${r.until?`<span>iki ${fd(r.until)}</span>`:""}</div>
+  <button class="add ${inc?"in":""}" data-add="${r.id}" aria-label="Į krepšelį">${inc?"✓"+(inc.n>1?inc.n:""):"+"}</button></div>`}
+let view=ls("view3")=="grid"?"grid":"list";
+$("#vw").onclick=()=>{view=view=="grid"?"list":"grid";ls("view3",view);lim=60;drawList()};
+// ---------- „Šiandien verta“ (be paieškos ir filtrų): tikros maisto nuolaidos, stebimos, baigiasi, nauja ----------
+function homeHtml(){if(Q.trim()||cats.size||qf||demo||!DB.rows.length)return"";
+ const food=new Set(GRP[0][4].filter(c=>c!="alkoholis")),B=DB.rows.filter(r=>sel.has(r.s)),used=new Set();
+ const okP=r=>!r.grp&&r.price!=null&&r.old&&r.off>0,byOff=(a,b)=>b.off-a.off||a.price-b.price;
+ const pick=(f,n=12)=>{const L=B.filter(r=>!used.has(r.id)&&f(r)).sort(byOff).slice(0,n);L.forEach(r=>used.add(r.id));return L};
+ const S=[["🔥","Retai būna taip pigu","Pigiau nei bet kada per kainų istoriją","low",DB.ap?pick(r=>isLow(r)&&food.has(r.c)&&okP(r)):[]],
+  ["⭐","Tavo stebimos prekės","","watch",watch.length?pick(r=>isWatched(r)&&(okP(r)||r.grp)):[]],
+  ["⏳","Baigiasi šiandien ir rytoj","Paskutinė proga","end",pick(r=>ending(r)&&food.has(r.c)&&okP(r)&&r.off>=20)],
+  ["💸","Didžiausios maisto nuolaidos","","food",pick(r=>food.has(r.c)&&okP(r)&&r.off>=25)],
+  ["🆕","Nauja šiandien","Atsirado paskutinio rinkimo metu","new",DB.fs?pick(r=>isNew(r)&&food.has(r.c)&&okP(r)&&r.off>=15):[]]];
+ const h=S.filter(x=>x[4].length>=(x[3]=="watch"?1:3)).map(([ic,t,sb,k,L])=>`<section class="hm"><div class="hmh"><b>${ic} ${t}${sb?`<small>${sb}</small>`:""}</b><button class="lnk" data-hm="${k}">Visos ›</button></div><div class="hmr">${L.map(r=>tile(r)).join("")}</div></section>`).join("");
+ return h?`<div class="home">${h}</div><div class="tdiv">Visi pasiūlymai</div>`:""}
+function homeGo(k){if(k=="food"){cats=new Set(GRP[0][4].filter(c=>c!="alkoholis"&&DB.cats.some(x=>x.id==c)));ls("cats3",[...cats]);ls("sort3","off")}else qf=k;lim=60;scrollTo(0,0);draw()}
 let cur=[];
 // numatytas rūšiavimas: be paieškos – didžiausia nuolaida, ieškant – pigiausios (kol pats nepasirenki)
 // ieškant – atskiras rūšiavimas (numatytas „Tinkamiausi“), naršant – „Didžiausia nuolaida“ ar paskutinis pasirinktas
@@ -443,20 +505,54 @@ function drawList(){sortOpts();sortBy=effSort();$("#sort").value=sortBy;drawCats
  const pr=cur.filter(x=>!x.grp).map(x=>x.price),minP=pr.length?Math.min(...pr):-1,bestId=sortBy=="rel"?(cur.find(x=>!x.grp)||{}).id:-1;
  $("#sum").innerHTML=`<b>${cur.length}</b> ${(n=>n%10==1&&n%100!=11?"pasiūlymas":(n%10==0||(n%100>10&&n%100<20))?"pasiūlymų":"pasiūlymai")(cur.length)}`;
  if(!cur.length){el.innerHTML=`<div class="empty"><big>🔍</big>Nieko nerasta${q?` pagal „${esc(q)}“`:""}.<br>Pabandyk kitą žodį, kategoriją ar parduotuvę.</div>`;return}
- el.innerHTML=(demo?`<div class="note">Rodomi pavyzdiniai duomenys – tikri dar neįkelti.</div>`:"")+cards(0,lim,x=>!!q&&(sortBy=="rel"?x.id===bestId:x.price===minP&&sortBy=="price"))}
+ el.classList.toggle("grid",view=="grid");$("#vw").textContent=view=="grid"?"☰":"▦";
+ el.innerHTML=(demo?`<div class="note">Rodomi pavyzdiniai duomenys – tikri dar neįkelti.</div>`:"")+homeHtml()+cards(0,lim,x=>!!q&&(sortBy=="rel"?x.id===bestId:x.price===minP&&sortBy=="price"))}
 // „Tinkamiausi“: po tiksliausių atitikmenų – skirtukas „Kiti atitikmenys“ (kad būtų aišku, kur baigiasi tikslūs)
 function cards(a,b,best){let h="";const top=sortBy=="rel"&&cur.length?cur[0]._rt:0;
- cur.slice(a,b).forEach((x,k)=>{const i=a+k;if(top&&i>0&&x._rt<top&&cur[i-1]._rt==top)h+=`<div class="tdiv">Kiti atitikmenys</div>`;h+=card(x,best?best(x):false)});return h}
+ const f=view=="grid"?tile:card;
+ cur.slice(a,b).forEach((x,k)=>{const i=a+k;if(top&&i>0&&x._rt<top&&cur[i-1]._rt==top)h+=`<div class="tdiv">Kiti atitikmenys</div>`;h+=f(x,best?best(x):false)});return h}
 new IntersectionObserver(es=>{if(es[0].isIntersecting&&!$("#v1").hidden&&cur.length>lim){lim+=80;$("#res").insertAdjacentHTML("beforeend",cards(lim-80,lim))}},{rootMargin:"800px"}).observe($("#sentinel"));
-$("#res").addEventListener("click",e=>{const t=e.target.closest("[data-id]");if(!t)return;if(e.target.closest(".add"))addItem(+t.dataset.id,t);else detail(+t.dataset.id)});
+$("#res").addEventListener("click",e=>{const hm=e.target.closest("[data-hm]");if(hm)return homeGo(hm.dataset.hm);const t=e.target.closest("[data-id]");if(!t)return;if(e.target.closest(".add"))addItem(+t.dataset.id,t);else detail(+t.dataset.id)});
+// ---------- kainų grafikas (ph_lt.json / ph_pl.json iš kainų istorijos; atsiunčiama tik atidarius prekę) ----------
+const PH={};
+const phk=s=>{let h=0x811c9dc5;for(const b of new TextEncoder().encode(s)){h^=b;h=Math.imul(h,0x01000193)>>>0}return h.toString(36)};
+const phLoad=()=>{const c=CC;return PH[c]||(PH[c]=fetch(c=="PL"?"ph_pl.json":"ph_lt.json",{cache:"no-cache"}).then(r=>r.ok?r.json():null).catch(()=>null).then(j=>{if(!j)delete PH[c];return j}))};
+function phData(r,ph){if(!ph||!ph.h||r.grp||r.price==null)return null;const v=ph.h[phk(r.s+"|"+r.name.toLowerCase().replace(/\s+/g," ").trim())];if(!v)return null;
+ const P=[],E=[];for(let i=0;i<v[0].length;i+=2)P.push([v[0][i],v[0][i+1]]);for(let i=0;i<v[1].length;i+=2)E.push([v[1][i],v[1][i+1]]);
+ const d0=Date.parse(ph.d0+"T00:00:00Z"),day=Math.round((Date.parse(ph.day+"T00:00:00Z")-d0)/864e5);
+ return{P,E,day,iso:d=>new Date(d0+d*864e5).toISOString().slice(0,10)}}
+const pAt=(P,d)=>{let v=null;for(const [x,p] of P){if(x<=d)v=p;else break}return v};
+function chartHtml(r,ph){const D=phData(r,ph);if(!D||!D.E.length)return"";const {P,E,day}=D;
+ // kainos kiekvieno laikotarpio (kai prekė buvo akcijoje) viduje: [nuo, iki, kaina]
+ const seg=[];E.forEach(([a,b])=>{let x=a,p=pAt(P,a);P.filter(([d])=>d>a&&d<=b).forEach(([d,q])=>{if(p!=null)seg.push([x,d-1,p]);x=d;p=q});if(p!=null)seg.push([x,b,p])});
+ if(!seg.length)return"";
+ const now=r.price,vals=seg.map(z=>z[2]).concat(now),mn=Math.min(...vals),old=r.old&&r.old>now?r.old:null;
+ let lo=mn,hi=Math.max(...vals,old||0);if(hi-lo<0.01){hi+=0.5;lo=Math.max(0,lo-0.5)}const pad=(hi-lo)*.14;lo=Math.max(0,lo-pad);hi+=pad;
+ const xa=Math.max(0,Math.min(E[0][0],day-14)),xb=day+1,W=340,H=150,L=40,R=10,T=12,B=22;
+ const X=d=>L+(d-xa)/(xb-xa)*(W-L-R),Y=p=>T+(hi-p)/(hi-lo)*(H-T-B),f=x=>x.toFixed(1);
+ let g=E.map(([a,b])=>`<rect x="${f(X(a))}" y="${T}" width="${f(Math.max(1.5,X(b+1)-X(a)))}" height="${H-T-B}" rx="3" fill="var(--acs)"/>`).join("");
+ if(old)g+=`<line x1="${L}" x2="${W-R}" y1="${f(Y(old))}" y2="${f(Y(old))}" stroke="var(--mu)" stroke-dasharray="2 4" stroke-width="1.2"/><text x="${W-R}" y="${f(Y(old)-4)}" text-anchor="end">be nuolaidos ${money(old)}</text>`;
+ const minSeg=seg.reduce((a,z)=>z[2]<a[2]-1e-9?z:a,seg[0]);
+ if(mn<now-0.004)g+=`<line x1="${L}" x2="${W-R}" y1="${f(Y(mn))}" y2="${f(Y(mn))}" stroke="var(--ac)" stroke-dasharray="4 4" stroke-width="1" opacity=".7"/>`;
+ g+=seg.map(([a,b,p])=>`<path d="M${f(X(a))} ${f(Y(p))}H${f(X(b+1))}" stroke="var(--ac)" stroke-width="3" stroke-linecap="round" fill="none"/>`).join("");
+ // vertikalūs kainos pokyčiai to paties laikotarpio viduje
+ for(let i=1;i<seg.length;i++)if(seg[i][0]==seg[i-1][1]+1)g+=`<path d="M${f(X(seg[i][0]))} ${f(Y(seg[i-1][2]))}V${f(Y(seg[i][2]))}" stroke="var(--ac)" stroke-width="2" fill="none" opacity=".6"/>`;
+ g+=`<circle cx="${f(X(day+.5))}" cy="${f(Y(now))}" r="5" fill="var(--ac)" stroke="var(--card)" stroke-width="2"/>`;
+ g+=`<text x="${L-6}" y="${f(Y(hi-pad)+4)}" text-anchor="end">${money(hi-pad).replace(/\s/g," ")}</text><text x="${L-6}" y="${f(Y(lo+pad)+4)}" text-anchor="end">${money(lo+pad).replace(/\s/g," ")}</text>`;
+ g+=`<text x="${L}" y="${H-6}">${fd(D.iso(xa))}</text><text x="${W-R}" y="${H-6}" text-anchor="end">šiandien</text>`;
+ if(mn<now-0.004)g+=`<text x="${f(Math.min(W-R-4,Math.max(L+4,X(minSeg[0]))))}" y="${f(Y(mn)+14)}" fill="var(--ac2)" style="fill:var(--ac2);font-weight:700">žemiausia ${money(mn)}</text>`;
+ const eps=E.slice(-4).map(([a,b],i,A)=>{const ps=seg.filter(z=>z[0]>=a&&z[1]<=b).map(z=>z[2]),m=Math.min(...ps);
+   return b>=day&&i==A.length-1?`dabar nuo ${fd(D.iso(a))}`+(ps.length>1?` (žemiausia <b>${money(m)}</b>)`:""):`${fd(D.iso(a))}–${fd(D.iso(b))} · <b>${money(m)}</b>`}).join(" · ");
+ return `<div class="h"><span>📈 Kainų istorija</span><small><i></i>akcijoje</small></div><svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Kainų istorija">${g}</svg><div class="ep">${eps}</div>`}
 function detail(id){const r=DB.rows[id];if(!r)return;const ct=catOf(r.c),inc=inCart(r);
  $("#sheetc").innerHTML=`<div class="det"><div class="ic" style="--c:${col(r.s)};width:56px;height:56px;font-size:28px">${iconOf(r)}</div>
   <h2 style="margin:12px 0 6px;line-height:1.25">${esc(ttl(r))}</h2>${r.tr?`<div class="sum" style="margin:-2px 0 8px;font-size:14px">${esc(sub(r))} <span style="opacity:.6">${ltMain(r)?"(originalus pavadinimas)":"(automatinis vertimas)"}</span></div>`:""}
   <div class="meta" style="font-size:14px"><span class="st" style="background:${col(r.s)}">${r.s}</span>${r.sz?`<span class="tg sz">⚖ ${esc(r.sz)}</span>`:""}${r.u?`<span class="tg">${money(r.u.v)}/${r.u.l}</span>`:""}<span class="tg">${ct.icon} ${esc(ct.name)}</span></div>
   ${r.grp?`<div style="margin:16px 0 4px"><b style="font-size:${r.off?34:24}px;letter-spacing:-1px">${r.off?"−"+r.off+" %":esc(r.deal)}</b> <span class="sum">${r.off?"nuolaida grupei":"akcija"}</span></div>${gdeal(r.deal)?`<div style="margin:2px 0 6px"><span class="deal">${esc(gdeal(r.deal))}</span></div>`:""}<div class="sum" style="margin:4px 0 6px">Nuolaida taikoma nurodytoms prekėms – tikslios kainos leidinyje nėra, ji priklauso nuo pasirinktos prekės.</div>`:`<div style="display:flex;align-items:baseline;flex-wrap:wrap;gap:10px;margin:16px 0 4px"><b style="font-size:34px;letter-spacing:-1px">${money(r.price)}${pnote(r)?`<small class="pn" style="font-size:16px"> ${pnote(r)}</small>`:""}</b>${r.old?`<s style="color:var(--mu)">${money(r.old)}</s>`:""}${DB.currency=="PLN"?`<span class="sum">≈ ${eur(r.price/DB.rate)}</span>`:""}${r.off>=1?`<span class="off">−${r.off}%</span>`:""}</div>${r.deal?`<div style="margin:2px 0 6px"><span class="deal">${esc(r.deal)}</span></div>`:""}`}
-  <div class="sum" style="margin-bottom:6px">${r.from||r.until?"Galioja "+(r.from?fd(r.from)+" – ":"iki ")+fd(r.until):"Galiojimas nenurodytas"}</div>${histHtml(r)}  ${r.img?`<div class="pimg" id="pim3"><img src="${esc(r.img)}" alt="" referrerpolicy="no-referrer" onerror="this.closest('.pimg').nextElementSibling.remove();this.closest('.pimg').remove()"></div><div class="imgb"><button class="btn gh" id="sv3">💾 Išsaugoti nuotrauką</button>${r.link&&/^https:/.test(r.link)?`<a class="btn gh" href="${esc(r.link)}" target="_blank" rel="noopener">📄 Visas leidinio puslapis</a>`:""}</div>`:""}${simHtml(r)}</div>
+  <div class="sum" style="margin-bottom:6px">${r.from||r.until?"Galioja "+(r.from?fd(r.from)+" – ":"iki ")+fd(r.until):"Galiojimas nenurodytas"}</div>${histHtml(r)}<div class="phc" id="phc" data-id="${r.id}" hidden></div>  ${r.img?`<div class="pimg" id="pim3"><img src="${esc(r.img)}" alt="" referrerpolicy="no-referrer" onerror="this.closest('.pimg').nextElementSibling.remove();this.closest('.pimg').remove()"></div><div class="imgb"><button class="btn gh" id="sv3">💾 Išsaugoti nuotrauką</button>${r.link&&/^https:/.test(r.link)?`<a class="btn gh" href="${esc(r.link)}" target="_blank" rel="noopener">📄 Visas leidinio puslapis</a>`:""}</div>`:""}${simHtml(r)}</div>
   <div class="sticky-b"><button class="btn gh" id="cl3">Uždaryti</button><button class="btn" id="add3">${inc?"+1 (krepšelyje "+inc.n+")":"+ Į krepšelį"}</button></div>`;
- $("#sheet").classList.add("show");$("#sheetc").scrollTop=0;$("#sheetc").querySelectorAll("[data-sim]").forEach(e=>e.onclick=()=>detail(+e.dataset.sim));$("#cl3").onclick=closeSheet;if(r.img){$("#sv3").onclick=()=>saveImg(r);$("#pim3").onclick=()=>window.open(r.img,"_blank")}$("#add3").onclick=()=>{addItem(id,document.querySelector(`.card[data-id="${id}"]`));closeSheet()}}
+ $("#sheet").classList.add("show");$("#sheetc").scrollTop=0;$("#sheetc").querySelectorAll("[data-sim]").forEach(e=>e.onclick=()=>detail(+e.dataset.sim));$("#cl3").onclick=closeSheet;if(r.img){$("#sv3").onclick=()=>saveImg(r);$("#pim3").onclick=()=>window.open(r.img,"_blank")}$("#add3").onclick=()=>{addItem(id,null);closeSheet()};
+ if(!r.grp)phLoad().then(ph=>{const el=$("#phc");if(!el||el.dataset.id!=r.id||!$("#sheet").classList.contains("show"))return;const h=chartHtml(r,ph);if(h){el.innerHTML=h;el.hidden=false}})}
 // kainų istorija (iš ankstesnių rinkimų): kada pasiūlymas atsirado, ar per 60 d. buvo pigiau
 // „ar verta skubėti“ (iš kainų istorijos): 🔥 – pigiau nei bet kada anksčiau, 🔁 – tokia kaina jau buvo ankstesnėse akcijose
 const apTag=r=>!r.ap||r.grp?"":r.ap[2]?`<span class="tg hot">🔥 Retai pigiau</span>`:r.ap[0]>=2?`<span class="tg rep">🔁 Dažna kaina</span>`:r.ap[0]==1?`<span class="tg rep">🔁 Jau buvo</span>`:"";
@@ -500,7 +596,7 @@ async function saveImg(r){const nm=(r.s+" "+r.name).replace(/[^\wąčęėįšų�
 function inCart(r){return cart.find(c=>(c.cc||"LT")==CC&&c.s==r.s&&c.name==r.name&&(c.id==r.id||c.price==r.price))}
 function addItem(id,el){const r=DB.rows[id];if(!r)return;const f=inCart(r);
  f?f.n++:cart.push({id:r.id,cc:CC,cur:DB.currency||"EUR",rate:DB.rate||1,s:r.s,name:r.name,tr:r.tr||"",price:r.price,deal:r.deal,old:r.old,until:r.until,from:r.from,n:1,done:false});saveCart();
- if(el){const b=el.querySelector(".add"),n=inCart(r)?.n||1;b.classList.add("in");b.textContent="✓"+(n>1?n:"")}
+ const n=inCart(r)?.n||1;document.querySelectorAll(`#res [data-id="${id}"] .add`).forEach(b=>{b.classList.add("in");b.textContent="✓"+(n>1?n:"")});
  toast(`Pridėta: ${r.name.slice(0,34)}${r.name.length>34?"…":""}`)}
 const saveCart=()=>{ls("cart3",cart);$("#cc").textContent=cart.length||""};
 // eilutės kaina: „1+1: 2 vnt. už 1,09 €“ – pilnos poros pagal bendrą kainą, likutis pagal vieneto kainą
@@ -610,9 +706,40 @@ const SRC={Maxima:"maxima.lt + akcijuseklys.lt",Rimi:"rimi.lt akcijos + leidinia
 function setHtml(){return `<div class="ist"><div class="hd"><b>⚙️ Nustatymai</b></div>
   <p style="margin-top:10px">Lenkiškų prekių pavadinimai</p><div class="wrapchips"><button class="chip ${ls("plname")!="pl"?"on":""}" data-pln="lt">🇱🇹 Lietuviškas vertimas pirmas</button><button class="chip ${ls("plname")=="pl"?"on":""}" data-pln="pl">🇵🇱 Lenkiškas originalas pirmas</button></div>
   <p style="margin-top:12px">⭐ Stebimi žodžiai ${watch.length?"– atidarius programėlę pranešama, kai jų atsiranda akcijose":"– paieškoje spausk ☆, kad stebėtum (pvz. „Lavazza“, „coca cola“)"}</p>
-  ${watch.length?`<div class="wrapchips">${watch.map((w,i)=>`<button class="chip" data-wx="${i}">${esc(w)} <b style="opacity:.5">✕</b></button>`).join("")}</div>`:""}</div>`}
-$("#info").addEventListener("click",e=>{const b=e.target.closest("[data-pln],[data-wx]");if(!b)return;
- if(b.dataset.pln){ls("plname",b.dataset.pln)}else{watch.splice(+b.dataset.wx,1);ls("watch3",watch);wre=null}drawInfo()});
+  ${watch.length?`<div class="wrapchips">${watch.map((w,i)=>`<button class="chip" data-wx="${i}">${esc(w)} <b style="opacity:.5">✕</b></button>`).join("")}</div>`:""}${ntfyHtml()}</div>`}
+// ---------- 🔔 pranešimai telefone (ntfy.sh): stebimi žodžiai ir tema įrašomi į repo per „notify-cfg“ darbą ----------
+const NT=()=>ls("ntfy3")||{},ntOn=()=>!!(NT().on&&NT().topic);
+function ntfyHtml(){const n=NT(),on=ntOn(),cc=n.cc||["LT","PL"];
+ if(!on)return `<div class="ntf"><b>🔔 Pranešimai telefone</b><br>Kai po kasdienio rinkimo (~08:30) stebimos prekės atsiranda akcijose ar atpinga – ateina pranešimas su kainomis. Veikia per nemokamą <b>ntfy</b> programėlę.
+  <div class="row">${tok()?`<button class="btn sm" data-nt="on">Įjungti pranešimus</button>`:`<button class="btn sm" data-nt="tok">Įjungti (reikia GitHub rakto)</button>`}</div></div>`;
+ const st=n.st=="wait"?"⏳ Saugoma…":n.st=="err"?`⚠️ Nepavyko išsaugoti: ${esc(n.err||"")}`:n.sync?`✅ Išsaugota ${new Date(n.sync).toLocaleString("lt-LT",{month:"2-digit",day:"2-digit",hour:"2-digit",minute:"2-digit"})}`:"";
+ return `<div class="ntf"><b>🔔 Pranešimai įjungti</b> <span class="sum" style="font-size:12.5px">${st}</span>
+  <ol><li>Įsidiek <b>ntfy</b>: <a href="https://play.google.com/store/apps/details?id=io.heckel.ntfy" target="_blank" rel="noopener">Google Play</a> · <a href="https://apps.apple.com/app/ntfy/id1625396347" target="_blank" rel="noopener">App Store</a></li>
+  <li>Prenumeruok temą: Android – spausk „Prenumeruoti ntfy“; kitaip ntfy programėlėje „+“ ir įvesk <code>${esc(n.topic)}</code></li>
+  <li>Spausk „Išbandyti“ – turi ateiti pranešimas.</li></ol>
+  <div class="row"><a class="btn sm" href="ntfy://ntfy.sh/${esc(n.topic)}?display=Kainos">🔔 Prenumeruoti ntfy</a><button class="btn sm gh" data-nt="copy">Kopijuoti temą</button><button class="btn sm gh" data-nt="test">Išbandyti</button></div>
+  <p style="margin:10px 0 4px">Pranešti apie:</p><div class="wrapchips" style="padding-top:0"><button class="chip ${cc.includes("LT")?"on":""}" data-ntc="LT">🇱🇹 Lietuvą</button><button class="chip ${cc.includes("PL")?"on":""}" data-ntc="PL">🇵🇱 Lenkiją</button></div>
+  ${watch.length?"":`<p class="sum" style="margin-top:8px">Dar nėra stebimų žodžių – paieškoje spausk ☆.</p>`}
+  <div class="row"><button class="btn sm gh" data-nt="off" style="flex:0 1 auto">Išjungti pranešimus</button></div></div>`}
+let ntT=null;
+function ntSync(){const n=NT();if(!n.topic)return;n.st="wait";ls("ntfy3",n);clearTimeout(ntT);
+ ntT=setTimeout(async()=>{const n=NT();try{const cfg=JSON.stringify({topic:n.on?n.topic:"",w:watch,cc:n.cc||["LT","PL"]});
+   await gh("/workflows/notify-cfg.yml/dispatches",{method:"POST",body:JSON.stringify({ref:"main",inputs:{cfg}})});n.st="ok";n.sync=new Date().toISOString();n.err=""}
+  catch(e){n.st="err";n.err=e.message}ls("ntfy3",n);if(!$("#v3").hidden)drawInfo()},2000);if(!$("#v3").hidden)drawInfo()}
+function ntOnNow(){const n=NT();if(!n.topic){const a=new Uint8Array(12);crypto.getRandomValues(a);n.topic="kainos-"+[...a].map(x=>"abcdefghijkmnpqrstuvwxyz23456789"[x%32]).join("")}
+ n.on=true;n.cc=n.cc||["LT","PL"];ls("ntfy3",n);ntSync();toast("🔔 Pranešimai įjungti – užbaik 1–3 žingsnius")}
+async function ntTest(){const n=NT();if(!n.topic)return;
+ // „no-cors“: paprasta užklausa be išankstinio patikrinimo (atsakymo neskaitom – užtenka, kad nuėjo)
+ try{await fetch("https://ntfy.sh/",{method:"POST",mode:"no-cors",body:JSON.stringify({topic:n.topic,title:"🔔 Kainos: bandomasis pranešimas",message:"Jei matai šį pranešimą – pranešimai veikia. Stebima: "+(watch.join(", ")||"(dar nieko)"),tags:["bell"],click:location.origin+location.pathname})});
+  toast("Išsiųsta – patikrink telefoną")}catch(e){toast("Nepavyko pasiekti ntfy.sh – patikrink internetą")}}
+$("#info").addEventListener("click",e=>{const b=e.target.closest("[data-pln],[data-wx],[data-nt],[data-ntc]");if(!b)return;
+ if(b.dataset.nt){const a=b.dataset.nt;
+  if(a=="on")ntOnNow();else if(a=="tok")rfSheet("",()=>{ntOnNow();drawInfo()});else if(a=="test")ntTest();
+  else if(a=="copy"){navigator.clipboard&&navigator.clipboard.writeText(NT().topic).then(()=>toast("Tema nukopijuota"),()=>toast(NT().topic))}
+  else if(a=="off"){const n=NT();n.on=false;ls("ntfy3",n);ntSync();toast("Pranešimai išjungti")}
+  return drawInfo()}
+ if(b.dataset.ntc){const n=NT(),c=b.dataset.ntc,cc=new Set(n.cc||["LT","PL"]);cc.has(c)?cc.delete(c):cc.add(c);if(!cc.size)return;n.cc=[...cc];ls("ntfy3",n);ntSync();return drawInfo()}
+ if(b.dataset.pln){ls("plname",b.dataset.pln)}else{watch.splice(+b.dataset.wx,1);ls("watch3",watch);wre=null;if(ntOn())ntSync()}drawInfo()});
 function drawInfo(){const st=DB.status||{},el=$("#info");
  const all=(DB.items_total||0),shown=DB.rows.length,u=DB.updated?new Date(DB.updated):null;
  let h=`<h2 style="margin:8px 2px 4px;letter-spacing:-.3px">Informacija</h2><div class="sum">${u?"Paskutinis rinkimas: <b>"+u.toLocaleString("lt-LT",{month:"2-digit",day:"2-digit",hour:"2-digit",minute:"2-digit"})+"</b>":"Duomenų dar nėra"}${(()=>{if(!DB.run||!DB.run.event||!u)return"";const vm=+u.toLocaleString("en-GB",{timeZone:"Europe/Vilnius",hour:"2-digit",hourCycle:"h23"})*60+u.getMinutes();
@@ -629,13 +756,17 @@ function drawInfo(){const st=DB.status||{},el=$("#info");
  h+=DB.run&&DB.run.url?`<p class="sum" style="margin:14px 2px">Techninė informacija: <a href="${DB.run.url}" target="_blank" rel="noopener" style="color:var(--ac2)">rinkimo žurnalas GitHub</a></p>`:"";
  el.innerHTML=h}
 $("#n1").onclick=()=>tab(1);$("#n2").onclick=()=>tab(2);$("#n4").onclick=()=>tab(4);
-let tm;$("#q").oninput=e=>{clearTimeout(tm);tm=setTimeout(()=>{Q=e.target.value;lim=60;drawList()},140)};
+let tm;$("#q").oninput=e=>{clearTimeout(tm);tm=setTimeout(()=>{Q=e.target.value;lim=60;drawList();if(scrollY>200)scrollTo(0,0)},140)};
 $("#wq").onclick=()=>{const q=norm(Q.trim());if(!q)return;const i=watch.indexOf(q);
  if(i>=0){watch.splice(i,1);toast("Nebestebima: „"+Q.trim()+"“")}else{watch.push(q);toast("⭐ Stebima: „"+Q.trim()+"“ – rasi filtre „Stebimos“")}
- ls("watch3",watch);wre=null;drawList()};
+ ls("watch3",watch);wre=null;if(ntOn())ntSync();drawList()};
 $("#x").onclick=()=>{$("#q").value="";Q="";lim=60;drawList();$("#q").focus()};
 $("#sort").onchange=e=>{sortBy=e.target.value;ls(Q.trim()?"sortq":"sort3",sortBy);lim=60;drawList()};
-addEventListener("scroll",()=>$("#top").classList.toggle("stuck",scrollY>60),{passive:true});
+// slenkant žemyn – parduotuvių ir filtrų juostos paslepiamos (lieka paieška), slenkant aukštyn – grįžta
+let lastY=scrollY;const sbH=()=>$("#top").style.setProperty("--sbh",($(".sb").offsetHeight+14)+"px");sbH();addEventListener("resize",sbH);
+addEventListener("scroll",()=>{const y=scrollY,t=$("#top");t.classList.toggle("stuck",y>60);const d=y-lastY;if(Math.abs(d)<8)return;lastY=y;
+ const m=y>200&&d>0&&document.activeElement!==$("#q");if(m!=t.classList.contains("mini"))t.classList.toggle("mini",m)},{passive:true});
+$("#q").addEventListener("focus",()=>$("#top").classList.remove("mini"));
 $("#fresh").onclick=()=>tab(3);
 
 // ---------- atnaujinimas iš programėlės (GitHub Actions per API) ----------
@@ -648,21 +779,21 @@ async function gh(path,opt={}){const r=await fetch(API+path,{...opt,headers:{"Ac
   throw new Error(why+(m?" GitHub: „"+m+"“":""))}
  return r.status==204?null:r.json()}
 let job=ls("rfjob")||null,pollT=null;
-function rfSheet(msg){const has=!!tok();
+function rfSheet(msg,after){const has=!!tok()&&!after;
  $("#sheetc").innerHTML=`<h2>Atnaujinti kainas dabar</h2>`+(job?`<div class="prog" id="prog"><b>${esc(job.msg||"Vykdoma…")}</b>Paleista ${new Date(job.t).toLocaleTimeString("lt-LT",{hour:"2-digit",minute:"2-digit"})}. Užtrunka ~20–30 min., programėlę galima uždaryti.</div>`:"")+
  (msg?`<div class="note">${esc(msg)}</div>`:"")+
- (has?`<p class="sum">Paleis tą patį kainų surinkimą, kuris vyksta kasdien 09:00. Kai baigsis, kainos programėlėje atsinaujins pačios.</p>
+ (has?`<p class="sum">Paleis tą patį kainų surinkimą, kuris vyksta kasdien ~08:30. Kai baigsis, kainos programėlėje atsinaujins pačios.</p>
    <div class="sticky-b"><button class="btn gh" id="tokx">Pamiršti raktą</button><button class="btn" id="go" ${job?"disabled style='opacity:.5'":""}>↻ Paleisti</button></div>`
   :`<p class="sum">Vienkartinis nustatymas: reikia GitHub prieigos rakto, kuris leidžia tik paleisti šio repo kainų surinkimą. Raktas saugomas tik šiame telefone.</p>
    <ol class="steps"><li>Atidaryk <a href="https://github.com/settings/personal-access-tokens/new" target="_blank" rel="noopener">github.com → Fine-grained token</a>.</li>
    <li><b>Token name</b>: kainos · <b>Expiration</b>: pvz. 1 metai.</li><li><b>Repository access</b> → <i>Only select repositories</i> → <b>${GH.o}/${GH.r}</b>.</li>
    <li><b>Permissions → Repository → Actions</b>: <i>Read and write</i>. Daugiau nieko nežymėk.</li><li><b>Generate token</b>, nukopijuok ir įklijuok čia:</li></ol>
    <input class="inp" id="tokin" placeholder="github_pat_…" autocomplete="off" spellcheck="false">
-   <div class="sticky-b"><button class="btn gh" id="cl2">Uždaryti</button><button class="btn" id="tokok">Išsaugoti ir paleisti</button></div>`);
+   <div class="sticky-b"><button class="btn gh" id="cl2">Uždaryti</button><button class="btn" id="tokok">${after?"Išsaugoti":"Išsaugoti ir paleisti"}</button></div>`);
  $("#sheet").classList.add("show");
  const c2=$("#cl2");if(c2)c2.onclick=closeSheet;
  const tx=$("#tokx");if(tx)tx.onclick=()=>{ls("ghtok","");rfSheet()};
- const ok=$("#tokok");if(ok)ok.onclick=()=>{const v=$("#tokin").value.replace(/[\s\u200b-\u200d\ufeff"']/g,"");if(!/^(github_pat_|ghp_)[A-Za-z0-9_]{20,}$/.test(v))return rfSheet("Įklijuotas tekstas nepanašus į GitHub raktą: turi prasidėti „github_pat_“ (įklijuota "+v.length+" simb., pradžia „"+esc(v.slice(0,11))+"“).");ls("ghtok",v);startRun()};
+ const ok=$("#tokok");if(ok)ok.onclick=()=>{const v=$("#tokin").value.replace(/[\s\u200b-\u200d\ufeff"']/g,"");if(!/^(github_pat_|ghp_)[A-Za-z0-9_]{20,}$/.test(v))return rfSheet("Įklijuotas tekstas nepanašus į GitHub raktą: turi prasidėti „github_pat_“ (įklijuota "+v.length+" simb., pradžia „"+esc(v.slice(0,11))+"“).",after);ls("ghtok",v);if(after){closeSheet();after()}else startRun()};
  const go=$("#go");if(go&&!job)go.onclick=startRun}
 async function startRun(){try{
   const t=new Date().toISOString();
@@ -788,6 +919,9 @@ $("#menuv").onclick=e=>{const b=e.target.closest("[data-md],[data-msw],[data-msk
 function watchNotice(){if(!watch.length||demo)return;const m=DB.rows.filter(isWatched);if(!m.length)return;
  const k=K("wseen3"),seen=new Set(ls(k)||[]),keys=m.map(r=>r.s+"|"+r.name+"|"+r.price),nw=keys.filter(x=>!seen.has(x)).length;ls(k,keys);
  if(nw)setTimeout(()=>toast(`⭐ Stebimos prekės akcijoje: ${m.length}${nw<m.length?` (naujų ${nw})`:""}`),900)}
+(()=>{const u=new URLSearchParams(location.search),c=u.get("cc"),q=u.get("q");if(!c&&!q)return;
+ if(/^(LT|PL)$/.test(c||"")&&c!=CC){CC=c;ls("cc",CC);drawCC()}
+ if(q){Q=q;$("#q").value=q;qf="";ls("cats3",[])}history.replaceState(null,"",location.pathname)})();
 load().then(()=>{loadMenu();NETP.then(()=>{watchNotice();autoRun()})});
 if("serviceWorker" in navigator)navigator.serviceWorker.register("sw.js").catch(()=>{});
 </script></body></html>

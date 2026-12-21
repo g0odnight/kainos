@@ -27,8 +27,11 @@ STORES = {
 
 TILES_JS = r"""(sel)=>[...document.querySelectorAll(sel)].map(e=>{const ids=[];for(let p=e;p;p=p.parentElement){if(p.id)ids.push(p.id)}
  const tw=document.createTreeWalker(e,NodeFilter.SHOW_TEXT),lt=[];let n;while(n=tw.nextNode()){const x=n.textContent.trim();if(x)lt.push(x)}
- const a=e.tagName=='A'?e:(e.querySelector('a[href]')||e.closest('a'));const im=e.querySelector('img');
- return {t:e.innerText||'',lt:lt.join('\n'),h:a?a.href:'',ids:ids.join(' '),img:im?(im.currentSrc||im.src||im.getAttribute('data-src')||''):''}})"""
+ const a=e.tagName=='A'?e:(e.querySelector('a[href]')||e.closest('a'));
+ // prekės nuotrauka – didžiausias kortelės paveikslėlis (ne ženkliukai „Nowość“, logotipai)
+ const ims=[...e.querySelectorAll('img')].map(i=>{const r=i.getBoundingClientRect();return [r.width*r.height,i]}).sort((x,y)=>y[0]-x[0]);const im=ims.length?ims[0][1]:null;
+ const src=im?(im.currentSrc||im.src||im.getAttribute('data-src')||(im.getAttribute('srcset')||'').trim().split(/\s+/)[0]||''):'';
+ return {t:e.innerText||'',lt:lt.join('\n'),h:a?a.href:'',ids:ids.join(' '),img:src}})"""
 
 
 def dump(name, text):
@@ -261,8 +264,10 @@ def crawl_tiles(ctx, store):
                 if store == "Rossmann" and not r.get("until"):
                     m = re.search(r",(\d+),\d+/?$", t.get("h") or "")
                     if m and m.group(1) in PROMO_DATES: r["from"], r["until"] = PROMO_DATES[m.group(1)]
+                im = t.get("img") or ""
+                if im.startswith("http") and not re.search(r"placeholder|blank|spacer|lazy|loader|1x1|pixel|logo|\.svg(\?|$)", im, re.I):
+                    r["img"] = im                                   # prekės nuotrauka iš parduotuvės puslapio
                 if store == "Kaufland":
-                    if (t.get("img") or "").startswith("http"): r["img"] = t["img"]
                     if t.get("h") and "/oferta/" in t["h"] and "#" not in t["h"][-1:]: r["link"] = t["h"]
                 out[(r["name"].lower(), r["price"])] = r
         print(f"   {url[-60:]}: kortelių {len(ts)}, naujų prekių {len(out) - n0}")

@@ -1,0 +1,39 @@
+name: notify-cfg
+# Pranešimų nustatymai iš programėlės: telefono raktas turi tik Actions teisę, todėl notify.json įrašo šis darbas.
+# cfg – JSON {"topic": "kainos-…", "w": [stebimi žodžiai], "cc": ["LT","PL"]}; tuščia tema – pranešimai išjungti.
+# test = true – nieko neįrašo, tik siunčia bandomąjį pranešimą ir patikrina, ar jis atėjo į temą.
+on:
+  workflow_dispatch:
+    inputs:
+      cfg:
+        description: "Pranešimų nustatymai (JSON)"
+        required: true
+      test:
+        description: "Tik bandomasis pranešimas (true)"
+        required: false
+        default: "false"
+permissions:
+  contents: write
+concurrency: notify-cfg
+jobs:
+  save:
+    name: Pranešimų nustatymai
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - run: git fetch -q origin main && git reset -q --hard origin/main
+      - name: notify.json
+        env:
+          CFG: ${{ github.event.inputs.cfg }}
+          TEST: ${{ github.event.inputs.test }}
+        run: |
+          if [ "$TEST" = "true" ]; then python3 scraper/notify.py --test; else python3 scraper/notify.py --save; fi
+      - name: Įrašymas
+        if: github.event.inputs.test != 'true'
+        run: |
+          git config user.name "price-bot" && git config user.email "price-bot@users.noreply.github.com"
+          git add notify.json
+          git diff --staged --quiet && { echo "be pakeitimų"; exit 0; }
+          git commit -qm "pranešimų nustatymai"
+          for i in 1 2 3 4 5; do git push -q && exit 0; sleep 3; git pull -q --rebase origin main; done; exit 1

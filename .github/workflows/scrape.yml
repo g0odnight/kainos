@@ -123,6 +123,7 @@ jobs:
         run: |
           ls out/parts 2>/dev/null || true
           ls out/parts/lt-*.json >/dev/null 2>&1 || { echo "nė viena LT dalis nesurinkta"; exit 1; }
+          cp prices.json /tmp/old_prices.json 2>/dev/null || true
           python -u scraper/scrape.py --merge out/parts
         env:
           EVENT: ${{ github.event_name }}
@@ -130,11 +131,15 @@ jobs:
       - name: Įrašymas
         run: |
           git config user.name "price-bot" && git config user.email "price-bot@users.noreply.github.com"
-          git add prices.json
+          git add prices.json; [ -f ph_lt.json ] && git add ph_lt.json
           git diff --staged --quiet && { echo "be pakeitimų"; exit 0; }
           git commit -qm "update prices (LT)"
           if [ "$DRY" = "true" ]; then git push -qf origin HEAD:partest-lt; echo "bandomasis: šaka partest-lt"; exit 0; fi
           for i in 1 2 3 4 5; do git push -q && exit 0; sleep 3; git pull -q --rebase -X theirs origin main; done; exit 1
+      - name: Pranešimai apie stebimas prekes (ntfy)
+        if: env.DRY != 'true'
+        continue-on-error: true
+        run: python3 scraper/notify.py --send LT /tmp/old_prices.json prices.json
       - name: Istorija ir Rimi datos (šaka hist)
         if: always()
         env:
@@ -219,17 +224,22 @@ jobs:
         run: |
           ls out/parts 2>/dev/null || true
           ls out/parts/pl-*.json >/dev/null 2>&1 || { echo "nė viena PL dalis nesurinkta"; exit 1; }
+          cp prices_pl.json /tmp/old_prices_pl.json 2>/dev/null || true
           python -u scraper/scrape_pl.py --merge out/parts
         env:
           RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
       - name: Įrašymas
         run: |
           git config user.name "price-bot" && git config user.email "price-bot@users.noreply.github.com"
-          git add prices_pl.json scraper/pl_lt_cache.json 2>/dev/null; git add prices_pl.json
+          git add prices_pl.json scraper/pl_lt_cache.json 2>/dev/null; git add prices_pl.json; [ -f ph_pl.json ] && git add ph_pl.json
           git diff --staged --quiet && { echo "be pakeitimų"; exit 0; }
           git commit -qm "update prices (PL)"
           if [ "$DRY" = "true" ]; then git push -qf origin HEAD:partest-pl; echo "bandomasis: šaka partest-pl"; exit 0; fi
           for i in 1 2 3 4 5; do git push -q && exit 0; sleep 3; git pull -q --rebase -X theirs origin main; done; exit 1
+      - name: Pranešimai apie stebimas prekes (ntfy)
+        if: env.DRY != 'true'
+        continue-on-error: true
+        run: python3 scraper/notify.py --send PL /tmp/old_prices_pl.json prices_pl.json
       - name: Istorija (šaka hist)
         if: always()
         env:

@@ -843,7 +843,7 @@ def finalize(cfg, new, status, old, oldmap, oldimg):
             for (n, p), u in d.items():
                 im = IMG.get((store, n, p)) or ak_img(store, n, p, u)
                 n = re.sub(r"\s*\|\s*", ", ", n.replace("\u00a0", " "))
-                n = re.sub(r"\s{2,}", " ", n)
+                n = re.sub(r"\s+", " ", n).strip()                                    # ir eilučių lūžiai
                 n = re.sub(r"[,\s]*(?<![A-Za-zĄČĘĖĮŠŲŪŽąčęėįšųūž])(AW|SS|CH|HW|FW)\d{2}\b", "", n).strip(" ,")   # sezonų kodai (Rimi)
                 n = re.sub(r"\s+\d{6,}$", "", n)                                       # prekės kodas gale
                 if store in OCR:

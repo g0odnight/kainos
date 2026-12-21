@@ -27,6 +27,16 @@ Grupinės nuolaidos be konkrečios kainos („-30 % visiems šampūnams“) rodo
   tame pačiame lygyje – dažniausios kategorijos ir pigiausios pirma.
 - Parduotuvių ir kategorijų filtrai, ieškant – greiti kategorijų mygtukai iš rezultatų.
 - Greitas paleidimas: rodomi telefone išsaugoti duomenys, naujesni parsiunčiami fone („🔄 Kainos atnaujintos“).
+- „Šiandien verta“ (be paieškos ir filtrų): juostos 🔥 Retai būna taip pigu, ⭐ stebimos, ⏳ baigiasi, 💸 didžiausios maisto
+  nuolaidos, 🆕 nauja šiandien; „Visos ›“ įjungia atitinkamą filtrą.
+- Sąrašas arba tinklelis (▦ / ☰ šalia rūšiavimo): tinklelyje – didelės nuotraukos kaip leidinyje.
+- Slenkant žemyn parduotuvių ir filtrų juostos pasislepia (lieka paieška), slenkant aukštyn – grįžta.
+- 📈 Kainų istorijos grafikas prekės lange: kada prekė buvo akcijoje, kokia kaina, žemiausia ir įprasta kaina
+  (`ph_lt.json` / `ph_pl.json` – kuria `scraper/history.py`, raktas – FNV-1a nuo „parduotuvė|pavadinimas“).
+- 🔔 Pranešimai telefone (Informacija → Nustatymai): po kasdienio rinkimo `scraper/notify.py` siunčia į ntfy.sh temą
+  naujai atsiradusias ar atpigusias stebimas prekes (tik kai žodis pavadinimo pradžioje). Tema ir stebimi žodžiai –
+  `notify.json`, jį įrašo darbas `notify-cfg` (programėlė jį paleidžia tuo pačiu raktu, kaip ir atnaujinimą).
+  Nuoroda iš pranešimo `?q=žodis&cc=LT` atidaro paiešką.
 - Greitieji filtrai: 🆕 Nauji (atsirado paskutinio rinkimo metu), ⏳ Baigiasi (šiandien ar rytoj), 🔥 Retai pigiau, ⭐ Stebimos (paieškoje ☆).
 - Kaina už kg / l, o kai svorio nėra – už vienetą (kiaušinį, ritinį, skalbimą, tabletę); rikiavimas ir palyginimai pagal ją.
 - „Ar verta skubėti“ (iš kainų istorijos): 🔥 Retai pigiau – bent 3 % pigiau nei bet kada per istoriją;
