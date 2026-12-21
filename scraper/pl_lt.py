@@ -108,7 +108,7 @@ def translate_all(names, budget=9000, vocab=None):
     new = [t for t in dict.fromkeys(p[0] for p in prep.values()) if t and "2|" + t not in cache]
     tr = _argos() if new else None; t0 = time.time(); done = 0; errs = 0
     for t in new:
-        if not tr or done >= budget or time.time() - t0 > 2700 or (errs >= 5 and not done): break
+        if not tr or done >= budget or time.time() - t0 > 1500 or (errs >= 5 and not done): break
         try:
             v = _norm(tr(t)); done += 1
             if v: cache["2|" + t] = v

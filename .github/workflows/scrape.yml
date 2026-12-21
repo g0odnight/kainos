@@ -208,7 +208,8 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
-      - run: pip install -q torch --index-url https://download.pytorch.org/whl/cpu && pip install -q -r scraper/requirements.txt
+      # torch < 2.16: 2.16 nebeįkelia senojo formato stanza modelio (argos pl_en 1.9, stanza/pl/tokenize/pdb.pt) su weights_only=True
+      - run: pip install -q "torch<2.16" --index-url https://download.pytorch.org/whl/cpu && pip install -q -r scraper/requirements.txt
       - uses: actions/cache@v4
         with:
           path: ~/.local/share/argos-translate
