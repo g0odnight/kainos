@@ -1,0 +1,3397 @@
+{
+ "rimi": 6772,
+ "su_kelias": 6124,
+ "skiriasi": 1589,
+ "poros": [
+  [
+   "kita -> namai",
+   295
+  ],
+  [
+   "kita -> vaikai",
+   217
+  ],
+  [
+   "namai -> vaikai",
+   88
+  ],
+  [
+   "vaikai -> namai",
+   83
+  ],
+  [
+   "buitine -> namai",
+   71
+  ],
+  [
+   "kita -> kosmetika",
+   71
+  ],
+  [
+   "kita -> buitine",
+   41
+  ],
+  [
+   "bakaleja -> namai (grupė)",
+   35
+  ],
+  [
+   "kita -> bakaleja (grupė)",
+   30
+  ],
+  [
+   "vaisiai -> bakaleja",
+   28
+  ],
+  [
+   "uzkandziai -> bakaleja",
+   28
+  ],
+  [
+   "saldumynai -> bakaleja",
+   27
+  ],
+  [
+   "vaisiai -> konservai",
+   24
+  ],
+  [
+   "konditerija -> saldumynai",
+   22
+  ],
+  [
+   "kulinarija -> konservai",
+   20
+  ],
+  [
+   "kita -> uzkandziai (grupė)",
+   19
+  ],
+  [
+   "vaisiai -> vaikai (grupė)",
+   18
+  ],
+  [
+   "gerimai -> kava",
+   16
+  ],
+  [
+   "kita -> mesa (grupė)",
+   12
+  ],
+  [
+   "duona -> bakaleja",
+   11
+  ],
+  [
+   "kita -> vaisiai (grupė)",
+   11
+  ],
+  [
+   "kosmetika -> namai",
+   10
+  ],
+  [
+   "vaisiai -> saldyta",
+   9
+  ],
+  [
+   "konservai -> bakaleja",
+   9
+  ],
+  [
+   "kosmetika -> vaikai",
+   9
+  ],
+  [
+   "uzkandziai -> duona",
+   8
+  ],
+  [
+   "pienas -> uzkandziai",
+   8
+  ],
+  [
+   "uzkandziai -> saldumynai",
+   8
+  ],
+  [
+   "gerimai -> kosmetika (grupė)",
+   8
+  ],
+  [
+   "bakaleja -> konservai",
+   7
+  ],
+  [
+   "vaisiai -> gerimai",
+   7
+  ],
+  [
+   "pienas -> bakaleja",
+   7
+  ],
+  [
+   "kava -> alkoholis",
+   7
+  ],
+  [
+   "zuvis -> namai (grupė)",
+   7
+  ],
+  [
+   "gyvunai -> namai",
+   7
+  ],
+  [
+   "zuvis -> saldyta",
+   6
+  ],
+  [
+   "vaisiai -> namai (grupė)",
+   6
+  ],
+  [
+   "pienas -> konditerija",
+   6
+  ],
+  [
+   "vaikai -> kosmetika",
+   6
+  ],
+  [
+   "konditerija -> bakaleja",
+   6
+  ],
+  [
+   "konservai -> vaikai (grupė)",
+   6
+  ],
+  [
+   "gerimai -> alkoholis",
+   6
+  ],
+  [
+   "uzkandziai -> vaikai (grupė)",
+   6
+  ],
+  [
+   "vaisiai -> uzkandziai",
+   5
+  ],
+  [
+   "mesa -> kulinarija",
+   5
+  ],
+  [
+   "augalai -> bakaleja (grupė)",
+   5
+  ],
+  [
+   "bakaleja -> vaisiai",
+   5
+  ],
+  [
+   "vaikai -> buitine",
+   5
+  ],
+  [
+   "konditerija -> kulinarija",
+   5
+  ],
+  [
+   "gerimai -> vaikai (grupė)",
+   5
+  ],
+  [
+   "kita -> gyvunai",
+   5
+  ],
+  [
+   "buitine -> vaikai",
+   5
+  ],
+  [
+   "kulinarija -> bakaleja",
+   5
+  ],
+  [
+   "kosmetika -> buitine",
+   5
+  ],
+  [
+   "kita -> kava (grupė)",
+   5
+  ],
+  [
+   "buitine -> kosmetika",
+   5
+  ],
+  [
+   "kita -> saldumynai (grupė)",
+   4
+  ],
+  [
+   "pienas -> saldumynai",
+   4
+  ],
+  [
+   "namai -> bakaleja (grupė)",
+   4
+  ],
+  [
+   "zuvis -> gyvunai (grupė)",
+   4
+  ],
+  [
+   "mesa -> zuvis",
+   4
+  ],
+  [
+   "konservai -> namai (grupė)",
+   4
+  ],
+  [
+   "konditerija -> namai (grupė)",
+   4
+  ],
+  [
+   "bakaleja -> kosmetika (grupė)",
+   4
+  ],
+  [
+   "zuvis -> kosmetika (grupė)",
+   4
+  ],
+  [
+   "zuvis -> mesa",
+   4
+  ],
+  [
+   "uzkandziai -> vaisiai",
+   4
+  ],
+  [
+   "uzkandziai -> mesa",
+   4
+  ],
+  [
+   "vaikai -> mesa (grupė)",
+   4
+  ],
+  [
+   "gyvunai -> vaikai",
+   4
+  ],
+  [
+   "augalai -> namai",
+   4
+  ],
+  [
+   "bakaleja -> saldumynai",
+   3
+  ],
+  [
+   "vaisiai -> mesa",
+   3
+  ],
+  [
+   "kita -> duona (grupė)",
+   3
+  ],
+  [
+   "kita -> zuvis (grupė)",
+   3
+  ],
+  [
+   "mesa -> gyvunai (grupė)",
+   3
+  ],
+  [
+   "kita -> gerimai (grupė)",
+   3
+  ],
+  [
+   "bakaleja -> vaikai (grupė)",
+   3
+  ],
+  [
+   "konservai -> mesa",
+   3
+  ],
+  [
+   "zuvis -> kulinarija",
+   3
+  ]
+ ],
+ "pavyzdziai": {
+  "kita -> mesa (grupė)": [
+   [
+    "Švž., ketvirčiai VILNIAUS PAUKŠTYNAS, 1 kg",
+    "Mėsa ir žuvis  > Šviežia paukštiena > Vištiena"
+   ],
+   [
+    "ROKIŠKIO sūdyti lašiniai, 1 kg",
+    "Mėsa ir žuvis  > Apdorotos mėsos ir paukštienos gaminiai  > Šaltai rūkyti mėsos gaminiai"
+   ],
+   [
+    "Ančiukas LAPINO PUOTA, 1 kg",
+    "Mėsa ir žuvis  > Šviežia paukštiena > Antiena"
+   ],
+   [
+    "Karštai rūk. kalak. krūtinėlė Ypatingoji,300g",
+    "Mėsa ir žuvis  > Apdorotos mėsos ir paukštienos gaminiai  > Karštai rūkyti mėsos gaminiai"
+   ],
+   [
+    "Mar. kiaul. burb., vyšn. sk. BIOVELA, 400 g",
+    "Mėsa ir žuvis  > Marinuota mėsa ir žuvis > Marinuota kiauliena ir jautiena"
+   ],
+   [
+    "K. rūk. višt. kumpelis su česn. ČYZAS, 400 g",
+    "Mėsa ir žuvis  > Apdorotos mėsos ir paukštienos gaminiai  > Virti ir kepti mėsos gaminiai"
+   ],
+   [
+    "K. r. višt. gaminys ČYZAS PREMIUM, a.r., 400g",
+    "Mėsa ir žuvis  > Apdorotos mėsos ir paukštienos gaminiai  > Virti ir kepti mėsos gaminiai"
+   ],
+   [
+    "Ek. darž. RŪDOLFS, su ryž. ir višt., 110 g",
+    "Vaikų ir kūdikių prekės > Kūdikių tyrelės > Mėsos ir daržovių tyrelės"
+   ]
+  ],
+  "konditerija -> saldumynai": [
+   [
+    "Kūčiukai BEATOS VIRTUVĖ, 200 g",
+    "Saldumynai ir užkandžiai > Šventiniai saldumynai > Saldumynai"
+   ],
+   [
+    "Minkšti kūčiukai JDC, 200 g",
+    "Saldumynai ir užkandžiai > Šventiniai saldumynai > Saldumynai"
+   ],
+   [
+    "MINI kūčiukai su visų gr. dal. miltais, 200 g",
+    "Saldumynai ir užkandžiai > Šventiniai saldumynai > Saldumynai"
+   ],
+   [
+    "Sveriami kūčiukai JDC, 1 kg",
+    "Saldumynai ir užkandžiai > Saldumynai"
+   ],
+   [
+    "Lietuviški kūčiukai JDC, 400 g",
+    "Saldumynai ir užkandžiai > Šventiniai saldumynai > Saldumynai"
+   ],
+   [
+    "ŠIAURINIAI meduoliai, 400 g",
+    "Saldumynai ir užkandžiai > Sausainiai ir vafliai > Sausainiai"
+   ],
+   [
+    "Klasikiniai kūčiukai JAVINĖ, 300 g",
+    "Saldumynai ir užkandžiai > Šventiniai saldumynai > Saldumynai"
+   ],
+   [
+    "Glaist. maži kūčiukai su cinam. JAVINĖ, 200 g",
+    "Saldumynai ir užkandžiai > Šventiniai saldumynai > Saldumynai"
+   ]
+  ],
+  "zuvis -> saldyta": [
+   [
+    "Šald. krevetės NOWACO EXLUSIVE, ASC, 300 g",
+    "Šaldytas maistas > Šaldyta mėsa, žuvis ir jūrų gėrybės > Šaldytos krevetės"
+   ],
+   [
+    "Šald. menk. filė be od.,be uod. RIMI,MSC,380g",
+    "Šaldytas maistas > Šaldyta mėsa, žuvis ir jūrų gėrybės > Šaldyta žuvis"
+   ],
+   [
+    "Šald. menkių filė kepsn. FINDUS, MSC, 250 g",
+    "Šaldytas maistas > Šaldyta mėsa, žuvis ir jūrų gėrybės > Šaldyti žuvų piršteliai"
+   ],
+   [
+    "Virt. krevetės be kiautų RIMI, ASC,31/40,400g",
+    "Šaldytas maistas > Šaldyta mėsa, žuvis ir jūrų gėrybės > Šaldytos krevetės"
+   ],
+   [
+    "Makar. su krevet. ir česnakų pad. RIMI, 350 g",
+    "Šaldytas maistas > Šaldyti kulinarijos ir konditerijos gaminiai > Šaldytas paruoštas vartojimui maistas"
+   ],
+   [
+    "Ryžiai su lašiš. ir darž. ORIENTAL RIMI, 350g",
+    "Šaldytas maistas > Šaldyti kulinarijos ir konditerijos gaminiai > Šaldytas paruoštas vartojimui maistas"
+   ]
+  ],
+  "kita -> uzkandziai (grupė)": [
+   [
+    "Kedrinės pinijos ARIMEX, 50g",
+    "Saldumynai ir užkandžiai > Džiovinti vaisiai ir riešutai > Džiovinti riešutai pakuotėse"
+   ],
+   [
+    "Humusas RIMI PLANET su baklažanais 180g",
+    "RIMI konditerija ir kulinarija > Paruoštas maistas, kulinarija > Užkandžiai"
+   ],
+   [
+    "Žal. alyv. SELECTION BY RIMI, 345 g / 160 g",
+    "Bakalėja > Konservuotas maistas > Konservuotos alyvuogės "
+   ],
+   [
+    "Juod. alyv. SELECTION be kaul., 345 g / 160 g",
+    "Bakalėja > Konservuotas maistas > Konservuotos alyvuogės "
+   ],
+   [
+    "Studentų maistas ARIMEX PREMIUM, 500g",
+    "Saldumynai ir užkandžiai > Džiovinti vaisiai ir riešutai > Džiovinti riešutai pakuotėse"
+   ],
+   [
+    "Mišinys salotoms ruošti ARIMEX, 150g",
+    "Saldumynai ir užkandžiai > Džiovinti vaisiai ir riešutai"
+   ],
+   [
+    "Humusas RIMI PLANET su mangais,kokosais, 180g",
+    "RIMI konditerija ir kulinarija > Paruoštas maistas, kulinarija > Užkandžiai"
+   ],
+   [
+    "Mišinys DIAMOND THE BEST OF ARIMEX, 300g",
+    "Saldumynai ir užkandžiai > Džiovinti vaisiai ir riešutai > Džiovinti riešutai pakuotėse"
+   ]
+  ],
+  "vaisiai -> konservai": [
+   [
+    "Saul. dž. pomidor. aliej. RIMI, 280 g / 180 g",
+    "Bakalėja > Konservuotas maistas > Konservuoti pomidorai"
+   ],
+   [
+    "Marin. agurkai RIMI, 3 - 6 cm, 670 g / 370 g",
+    "Bakalėja > Konservuotas maistas > Konservuoti agurkai"
+   ],
+   [
+    "Pupelės pomidorų padaže HEINZ, 415 g",
+    "Bakalėja > Konservuotas maistas > Konservuoti avinžirniai, pupelės ir lęšiai"
+   ],
+   [
+    "Pupelės pomidorų padaže RIMI, 400 g / 200 g",
+    "Bakalėja > Konservuotas maistas > Konservuoti avinžirniai, pupelės ir lęšiai"
+   ],
+   [
+    "Marinuoti pomidorai RIMI, 860g/450g",
+    "Bakalėja > Konservuotas maistas > Konservuoti pomidorai"
+   ],
+   [
+    "Ekol. smulkinti pomidorai SALLING EKO, 400 g",
+    "Bakalėja > Konservuotas maistas > Konservuoti pomidorai"
+   ],
+   [
+    "Nulupti pomidorai RIMI, 400 g",
+    "Bakalėja > Konservuotas maistas > Konservuoti pomidorai"
+   ],
+   [
+    "Pomidorų gabaliukai su raudonėl., RIMI, 400 g",
+    "Bakalėja > Konservuotas maistas > Konservuoti pomidorai"
+   ]
+  ],
+  "vaisiai -> saldyta": [
+   [
+    "Greitai užšaldyti mangai RIMI, 400 g",
+    "Šaldytas maistas > Šaldytos daržovės, vaisiai ir uogos > Šaldyti vaisiai ir uogos"
+   ],
+   [
+    "Kultūrinės spanguolės RIMI, 400 g",
+    "Šaldytas maistas > Šaldytos daržovės, vaisiai ir uogos > Šaldyti vaisiai ir uogos"
+   ],
+   [
+    "Daržovės kepti su rytiet. pagard. HORTEX,400g",
+    "Šaldytas maistas > Šaldytos daržovės, vaisiai ir uogos > Šaldytos daržovės ir daržovių mišiniai"
+   ],
+   [
+    "Daržovės kepimui su ital. pagard. HORTEX,400g",
+    "Šaldytas maistas > Šaldytos daržovės, vaisiai ir uogos > Šaldytos daržovės ir daržovių mišiniai"
+   ],
+   [
+    "Daržovės kepti su pr. ir paprika HORTEX, 400g",
+    "Šaldytas maistas > Šaldytos daržovės, vaisiai ir uogos > Šaldytos daržovės ir daržovių mišiniai"
+   ],
+   [
+    "Apkep.ir užšald.bulvių griežinėliai RIMI, 1kg",
+    "Šaldytas maistas > Šaldytos daržovės, vaisiai ir uogos > Šaldytos bulvės"
+   ],
+   [
+    "Šald. daržovės su višt. HORTEX MEXICAN, 450 g",
+    "Šaldytas maistas > Šaldyti kulinarijos ir konditerijos gaminiai > Šaldytas paruoštas vartojimui maistas"
+   ],
+   [
+    "Uogų tarta SALLING PRINCIP, 480 g",
+    "Šaldytas maistas > Šaldyti kulinarijos ir konditerijos gaminiai > Šaldyti duonos gaminiai, konditerija"
+   ]
+  ],
+  "uzkandziai -> duona": [
+   [
+    "Juoda duona su saulėgrąžomis JORĖ, 280g",
+    "Duonos gaminiai  > Duona > Juoda duona"
+   ],
+   [
+    "Plikyta KLAIPĖDOS duona su saulėgrąž., 400g",
+    "Duonos gaminiai  > Duona > Šviesi duona"
+   ],
+   [
+    "Saulėgrąžomis pagardinta duona JORĖ, 580g",
+    "Duonos gaminiai  > Duona > Juoda duona"
+   ],
+   [
+    "Juoda duona su saulėgrąžomis AGOTA, 375g",
+    "Duonos gaminiai  > Duona > Juoda duona"
+   ],
+   [
+    "Juoda duona su rug. ir saulėgr. AGOTOS, 340 g",
+    "Duonos gaminiai  > Duona > Juoda duona"
+   ],
+   [
+    "Krekeriai su roz. SALLING FOCACCINE, 200 g",
+    "Duonos gaminiai  > Duonos pakaitalai > Duoniukai, riestainiai, džiūvėsiai"
+   ],
+   [
+    "Krekeriai su pom. SALLING FOCACCINE, 200 g",
+    "Duonos gaminiai  > Duonos pakaitalai > Duoniukai, riestainiai, džiūvėsiai"
+   ],
+   [
+    "Krekeriai su sezamų sėklomis SALLING, 250 g",
+    "Duonos gaminiai  > Duonos pakaitalai > Duoniukai, riestainiai, džiūvėsiai"
+   ]
+  ],
+  "duona -> bakaleja": [
+   [
+    "Mini tortilijos SANTA MARIA ORIGINAL, 200g",
+    "Bakalėja > Pasaulio skoniai > Meksikos virtuvė"
+   ],
+   [
+    "Tortilijos SANTA MARIA ORIGINAL, 8 vnt, 320 g",
+    "Bakalėja > Pasaulio skoniai > Meksikos virtuvė"
+   ],
+   [
+    "Meksikietiškos tortilijos TEX MEX, 371g",
+    "Bakalėja > Pasaulio skoniai > Meksikos virtuvė"
+   ],
+   [
+    "Tortilijos viso gr. SANTA MARIA, 8 vnt, 320 g",
+    "Bakalėja > Pasaulio skoniai > Meksikos virtuvė"
+   ],
+   [
+    "Baton.su šok.GREENZ PROTEIN CAPPUCCINO, 32 g",
+    "Bakalėja > Funkcinis maistas > Sporto mityba"
+   ],
+   [
+    "Barščiai su skrebučiais MAGGI, 16g",
+    "Bakalėja > Greitai paruošiamas maistas > Greitai paruošiamos sriubos"
+   ],
+   [
+    "Įv. grūdų duonos mišinys RIMI FREEFROM, 500 g",
+    "Bakalėja > Funkcinis maistas > Be glitimo"
+   ],
+   [
+    "Plonos pilnagrūdės tortilijos SM, 8 vnt, 240g",
+    "Bakalėja > Pasaulio skoniai > Meksikos virtuvė"
+   ]
+  ],
+  "vaisiai -> bakaleja": [
+   [
+    "Česnakų granulės SALDVA, 32g",
+    "Bakalėja > Prieskoniai > Prieskoniai ir žolelės"
+   ],
+   [
+    "Spanguolių skonio kisielius KLINGAI, 250g",
+    "Bakalėja > Konditerijos priedai > Želė, kisielius, pudingai"
+   ],
+   [
+    "Malta raudonoji saldžioji paprika SALDVA, 25g",
+    "Bakalėja > Prieskoniai > Pipirai"
+   ],
+   [
+    "Dribsniai su datulėmis RIMI, 400 g",
+    "Bakalėja > Sausi pusryčiai ir batonėliai > Granola"
+   ],
+   [
+    "Marinuotas rausvas imbieras AJI, 200g",
+    "Bakalėja > Pasaulio skoniai > Japonų virtuvė"
+   ],
+   [
+    "Spanguolių skono želė KLINGAI, 80g",
+    "Bakalėja > Konditerijos priedai > Želė, kisielius, pudingai"
+   ],
+   [
+    "Malta aitrioji rūkyta paprika SALDVA, 25 g",
+    "Bakalėja > Prieskoniai > Pipirai"
+   ],
+   [
+    "Malta aitriosioji paprika SALDVA, 25 g",
+    "Bakalėja > Prieskoniai > Pipirai"
+   ]
+  ],
+  "saldumynai -> uzkandziai": [
+   [
+    "Humusas RIMI PLANET su karameliz.svogūn.,180g",
+    "RIMI konditerija ir kulinarija > Paruoštas maistas, kulinarija > Užkandžiai"
+   ]
+  ],
+  "kita -> vaisiai (grupė)": [
+   [
+    "Ličiai, 1kg",
+    "Vaisiai, daržovės ir gėlės > Vaisiai ir uogos > Egzotiniai vaisiai"
+   ],
+   [
+    "Dumplainiai, 100g",
+    "Vaisiai, daržovės ir gėlės > Vaisiai ir uogos > Egzotiniai vaisiai"
+   ],
+   [
+    "Kertuotis, 1 vnt",
+    "Vaisiai, daržovės ir gėlės > Vaisiai ir uogos > Egzotiniai vaisiai"
+   ],
+   [
+    "Anona, 1vnt",
+    "Vaisiai, daržovės ir gėlės > Vaisiai ir uogos > Egzotiniai vaisiai"
+   ],
+   [
+    "Tamarindai, 450g",
+    "Vaisiai, daržovės ir gėlės > Vaisiai ir uogos > Egzotiniai vaisiai"
+   ],
+   [
+    "Karambola, 1vnt",
+    "Vaisiai, daržovės ir gėlės > Vaisiai ir uogos > Egzotiniai vaisiai"
+   ],
+   [
+    "Džiov. mangų rutuliukai FAMILY GARDEN, 200 g",
+    "Vaisiai, daržovės ir gėlės > Vaisiai ir uogos > Egzotiniai vaisiai"
+   ],
+   [
+    "Geltonasis kertuotis, vnt",
+    "Vaisiai, daržovės ir gėlės > Vaisiai ir uogos > Egzotiniai vaisiai"
+   ]
+  ],
+  "konservai -> saldyta": [
+   [
+    "Sojų pupelės RIMI PLANET EDAMAME, 450 g",
+    "Šaldytas maistas > Šaldytos daržovės, vaisiai ir uogos > Šaldytos daržovės ir daržovių mišiniai"
+   ]
+  ],
+  "bakaleja -> namai (grupė)": [
+   [
+    "Bazilikų Pesto padažas SELECTION BY RIMI,130g",
+    "Bakalėja > Padažai, garstyčios, krienai > Pesto padažai"
+   ],
+   [
+    "TRADICINIS pomidorų padažas, 480g",
+    "Bakalėja > Padažai, garstyčios, krienai > Pomidorų padažai ir pasta"
+   ],
+   [
+    "Sojų padažas prie sušio AJI, 150ml",
+    "Bakalėja > Pasaulio skoniai > Sojos padažai"
+   ],
+   [
+    "Sojų padažas HEINZ, 150 ml",
+    "Bakalėja > Pasaulio skoniai > Sojos padažai"
+   ],
+   [
+    "Padažas makaronams su bazilikais RIMI, 390 g",
+    "Bakalėja > Padažai, garstyčios, krienai > Padažai maisto ruošimui ir makaronams"
+   ],
+   [
+    "Krapų PESTO padažas SELECTION BY RIMI, 130g",
+    "Bakalėja > Padažai, garstyčios, krienai > Pesto padažai"
+   ],
+   [
+    "Ruoš. makaronams SPAG.,BOLOG., MAGGI IDEA,44g",
+    "Bakalėja > Greitai paruošiamas maistas > Greitai paruošiami padažai"
+   ],
+   [
+    "Pom. padažas KĖDAINIŲ KONSERVAI PREMIUM, 500g",
+    "Bakalėja > Padažai, garstyčios, krienai > Pomidorų padažai ir pasta"
+   ]
+  ],
+  "vaisiai -> namai (grupė)": [
+   [
+    "Pomidorų PASSATA RIMI, 500 g",
+    "Bakalėja > Padažai, garstyčios, krienai > Padažai maisto ruošimui ir makaronams"
+   ],
+   [
+    "Pomidorų PESTO pad., SELECTION BY RIMI, 130g",
+    "Bakalėja > Padažai, garstyčios, krienai > Pesto padažai"
+   ],
+   [
+    "SALDŽIARŪGŠTIS ananasų pad. KĖDAINIŲ K. 440 g",
+    "Bakalėja > Padažai, garstyčios, krienai > Padažai maisto ruošimui ir makaronams"
+   ],
+   [
+    "Vaisių šerdies išėmėjas BANQUET,20x1.5cm",
+    "Namų ūkio ir laisvalaikio prekės > Virtuvės ir stalo serviravimo reikmenys  > Maisto ruošimo įrankiai"
+   ],
+   [
+    "Česnakų spaustukas iš aliuminio BANQUET",
+    "Namų ūkio ir laisvalaikio prekės > Virtuvės ir stalo serviravimo reikmenys  > Maisto ruošimo įrankiai"
+   ],
+   [
+    "Citrusinių vaisių sulčiaspaudė JC3003-GS",
+    "Namų ūkio ir laisvalaikio prekės > Buitinė technika ir elektronika  > Smulki virtuvės technika"
+   ]
+  ],
+  "kita -> saldumynai (grupė)": [
+   [
+    "Pieniniai javinukai JAVINĖ, 150 g",
+    "Saldumynai ir užkandžiai > Sausainiai ir vafliai > Sausainiai"
+   ],
+   [
+    "Irisas su pien.įd., ROSHEN MILKY SPLASH, 1kg",
+    "Saldumynai ir užkandžiai > Saldumynai > Sveriami saldainiai"
+   ],
+   [
+    "Aviečių skonio javinukai JAVINĖ, 150 g",
+    "Saldumynai ir užkandžiai > Sausainiai ir vafliai > Sausainiai"
+   ],
+   [
+    "Aviečių ir citr. sk. rūgštūs gum. BUBS, 155 g",
+    "Saldumynai ir užkandžiai > Saldumynai > Guminukai"
+   ]
+  ],
+  "kita -> vaikai": [
+   [
+    "Lipni juosta 19mmx33m",
+    "Namų ūkio ir laisvalaikio prekės > Mokyklinės ir kanceliarinės prekės > Klijai ir lipnios juostos"
+   ],
+   [
+    "Klijų lazdelė CENTRUM, 15 g",
+    "Namų ūkio ir laisvalaikio prekės > Mokyklinės ir kanceliarinės prekės > Klijai ir lipnios juostos"
+   ],
+   [
+    "Akvarelinis sąsiuvinis, A4, As-20, 20 l.",
+    "Namų ūkio ir laisvalaikio prekės > Mokyklinės ir kanceliarinės prekės > Popierius ir popieriaus produktai"
+   ],
+   [
+    "Vaik.dant.šep., JORDAN STEP 3-5 SOFT, 1vnt.",
+    "Vaikų ir kūdikių prekės > Vaikų, kūdikių higienos ir sveikatos prekės > Dantų pastos ir šepetėliai vaikams"
+   ],
+   [
+    "Vaik.dant.šep., JORDAN STEP 6-9 SOFT, 1vnt.",
+    "Vaikų ir kūdikių prekės > Vaikų, kūdikių higienos ir sveikatos prekės > Dantų pastos ir šepetėliai vaikams"
+   ],
+   [
+    "Akvarelinis sąsiuvinis, A3, 20 lapų, 160g",
+    "Namų ūkio ir laisvalaikio prekės > Mokyklinės ir kanceliarinės prekės > Popierius ir popieriaus produktai"
+   ],
+   [
+    "Guminė akis su šviesa FLUFFY, 6cm",
+    "Vaikų ir kūdikių prekės > Vaikų ir kūdikių žaislai > Lavinamieji žaislai"
+   ],
+   [
+    "Minkštos strėlytės 20 vnt. NERF ELITE F0040",
+    "Vaikų ir kūdikių prekės > Vaikų ir kūdikių žaislai > Žaisliniai šautuvai"
+   ]
+  ],
+  "gerimai -> pienas": [
+   [
+    "Ekolog. kokosų gėrimas BIONATURALIS, 400 ml",
+    "Bakalėja > Pasaulio skoniai > Kokosų pienas"
+   ],
+   [
+    "Kokosų gėrimas SALLING, 8 % rieb., 400 ml",
+    "Bakalėja > Pasaulio skoniai > Kokosų pienas"
+   ]
+  ],
+  "konservai -> vaisiai": [
+   [
+    "Virtos kukurūzų burbuolės 600g",
+    "Vaisiai, daržovės ir gėlės > Daržovės ir grybai > Apdorotos daržovės"
+   ],
+   [
+    "Virtos pupelės RIMI, 300 g",
+    "Vaisiai, daržovės ir gėlės > Daržovės ir grybai > Apdorotos daržovės"
+   ]
+  ],
+  "bakaleja -> konservai": [
+   [
+    "Kons. anan. griež. sirupe RIMI, 567 g / 340 g",
+    "Bakalėja > Konservuotas maistas > Konservuoti vaisiai ir uogos"
+   ],
+   [
+    "Ekol. avinžirniai SALLING EKO, 400/240 g",
+    "Bakalėja > Konservuotas maistas > Konservuoti avinžirniai, pupelės ir lęšiai"
+   ],
+   [
+    "Grūdų mišinys su lęšiais ACTIVUS & BV, 250 g",
+    "Bakalėja > Konservuotas maistas > Konservuoti avinžirniai, pupelės ir lęšiai"
+   ],
+   [
+    "Kiaul. trošk. su perl. kruop. ACTIVUS, 280 g",
+    "Bakalėja > Konservuotas maistas > Konservuotos sriubos"
+   ],
+   [
+    "Grikiai su višt., šitak. gryb. ACTIVUS, 250 g",
+    "Bakalėja > Konservuotas maistas > Konservuotos sriubos"
+   ],
+   [
+    "Gelt. garstyčių švelnus padažas HEINZ, 240 g",
+    "Bakalėja > Padažai, garstyčios, krienai > Garstyčios"
+   ],
+   [
+    "Ekol. boliv. balandos patiek. ACTIVUS, 250 g",
+    "Bakalėja > Konservuotas maistas > Konservuotos sriubos"
+   ]
+  ],
+  "vaisiai -> saldumynai": [
+   [
+    "Vaisių skonio želė JELLY, 1kg",
+    "Saldumynai ir užkandžiai > Saldumynai > Sveriami saldainiai"
+   ],
+   [
+    "Dž. šaltyje braškės su šok. ČIURLIONIS, 115 g",
+    "Saldumynai ir užkandžiai > Saldumynai > Saldainiai dėžutėse"
+   ]
+  ],
+  "saldyta -> pienas": [
+   [
+    "Tark. sūris picai ROKIŠKIO GRAND, 44 %, 250 g",
+    "Pieno produktai ir kiaušiniai > Sūris > Tarkuotas sūris"
+   ]
+  ],
+  "bakaleja -> saldumynai": [
+   [
+    "Avižiniai sausainiai JAVINĖ, 200 g",
+    "Saldumynai ir užkandžiai > Sausainiai ir vafliai > Sausainiai"
+   ],
+   [
+    "Saus. su viso grūdo dalių miltais RIMI, 300 g",
+    "Saldumynai ir užkandžiai > Sausainiai ir vafliai > Sausainiai"
+   ],
+   [
+    "Brašk., vanilės sk. rūgštūs sald. BUBS, 155 g",
+    "Saldumynai ir užkandžiai > Saldumynai > Guminukai"
+   ]
+  ],
+  "vaisiai -> mesa": [
+   [
+    "Marin. ančiukas įdaryt.obuol. KITCHEN ME, 1kg",
+    "Mėsa ir žuvis  > Marinuota mėsa ir žuvis > Marinuota paukštiena"
+   ],
+   [
+    "Marin. višč. blauzd. CHILI ir IMBIERAS, 1 kg",
+    "Mėsa ir žuvis  > Marinuota mėsa ir žuvis > Marinuota paukštiena"
+   ],
+   [
+    "Mar. kiaul. spr. dž. slyvų sk. BIOVELA, 780 g",
+    "Mėsa ir žuvis  > Marinuota mėsa ir žuvis > Marinuota kiauliena ir jautiena"
+   ]
+  ],
+  "kita -> bakaleja (grupė)": [
+   [
+    "Kokosų drožlės RIMI, 150g",
+    "Bakalėja > Konditerijos priedai > Kepinių priedai"
+   ],
+   [
+    "Bolivinių balandų miš. RIMI GREATLIFE, 400 g",
+    "Bakalėja > Kruopos > Kitos kruopos"
+   ],
+   [
+    "Maltas kuminas SALDVA, 22 g",
+    "Bakalėja > Prieskoniai > Prieskoniai ir žolelės"
+   ],
+   [
+    "Malta kalendra SALDVA, 25g",
+    "Bakalėja > Prieskoniai > Prieskoniai ir žolelės"
+   ],
+   [
+    "Maltas muskatas SALDVA, 22 g",
+    "Bakalėja > Prieskoniai > Prieskoniai ir žolelės"
+   ],
+   [
+    "Braškių skonio želė KLINGAI, 80g",
+    "Bakalėja > Konditerijos priedai > Želė, kisielius, pudingai"
+   ],
+   [
+    "Raudonėliai SALDVA, 7g",
+    "Bakalėja > Prieskoniai > Prieskoniai ir žolelės"
+   ],
+   [
+    "Kmynai SALDVA, 35g",
+    "Bakalėja > Prieskoniai > Prieskoniai ir žolelės"
+   ]
+  ],
+  "uzkandziai -> bakaleja": [
+   [
+    "Kukurūzų traškučiai NACHO SANTA MARIA, 475 g",
+    "Bakalėja > Pasaulio skoniai > Meksikos virtuvė"
+   ],
+   [
+    "Kukurūzų traškučiai NACHO SANTA MARIA, 185 g",
+    "Bakalėja > Pasaulio skoniai > Meksikos virtuvė"
+   ],
+   [
+    "Migdolų riekelės RIMI, 100 g",
+    "Bakalėja > Konditerijos priedai > Kepinių priedai"
+   ],
+   [
+    "Kuk. traškučiai su druska SANTA MARIA, 185 g",
+    "Bakalėja > Pasaulio skoniai > Meksikos virtuvė"
+   ],
+   [
+    "Migdolų miltai SALLING, 150 g",
+    "Bakalėja > Miltai ir miltų mišiniai > Kiti miltai ir krakmolas"
+   ],
+   [
+    "Traškūs šokoladiniai dribsniai RIMI, 375 g",
+    "Bakalėja > Sausi pusryčiai ir batonėliai > Granola"
+   ],
+   [
+    "Kuk. traškučiai su sūriu, SANTA MARIA, 185g",
+    "Bakalėja > Pasaulio skoniai > Meksikos virtuvė"
+   ],
+   [
+    "Kukur. traškučiai su sūriu SANTA MARIA, 475 g",
+    "Bakalėja > Pasaulio skoniai > Meksikos virtuvė"
+   ]
+  ],
+  "kita -> buitine": [
+   [
+    "Tual. pop. Grite Family, 8rit.,3sl.",
+    "Buitinės chemijos ir valymo priemonės > Tualetinis popierius, rankšluosčiai ir servetėlės  > Tualetinis popierius"
+   ],
+   [
+    "Tual.pop. ZEWA DELUXE PURE WHITE, 3sl. 24rit.",
+    "Buitinės chemijos ir valymo priemonės > Tualetinis popierius, rankšluosčiai ir servetėlės  > Tualetinis popierius"
+   ],
+   [
+    "Valymo serv. AT HOME CL. MULTI LEMON, 55 vnt.",
+    "Buitinės chemijos ir valymo priemonės > Kiti valikliai"
+   ],
+   [
+    "Tualet. popierius GRITE BLOSSOM, 8 rit., 3 sl",
+    "Buitinės chemijos ir valymo priemonės > Tualetinis popierius, rankšluosčiai ir servetėlės  > Tualetinis popierius"
+   ],
+   [
+    "Mikr.šl.langams MICROFIBRE SPONTEX, 1vnt",
+    "Buitinės chemijos ir valymo priemonės > Namų valymo reikmenys  > Kempinėlės ir šluostės"
+   ],
+   [
+    "Skal.miltel. NEUTRAL Colour Wash 1.188kg",
+    "Buitinės chemijos ir valymo priemonės > Skalbimo priemonės > Skalbimo milteliai"
+   ],
+   [
+    "Unit. val. HARPIC POWER PLUS DISINFECT, 750ml",
+    "Buitinės chemijos ir valymo priemonės > Tualeto valikliai - gaivikliai > Tualeto valikliai"
+   ],
+   [
+    "Vandenį minkštinančios tab. Clerit 30vnt",
+    "Buitinės chemijos ir valymo priemonės > Skalbyklių priežiūros priemonės"
+   ]
+  ],
+  "pienas -> konditerija": [
+   [
+    "Bandelė su varškės ir obuolių įdaru, 70g",
+    "Duonos gaminiai  > Bandelės ir spurgos"
+   ],
+   [
+    "Varškės sausainiai, 1 kg",
+    "RIMI konditerija ir kulinarija > Konditerijos gaminiai > Pyragaičiai"
+   ],
+   [
+    "Tortas su maskarponės sūriu (vidutinis), 1 kg",
+    "RIMI konditerija ir kulinarija > Konditerijos gaminiai > Tortai"
+   ],
+   [
+    "Pyragas su varške ir razinomis, 400 g",
+    "Duonos gaminiai  > Bandelės ir spurgos"
+   ],
+   [
+    "Mažas sviestinis MOČIUTĖS šakotis, 1 kg",
+    "RIMI konditerija ir kulinarija > Konditerijos gaminiai > Pyragai ir vyniotiniai"
+   ],
+   [
+    "Sviestinis MOČIUTĖS šakotis, 1 kg",
+    "RIMI konditerija ir kulinarija > Konditerijos gaminiai > Pyragai ir vyniotiniai"
+   ]
+  ],
+  "konservai -> zuvis": [
+   [
+    "Tuno gabaliukai savo sultyse RIMI MSC, 185g",
+    "Mėsa ir žuvis  > Apdorotos žuvies gaminiai > Konservuota žuvis ir jūros gėrybės"
+   ]
+  ],
+  "saldumynai -> bakaleja": [
+   [
+    "Dribsniai su šokoladu, braškėmis RIMI, 400 g",
+    "Bakalėja > Sausi pusryčiai ir batonėliai > Granola"
+   ],
+   [
+    "Juodojo šokolado diskeliai RIMI, 100g",
+    "Bakalėja > Konditerijos priedai > Kepinių priedai"
+   ],
+   [
+    "Baltojo šokolado skonio glajus, 100g",
+    "Bakalėja > Konditerijos priedai > Konditerijos papuošimai"
+   ],
+   [
+    "Baltojo šokolado diskeliai RIMI, 100g",
+    "Bakalėja > Konditerijos priedai > Kepinių priedai"
+   ],
+   [
+    "Kokosų skonio baltyminis batonėlis ME2U, 60 g",
+    "Bakalėja > Funkcinis maistas > Sporto mityba"
+   ],
+   [
+    "Šokolado skonio baltyminis batonėlis ME2U,60g",
+    "Bakalėja > Funkcinis maistas > Sporto mityba"
+   ],
+   [
+    "Batonėlis su šokol. GREENZ PROTEIN MANGO, 32g",
+    "Bakalėja > Funkcinis maistas > Sporto mityba"
+   ],
+   [
+    "Vaisiniai guminukai RIMI VYŠNIA, 35 g",
+    "Bakalėja > Funkcinis maistas > Produktai be pridėtinio cukraus"
+   ]
+  ],
+  "vaisiai -> uzkandziai": [
+   [
+    "Humusas RIMI PLANET su burokėliais, 180 g",
+    "RIMI konditerija ir kulinarija > Paruoštas maistas, kulinarija > Užkandžiai"
+   ],
+   [
+    "Barbekiu skonio bulvių lazdelės TAFFEL, 110 g",
+    "Saldumynai ir užkandžiai > Užkandžiai > Bulvių traškučiai"
+   ],
+   [
+    "Kep. grybai Shiitake vak. CHRUNCHITOS, 60 g",
+    "Saldumynai ir užkandžiai > Užkandžiai > Kiti užkandžiai"
+   ],
+   [
+    "Gr., laišk. česnakų sk. trašk. TAFFEL, 180 g",
+    "Saldumynai ir užkandžiai > Užkandžiai > Bulvių traškučiai"
+   ],
+   [
+    "Rieš. ir džiov.uogų miš.ARIMEX VELVET, 140g",
+    "Saldumynai ir užkandžiai > Džiovinti vaisiai ir riešutai > Džiovinti riešutai pakuotėse"
+   ]
+  ],
+  "pienas -> saldumynai": [
+   [
+    "Jogurto skonio javinukai JAVINĖ, 150 g",
+    "Saldumynai ir užkandžiai > Sausainiai ir vafliai > Sausainiai"
+   ],
+   [
+    "Saldainiai PAUKŠČIŲ PIENAS, 1 kg",
+    "Saldumynai ir užkandžiai > Saldumynai > Sveriami saldainiai"
+   ],
+   [
+    "Sutiršt. pieno skonio sausainiai SELGA, 180 g",
+    "Saldumynai ir užkandžiai > Sausainiai ir vafliai > Sausainiai"
+   ],
+   [
+    "Sviestinės lazdelės SELECTION, 100 g",
+    "Saldumynai ir užkandžiai > Sausainiai ir vafliai > Sausainiai"
+   ]
+  ],
+  "mesa -> pienas": [
+   [
+    "Sūrio užkandis „Rambyno“ su kumpiu, 45% 75g",
+    "Pieno produktai ir kiaušiniai > Sūris > Sūrio užkandžiai ir lazdelės"
+   ]
+  ],
+  "mesa -> kulinarija": [
+   [
+    "Kepti vištienos filė keps. KIDS HEAT&EAT,260g",
+    "Mėsa ir žuvis  > Apdorotos mėsos ir paukštienos gaminiai  > Mėsos patiekalai"
+   ],
+   [
+    "Vištien. šniceliai su tr. paniruote VP, 180 g",
+    "Mėsa ir žuvis  > Apdorotos mėsos ir paukštienos gaminiai  > Mėsos patiekalai"
+   ],
+   [
+    "Kiaulienos spirgučių užtepėlė su česn., 300g",
+    "Mėsa ir žuvis  > Apdorotos mėsos ir paukštienos gaminiai  > Mėsos patiekalai"
+   ],
+   [
+    "Lėtai ruošta anties kulšelė RIMI, 1 kg",
+    "Mėsa ir žuvis  > Apdorotos mėsos ir paukštienos gaminiai  > Mėsos patiekalai"
+   ],
+   [
+    "Lėtai ruošta anties krūt. filė RIMI, 1kg",
+    "Mėsa ir žuvis  > Apdorotos mėsos ir paukštienos gaminiai  > Mėsos patiekalai"
+   ]
+  ],
+  "augalai -> bakaleja (grupė)": [
+   [
+    "Bazilikas vazonėlyje, vnt",
+    "Vaisiai, daržovės ir gėlės > Daržovės ir grybai > Prieskoninės daržovės ir žolelės"
+   ],
+   [
+    "Kalendros vazonėlyje, vnt",
+    "Vaisiai, daržovės ir gėlės > Daržovės ir grybai > Prieskoninės daržovės ir žolelės"
+   ],
+   [
+    "Petražolės vazonėlyje, vnt",
+    "Vaisiai, daržovės ir gėlės > Daržovės ir grybai > Prieskoninės daržovės ir žolelės"
+   ],
+   [
+    "Čiobrelis vazonėlyje, vnt",
+    "Vaisiai, daržovės ir gėlės > Daržovės ir grybai > Prieskoninės daržovės ir žolelės"
+   ],
+   [
+    "Krapai vazonėlyje, vnt",
+    "Vaisiai, daržovės ir gėlės > Daržovės ir grybai > Prieskoninės daržovės ir žolelės"
+   ]
+  ],
+  "kita -> konditerija (grupė)": [
+   [
+    "Tartaletė su vaisiais, 1 kg",
+    "RIMI konditerija ir kulinarija > Konditerijos gaminiai > Tortai"
+   ]
+  ],
+  "vaisiai -> gerimai": [
+   [
+    "Ekologiškas obuolių actas BIONATURALIS, 300ml",
+    "Bakalėja > Aliejus ir actas > Actas ir koncentruotos citrinų sultys"
+   ],
+   [
+    "Spanguolių skonio kisielius ELMENHORSTER, 1 l",
+    "Gėrimai > Sultys, nektarai ir sulčių gėrimai > Nektarai"
+   ],
+   [
+    "Ekol. obuolių sidro actas BIONATURALIS, 250ml",
+    "Bakalėja > Aliejus ir actas > Actas ir koncentruotos citrinų sultys"
+   ],
+   [
+    "Ananasų ir kokosų glotnutis SUN365, 250ml",
+    "Gėrimai > Sultys, nektarai ir sulčių gėrimai > Šviežios sultys ir glotnučiai"
+   ],
+   [
+    "Abrikosų skonio kisielius ELMENHORSTER, 1 l",
+    "Gėrimai > Sultys, nektarai ir sulčių gėrimai > Nektarai"
+   ],
+   [
+    "Kivių glotnutis SUN365, 250ml",
+    "Gėrimai > Sultys, nektarai ir sulčių gėrimai > Šviežios sultys ir glotnučiai"
+   ],
+   [
+    "Energ. pasif., ananas. sk. gėr. ALIFE, 0,33 l",
+    "Gėrimai > Energiniai gėrimai"
+   ]
+  ],
+  "bakaleja -> vaisiai": [
+   [
+    "Džiovintos vyšnios RIMI, 150 g",
+    "Saldumynai ir užkandžiai > Džiovinti vaisiai ir riešutai > Džiovinti vaisiai pakuotėse"
+   ],
+   [
+    "Virti avinžirniai RIMI, 250 g",
+    "Vaisiai, daržovės ir gėlės > Daržovės ir grybai > Apdorotos daržovės"
+   ],
+   [
+    "Džiovintų mangų juostelės, 100g",
+    "Saldumynai ir užkandžiai > Džiovinti vaisiai ir riešutai > Džiovinti vaisiai pakuotėse"
+   ],
+   [
+    "Razinos ARIMEX, 500g",
+    "Saldumynai ir užkandžiai > Džiovinti vaisiai ir riešutai > Džiovinti vaisiai pakuotėse"
+   ],
+   [
+    "Džiovintas raudonasis kertuotis, 250 g",
+    "Vaisiai, daržovės ir gėlės > Vaisiai ir uogos > Egzotiniai vaisiai"
+   ]
+  ],
+  "vaikai -> duona (grupė)": [
+   [
+    "TOSTE vaikams skrudinimo duona, 250 g",
+    "Duonos gaminiai  > Duona > Sumuštinių duona"
+   ]
+  ],
+  "konservai -> bakaleja": [
+   [
+    "Kukurūzų kruopos SKANĖJA, 500 g",
+    "Bakalėja > Kruopos > Kitos kruopos"
+   ],
+   [
+    "Prieskonių miš.sriuboms, padažams SALDVA,35g",
+    "Bakalėja > Prieskoniai > Prieskonių mišiniai"
+   ],
+   [
+    "Kukurūzų krepšeliai TEX MEX, 12 vnt., 135g",
+    "Bakalėja > Pasaulio skoniai > Meksikos virtuvė"
+   ],
+   [
+    "Garstyčių milteliai SALDVA, 30g",
+    "Bakalėja > Prieskoniai > Prieskoniai ir žolelės"
+   ],
+   [
+    "Sūrio padažo mišinys SANTA MARIA, 16g",
+    "Bakalėja > Pasaulio skoniai > Meksikos virtuvė"
+   ],
+   [
+    "Sūrio sk. padažas S. MARIA NACHO STYLE, 250 g",
+    "Bakalėja > Pasaulio skoniai > Meksikos virtuvė"
+   ],
+   [
+    "Mangų čatnis SALLING, 370g",
+    "Bakalėja > Pasaulio skoniai > Kitų šalių maistas"
+   ],
+   [
+    "Gvakamolės padažo mišinys SANTA MARIA, 15g",
+    "Bakalėja > Pasaulio skoniai > Meksikos virtuvė"
+   ]
+  ],
+  "alkoholis -> mesa": [
+   [
+    "Viščiukas broileris karšto vyno marin., 1 kg",
+    "Mėsa ir žuvis  > Marinuota mėsa ir žuvis > Marinuota paukštiena"
+   ]
+  ],
+  "kita -> namai": [
+   [
+    "Žiem. langų plov. sk. -20 CLERIT, 4 l",
+    "Namų ūkio ir laisvalaikio prekės > Automobilių prekės > Automobilinė chemija"
+   ],
+   [
+    "Bengališkos ugnelės, 25 cm, CH26",
+    "Namų ūkio ir laisvalaikio prekės >  Jūsų šventei > Proginė atributika"
+   ],
+   [
+    "Krepšelis dovanoms hs 25x18x8cm",
+    "Namų ūkio ir laisvalaikio prekės >  Jūsų šventei > Dovanų pakavimo priemonės"
+   ],
+   [
+    "Fejerverkai tortams 14cm 4vnt",
+    "Namų ūkio ir laisvalaikio prekės >  Jūsų šventei > Proginė atributika"
+   ],
+   [
+    "Krepšelis dov.jumbo kraft 39x32x10cm",
+    "Namų ūkio ir laisvalaikio prekės >  Jūsų šventei > Dovanų pakavimo priemonės"
+   ],
+   [
+    "Krepšelis dov.didelis hs 32x26x10cm",
+    "Namų ūkio ir laisvalaikio prekės >  Jūsų šventei > Dovanų pakavimo priemonės"
+   ],
+   [
+    "Dub. su padėk. SECRET DE GOURMET, 4 vnt.",
+    "Namų ūkio ir laisvalaikio prekės > Virtuvės ir stalo serviravimo reikmenys  > Serviravimo indai ir įrankiai"
+   ],
+   [
+    "Krepšelis dov.buteliui HS 36x13x10cm",
+    "Namų ūkio ir laisvalaikio prekės >  Jūsų šventei > Dovanų pakavimo priemonės"
+   ]
+  ],
+  "vaikai -> buitine": [
+   [
+    "Vaikiškas muilas skalbimui RINGUVA, 150g",
+    "Buitinės chemijos ir valymo priemonės > Skalbimo priemonės > Muilas skalbimui"
+   ],
+   [
+    "Drėgn. servetėlės PAMPERS SENSITIVE, 4x52 vnt",
+    "Vaikų ir kūdikių prekės > Sauskelnės, servetėlės ir paklotai > Drėgnos ir popierinės servetėlės "
+   ],
+   [
+    "Kūdikių servetėlės PAMPERS WATER, 3 x 60 vnt.",
+    "Vaikų ir kūdikių prekės > Sauskelnės, servetėlės ir paklotai > Drėgnos ir popierinės servetėlės "
+   ],
+   [
+    "Drėgnos servetėlės HUGGIES PURE, 48 vnt.",
+    "Vaikų ir kūdikių prekės > Sauskelnės, servetėlės ir paklotai > Drėgnos ir popierinės servetėlės "
+   ],
+   [
+    "Kūdikių drabužių dėmių valiklis LOVELA, 1 l",
+    "Buitinės chemijos ir valymo priemonės > Skalbimo priemonės > Dėmių valikliai ir balinimo priemonės"
+   ]
+  ],
+  "duona -> uzkandziai": [
+   [
+    "Sėklų mišinys duonai ARIMEX 100g",
+    "Saldumynai ir užkandžiai > Džiovinti vaisiai ir riešutai"
+   ],
+   [
+    "Sv. riestainiai su sūriu SEL. BY RIMI, 100 g",
+    "Saldumynai ir užkandžiai > Užkandžiai > Kiti užkandžiai"
+   ]
+  ],
+  "namai -> bakaleja (grupė)": [
+   [
+    "Gel. maistiniai dažai DR.OETKER (raud.), 10g",
+    "Bakalėja > Konditerijos priedai > Konditerijos papuošimai"
+   ],
+   [
+    "Gel. maistiniai dažai DR.OETKER (žali), 10g",
+    "Bakalėja > Konditerijos priedai > Konditerijos papuošimai"
+   ],
+   [
+    "Gel. maistiniai dažai DR.OETKER (gelt.), 10g",
+    "Bakalėja > Konditerijos priedai > Konditerijos papuošimai"
+   ],
+   [
+    "Gel. maistiniai dažai DR.OETKER (mėlyni), 10g",
+    "Bakalėja > Konditerijos priedai > Konditerijos papuošimai"
+   ]
+  ],
+  "namai -> vaikai": [
+   [
+    "Piešimo sąsiuvinis A4, 120 gsm, 20 lap.",
+    "Namų ūkio ir laisvalaikio prekės > Mokyklinės ir kanceliarinės prekės > Popierius ir popieriaus produktai"
+   ],
+   [
+    "Kortų žaidimas MINERO G3605EN",
+    "Vaikų ir kūdikių prekės > Vaikų ir kūdikių žaislai > Stalo žaidimai ir dėlionės"
+   ],
+   [
+    "Žaidimas MONEY TALKS TACTIC 61240T",
+    "Vaikų ir kūdikių prekės > Vaikų ir kūdikių žaislai > Stalo žaidimai ir dėlionės"
+   ],
+   [
+    "Piešimo sąsiuvinis A3, 20psl.",
+    "Namų ūkio ir laisvalaikio prekės > Mokyklinės ir kanceliarinės prekės > Popierius ir popieriaus produktai"
+   ],
+   [
+    "Šviesą atspindintis pakabukas Šypsena",
+    "Namų ūkio ir laisvalaikio prekės > Mokyklinės ir kanceliarinės prekės > Atšvaitai"
+   ],
+   [
+    "Loginis žaidimas MAGIC SNAKE",
+    "Vaikų ir kūdikių prekės > Vaikų ir kūdikių žaislai > Lavinamieji žaislai"
+   ],
+   [
+    "Tušinukas DELI P1-VINTAGE, 0,7 mm, mėlynas",
+    "Namų ūkio ir laisvalaikio prekės > Mokyklinės ir kanceliarinės prekės > Rašymo priemonės"
+   ],
+   [
+    "Pūk. užrašų knyga NEBULOUS STARS, 11455",
+    "Vaikų ir kūdikių prekės > Vaikų ir kūdikių žaislai > Lavinamieji žaislai"
+   ]
+  ],
+  "pienas -> uzkandziai": [
+   [
+    "Saldžiosios paprikos įd.sūriu, 200/150 g",
+    "RIMI konditerija ir kulinarija > Paruoštas maistas, kulinarija > Užkandžiai"
+   ],
+   [
+    "Žaliosios alyvuogės įd. sūriu, 200/150 g",
+    "RIMI konditerija ir kulinarija > Paruoštas maistas, kulinarija > Užkandžiai"
+   ],
+   [
+    "Raudonieji pipirai įd. sūriu, 200/150 g",
+    "RIMI konditerija ir kulinarija > Paruoštas maistas, kulinarija > Užkandžiai"
+   ],
+   [
+    "Geltonieji paprikos įd. sūriu, 200/150 g",
+    "RIMI konditerija ir kulinarija > Paruoštas maistas, kulinarija > Užkandžiai"
+   ],
+   [
+    "Sviest. lazd. su sūriu SELECT. BY RIMI, 100 g",
+    "Saldumynai ir užkandžiai > Užkandžiai > Kiti užkandžiai"
+   ],
+   [
+    "Lęšių trašk. sūrio sk. OHO ŽALGIRIS, 100 g",
+    "Saldumynai ir užkandžiai > Užkandžiai > Kukurūzų užkandžiai ir spragėsiai"
+   ],
+   [
+    "Žemės riešutai su mėlyn. sūriu TAFFEL, 140 g",
+    "Saldumynai ir užkandžiai > Džiovinti vaisiai ir riešutai > Džiovinti riešutai pakuotėse"
+   ],
+   [
+    "Žemės riešutai luob. RIMI, sūrio sk. 140 g",
+    "Saldumynai ir užkandžiai > Džiovinti vaisiai ir riešutai > Džiovinti riešutai pakuotėse"
+   ]
+  ],
+  "kulinarija -> vaisiai": [
+   [
+    "Coleslaw salotos, 400 g",
+    "Vaisiai, daržovės ir gėlės > Daržovės ir grybai > Apdorotos daržovės"
+   ]
+  ],
+  "kulinarija -> konservai": [
+   [
+    "Ekol. sviestin. moliūgų sriuba ACTIVUS, 400 g",
+    "Bakalėja > Konservuotas maistas > Konservuotos sriubos"
+   ],
+   [
+    "Žirnių sriuba su kumpiu RIMI, 470 g",
+    "Bakalėja > Konservuotas maistas > Konservuotos sriubos"
+   ],
+   [
+    "Ekol. aštri veg. pupel. sriuba ACTIVUS, 400 g",
+    "Bakalėja > Konservuotas maistas > Konservuotos sriubos"
+   ],
+   [
+    "Ekologiška burokėlių sriuba ACTIVUS, 400 g",
+    "Bakalėja > Konservuotas maistas > Konservuotos sriubos"
+   ],
+   [
+    "Raug. kop. sriuba su kum. RIMI, 440 g",
+    "Bakalėja > Konservuotas maistas > Konservuotos sriubos"
+   ],
+   [
+    "Ekologiška trijų lęšių sriuba ACTIVUS, 400 g",
+    "Bakalėja > Konservuotas maistas > Konservuotos sriubos"
+   ],
+   [
+    "Ekol. darž. sriuba MINESTRONE ACTIVUS, 400 g",
+    "Bakalėja > Konservuotas maistas > Konservuotos sriubos"
+   ],
+   [
+    "Ekol. trinta pievagr. sriuba ACTIVUS, 400 g",
+    "Bakalėja > Konservuotas maistas > Konservuotos sriubos"
+   ]
+  ],
+  "pienas -> bakaleja": [
+   [
+    "Grietinėlės standiklis DR. OETKER, 9 g",
+    "Bakalėja > Konditerijos priedai > Želė, kisielius, pudingai"
+   ],
+   [
+    "Ryžių trapučiai RIMI su sūriu, 25 g",
+    "Bakalėja > Funkcinis maistas > Supermaistas"
+   ],
+   [
+    "Grietinėlės skonio želė su vitaminu C, 70g",
+    "Bakalėja > Konditerijos priedai > Želė, kisielius, pudingai"
+   ],
+   [
+    "Ryžių užkand. Čederio sūrio sk. TASTEES, 65 g",
+    "Bakalėja > Funkcinis maistas > Supermaistas"
+   ],
+   [
+    "Ryžių užkandis sūrio sk. TASTEES WASABI, 65 g",
+    "Bakalėja > Funkcinis maistas > Supermaistas"
+   ],
+   [
+    "Sūrio sk. kukurūzų trašk. SANTA MARIA, 185 g",
+    "Bakalėja > Pasaulio skoniai > Meksikos virtuvė"
+   ],
+   [
+    "Priesk. mišinys MAGGI tr. sūriui gaminti, 40g",
+    "Bakalėja > Prieskoniai > Prieskonių mišiniai"
+   ]
+  ],
+  "buitine -> namai": [
+   [
+    "Dovanų maišelia M dydis",
+    "Namų ūkio ir laisvalaikio prekės >  Jūsų šventei > Dovanų pakavimo priemonės"
+   ],
+   [
+    "Dovanų maišėlis, 36 x 10.5 x 10.5 cm",
+    "Namų ūkio ir laisvalaikio prekės >  Jūsų šventei > Dovanų pakavimo priemonės"
+   ],
+   [
+    "Dovanų maišelia S dydis",
+    "Namų ūkio ir laisvalaikio prekės >  Jūsų šventei > Dovanų pakavimo priemonės"
+   ],
+   [
+    "Dovanų maišelia XL dydis",
+    "Namų ūkio ir laisvalaikio prekės >  Jūsų šventei > Dovanų pakavimo priemonės"
+   ],
+   [
+    "Dovanų maišelia L dydis",
+    "Namų ūkio ir laisvalaikio prekės >  Jūsų šventei > Dovanų pakavimo priemonės"
+   ],
+   [
+    "Dovanų maišelis, 26 x 32 x 10 cm, CH26",
+    "Namų ūkio ir laisvalaikio prekės >  Jūsų šventei > Dovanų pakavimo priemonės"
+   ],
+   [
+    "Dovanų maišelis (vidutinis)",
+    "Namų ūkio ir laisvalaikio prekės >  Jūsų šventei > Dovanų pakavimo priemonės"
+   ],
+   [
+    "Dovanų maišelis buteliui",
+    "Namų ūkio ir laisvalaikio prekės >  Jūsų šventei > Dovanų pakavimo priemonės"
+   ]
+  ],
+  "saldumynai -> pienas": [
+   [
+    "Tepusis mišinys PHILADELPHIA MILKA, 175 g",
+    "Pieno produktai ir kiaušiniai > Sūris > Tepamieji sūriai"
+   ]
+  ],
+  "vaisiai -> vaikai (grupė)": [
+   [
+    "Avižų košė su kriauš. ir mang. SEMPER, 120 g",
+    "Vaikų ir kūdikių prekės > Kūdikių tyrelės > Vaisinės ir desertinės kūdikių tyrelės"
+   ],
+   [
+    "Avižų košė su brašk. ir bananu SEMPER, 120 g",
+    "Vaikų ir kūdikių prekės > Kūdikių tyrelės > Vaisinės ir desertinės kūdikių tyrelės"
+   ],
+   [
+    "Avižų košė su kriauš. ir abrik. SEMPER, 120 g",
+    "Vaikų ir kūdikių prekės > Kūdikių tyrelės > Vaisinės ir desertinės kūdikių tyrelės"
+   ],
+   [
+    "Avižų košė su kriauš. dž. slyv. SEMPER, 120 g",
+    "Vaikų ir kūdikių prekės > Kūdikių tyrelės > Vaisinės ir desertinės kūdikių tyrelės"
+   ],
+   [
+    "Avižų košė su obuoliais SEMPER, 6 mėn, 120 g",
+    "Vaikų ir kūdikių prekės > Kūdikių tyrelės > Vaisinės ir desertinės kūdikių tyrelės"
+   ],
+   [
+    "Ekol. glotn. su ob., slyv. SALLING EKO, 90 g",
+    "Vaikų ir kūdikių prekės > Kūdikių tyrelės > Vaisinės ir desertinės kūdikių tyrelės"
+   ],
+   [
+    "Mango tyrelė SEMPER 6 +, 110 g",
+    "Vaikų ir kūdikių prekės > Kūdikių tyrelės > Vaisinės ir desertinės kūdikių tyrelės"
+   ],
+   [
+    "Avižų košė su mėlyn. ir obuol. SEMPER, 120 g",
+    "Vaikų ir kūdikių prekės > Kūdikių tyrelės > Vaisinės ir desertinės kūdikių tyrelės"
+   ]
+  ],
+  "vaisiai -> kulinarija": [
+   [
+    "Daržovių mišinys FIT & EASY COLESLAW, 300 g",
+    "Vaisiai, daržovės ir gėlės > Daržovės ir grybai > Salotos ir jų mišiniai"
+   ],
+   [
+    "Virta višč. puselė su česnaku VP, a. r., 1 kg",
+    "Mėsa ir žuvis  > Apdorotos mėsos ir paukštienos gaminiai  > Mėsos patiekalai"
+   ]
+  ],
+  "zuvis -> gyvunai (grupė)": [
+   [
+    "Kač.ėd. NUTRIBALANCE laš.menk.upėt.415g",
+    "Gyvūnų prekės > Konservuotas kačių maistas"
+   ],
+   [
+    "Kreminiai skanėstai su lašiša SHEBA, 4*12 g",
+    "Gyvūnų prekės > Skanėstai katėms"
+   ],
+   [
+    "Kons. ėd. kat. BRIT PR., žuv. rin., 4 x 100 g",
+    "Gyvūnų prekės > Konservuotas kačių maistas"
+   ],
+   [
+    "Kač. ėdalas su višt. menk. NUTRIBALA., 1,2 kg",
+    "Gyvūnų prekės > Konservuotas kačių maistas"
+   ]
+  ],
+  "mesa -> zuvis": [
+   [
+    "Tuno paštetas ARGETA, 95 g",
+    "Mėsa ir žuvis  > Apdorotos žuvies gaminiai > Konservuota žuvis ir jūros gėrybės"
+   ],
+   [
+    "Tuno paštetas CALVO, 150 g",
+    "Mėsa ir žuvis  > Apdorotos žuvies gaminiai > Konservuota žuvis ir jūros gėrybės"
+   ],
+   [
+    "Tuno paštetas su alyvuogėmis CALVO, 150 g",
+    "Mėsa ir žuvis  > Apdorotos žuvies gaminiai > Konservuota žuvis ir jūros gėrybės"
+   ],
+   [
+    "Sil. filė gab. su miš. gryb. al. VIČI, 210 g",
+    "Mėsa ir žuvis  > Apdorotos žuvies gaminiai > Silkės ir jų gaminiai "
+   ]
+  ],
+  "gerimai -> kava": [
+   [
+    "Ek. arb. gėrimas SUN365 KOMBUCHA TRADIT., 1l",
+    "Gėrimai > Gaivieji gėrimai > Šalta ir fermentuota arbata"
+   ],
+   [
+    "Citrinų skonio gaivusis gėrimas NESTEA, 1,5l",
+    "Gėrimai > Gaivieji gėrimai > Šalta ir fermentuota arbata"
+   ],
+   [
+    "Gėrimas NESQUIK INSTANT COCOA, 300 g",
+    "Bakalėja > Kava ir kakava > Kakava"
+   ],
+   [
+    "Eko.arb.gėrimas SUN365 KOMBUCHA MELISSA H.,1l",
+    "Gėrimai > Gaivieji gėrimai > Šalta ir fermentuota arbata"
+   ],
+   [
+    "Ek.arb. gėrimas SUN365 KOMBUCHA TRADIT., 0,5l",
+    "Gėrimai > Gaivieji gėrimai > Šalta ir fermentuota arbata"
+   ],
+   [
+    "Ek.arb. gėrimas SUN365 KOMBUCHA MELISSA, 0,5l",
+    "Gėrimai > Gaivieji gėrimai > Šalta ir fermentuota arbata"
+   ],
+   [
+    "Citrusinių vaisių sk.gaiv,gėrimas NESTEA,1,5l",
+    "Gėrimai > Gaivieji gėrimai > Šalta ir fermentuota arbata"
+   ],
+   [
+    "Gėrimas NESQUIK INSTANT COCOA, 150 g",
+    "Bakalėja > Kava ir kakava > Kakava"
+   ]
+  ],
+  "kita -> duona (grupė)": [
+   [
+    "Sluok. tešlos krep. SALLING PRINCIP, 54 g",
+    "Duonos gaminiai  > Duonos pakaitalai > Duoniukai, riestainiai, džiūvėsiai"
+   ],
+   [
+    "Kantučiniai su migd. SALLING PRINCIP, 200 g",
+    "Duonos gaminiai  > Duonos pakaitalai > Duoniukai, riestainiai, džiūvėsiai"
+   ],
+   [
+    "Sūrieji tešlos šaukšteliai LAIMA, 200g",
+    "Duonos gaminiai  > Duonos pakaitalai > Konditeriniai krepšeliai, šaukšteliai"
+   ]
+  ],
+  "kita -> zuvis (grupė)": [
+   [
+    "Tuno fil.alyv.aliej.RIMI MARE, MSC 3x80g",
+    "Mėsa ir žuvis  > Apdorotos žuvies gaminiai > Konservuota žuvis ir jūros gėrybės"
+   ],
+   [
+    "Tuno f.savo sul. RIMI MARE,MSC 3 x 80 g",
+    "Mėsa ir žuvis  > Apdorotos žuvies gaminiai > Konservuota žuvis ir jūros gėrybės"
+   ],
+   [
+    "Tuno gabaliukai su Chalapos papr. CALVO, 142g",
+    "Mėsa ir žuvis  > Apdorotos žuvies gaminiai > Konservuota žuvis ir jūros gėrybės"
+   ]
+  ],
+  "kita -> pienas (grupė)": [
+   [
+    "Ant kr. laik. vištų kiauš. ZUJŲ, M, 10 vnt.",
+    "Pieno produktai ir kiaušiniai > Kiaušiniai > 2 - Ant kraiko laikomų vištų kiaušiniai "
+   ]
+  ],
+  "pienas -> namai (grupė)": [
+   [
+    "Sviestinė AMBITION, 16 x 11 cm",
+    "Namų ūkio ir laisvalaikio prekės > Virtuvės ir stalo serviravimo reikmenys  > Serviravimo indai ir įrankiai"
+   ]
+  ],
+  "konservai -> namai (grupė)": [
+   [
+    "Padažo samtelis AMBITION NAPOLI",
+    "Namų ūkio ir laisvalaikio prekės > Virtuvės ir stalo serviravimo reikmenys  > Maisto ruošimo įrankiai"
+   ],
+   [
+    "Saldž.pad.su anan.KĖDAINIŲ KONSERVAI, 480 g",
+    "Bakalėja > Padažai, garstyčios, krienai > Pomidorų padažai ir pasta"
+   ],
+   [
+    "Priesk. miš. višt. su sūrio pad. MAGGI, 32 g",
+    "Bakalėja > Greitai paruošiamas maistas > Greitai paruošiami padažai"
+   ],
+   [
+    "Napoletana pad. su darž. KĖDAINIŲ KONS. 410 g",
+    "Bakalėja > Padažai, garstyčios, krienai > Pomidorų padažai ir pasta"
+   ]
+  ],
+  "konditerija -> namai (grupė)": [
+   [
+    "Desert. šaukštas AMBITION NAPOLI, 3 vnt.",
+    "Namų ūkio ir laisvalaikio prekės > Virtuvės ir stalo serviravimo reikmenys  > Serviravimo indai ir įrankiai"
+   ],
+   [
+    "Dviejų aukštų torto stov. AMBITION LEILA",
+    "Namų ūkio ir laisvalaikio prekės > Virtuvės ir stalo serviravimo reikmenys  > Serviravimo indai ir įrankiai"
+   ],
+   [
+    "USB-A/C šakotuvas CANYON DS-02 4IN1",
+    "Namų ūkio ir laisvalaikio prekės > Buitinė technika ir elektronika  > Elektronikos prekės"
+   ],
+   [
+    "Kep.f.keks. LOVARIO, 41,2x26,5x3cm, AW26",
+    "Namų ūkio ir laisvalaikio prekės > Virtuvės ir stalo serviravimo reikmenys  > Puodai, keptuvės ir kepimo formos"
+   ]
+  ],
+  "uzkandziai -> zuvis": [
+   [
+    "Tuno gabal.saulėgr.aliej. RIMI MARE, MSC 185g",
+    "Mėsa ir žuvis  > Apdorotos žuvies gaminiai > Konservuota žuvis ir jūros gėrybės"
+   ]
+  ],
+  "mesa -> gyvunai (grupė)": [
+   [
+    "Kalakutienos, stirnien. juostos PRIMA DOG,80g",
+    "Gyvūnų prekės > Skanėstai šunims"
+   ],
+   [
+    "Kons. ėdalas kat. su mėsa SHEBA DUETT, 4X85g",
+    "Gyvūnų prekės > Konservuotas kačių maistas"
+   ],
+   [
+    "Kreminiai skanėstai su vištiena SHEBA, 4*12 g",
+    "Gyvūnų prekės > Skanėstai katėms"
+   ]
+  ],
+  "augalai -> buitine": [
+   [
+    "Tualet. popierius GRITE ORCHIDEA, 3sl., 8rit.",
+    "Buitinės chemijos ir valymo priemonės > Tualetinis popierius, rankšluosčiai ir servetėlės  > Tualetinis popierius"
+   ]
+  ],
+  "uzkandziai -> saldumynai": [
+   [
+    "Traškus žemės riešutų kremas RIMI, 1 kg",
+    "Bakalėja > Konservuotas maistas > Šokolado ir riešutų kremai"
+   ],
+   [
+    "Sald. NOMEDA su riešutų kremu ir želė, 1 kg",
+    "Saldumynai ir užkandžiai > Saldumynai > Sveriami saldainiai"
+   ],
+   [
+    "Ekol. traškus rieš. kremas SALLING EKO, 340 g",
+    "Bakalėja > Konservuotas maistas > Šokolado ir riešutų kremai"
+   ],
+   [
+    "Migdolų kremas SELECTION BY RIMI, 200 g",
+    "Bakalėja > Konservuotas maistas > Šokolado ir riešutų kremai"
+   ],
+   [
+    "Anakardžių kremas SELECTION BY RIMI, 200 g",
+    "Bakalėja > Konservuotas maistas > Šokolado ir riešutų kremai"
+   ],
+   [
+    "Saulėgrąžų chalva RIMI, vanilės skonio, 60 g",
+    "Saldumynai ir užkandžiai > Saldumynai > Kiti saldumynai"
+   ],
+   [
+    "Sald. WERTHER'S SALTED CARAMEL POPCORN, 140 g",
+    "Saldumynai ir užkandžiai > Saldumynai > Saldainiai ir dražė"
+   ],
+   [
+    "Sald. WERTHER'S ORIGINAL CAR. POPCORN, 140 g",
+    "Saldumynai ir užkandžiai > Saldumynai > Saldainiai ir dražė"
+   ]
+  ],
+  "pienas -> vaikai (grupė)": [
+   [
+    "Geriam. jogurtas braš., banan. SEMPER, 90 g",
+    "Vaikų ir kūdikių prekės > Kūdikių tyrelės > Vaisinės ir desertinės kūdikių tyrelės"
+   ],
+   [
+    "Geriam. jogurtas su abrikosais SEMPER, 90 g",
+    "Vaikų ir kūdikių prekės > Kūdikių tyrelės > Vaisinės ir desertinės kūdikių tyrelės"
+   ]
+  ],
+  "konditerija -> kulinarija": [
+   [
+    "Keksas KALĖDINIS AGUONŲ ŠOKIS, 420 g",
+    "RIMI konditerija ir kulinarija > Konditerijos gaminiai > Šakočiai"
+   ],
+   [
+    "Pyragas PANETTONE DOLCE DELLE FESTE, 500 g",
+    "RIMI konditerija ir kulinarija > Konditerijos gaminiai > Šakočiai"
+   ],
+   [
+    "Pyrag. PANETTONE ORE LIETE su pist. kr., 500g",
+    "RIMI konditerija ir kulinarija > Konditerijos gaminiai > Šakočiai"
+   ],
+   [
+    "Pyragas PANETTONE LIMONCELLO su kremu, 500 g",
+    "RIMI konditerija ir kulinarija > Konditerijos gaminiai > Šakočiai"
+   ],
+   [
+    "Atitirp. apelsinų sk. keksas su cukat., 420 g",
+    "RIMI konditerija ir kulinarija > Konditerijos gaminiai > Šakočiai"
+   ]
+  ],
+  "pienas -> vaisiai": [
+   [
+    "Bulvių košė su grietinėle, MAGGI, 35g",
+    "Bakalėja > Greitai paruošiamas maistas > Greitai paruošiamos bulvių košės"
+   ],
+   [
+    "Sviesto skonio buvių košė MAGGI, 35g",
+    "Bakalėja > Greitai paruošiamas maistas > Greitai paruošiamos bulvių košės"
+   ]
+  ],
+  "mesa -> namai (grupė)": [
+   [
+    "Vištien. ruošinys griet.žol., MAGGI IDEA, 30g",
+    "Bakalėja > Greitai paruošiamas maistas > Greitai paruošiami padažai"
+   ],
+   [
+    "Ruošinys vištienai su česn., MAGGI IDEA, 30 g",
+    "Bakalėja > Greitai paruošiamas maistas > Greitai paruošiami padažai"
+   ]
+  ],
+  "bakaleja -> uzkandziai": [
+   [
+    "Sėklų miš. su braškėmis BEATOS VIRTUVĖ, 150 g",
+    "Saldumynai ir užkandžiai > Džiovinti vaisiai ir riešutai > Saulėgrąžos, moliūgų ir kitos sėklos"
+   ],
+   [
+    "Lęšių trašk. krapų, česn. sk. ŽALGIRIS, 100 g",
+    "Saldumynai ir užkandžiai > Užkandžiai > Daržovių traškučiai"
+   ]
+  ],
+  "gerimai -> vaikai (grupė)": [
+   [
+    "Geriam. jogurt. tyrė SEMPER SMOOTHIE, 90 g",
+    "Vaikų ir kūdikių prekės > Kūdikių tyrelės > Vaisinės ir desertinės kūdikių tyrelės"
+   ],
+   [
+    "Geriamoji obuolių mangų tyrė SMOOTHIE, 90 g",
+    "Vaikų ir kūdikių prekės > Kūdikių tyrelės > Vaisinės ir desertinės kūdikių tyrelės"
+   ],
+   [
+    "Geriamoji obuolių braškių tyrė SMOOTHIE, 90 g",
+    "Vaikų ir kūdikių prekės > Kūdikių tyrelės > Vaisinės ir desertinės kūdikių tyrelės"
+   ],
+   [
+    "Kokteil. su aviet. SEMPER YUM., 12 mėn., 120g",
+    "Vaikų ir kūdikių prekės > Kūdikių tyrelės > Vaisinės ir desertinės kūdikių tyrelės"
+   ],
+   [
+    "Kokteil. su mėlyn. SEMPER YUM., 12 mėn., 120g",
+    "Vaikų ir kūdikių prekės > Kūdikių tyrelės > Vaisinės ir desertinės kūdikių tyrelės"
+   ]
+  ],
+  "kosmetika -> pienas (grupė)": [
+   [
+    "Lyd. kremas su karam. svog. MEMEL BLUE, 140 g",
+    "Pieno produktai ir kiaušiniai > Sūris > Lydyti sūriai"
+   ]
+  ],
+  "kita -> gyvunai": [
+   [
+    "Kač. NUTRIBALANCE paukš.verš.avien.415g",
+    "Gyvūnų prekės > Konservuotas kačių maistas"
+   ],
+   [
+    "Apdor.odos sukt.višt. PrimaDog,5vnt,180g",
+    "Gyvūnų prekės > Skanėstai šunims"
+   ],
+   [
+    "Ant.apdor.odos lazd. PrimaDog 11vnt,100g",
+    "Gyvūnų prekės > Skanėstai šunims"
+   ],
+   [
+    "Kač. ėdal. su mės. gab. NUTRIBALANCE, 12x100g",
+    "Gyvūnų prekės > Konservuotas kačių maistas"
+   ],
+   [
+    "Višt.apdor.odos lazd.PrimaDog 11vnt,100g",
+    "Gyvūnų prekės > Skanėstai šunims"
+   ]
+  ],
+  "kita -> kosmetika": [
+   [
+    "Hig.įklotai LIBRESSE NORMAL BLACK, 30 vnt.",
+    "Kosmetika ir higiena > Intymios higienos prekės > Higieniniai įklotai"
+   ],
+   [
+    "Tarpdančių siūlas JORDAN EXPAND, 25m.",
+    "Kosmetika ir higiena > Burnos priežiūros priemonės > Dantų siūlai ir krapštukai"
+   ],
+   [
+    "D.šepet. JORDAN TARGET SENSIT.ULTRASOFT,1vnt.",
+    "Kosmetika ir higiena > Burnos priežiūros priemonės > Dantų šepetėliai"
+   ],
+   [
+    "Tarpdančių siūlas JORDAN EVERYDAY,50m+10m",
+    "Kosmetika ir higiena > Burnos priežiūros priemonės > Dantų siūlai ir krapštukai"
+   ],
+   [
+    "Deogel Lady Speed Stick Fitness 65g",
+    "Kosmetika ir higiena > Dezodorantai > Dezodorantai moterims"
+   ],
+   [
+    "Vaik. kūn .praus. MARGARITA KAKĖ MAKĖ, 250ml",
+    "Vaikų ir kūdikių prekės > Vaikų, kūdikių higienos ir sveikatos prekės > Šampūnai, prausikliai, kremai ir losjonai"
+   ],
+   [
+    "Vyr.piešt. dezod. OLD SPICE CAPTAIN,85ml",
+    "Kosmetika ir higiena > Dezodorantai > Dezodorantai vyrams"
+   ],
+   [
+    "Šlap.suger.paket.mot.TENA LADY NORMAL,12vnt.",
+    "Kosmetika ir higiena > Intymios higienos prekės > Urologiniai įklotai"
+   ]
+  ],
+  "duona -> saldumynai": [
+   [
+    "Raguolis su kak.ir van.sk.įd.7 DAYS MINI,185g",
+    "Saldumynai ir užkandžiai > Sausainiai ir vafliai > Sausainiai"
+   ]
+  ],
+  "kava -> alkoholis": [
+   [
+    "Ekol. put. arbata ACALA SPRITZ SYLE, 0,75 l",
+    "Alkoholiniai ir nealkoholiniai gėrimai > Nealkoholiniai gėrimai > Nealkoholinis vynas"
+   ],
+   [
+    "Ekol. put. arbata ACALA MIMOSA SYLE, 0,75 l",
+    "Alkoholiniai ir nealkoholiniai gėrimai > Nealkoholiniai gėrimai > Nealkoholinis vynas"
+   ],
+   [
+    "Ekol. put. arbata ACALA WINTER SPICED, 0,75 l",
+    "Alkoholiniai ir nealkoholiniai gėrimai > Nealkoholiniai gėrimai > Nealkoholinis vynas"
+   ],
+   [
+    "Putojanti arbata ACALA VOYAGE ROSE, 0,75 l",
+    "Alkoholiniai ir nealkoholiniai gėrimai > Nealkoholiniai gėrimai > Nealkoholinis vynas"
+   ],
+   [
+    "Putojanti arbata ACALA WINTER MIMOSA, 0,75 l",
+    "Alkoholiniai ir nealkoholiniai gėrimai > Nealkoholiniai gėrimai > Nealkoholinis vynas"
+   ],
+   [
+    "Ekol. arbata ACALA MARGARITA STYLE, 0,75 l",
+    "Alkoholiniai ir nealkoholiniai gėrimai > Nealkoholiniai gėrimai > Nealkoholinis vynas"
+   ],
+   [
+    "Putojanti arbata ACALA VOYAGE BLANC, 0,75 l",
+    "Alkoholiniai ir nealkoholiniai gėrimai > Nealkoholiniai gėrimai > Nealkoholinis vynas"
+   ]
+  ],
+  "konservai -> uzkandziai": [
+   [
+    "Saldžios kukurūzų lazdelės RIMI, 130g",
+    "Saldumynai ir užkandžiai > Užkandžiai > Kukurūzų užkandžiai ir spragėsiai"
+   ],
+   [
+    "Citr. sk. saldž. kukurūzų lazdelės RIMI, 150g",
+    "Saldumynai ir užkandžiai > Užkandžiai > Kukurūzų užkandžiai ir spragėsiai"
+   ]
+  ],
+  "buitine -> vaikai": [
+   [
+    "Skystas skalbiklis TRI-BIO Baby, 940ml",
+    "Buitinės chemijos ir valymo priemonės > Skalbimo priemonės > Skalbimo priemonės kūdikiams"
+   ],
+   [
+    "Ekol. skalbiklis vaikų drabužiams BALANCE, 1l",
+    "Buitinės chemijos ir valymo priemonės > Skalbimo priemonės > Skalbimo priemonės kūdikiams"
+   ],
+   [
+    "Skalb.spalvotiems drab.LOVELA BABY,1,45l",
+    "Buitinės chemijos ir valymo priemonės > Skalbimo priemonės > Skalbimo priemonės kūdikiams"
+   ],
+   [
+    "Skalb. baltiems drabužiams LOVELA BABY, 1,45l",
+    "Buitinės chemijos ir valymo priemonės > Skalbimo priemonės > Skalbimo priemonės kūdikiams"
+   ],
+   [
+    "Skys. skalb. ARIEL SENSITIVE, 25 sk, 1,125 l",
+    "Buitinės chemijos ir valymo priemonės > Skalbimo priemonės > Skalbimo priemonės kūdikiams"
+   ]
+  ],
+  "pienas -> duona": [
+   [
+    "Grietinės skon. trašk. rugin. duonelės, 150g",
+    "Duonos gaminiai  > Duonos pakaitalai > Duoniukai, riestainiai, džiūvėsiai"
+   ]
+  ],
+  "namai -> gyvunai": [
+   [
+    "Kons.kačių ėd.indelis su višt. SHEBA,85g",
+    "Gyvūnų prekės > Konservuotas kačių maistas"
+   ],
+   [
+    "Kons.kačių ėd.indelis su laš. SHEBA,85g",
+    "Gyvūnų prekės > Konservuotas kačių maistas"
+   ]
+  ],
+  "vaikai -> kosmetika": [
+   [
+    "Vaikiška dantų pasta Jordan 0-5met.,50ml",
+    "Vaikų ir kūdikių prekės > Vaikų, kūdikių higienos ir sveikatos prekės > Burnos priežiūros priemonės"
+   ],
+   [
+    "Kūdikių praus. ir šamp. SALLING FRI, 250 ml",
+    "Vaikų ir kūdikių prekės > Vaikų, kūdikių higienos ir sveikatos prekės > Šampūnai, prausikliai, kremai ir losjonai"
+   ],
+   [
+    "Plaukų aliejus AUSSIE  RECONSTRUCTOR, 100 ml",
+    "Kosmetika ir higiena > Plaukų priežiūros priemonės > Plaukų kaukės, serumai ir aliejai"
+   ],
+   [
+    "Bekvapė kūdikių pudra SALLING FRI, 100 g",
+    "Vaikų ir kūdikių prekės > Vaikų, kūdikių higienos ir sveikatos prekės > Šampūnai, prausikliai, kremai ir losjonai"
+   ],
+   [
+    "Vaikiškas aliejus HAPPY NATURAL CARE, 200 ml",
+    "Vaikų ir kūdikių prekės > Vaikų, kūdikių higienos ir sveikatos prekės > Šampūnai, prausikliai, kremai ir losjonai"
+   ],
+   [
+    "Vaikiškas kremas HAPPY SENSITIVE, 75 ml",
+    "Vaikų ir kūdikių prekės > Vaikų, kūdikių higienos ir sveikatos prekės > Šampūnai, prausikliai, kremai ir losjonai"
+   ]
+  ],
+  "kulinarija -> bakaleja": [
+   [
+    "Tirpi grybų sriuba MAGGI, 22 g",
+    "Bakalėja > Greitai paruošiamas maistas > Greitai paruošiamos sriubos"
+   ],
+   [
+    "Tiršta vištienos sriuba su skreb., MAGGI, 16g",
+    "Bakalėja > Greitai paruošiamas maistas > Greitai paruošiamos sriubos"
+   ],
+   [
+    "Sūrio sriuba su skrebučiais MAGGI, 19g",
+    "Bakalėja > Greitai paruošiamas maistas > Greitai paruošiamos sriubos"
+   ],
+   [
+    "Žirnių sriuba su skreb., MAGGI 5 MINUTES, 22g",
+    "Bakalėja > Greitai paruošiamas maistas > Greitai paruošiamos sriubos"
+   ],
+   [
+    "Pievagrybių sriuba su skrebučiais MAGGI, 14g",
+    "Bakalėja > Greitai paruošiamas maistas > Greitai paruošiamos sriubos"
+   ]
+  ],
+  "kosmetika -> buitine": [
+   [
+    "Ūkinis muilas su kokosu RINGUVA, 150g",
+    "Buitinės chemijos ir valymo priemonės > Skalbimo priemonės > Muilas skalbimui"
+   ],
+   [
+    "Intym.higienos prausiklis NEUTRAL, 250ml",
+    "Kosmetika ir higiena > Intymios higienos prekės > Intymios higienos prausikliai ir servetėlės"
+   ],
+   [
+    "Unit,muil.Harpic Atlanto gaiva,2vnt",
+    "Buitinės chemijos ir valymo priemonės > Tualeto valikliai - gaivikliai > Pakabinami tualeto valikliai - gaivikliai "
+   ],
+   [
+    "Unit.muil.Harpic,egzotinės gėlės,2vnt",
+    "Buitinės chemijos ir valymo priemonės > Tualeto valikliai - gaivikliai > Pakabinami tualeto valikliai - gaivikliai "
+   ],
+   [
+    "Batų šampūnas SNEAKER CARE, 75 ml",
+    "Buitinės chemijos ir valymo priemonės > Avalynės priežiūra ir aksesuarai > Batų priežiūros priemonės"
+   ]
+  ],
+  "kita -> gerimai (grupė)": [
+   [
+    "Braškių glotnutis SUN365, 250ml",
+    "Gėrimai > Sultys, nektarai ir sulčių gėrimai > Šviežios sultys ir glotnučiai"
+   ],
+   [
+    "Mangų glotnutis SUN365, 250ml",
+    "Gėrimai > Sultys, nektarai ir sulčių gėrimai > Šviežios sultys ir glotnučiai"
+   ],
+   [
+    "Vyšnių skonio kisielius ELMENHORSTER, 1 l",
+    "Gėrimai > Sultys, nektarai ir sulčių gėrimai > Nektarai"
+   ]
+  ],
+  "kita -> saldyta (grupė)": [
+   [
+    "Šal. ilgapel. tuno keps. RIMI MARE MSC, 250 g",
+    "Šaldytas maistas > Šaldyta mėsa, žuvis ir jūrų gėrybės > Šaldyta žuvis"
+   ],
+   [
+    "Saus. MACARON SALLING PRINCIP, 12 vnt., 144 g",
+    "Šaldytas maistas > Šaldyti kulinarijos ir konditerijos gaminiai > Šaldyti duonos gaminiai, konditerija"
+   ]
+  ],
+  "bakaleja -> buitine (grupė)": [
+   [
+    "Tual. valom. kubeliai BREF DUO-CUBES, 2x50g",
+    "Buitinės chemijos ir valymo priemonės > Tualeto valikliai - gaivikliai > Pakabinami tualeto valikliai - gaivikliai "
+   ]
+  ],
+  "kava -> vaisiai": [
+   [
+    "Datulės su kakava BEATOS VIRTUVĖ, 100 g",
+    "Saldumynai ir užkandžiai > Džiovinti vaisiai ir riešutai > Džiovinti vaisiai pakuotėse"
+   ]
+  ],
+  "konditerija -> bakaleja": [
+   [
+    "Miltų mišinys bananų pyragui RIMI, 500 g",
+    "Bakalėja > Miltai ir miltų mišiniai > Miltų mišiniai"
+   ],
+   [
+    "Mangų skonio sluoksniuota želė KLINGAI, 80 g",
+    "Bakalėja > Konditerijos priedai > Kepinių priedai"
+   ],
+   [
+    "Mišinys keksiukams MALSENA GALAXY, 400 g",
+    "Bakalėja > Miltai ir miltų mišiniai > Miltų mišiniai"
+   ],
+   [
+    "Cinamoninis cukrus, 20 g",
+    "Bakalėja > Konditerijos priedai > Kepinių priedai"
+   ],
+   [
+    "Miltų mišinys šok. keksiukams MALSENA, 400 g",
+    "Bakalėja > Miltai ir miltų mišiniai > Miltų mišiniai"
+   ],
+   [
+    "Desertas DR.OETKER PANNA COTTA, 50 g",
+    "Bakalėja > Konditerijos priedai > Želė, kisielius, pudingai"
+   ]
+  ],
+  "vaikai -> namai": [
+   [
+    "Sauskelnės PAMPERS NIGHT PANTS VP, 5, 22 vnt.",
+    "Vaikų ir kūdikių prekės > Sauskelnės, servetėlės ir paklotai > Sauskelnės-kelnaitės"
+   ],
+   [
+    "Kalėdinis lango lipdukas, 18x21cm, 4rūš. CH26",
+    "Namų ūkio ir laisvalaikio prekės > Kalėdinės prekės > Kalėdinės dekoracijos"
+   ],
+   [
+    "Sauskel PAMPERS NIGHT  PANTS VP S6 19vnt",
+    "Vaikų ir kūdikių prekės > Sauskelnės, servetėlės ir paklotai > Sauskelnės-kelnaitės"
+   ],
+   [
+    "Sauskelnės PAMPERS NIGHT PANTS VP, 4, 25 vnt.",
+    "Vaikų ir kūdikių prekės > Sauskelnės, servetėlės ir paklotai > Sauskelnės-kelnaitės"
+   ],
+   [
+    "Sauskel.-kelnait.HUGGIES BOY(4)9-14kg,72vnt.",
+    "Vaikų ir kūdikių prekės > Sauskelnės, servetėlės ir paklotai > Sauskelnės-kelnaitės"
+   ],
+   [
+    "Sauskel.-kelnait.HUGGIES BOY(5)12-17kg,68vnt.",
+    "Vaikų ir kūdikių prekės > Sauskelnės, servetėlės ir paklotai > Sauskelnės-kelnaitės"
+   ],
+   [
+    "Dovanų etikečių lipdukai, 4 rūšių, CH26",
+    "Namų ūkio ir laisvalaikio prekės > Kalėdinės prekės > Kalėdinės dekoracijos"
+   ],
+   [
+    "Sauskel.-kelnait.HUGGIES BOY(6)15-25kg,60vnt.",
+    "Vaikų ir kūdikių prekės > Sauskelnės, servetėlės ir paklotai > Sauskelnės-kelnaitės"
+   ]
+  ],
+  "zuvis -> uzkandziai": [
+   [
+    "Žal. alyvuogės įd. lašiš. ITLV, 300 g / 110 g",
+    "Bakalėja > Konservuotas maistas > Konservuotos alyvuogės "
+   ]
+  ],
+  "bakaleja -> kosmetika (grupė)": [
+   [
+    "Aliejus PANTENE KERATIN OIL, 100ml",
+    "Kosmetika ir higiena > Plaukų priežiūros priemonės > Plaukų kaukės, serumai ir aliejai"
+   ],
+   [
+    "Lakštinė alavijų kaukė IT'S SKIN, 18 g",
+    "Kosmetika ir higiena > Veido priežiūros priemonės > Veido kaukės"
+   ],
+   [
+    "Petifee hidrogelio paakių pagalvėlės",
+    "Kosmetika ir higiena > Veido priežiūros priemonės > Veido kaukės"
+   ],
+   [
+    "Lakštinė mėlynių kaukė IT'S SKIN, 21 g",
+    "Kosmetika ir higiena > Veido priežiūros priemonės > Veido kaukės"
+   ]
+  ],
+  "kulinarija -> zuvis": [
+   [
+    "Meksikietiškos tuno salotos CALVO, 150 g",
+    "Mėsa ir žuvis  > Apdorotos žuvies gaminiai > Konservuota žuvis ir jūros gėrybės"
+   ],
+   [
+    "Kalifornijos tuno salotos CALVO, 150 g",
+    "Mėsa ir žuvis  > Apdorotos žuvies gaminiai > Konservuota žuvis ir jūros gėrybės"
+   ]
+  ],
+  "konservai -> vaikai (grupė)": [
+   [
+    "Vaisinė tyrelė su aviet. SEMPER, 6 mėn, 110 g",
+    "Vaikų ir kūdikių prekės > Kūdikių tyrelės > Vaisinės ir desertinės kūdikių tyrelės"
+   ],
+   [
+    "Išspaudžiama tyrelė su brašk. SEMPER, 110 g",
+    "Vaikų ir kūdikių prekės > Kūdikių tyrelės > Vaisinės ir desertinės kūdikių tyrelės"
+   ],
+   [
+    "Ekol. ob. br. bur. tyrė RŪDOLFS, 6 m. 110 g",
+    "Vaikų ir kūdikių prekės > Kūdikių tyrelės > Vaisinės ir desertinės kūdikių tyrelės"
+   ],
+   [
+    "Ekol. ob., ban., mėlyn. tyrelė RŪDOLFS, 110 g",
+    "Vaikų ir kūdikių prekės > Kūdikių tyrelės > Vaisinės ir desertinės kūdikių tyrelės"
+   ],
+   [
+    "Ekol. abr. ban. mol. tyrė RŪDOLFS, 6 m. 110 g",
+    "Vaikų ir kūdikių prekės > Kūdikių tyrelės > Vaisinės ir desertinės kūdikių tyrelės"
+   ],
+   [
+    "Ob. av. tyrelė SEMPER FRUKTMUMS, 6 +, 110 g",
+    "Vaikų ir kūdikių prekės > Kūdikių tyrelės > Vaisinės ir desertinės kūdikių tyrelės"
+   ]
+  ],
+  "gerimai -> alkoholis": [
+   [
+    "Gaiv. gėr. PIN. & PASS. FRUIT SUN365, 750 ml",
+    "Alkoholiniai ir nealkoholiniai gėrimai > Nealkoholiniai gėrimai > Nealkoholinis vynas"
+   ],
+   [
+    "Gaivusis gėrimas POMEGRANATE SUN365, 750 ml",
+    "Alkoholiniai ir nealkoholiniai gėrimai > Nealkoholiniai gėrimai > Nealkoholinis vynas"
+   ],
+   [
+    "Gaiv. gėrimas LEMON & GINGER SUN365, 330 ml",
+    "Alkoholiniai ir nealkoholiniai gėrimai > Nealkoholiniai gėrimai > Nealkoholinis vynas"
+   ],
+   [
+    "Gaivusis gėrimas POMEGRANATE SUN365, 330 ml",
+    "Alkoholiniai ir nealkoholiniai gėrimai > Nealkoholiniai gėrimai > Nealkoholinis vynas"
+   ],
+   [
+    "Gaiv. gėr. PIN. & PASS. FRUIT SUN365, 330 ml",
+    "Alkoholiniai ir nealkoholiniai gėrimai > Nealkoholiniai gėrimai > Nealkoholinis vynas"
+   ],
+   [
+    "Gaiv. gėrimas LEMON & GINGER SUN365, 750 ml",
+    "Alkoholiniai ir nealkoholiniai gėrimai > Nealkoholiniai gėrimai > Nealkoholinis vynas"
+   ]
+  ],
+  "saldumynai -> konditerija": [
+   [
+    "Šokoladainis SALLING PRINCIP, 285 g",
+    "RIMI konditerija ir kulinarija > Konditerijos gaminiai > Pyragai ir vyniotiniai"
+   ]
+  ],
+  "gyvunai -> buitine": [
+   [
+    "Nami.gyvūnų kvap.naikiklis TRI-BIO,420ml",
+    "Buitinės chemijos ir valymo priemonės > Kiti valikliai"
+   ]
+  ],
+  "kita -> kava (grupė)": [
+   [
+    "Kav. kap. DOLCE GUSTO CORTADO ESPRESSO, 100 g",
+    "Bakalėja > Kava ir kakava > Kavos kapsulės"
+   ],
+   [
+    "Kav. kaps. DOLCE GUSTO CAFÉ INTENSO, 160 g",
+    "Bakalėja > Kava ir kakava > Kavos kapsulės"
+   ],
+   [
+    "Kav. kaps. STARBUCKS SMOOTH CAR. 10 v. 51 g",
+    "Bakalėja > Kava ir kakava > Kavos kapsulės"
+   ],
+   [
+    "Kav. kap. STARBUCKS BLONDE ESPR., 10 v. 53 g",
+    "Bakalėja > Kava ir kakava > Kavos kapsulės"
+   ],
+   [
+    "Espresso kavinukas BRIA BANQUET",
+    "Namų ūkio ir laisvalaikio prekės > Virtuvės ir stalo serviravimo reikmenys  > Arbatinukai, kavinukai, vandens filtrai"
+   ]
+  ],
+  "kulinarija -> duona": [
+   [
+    "Itališka apkepėlė su kumpiu, 120 g",
+    "Duonos gaminiai  > Šviežiai kepti duonos gaminiai > Nesaldžios bandelės ir užkandžiai"
+   ]
+  ],
+  "gerimai -> kosmetika (grupė)": [
+   [
+    "Gaivin.tonikas MARGARITA su alav.ekstr.,200ml",
+    "Kosmetika ir higiena > Veido priežiūros priemonės > Veido prausikliai, tonikai ir makiažo valikliai"
+   ],
+   [
+    "Micelinis vanduo L'OREAL WATER SOFT, 400ml",
+    "Kosmetika ir higiena > Veido priežiūros priemonės > Veido prausikliai, tonikai ir makiažo valikliai"
+   ],
+   [
+    "Micelinis vanduo GARNIER SKIN NATURALS, 100ml",
+    "Kosmetika ir higiena > Veido priežiūros priemonės > Veido prausikliai, tonikai ir makiažo valikliai"
+   ],
+   [
+    "Valom.tonik.MARGARITA su agur.,ram.ekst.200ml",
+    "Kosmetika ir higiena > Veido priežiūros priemonės > Veido prausikliai, tonikai ir makiažo valikliai"
+   ],
+   [
+    "Micelinis vanduo su vitaminu C GARNIER, 400ml",
+    "Kosmetika ir higiena > Veido priežiūros priemonės > Veido prausikliai, tonikai ir makiažo valikliai"
+   ],
+   [
+    "Inkštirus šalinantis tonikas COSRX, 100 ml",
+    "Kosmetika ir higiena > Veido priežiūros priemonės > Veido kaukės"
+   ],
+   [
+    "Micel. valomasis vanduo GARNIER, 400 ml",
+    "Kosmetika ir higiena > Veido priežiūros priemonės > Veido prausikliai, tonikai ir makiažo valikliai"
+   ],
+   [
+    "Micelinis vanduo su rožių vandeniu GARNIER",
+    "Kosmetika ir higiena > Veido priežiūros priemonės > Veido prausikliai, tonikai ir makiažo valikliai"
+   ]
+  ],
+  "buitine -> kosmetika": [
+   [
+    "Puosel.jautr. akių mak. valiklis NIVEA, 125ml",
+    "Kosmetika ir higiena > Veido priežiūros priemonės > Veido prausikliai, tonikai ir makiažo valikliai"
+   ],
+   [
+    "Ak.mak. valiklis alav.eks., MARGARITA, 150ml",
+    "Kosmetika ir higiena > Veido priežiūros priemonės > Veido prausikliai, tonikai ir makiažo valikliai"
+   ],
+   [
+    "Makiažo valymo servetėlės BYPHASSE, 20 vnt.",
+    "Kosmetika ir higiena > Veido priežiūros priemonės > Veido prausikliai, tonikai ir makiažo valikliai"
+   ],
+   [
+    "Plaukų rankšluost. MARTINELIA UNICORN, 1 vnt.",
+    "Vaikų ir kūdikių prekės > Vaikų, kūdikių higienos ir sveikatos prekės > Šampūnai, prausikliai, kremai ir losjonai"
+   ],
+   [
+    "Vaik. apyr. rink. MARTINELIA FAIRY, 1 vnt.",
+    "Kosmetika ir higiena > Kosmetikos rinkiniai"
+   ]
+  ],
+  "kosmetika -> vaikai": [
+   [
+    "Vaik.dantų šepetėlis ELMEX JUNIOR 6-12m,1vnt",
+    "Vaikų ir kūdikių prekės > Vaikų, kūdikių higienos ir sveikatos prekės > Dantų pastos ir šepetėliai vaikams"
+   ],
+   [
+    "Vaik.dantų šepetėlis ELMEX CHILDREN 3-6m,1vnt",
+    "Vaikų ir kūdikių prekės > Vaikų, kūdikių higienos ir sveikatos prekės > Dantų pastos ir šepetėliai vaikams"
+   ],
+   [
+    "Dantų pasta ELMEX JUNIOR, 75ml",
+    "Vaikų ir kūdikių prekės > Vaikų, kūdikių higienos ir sveikatos prekės > Dantų pastos ir šepetėliai vaikams"
+   ],
+   [
+    "Dantų pasta COLGATE HARRY POTTER, 6+, 50 ml",
+    "Vaikų ir kūdikių prekės > Vaikų, kūdikių higienos ir sveikatos prekės > Dantų pastos ir šepetėliai vaikams"
+   ],
+   [
+    "Dantų šepet. COLGATE KIDS SOFT, 6–9 m. 1 vnt",
+    "Vaikų ir kūdikių prekės > Vaikų, kūdikių higienos ir sveikatos prekės > Dantų pastos ir šepetėliai vaikams"
+   ],
+   [
+    "Dantų priežiūros rinkinys TECHNOK",
+    "Vaikų ir kūdikių prekės > Vaikų ir kūdikių žaislai > Figūrėlės ir lėlės "
+   ],
+   [
+    "Dantų šepetėlis  ORAL-B KIDS, 1 vnt.",
+    "Vaikų ir kūdikių prekės > Vaikų, kūdikių higienos ir sveikatos prekės > Dantų pastos ir šepetėliai vaikams"
+   ],
+   [
+    "Dantų pasta ORAL B PRO JUNIOR, 75 ml",
+    "Vaikų ir kūdikių prekės > Vaikų, kūdikių higienos ir sveikatos prekės > Dantų pastos ir šepetėliai vaikams"
+   ]
+  ],
+  "kosmetika -> namai": [
+   [
+    "Plaukų formuotojas, 800w PROFICARE 3011",
+    "Namų ūkio ir laisvalaikio prekės > Buitinė technika ir elektronika  > Grožio ir sveikatos technika"
+   ],
+   [
+    "Plaukų džiovintuvas 2300w PROFICARE 3045",
+    "Namų ūkio ir laisvalaikio prekės > Buitinė technika ir elektronika  > Grožio ir sveikatos technika"
+   ],
+   [
+    "Plaukų for. priet. STOLLAR 10 in 1, AW26",
+    "Namų ūkio ir laisvalaikio prekės > Buitinė technika ir elektronika  > Grožio ir sveikatos technika"
+   ],
+   [
+    "Plaukų džiovintuvas REMINGTON D3010 Power Dry",
+    "Namų ūkio ir laisvalaikio prekės > Buitinė technika ir elektronika  > Grožio ir sveikatos technika"
+   ],
+   [
+    "Skustuvas + 1 peiliukas PHILIPS ONE BLADE 360",
+    "Namų ūkio ir laisvalaikio prekės > Buitinė technika ir elektronika  > Grožio ir sveikatos technika"
+   ],
+   [
+    "Skustuvas PHILIPS ONE BLADE 360",
+    "Namų ūkio ir laisvalaikio prekės > Buitinė technika ir elektronika  > Grožio ir sveikatos technika"
+   ],
+   [
+    "Plaukiojantis rašiklas CENTRUM",
+    "Namų ūkio ir laisvalaikio prekės > Mokyklinės ir kanceliarinės prekės > Piešimo  ir lipdymo priemonės"
+   ],
+   [
+    "Dovanų dėž., 15,5 x 15,5 x 7,5 cm, CH26",
+    "Namų ūkio ir laisvalaikio prekės >  Jūsų šventei > Dovanų pakavimo priemonės"
+   ]
+  ],
+  "kita -> alkoholis (grupė)": [
+   [
+    "Nealk.b.pus.saus.p.v.FREIXENET LEGERO, 0,75l",
+    "Alkoholiniai ir nealkoholiniai gėrimai > Nealkoholiniai gėrimai > Nealkoholinis vynas"
+   ],
+   [
+    "Nealk. kokt. UTENOS RADLER LIME&MINT, 0,5 l",
+    "Alkoholiniai ir nealkoholiniai gėrimai > Nealkoholiniai gėrimai > Nealkoholinis alus"
+   ]
+  ],
+  "uzkandziai -> vaikai (grupė)": [
+   [
+    "Ekol. kukurūzų užkandis SEMPER, 6 mėn., 20 g",
+    "Vaikų ir kūdikių prekės > Kūdikių užkandžiai"
+   ],
+   [
+    "Ekol. kukurūzų užkandis SALLING EKO, 20 g",
+    "Vaikų ir kūdikių prekės > Kūdikių užkandžiai"
+   ],
+   [
+    "Mangų ir banan. sk. užkandis SEMPER EKO, 18 g",
+    "Vaikų ir kūdikių prekės > Kūdikių užkandžiai"
+   ],
+   [
+    "Ekol. užkandis su mork. SEMPER, 9 mėn., 15 g",
+    "Vaikų ir kūdikių prekės > Kūdikių užkandžiai"
+   ],
+   [
+    "Braškių skonio užkandis SEMPER EKO, 18 g",
+    "Vaikų ir kūdikių prekės > Kūdikių užkandžiai"
+   ],
+   [
+    "Konstruktorius LEGO Saulėgrąžų puokštė 11502",
+    "Vaikų ir kūdikių prekės > Vaikų ir kūdikių žaislai > LEGO konstruktoriai"
+   ]
+  ],
+  "zuvis -> kosmetika (grupė)": [
+   [
+    "Žuvų taukai MOLLERS, 250ml",
+    "Kosmetika ir higiena > Medicinos prekės > Vitaminai, maisto papildai ir nereceptiniai vaistai"
+   ],
+   [
+    "Citrinų skonio žuvų taukai MOLLERS, 250ml",
+    "Kosmetika ir higiena > Medicinos prekės > Vitaminai, maisto papildai ir nereceptiniai vaistai"
+   ],
+   [
+    "Žuvų taukai MOLLERS, 80 kapsulių",
+    "Kosmetika ir higiena > Medicinos prekės > Vitaminai, maisto papildai ir nereceptiniai vaistai"
+   ],
+   [
+    "Kondicion. PANTENE SILKY MIRACLES, 160 ml",
+    "Kosmetika ir higiena > Plaukų priežiūros priemonės > Kondicionieriai ir balzamai"
+   ]
+  ],
+  "zuvis -> mesa": [
+   [
+    "Virt.ausų ir liežuv. slėgtainis A.r.,1kg",
+    "Mėsa ir žuvis  > Apdorotos mėsos ir paukštienos gaminiai  > Virti ir kepti mėsos gaminiai"
+   ],
+   [
+    "Ekol. daržovės RŪDOLFS, su lašiša, 110 g",
+    "Vaikų ir kūdikių prekės > Kūdikių tyrelės > Mėsos ir daržovių tyrelės"
+   ],
+   [
+    "Atitirpinti galvijų liežuv., vakuume, 1,0 kg",
+    "Mėsa ir žuvis  > Šviežia mėsa > Subproduktai"
+   ],
+   [
+    "Nat. darž. RŪDOLFS, su kusk. ir žuvimi, 110 g",
+    "Vaikų ir kūdikių prekės > Kūdikių tyrelės > Mėsos ir daržovių tyrelės"
+   ]
+  ],
+  "mesa -> uzkandziai": [
+   [
+    "Lęšių užkandis ME2U rūkyto kumpio sk., 65 g",
+    "Saldumynai ir užkandžiai > Užkandžiai > Kiti užkandžiai"
+   ],
+   [
+    "Žalios alyvuogės įdarytos kumpiu,314ml/300ml",
+    "Bakalėja > Konservuotas maistas > Konservuotos alyvuogės "
+   ]
+  ],
+  "uzkandziai -> namai (grupė)": [
+   [
+    "Dovanų dėžutė UŽKANDĖLIŲ VAKARAS, 0,694 kg",
+    "Bakalėja > Padažai, garstyčios, krienai > Pesto padažai"
+   ],
+   [
+    "Pistacijų pesto SELECTION BY RIMI, 130 g",
+    "Bakalėja > Padažai, garstyčios, krienai > Pesto padažai"
+   ]
+  ],
+  "mesa -> saldyta": [
+   [
+    "Paelija su vištiena RIMI, 350 g",
+    "Šaldytas maistas > Šaldyti kulinarijos ir konditerijos gaminiai > Šaldytas paruoštas vartojimui maistas"
+   ],
+   [
+    "Šaldyta antis ROLDROB, 2,1 kg",
+    "Šaldytas maistas > Šaldyta mėsa, žuvis ir jūrų gėrybės > Šaldyta mėsa"
+   ]
+  ],
+  "pienas -> saldyta": [
+   [
+    "Gouda sūrio užkandis FINGIES, 250 g",
+    "Šaldytas maistas > Šaldyti kulinarijos ir konditerijos gaminiai > Šaldytas paruoštas vartojimui maistas"
+   ],
+   [
+    "Čederio sūrio užkand. FINGIES JALAPENO, 250 g",
+    "Šaldytas maistas > Šaldyti kulinarijos ir konditerijos gaminiai > Šaldytas paruoštas vartojimui maistas"
+   ]
+  ],
+  "bakaleja -> vaikai (grupė)": [
+   [
+    "Ekol. avižinė košė RUDOLFS, su man., 110 g",
+    "Vaikų ir kūdikių prekės > Kūdikių tyrelės > Vaisinės ir desertinės kūdikių tyrelės"
+   ],
+   [
+    "Ekol. avižinė košė RUDOLFS, be glit., 110 g",
+    "Vaikų ir kūdikių prekės > Kūdikių tyrelės > Vaisinės ir desertinės kūdikių tyrelės"
+   ],
+   [
+    "D. pasta ORAL B KIDS LION KING 6+ mėn, 60 ml",
+    "Vaikų ir kūdikių prekės > Vaikų, kūdikių higienos ir sveikatos prekės > Dantų pastos ir šepetėliai vaikams"
+   ]
+  ],
+  "konservai -> mesa": [
+   [
+    "Ekol. darž. tyrelė SALLING OKO su kal., 190g",
+    "Vaikų ir kūdikių prekės > Kūdikių tyrelės > Mėsos ir daržovių tyrelės"
+   ],
+   [
+    "Ekol. darž. tyrelė SALLING OKO su višt., 190g",
+    "Vaikų ir kūdikių prekės > Kūdikių tyrelės > Mėsos ir daržovių tyrelės"
+   ],
+   [
+    "Ekol. bul. mor. pas. tyrė RŪDOLFS, 6 m. 110 g",
+    "Vaikų ir kūdikių prekės > Kūdikių tyrelės > Mėsos ir daržovių tyrelės"
+   ]
+  ],
+  "saldumynai -> duona": [
+   [
+    "Šviežių kiauš. vafliai KUCHENMEISTER, 250 g",
+    "Duonos gaminiai  > Duonos pakaitalai > Konditeriniai krepšeliai, šaukšteliai"
+   ]
+  ],
+  "bakaleja -> mesa": [
+   [
+    "Ek. darž. RŪDOLFS, su lęšiais ir kalak. 110 g",
+    "Vaikų ir kūdikių prekės > Kūdikių tyrelės > Mėsos ir daržovių tyrelės"
+   ],
+   [
+    "Antienos šlaunelių mėsa su prieskon., 170 g",
+    "Mėsa ir žuvis  > Marinuota mėsa ir žuvis > Marinuota paukštiena"
+   ]
+  ],
+  "kava -> saldumynai": [
+   [
+    "Meduoliai ARBATINIAI JAVINĖ, 400 g",
+    "Saldumynai ir užkandžiai > Sausainiai ir vafliai > Sausainiai"
+   ]
+  ],
+  "uzkandziai -> vaisiai": [
+   [
+    "Bananų traškučiai SEBERGER, 150 g",
+    "Saldumynai ir užkandžiai > Džiovinti vaisiai ir riešutai > Džiovinti vaisiai pakuotėse"
+   ],
+   [
+    "Vyšnių užkandis be prid. cukraus BITS!, 70 g",
+    "Saldumynai ir užkandžiai > Džiovinti vaisiai ir riešutai > Džiovinti vaisiai pakuotėse"
+   ],
+   [
+    "Mėlynių užkandis be prid. cukraus BITS!, 70 g",
+    "Saldumynai ir užkandžiai > Džiovinti vaisiai ir riešutai > Džiovinti vaisiai pakuotėse"
+   ],
+   [
+    "Apelsinų užkandis be pr. cukraus BITS!, 70 g",
+    "Saldumynai ir užkandžiai > Džiovinti vaisiai ir riešutai > Džiovinti vaisiai pakuotėse"
+   ]
+  ],
+  "vaisiai -> duona": [
+   [
+    "Brusketa su česnakais ir petraž. RIMI, 150g",
+    "Duonos gaminiai  > Duonos pakaitalai > Duoniukai, riestainiai, džiūvėsiai"
+   ],
+   [
+    "Brusketa su pomidorais ir raudon. RIMI, 150g",
+    "Duonos gaminiai  > Duonos pakaitalai > Duoniukai, riestainiai, džiūvėsiai"
+   ]
+  ],
+  "mesa -> bakaleja": [
+   [
+    "Miš. trašk. vištien. su sūriu MAGGI, 70 g",
+    "Bakalėja > Prieskoniai > Prieskonių mišiniai"
+   ],
+   [
+    "Miš. traškiai vištienai su džiūv. MAGGI, 66 g",
+    "Bakalėja > Prieskoniai > Prieskonių mišiniai"
+   ]
+  ],
+  "uzkandziai -> saldyta": [
+   [
+    "Led. su riešut., kakav. gl. KAR KAR, 280 ml",
+    "Šaldytas maistas > Ledai  > Ledai indeliuose ir dėžutėse"
+   ]
+  ],
+  "kita -> konservai (grupė)": [
+   [
+    "Ekol. saulėje dž. pom. SALLING EKO, 190/110 g",
+    "Bakalėja > Konservuotas maistas > Konservuoti pomidorai"
+   ],
+   [
+    "Šiupininė RIMI, 480 g",
+    "Bakalėja > Konservuotas maistas > Konservuotos sriubos"
+   ]
+  ],
+  "kava -> namai (grupė)": [
+   [
+    "Espresso kavos aparatas PHILIPS, AW26",
+    "Namų ūkio ir laisvalaikio prekės > Buitinė technika ir elektronika  > Smulki virtuvės technika"
+   ]
+  ],
+  "konditerija -> duona": [
+   [
+    "Hamburgerio bandelės su sezamu JAUS, 300 g",
+    "Duonos gaminiai  > Duona > Mėsainių ir porcijinės duonelės"
+   ]
+  ],
+  "uzkandziai -> mesa": [
+   [
+    "Vyt. jaut. lazdelės Terijaki skon., a.r., 40g",
+    "Mėsa ir žuvis  > Apdorotos mėsos ir paukštienos gaminiai  > Mėsos užkandžiai ir dešrelės"
+   ],
+   [
+    "Vytinta pjaust. nugarinė GO SNACK, 160 g",
+    "Mėsa ir žuvis  > Apdorotos mėsos ir paukštienos gaminiai  > Mėsos užkandžiai ir dešrelės"
+   ],
+   [
+    "Vyt. kiaul. lazdelės Terijaki sk., a. r., 70g",
+    "Mėsa ir žuvis  > Apdorotos mėsos ir paukštienos gaminiai  > Mėsos užkandžiai ir dešrelės"
+   ],
+   [
+    "Vyt. kiaul. lazdelės CHEESE&ONION, a. r., 70g",
+    "Mėsa ir žuvis  > Apdorotos mėsos ir paukštienos gaminiai  > Mėsos užkandžiai ir dešrelės"
+   ]
+  ],
+  "mesa -> duona": [
+   [
+    "Dešrainio bandelės JAUS, 250 g",
+    "Duonos gaminiai  > Duona > Mėsainių ir porcijinės duonelės"
+   ]
+  ],
+  "bakaleja -> saldyta": [
+   [
+    "Ryžių pat. su kario pad. ir krev. RIMI, 350 g",
+    "Šaldytas maistas > Šaldyti kulinarijos ir konditerijos gaminiai > Šaldytas paruoštas vartojimui maistas"
+   ]
+  ],
+  "vaikai -> mesa (grupė)": [
+   [
+    "Ekol. mol. tyrelė RŪDOLFS, nuo 4 mėn., 90 g",
+    "Vaikų ir kūdikių prekės > Kūdikių tyrelės > Mėsos ir daržovių tyrelės"
+   ],
+   [
+    "Ekol. bat. tyrelė RŪDOLFS, nuo 4 mėn., 90 g",
+    "Vaikų ir kūdikių prekės > Kūdikių tyrelės > Mėsos ir daržovių tyrelės"
+   ],
+   [
+    "Ekol. brok. tyrelė RŪDOLFS, nuo 4 mėn., 90 g",
+    "Vaikų ir kūdikių prekės > Kūdikių tyrelės > Mėsos ir daržovių tyrelės"
+   ],
+   [
+    "Ekol. morkų tyrelė RŪDOLFS, nuo 4 mėn., 90 g",
+    "Vaikų ir kūdikių prekės > Kūdikių tyrelės > Mėsos ir daržovių tyrelės"
+   ]
+  ],
+  "saldyta -> uzkandziai": [
+   [
+    "Picos sk. kukurūzų rutuliukai TAFFEL, 165 g",
+    "Saldumynai ir užkandžiai > Užkandžiai > Kukurūzų užkandžiai ir spragėsiai"
+   ]
+  ],
+  "zuvis -> kulinarija": [
+   [
+    "Krevečių užt. RIMI MARE su lašiša, 160g",
+    "Mėsa ir žuvis  > Apdorotos žuvies gaminiai > Žuvies patiekalai"
+   ],
+   [
+    "Keptos jūrų lydekos su daržovėmis, 300 g",
+    "RIMI konditerija ir kulinarija > Paruoštas maistas, kulinarija > Pagrindiniai patiekalai "
+   ],
+   [
+    "Žuvų kepsneliai, 1 kg, 2 vnt.",
+    "RIMI konditerija ir kulinarija > Paruoštas maistas, kulinarija > Pagrindiniai patiekalai "
+   ]
+  ],
+  "konservai -> kulinarija": [
+   [
+    "Krevečių užtepėlė RIMI MARE, 160 g",
+    "Mėsa ir žuvis  > Apdorotos žuvies gaminiai > Žuvies patiekalai"
+   ],
+   [
+    "Krev. užtepėlė RIMI MARE su rūk. laš., 160g",
+    "Mėsa ir žuvis  > Apdorotos žuvies gaminiai > Žuvies patiekalai"
+   ]
+  ],
+  "gyvunai -> vaikai": [
+   [
+    "Magnetų rink. Lauk.Gyvūnai DODO, 15 vnt.",
+    "Vaikų ir kūdikių prekės > Vaikų ir kūdikių žaislai > Stalo žaidimai ir dėlionės"
+   ],
+   [
+    "Magnetų rink. Katės DODO, 15 vnt.",
+    "Vaikų ir kūdikių prekės > Vaikų ir kūdikių žaislai > Stalo žaidimai ir dėlionės"
+   ],
+   [
+    "Magnetų rink. Gyvūnai DODO, 11 vnt.",
+    "Vaikų ir kūdikių prekės > Vaikų ir kūdikių žaislai > Stalo žaidimai ir dėlionės"
+   ],
+   [
+    "Kačiukas FUNVILLE CUTE CLUB",
+    "Vaikų ir kūdikių prekės > Vaikų ir kūdikių žaislai > Figūrėlės ir lėlės "
+   ]
+  ],
+  "gerimai -> saldumynai": [
+   [
+    "Guminukai HARIBO HAPPY COLA, 100 g",
+    "Saldumynai ir užkandžiai > Saldumynai > Guminukai"
+   ],
+   [
+    "Guminukai ZOZOLE COLA, 75 g",
+    "Saldumynai ir užkandžiai > Saldumynai > Guminukai"
+   ]
+  ],
+  "namai -> buitine": [
+   [
+    "Dulkių šluotelė SPONTEX PREMIUM",
+    "Buitinės chemijos ir valymo priemonės > Namų valymo reikmenys  > Kempinėlės ir šluostės"
+   ],
+   [
+    "Gelinė pagalvėlė pirštam Pb013",
+    "Buitinės chemijos ir valymo priemonės > Avalynės priežiūra ir aksesuarai > Avalynės aksesuarai"
+   ]
+  ],
+  "vaikai -> bakaleja (grupė)": [
+   [
+    "Cukrinės figūrėlės akytės DR. OETKER, 10 g",
+    "Bakalėja > Konditerijos priedai > Konditerijos papuošimai"
+   ]
+  ],
+  "kosmetika -> saldumynai (grupė)": [
+   [
+    "Ekol. švelnus rieš. kremas SALLING EKO, 340 g",
+    "Bakalėja > Konservuotas maistas > Šokolado ir riešutų kremai"
+   ],
+   [
+    "Kakavinis kremas SALLING PRINCIP, 200 g",
+    "Bakalėja > Konservuotas maistas > Šokolado ir riešutų kremai"
+   ]
+  ],
+  "vaikai -> saldumynai (grupė)": [
+   [
+    "Pien. šok. figūrėlė POMORZANKA, 30 g",
+    "Saldumynai ir užkandžiai > Šventiniai saldumynai > Saldumynai"
+   ]
+  ],
+  "saldyta -> bakaleja": [
+   [
+    "Keto picos pagrindas RIMI FREE FROM, 150 g",
+    "Bakalėja > Funkcinis maistas > Be glitimo"
+   ]
+  ],
+  "gerimai -> bakaleja": [
+   [
+    "Nealk. sulčių gėr. TWO SHOTS SANGRITA, 0,75 l",
+    "Bakalėja > Pasaulio skoniai > Meksikos virtuvė"
+   ],
+   [
+    "Izot.gėr.tabletės ISOSTAR HYDRATE,120g,10x12g",
+    "Bakalėja > Funkcinis maistas > Sporto mityba"
+   ]
+  ],
+  "augalai -> namai": [
+   [
+    "Kalėdų eglutės stovas, 1,6 l, CH26",
+    "Namų ūkio ir laisvalaikio prekės > Kalėdinės prekės > Kalėdinės eglutės"
+   ],
+   [
+    "Kalėdinė gėlė, 29 cm, 5 žiedai, CH26",
+    "Namų ūkio ir laisvalaikio prekės > Kalėdinės prekės > Kalėdinės eglutės"
+   ],
+   [
+    "Kal. 2027 GĖLĖS LA",
+    "Namų ūkio ir laisvalaikio prekės > Knygos ir žurnalai > Kalendoriai"
+   ],
+   [
+    "Spalv. kn. GĖLĖS. NUSPALVINK IR PADOVAN.",
+    "Namų ūkio ir laisvalaikio prekės > Knygos ir žurnalai > Knygos vaikams"
+   ]
+  ],
+  "kava -> konditerija": [
+   [
+    "Kakavos skonio šakotis, 250 g",
+    "RIMI konditerija ir kulinarija > Konditerijos gaminiai > Pyragai ir vyniotiniai"
+   ],
+   [
+    "Kakavos skonio šakotis, 1 kg",
+    "RIMI konditerija ir kulinarija > Konditerijos gaminiai > Pyragai ir vyniotiniai"
+   ]
+  ],
+  "vaikai -> gerimai (grupė)": [
+   [
+    "Gėrimas su sald. DANDELION & BURDOCK, 0,75 l",
+    "Gėrimai > Gaivieji gėrimai > Tonikai"
+   ],
+   [
+    "Gėrimas su sald. DANDELION & BURDOCK, 0,275 l",
+    "Gėrimai > Gaivieji gėrimai > Tonikai"
+   ]
+  ],
+  "zuvis -> namai (grupė)": [
+   [
+    "Įkrov.laid. FOREVER USB-C–USB-C, 60W, 2m",
+    "Namų ūkio ir laisvalaikio prekės > Buitinė technika ir elektronika  > Elektronikos prekės"
+   ],
+   [
+    "Įkrovikl. CANYON ONCHARGE 250, 25W, 1xPD",
+    "Namų ūkio ir laisvalaikio prekės > Buitinė technika ir elektronika  > Elektronikos prekės"
+   ],
+   [
+    "Įkrov.laid. FOREVER USB-C–USB-C, 60W, 1m",
+    "Namų ūkio ir laisvalaikio prekės > Buitinė technika ir elektronika  > Elektronikos prekės"
+   ],
+   [
+    "Magnetinis belaidis įkrov. FOREVER 15 W",
+    "Namų ūkio ir laisvalaikio prekės > Buitinė technika ir elektronika  > Elektronikos prekės"
+   ],
+   [
+    "Įkraun.priek.žib.su jut.funk.ARCAS,LED9W",
+    "Namų ūkio ir laisvalaikio prekės > Namų apyvokos reikmenys  > Lemputės ir žibintuvėliai"
+   ],
+   [
+    "FM siųstuvas KENNER FT-630, su įkrovimu",
+    "Namų ūkio ir laisvalaikio prekės > Buitinė technika ir elektronika  > Elektronikos prekės"
+   ],
+   [
+    "Sieninis USB įkrov. FOREVER, 2 A, baltas",
+    "Namų ūkio ir laisvalaikio prekės > Buitinė technika ir elektronika  > Elektronikos prekės"
+   ]
+  ],
+  "saldyta -> saldumynai": [
+   [
+    "Guminukai VIDAL DULCI PICA MULTICOLOR, 90 g",
+    "Saldumynai ir užkandžiai > Saldumynai > Guminukai"
+   ],
+   [
+    "Braškių skonio guminukai VIDAL DULCI PICA,90g",
+    "Saldumynai ir užkandžiai > Saldumynai > Guminukai"
+   ]
+  ],
+  "vaisiai -> alkoholis": [
+   [
+    "Nealk. sid. SOMERSBY MANDARINE, 0,0 %, 0,5 l",
+    "Alkoholiniai ir nealkoholiniai gėrimai > Nealkoholiniai gėrimai > Nealkoholinis sidras ir kokteiliai"
+   ]
+  ],
+  "gyvunai -> namai": [
+   [
+    "Kalendorius 2027 KATĖS ČEIL",
+    "Namų ūkio ir laisvalaikio prekės > Knygos ir žurnalai > Kalendoriai"
+   ],
+   [
+    "Kal. 2027 A3 KATĖS",
+    "Namų ūkio ir laisvalaikio prekės > Knygos ir žurnalai > Kalendoriai"
+   ],
+   [
+    "Kalendorius 2027 KATĖS LA",
+    "Namų ūkio ir laisvalaikio prekės > Knygos ir žurnalai > Kalendoriai"
+   ],
+   [
+    "Kalendorius 2027 ŠUNYS ČEIL",
+    "Namų ūkio ir laisvalaikio prekės > Knygos ir žurnalai > Kalendoriai"
+   ],
+   [
+    "Kal. 2027 ŠUNYS 33X33",
+    "Namų ūkio ir laisvalaikio prekės > Knygos ir žurnalai > Kalendoriai"
+   ],
+   [
+    "Spalv. kn. BAIK PIEŠTI. MIŠKO GYVŪNĖLIAI",
+    "Namų ūkio ir laisvalaikio prekės > Knygos ir žurnalai > Knygos vaikams"
+   ],
+   [
+    "Spalv. kn. GYVŪN. VILKIUKO UŽD. KN.",
+    "Namų ūkio ir laisvalaikio prekės > Knygos ir žurnalai > Knygos vaikams"
+   ]
+  ],
+  "saldumynai -> namai (grupė)": [
+   [
+    "Sausainių antspaudų rinkinys, 3 vnt., CH26",
+    "Namų ūkio ir laisvalaikio prekės > Virtuvės ir stalo serviravimo reikmenys  > Maisto ruošimo įrankiai"
+   ],
+   [
+    "Vaflių keptuvė ST1406-CB, 800 W",
+    "Namų ūkio ir laisvalaikio prekės > Buitinė technika ir elektronika  > Smulki virtuvės technika"
+   ],
+   [
+    "Silikoninė šokolado forma GOOD COOK",
+    "Namų ūkio ir laisvalaikio prekės > Virtuvės ir stalo serviravimo reikmenys  > Puodai, keptuvės ir kepimo formos"
+   ]
+  ],
+  "kava -> kosmetika (grupė)": [
+   [
+    "Lakštinė arbatmedžių kaukė IT'S SKIN, 18 g",
+    "Kosmetika ir higiena > Veido priežiūros priemonės > Veido kaukės"
+   ]
+  ],
+  "saldumynai -> kava": [
+   [
+    "Ledinukų sk. gėrimas su saldik. OMG, 265 ml",
+    "Gėrimai > Gaivieji gėrimai > Šalta ir fermentuota arbata"
+   ]
+  ],
+  "kava -> vaikai (grupė)": [
+   [
+    "Pilkas arbatos rinkinys KRUZZEL, AW26",
+    "Vaikų ir kūdikių prekės > Vaikų ir kūdikių žaislai > Kūdikių žaislai"
+   ]
+  ],
+  "namai -> kosmetika": [
+   [
+    "Advento kalend. MAGIC STUDIO, 12 d., 1 vnt.",
+    "Kosmetika ir higiena > Kosmetikos rinkiniai"
+   ],
+   [
+    "Lūpų dažai MARTINE. UNICORN CUTTON CANDY, 4 g",
+    "Kosmetika ir higiena > Kosmetikos rinkiniai"
+   ],
+   [
+    "Kosm. rinkinys su veidr. DISNEY FROZEN, 1 vnt",
+    "Kosmetika ir higiena > Kosmetikos rinkiniai"
+   ]
+  ],
+  "namai -> saldyta (grupė)": [
+   [
+    "Avietinis šerbetas NYKŠTUKAS, 120 ml / 76 g",
+    "Šaldytas maistas > Ledai  > Ledai porcijomis"
+   ]
+  ],
+  "duona -> namai (grupė)": [
+   [
+    "Sumuštinių kept. ST5006-GS, 3in1, 700W",
+    "Namų ūkio ir laisvalaikio prekės > Buitinė technika ir elektronika  > Smulki virtuvės technika"
+   ]
+  ],
+  "konditerija -> pienas": [
+   [
+    "Ital. rikot. desert. citr. ZAPP., 40 %, 800 g",
+    "Pieno produktai ir kiaušiniai > Sūris > Maskarponės ir rikotos sūriai"
+   ]
+  ],
+  "alkoholis -> gerimai": [
+   [
+    "Persikų - vyn. sulčių gėr. ELMENHORSTER, 2 l",
+    "Gėrimai > Sultys, nektarai ir sulčių gėrimai > Sulčių gėrimai"
+   ]
+  ],
+  "alkoholis -> namai (grupė)": [
+   [
+    "Bokalas alaus ROYAL LEERDAM Munique",
+    "Namų ūkio ir laisvalaikio prekės > Virtuvės ir stalo serviravimo reikmenys  > Serviravimo indai ir įrankiai"
+   ],
+   [
+    "Alaus bokalas WEISSENBEER, 520 ml",
+    "Namų ūkio ir laisvalaikio prekės > Virtuvės ir stalo serviravimo reikmenys  > Serviravimo indai ir įrankiai"
+   ],
+   [
+    "Alaus bokalas PASABAHCE PUB, 660 ml",
+    "Namų ūkio ir laisvalaikio prekės > Virtuvės ir stalo serviravimo reikmenys  > Serviravimo indai ir įrankiai"
+   ]
+  ]
+ },
+ "skyriai": [
+  [
+   "Namų ūkio ir laisvalaikio prekės > Knygos ir žurnalai",
+   680
+  ],
+  [
+   "Vaikų ir kūdikių prekės > Vaikų ir kūdikių žaislai",
+   636
+  ],
+  [
+   "Kosmetika ir higiena > Pėdkelnės, kojinės ir apatinis trikotažas",
+   388
+  ],
+  [
+   "Namų ūkio ir laisvalaikio prekės > Virtuvės ir stalo serviravimo reikmenys ",
+   280
+  ],
+  [
+   "Namų ūkio ir laisvalaikio prekės > Namų apyvokos reikmenys ",
+   197
+  ],
+  [
+   "Kosmetika ir higiena > Plaukų priežiūros priemonės",
+   197
+  ],
+  [
+   "Namų ūkio ir laisvalaikio prekės > Mokyklinės ir kanceliarinės prekės",
+   171
+  ],
+  [
+   "Mėsa ir žuvis  > Apdorotos mėsos ir paukštienos gaminiai ",
+   142
+  ],
+  [
+   "Buitinės chemijos ir valymo priemonės > Skalbimo priemonės",
+   141
+  ],
+  [
+   "Saldumynai ir užkandžiai > Saldumynai",
+   140
+  ],
+  [
+   "Kosmetika ir higiena > Kūno priežiūros priemonės",
+   140
+  ],
+  [
+   "Gėrimai > Sultys, nektarai ir sulčių gėrimai",
+   122
+  ],
+  [
+   "Gėrimai > Gaivieji gėrimai",
+   120
+  ],
+  [
+   "Kosmetika ir higiena > Veido priežiūros priemonės",
+   111
+  ],
+  [
+   "Bakalėja > Konservuotas maistas",
+   102
+  ],
+  [
+   "Namų ūkio ir laisvalaikio prekės > Buitinė technika ir elektronika ",
+   97
+  ],
+  [
+   "Namų ūkio ir laisvalaikio prekės >  Jūsų šventei",
+   96
+  ],
+  [
+   "Pieno produktai ir kiaušiniai > Sūris",
+   90
+  ],
+  [
+   "Namų ūkio ir laisvalaikio prekės > Daiktų ir drabužių priežiūros prekės",
+   84
+  ],
+  [
+   "Bakalėja > Prieskoniai",
+   79
+  ],
+  [
+   "Bakalėja > Kava ir kakava",
+   79
+  ],
+  [
+   "Namų ūkio ir laisvalaikio prekės > Automobilių prekės",
+   77
+  ],
+  [
+   "Saldumynai ir užkandžiai > Džiovinti vaisiai ir riešutai",
+   73
+  ],
+  [
+   "Bakalėja > Pasaulio skoniai",
+   69
+  ],
+  [
+   "Namų ūkio ir laisvalaikio prekės > Kalėdinės prekės",
+   69
+  ],
+  [
+   "Saldumynai ir užkandžiai > Užkandžiai",
+   66
+  ],
+  [
+   "Bakalėja > Konditerijos priedai",
+   65
+  ],
+  [
+   "Kosmetika ir higiena > Skutimosi ir depiliacijos prekės",
+   64
+  ],
+  [
+   "Kosmetika ir higiena > Burnos priežiūros priemonės",
+   61
+  ],
+  [
+   "Bakalėja > Funkcinis maistas",
+   59
+  ],
+  [
+   "Šaldytas maistas > Ledai ",
+   58
+  ],
+  [
+   "Gyvūnų prekės > Konservuotas kačių maistas",
+   58
+  ],
+  [
+   "Saldumynai ir užkandžiai > Sausainiai ir vafliai",
+   55
+  ],
+  [
+   "Vaikų ir kūdikių prekės > Kūdikių tyrelės",
+   50
+  ],
+  [
+   "Saldumynai ir užkandžiai > Šventiniai saldumynai",
+   49
+  ],
+  [
+   "Duonos gaminiai  > Duona",
+   48
+  ],
+  [
+   "Buitinės chemijos ir valymo priemonės > Namų valymo reikmenys ",
+   47
+  ],
+  [
+   "Alkoholiniai ir nealkoholiniai gėrimai > Nealkoholiniai gėrimai",
+   47
+  ],
+  [
+   "Bakalėja > Greitai paruošiamas maistas",
+   47
+  ],
+  [
+   "Buitinės chemijos ir valymo priemonės > Indų plovimo priemonės",
+   46
+  ],
+  [
+   "Kosmetika ir higiena > Dezodorantai",
+   45
+  ],
+  [
+   "Kosmetika ir higiena > Kosmetikos rinkiniai",
+   45
+  ],
+  [
+   "Bakalėja > Padažai, garstyčios, krienai",
+   41
+  ],
+  [
+   "Gėrimai > Vanduo",
+   40
+  ],
+  [
+   "Mėsa ir žuvis  > Apdorotos žuvies gaminiai",
+   40
+  ],
+  [
+   "Bakalėja > Arbata",
+   34
+  ],
+  [
+   "Vaisiai, daržovės ir gėlės > Daržovės ir grybai",
+   33
+  ],
+  [
+   "Vaikų ir kūdikių prekės > Vaikų, kūdikių higienos ir sveikatos prekės",
+   32
+  ],
+  [
+   "Pieno produktai ir kiaušiniai > Jogurtai ir desertai",
+   31
+  ],
+  [
+   "Bakalėja > Aliejus ir actas",
+   30
+  ],
+  [
+   "Vaikų ir kūdikių prekės > Sauskelnės, servetėlės ir paklotai",
+   30
+  ],
+  [
+   "Kosmetika ir higiena > Intymios higienos prekės",
+   28
+  ],
+  [
+   "Vaisiai, daržovės ir gėlės > Vaisiai ir uogos",
+   26
+  ],
+  [
+   "Gėrimai > Energiniai gėrimai",
+   26
+  ],
+  [
+   "Buitinės chemijos ir valymo priemonės > Avalynės priežiūra ir aksesuarai",
+   24
+  ],
+  [
+   "Namų ūkio ir laisvalaikio prekės > Suvenyrai",
+   23
+  ],
+  [
+   "Buitinės chemijos ir valymo priemonės > Tualeto valikliai - gaivikliai",
+   22
+  ],
+  [
+   "RIMI konditerija ir kulinarija > Konditerijos gaminiai",
+   21
+  ],
+  [
+   "Šaldytas maistas > Šaldyti kulinarijos ir konditerijos gaminiai",
+   20
+  ],
+  [
+   "Bakalėja > Kruopos",
+   19
+  ],
+  [
+   "Duonos gaminiai  > Duonos pakaitalai",
+   17
+  ],
+  [
+   "Bakalėja > Makaronai",
+   17
+  ],
+  [
+   "Buitinės chemijos ir valymo priemonės > Oro gaivikliai",
+   16
+  ],
+  [
+   "Gyvūnų prekės > Konservuotas šunų maistas",
+   14
+  ],
+  [
+   "Šaldytas maistas > Šaldytos daržovės, vaisiai ir uogos",
+   13
+  ],
+  [
+   "Bakalėja > Sausi pusryčiai ir batonėliai",
+   13
+  ],
+  [
+   "RIMI konditerija ir kulinarija > Paruoštas maistas, kulinarija",
+   12
+  ],
+  [
+   "Gyvūnų prekės > Skanėstai šunims",
+   11
+  ],
+  [
+   "Buitinės chemijos ir valymo priemonės > Kiti valikliai",
+   11
+  ],
+  [
+   "Kosmetika ir higiena > Medicinos prekės",
+   11
+  ],
+  [
+   "Gyvūnų prekės > Sausas šunų maistas",
+   11
+  ],
+  [
+   "Buitinės chemijos ir valymo priemonės > Tualetinis popierius, rankšluosčiai ir servetėlės ",
+   10
+  ],
+  [
+   "Mėsa ir žuvis  > Marinuota mėsa ir žuvis",
+   10
+  ],
+  [
+   "Buitinės chemijos ir valymo priemonės > Virtuvės ir vonios kambario valikliai",
+   10
+  ],
+  [
+   "Pieno produktai ir kiaušiniai > Pienas",
+   9
+  ],
+  [
+   "Pieno produktai ir kiaušiniai > Varškės produktai",
+   8
+  ],
+  [
+   "Bakalėja > Miltai ir miltų mišiniai",
+   8
+  ],
+  [
+   "Gyvūnų prekės > Sausas kačių maistas",
+   8
+  ],
+  [
+   "Vaikų ir kūdikių prekės > Kūdikių maitinimo reikmenys",
+   8
+  ],
+  [
+   "Pieno produktai ir kiaušiniai > Majonezas ",
+   7
+  ],
+  [
+   "Gyvūnų prekės > Skanėstai katėms",
+   7
+  ],
+  [
+   "Mėsa ir žuvis  > Šviežios žuvys ir jūrų gėrybės",
+   6
+  ],
+  [
+   "Pieno produktai ir kiaušiniai > Sviestas",
+   6
+  ],
+  [
+   "Pieno produktai ir kiaušiniai > Grietinė ir grietinėlė",
+   6
+  ],
+  [
+   "Šaldytas maistas > Šaldyta mėsa, žuvis ir jūrų gėrybės",
+   6
+  ],
+  [
+   "Vaisiai, daržovės ir gėlės > Gėlės",
+   6
+  ],
+  [
+   "Mėsa ir žuvis  > Šviežia mėsa",
+   5
+  ],
+  [
+   "Vaikų ir kūdikių prekės > Kūdikių užkandžiai",
+   5
+  ],
+  [
+   "Namų ūkio ir laisvalaikio prekės > Velykinės prekės",
+   5
+  ],
+  [
+   "Mėsa ir žuvis  > Šviežia paukštiena",
+   4
+  ],
+  [
+   "Buitinės chemijos ir valymo priemonės > Langų valikliai",
+   4
+  ],
+  [
+   "Kosmetika ir higiena > Rankų ir pėdų priežiūros priemonės ",
+   4
+  ],
+  [
+   "Duonos gaminiai  > Šviežiai kepti duonos gaminiai",
+   3
+  ],
+  [
+   "Pieno produktai ir kiaušiniai > Kiaušiniai",
+   3
+  ],
+  [
+   "Duonos gaminiai  > Bandelės ir spurgos",
+   3
+  ],
+  [
+   "Buitinės chemijos ir valymo priemonės > Skalbyklių priežiūros priemonės",
+   3
+  ],
+  [
+   "Namų ūkio ir laisvalaikio prekės > Laisvalaikio prekės ",
+   3
+  ],
+  [
+   "Pieno produktai ir kiaušiniai > Kefyras, rūgpienis ir pasukos",
+   2
+  ],
+  [
+   "Buitinės chemijos ir valymo priemonės > Grindų valikliai",
+   2
+  ],
+  [
+   "Gyvūnų prekės > Kraikas ir higienos reikmenys",
+   2
+  ],
+  [
+   "Buitinės chemijos ir valymo priemonės > Parazitų naikinimo priemonės",
+   2
+  ],
+  [
+   "Bakalėja > Cukrus ir saldikliai",
+   1
+  ],
+  [
+   "Augaliniai produktai > Augaliniai desertai",
+   1
+  ],
+  [
+   "Augaliniai produktai > Augaliniai gėrimai",
+   1
+  ]
+ ]
+}
