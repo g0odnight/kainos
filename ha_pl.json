@@ -1,17 +1,17 @@
 {
- "updated": "2026-12-21T20:54:19.342341+00:00",
+ "updated": "2026-12-21T22:23:02.136403+00:00",
  "cc": "PL",
  "watch_count": 0,
  "watch": [],
  "top": [
   {
    "s": "Biedronka",
-   "name": "Mandarinas, pakuotė",
-   "price": 2.99,
-   "eur": 0.68,
-   "old": 8.99,
-   "off": 67,
-   "until": "2026-12-21"
+   "name": "Desertinių apelsinų svorio",
+   "price": 1.99,
+   "eur": 0.45,
+   "old": 6.99,
+   "off": 72,
+   "until": ""
   },
   {
    "s": "Kaufland",
@@ -41,14 +41,14 @@
    "until": "2026-12-23"
   },
   {
-   "s": "Biedronka",
-   "name": "Bananų svoris",
+   "s": "Kaufland",
+   "name": "Nevalgomi apelsinai, 1 kg",
    "price": 2.99,
    "eur": 0.68,
    "old": 6.99,
    "off": 57,
-   "until": "2026-12-21"
+   "until": "2026-12-23"
   }
  ],
- "say": "Stebimų prekių akcijose nėra. Geriausia šiandien: Mandarinas – Biedronka, 2,99 zlotų; Rūkytas kumpis – Kaufland, 1,99 zlotų."
+ "say": "Stebimų prekių akcijose nėra. Geriausia šiandien: Desertinių apelsinų svorio – Biedronka, 1,99 zlotų; Rūkytas kumpis – Kaufland, 1,99 zlotų."
 }
