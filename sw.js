@@ -1,4 +1,4 @@
-const C="kainos-v32";
+const C="kainos-v33";
 self.addEventListener("install",e=>self.skipWaiting());
 // senos versijos kešai ištrinami – kitaip caches.match() galėtų grąžinti pasenusius duomenis
 self.addEventListener("activate",e=>e.waitUntil(caches.keys().then(ks=>Promise.all(ks.filter(k=>k!==C).map(k=>caches.delete(k)))).then(()=>clients.claim())));
