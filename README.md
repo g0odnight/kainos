@@ -41,6 +41,7 @@ Grupinės nuolaidos be konkrečios kainos („-30 % visiems šampūnams“) rodo
   paieškos pasiūlymai (paskutinės paieškos, stebimi žodžiai, kategorijos); pridėta prekė „nuskrenda“ į krepšelį,
   pranešimas apačioje su „Atšaukti“; krepšelyje – „Krepšelis / Pirkinių sąrašas“ skirtukai, suma „prasisuka“;
   kainų grafiką galima braukti pirštu (rodoma tos dienos kaina); nustatymai – grupės su jungikliais.
+- Tema (Nustatymai → Išvaizda): Auto – pagal telefoną, Šviesi arba Tamsi – visada; įsimenama ir įjungiama prieš pirmą vaizdą.
 - Gestai: perbrauk prekę dešinėn – į krepšelį, kairėn – paslėpti (su „Atšaukti“; paslėptas grąžina Nustatymai);
   traukti žemyn sąrašo viršuje – patikrinti naujas kainas; prekės langą uždaro nutempimas žemyn; nuotrauka „įskrenda“ į
   prekės langą (View Transitions); paieška balsu (lietuviškai); vibracija pridedant.
