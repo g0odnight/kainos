@@ -761,7 +761,10 @@ def cat_of(n, u):
     path = u[4] if len(u) > 4 and u[4] else None
     if path:                                   # Rimi e. parduotuvė: jos skyriai patikimesni už spėjimą iš pavadinimo
         c = categories.classify_path(path)
-        if c == "mesa" and categories.classify(n) == "zuvis": return "zuvis"   # „Marinuota mėsa ir žuvis“ ir pan.
+        if c in ("mesa", "bakaleja"):
+            nc = categories.classify(n)
+            if c == "mesa" and nc == "zuvis": return "zuvis"                  # „Marinuota mėsa ir žuvis“
+            if c == "bakaleja" and nc == "saldumynai": return "saldumynai"    # batonėliai, guminukai („Funkcinis maistas“)
         if c: return c
     c = categories.classify(n)
     if c == "kita" and path: c = categories.classify_hint(path)

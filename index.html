@@ -110,6 +110,7 @@ h3{margin:22px 2px 6px;font-size:13px;letter-spacing:.06em;text-transform:upperc
 .tot .r{display:flex;justify-content:between;justify-content:space-between;font-size:14px;opacity:.85;margin:3px 0}
 .tot .big{font-size:26px;font-weight:850;letter-spacing:-.5px;opacity:1}
 #toast{position:fixed;left:50%;top:calc(12px + env(safe-area-inset-top));bottom:auto;max-width:calc(100% - 32px);transform:translateX(-50%) translateY(-16px);background:var(--tx);color:var(--bg);padding:10px 16px;border-radius:14px;font-size:14px;font-weight:600;opacity:0;pointer-events:none;transition:.2s;z-index:30}#toast.show{opacity:1;transform:translateX(-50%)}
+.tdiv{margin:16px 6px 8px;font-size:12px;font-weight:700;color:var(--mu);text-transform:uppercase;letter-spacing:.5px}
 .note{background:var(--warn);color:var(--warnt);border-radius:14px;padding:10px 12px;font-size:13.5px;margin:10px 0}
 .srow{display:flex;align-items:center;gap:10px;background:var(--card);border-radius:16px;padding:12px;margin:8px 0}
 .srow .mid div{font-size:13px;color:var(--mu)}
@@ -442,8 +443,11 @@ function drawList(){sortOpts();sortBy=effSort();$("#sort").value=sortBy;drawCats
  const pr=cur.filter(x=>!x.grp).map(x=>x.price),minP=pr.length?Math.min(...pr):-1,bestId=sortBy=="rel"?(cur.find(x=>!x.grp)||{}).id:-1;
  $("#sum").innerHTML=`<b>${cur.length}</b> ${(n=>n%10==1&&n%100!=11?"pasiūlymas":(n%10==0||(n%100>10&&n%100<20))?"pasiūlymų":"pasiūlymai")(cur.length)}`;
  if(!cur.length){el.innerHTML=`<div class="empty"><big>🔍</big>Nieko nerasta${q?` pagal „${esc(q)}“`:""}.<br>Pabandyk kitą žodį, kategoriją ar parduotuvę.</div>`;return}
- el.innerHTML=(demo?`<div class="note">Rodomi pavyzdiniai duomenys – tikri dar neįkelti.</div>`:"")+cur.slice(0,lim).map(x=>card(x,!!q&&(sortBy=="rel"?x.id===bestId:x.price===minP&&sortBy=="price"))).join("")}
-new IntersectionObserver(es=>{if(es[0].isIntersecting&&!$("#v1").hidden&&cur.length>lim){lim+=80;$("#res").insertAdjacentHTML("beforeend",cur.slice(lim-80,lim).map(x=>card(x,false)).join(""))}},{rootMargin:"800px"}).observe($("#sentinel"));
+ el.innerHTML=(demo?`<div class="note">Rodomi pavyzdiniai duomenys – tikri dar neįkelti.</div>`:"")+cards(0,lim,x=>!!q&&(sortBy=="rel"?x.id===bestId:x.price===minP&&sortBy=="price"))}
+// „Tinkamiausi“: po tiksliausių atitikmenų – skirtukas „Kiti atitikmenys“ (kad būtų aišku, kur baigiasi tikslūs)
+function cards(a,b,best){let h="";const top=sortBy=="rel"&&cur.length?cur[0]._rt:0;
+ cur.slice(a,b).forEach((x,k)=>{const i=a+k;if(top&&i>0&&x._rt<top&&cur[i-1]._rt==top)h+=`<div class="tdiv">Kiti atitikmenys</div>`;h+=card(x,best?best(x):false)});return h}
+new IntersectionObserver(es=>{if(es[0].isIntersecting&&!$("#v1").hidden&&cur.length>lim){lim+=80;$("#res").insertAdjacentHTML("beforeend",cards(lim-80,lim))}},{rootMargin:"800px"}).observe($("#sentinel"));
 $("#res").addEventListener("click",e=>{const t=e.target.closest("[data-id]");if(!t)return;if(e.target.closest(".add"))addItem(+t.dataset.id,t);else detail(+t.dataset.id)});
 function detail(id){const r=DB.rows[id];if(!r)return;const ct=catOf(r.c),inc=inCart(r);
  $("#sheetc").innerHTML=`<div class="det"><div class="ic" style="--c:${col(r.s)};width:56px;height:56px;font-size:28px">${iconOf(r)}</div>

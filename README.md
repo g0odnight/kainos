@@ -20,13 +20,20 @@ Grupinės nuolaidos be konkrečios kainos („-30 % visiems šampūnams“) rodo
 
 ## Programėlės funkcijos
 
-- Paieška lietuviškai (su galūnėmis), parduotuvių ir kategorijų filtrai, ieškant – greiti kategorijų mygtukai iš rezultatų.
+- Paieška lietuviškai: žodis randa savo linksnius („pienas“ → pieno, pienu), bet ne vedinius („pieninis“, „sūrelis“),
+  leidinių sutrumpinimus („višt.“, „kiaul.“, „sausk.“) ir sinonimus (vištiena ↔ viščiukų broilerių, malta mėsa ↔ faršas / smulkinta).
+  Ieškant numatytas rūšiavimas „Tinkamiausi“: pirma prekės, kurių pavadinime žodis toks, kaip parašytas („Sūris DŽIUGAS“),
+  tada kitos formos („Sūrio lazdelės“), po skirtuko „Kiti atitikmenys“ – kur žodis tik paminėtas („Bandelė su sūriu“);
+  tame pačiame lygyje – dažniausios kategorijos ir pigiausios pirma.
+- Parduotuvių ir kategorijų filtrai, ieškant – greiti kategorijų mygtukai iš rezultatų.
+- Greitas paleidimas: rodomi telefone išsaugoti duomenys, naujesni parsiunčiami fone („🔄 Kainos atnaujintos“).
 - Greitieji filtrai: 🆕 Nauji (atsirado paskutinio rinkimo metu), ⏳ Baigiasi (šiandien ar rytoj), 🔥 Retai pigiau, ⭐ Stebimos (paieškoje ☆).
 - Kaina už kg / l, o kai svorio nėra – už vienetą (kiaušinį, ritinį, skalbimą, tabletę); rikiavimas ir palyginimai pagal ją.
 - „Ar verta skubėti“ (iš kainų istorijos): 🔥 Retai pigiau – bent 3 % pigiau nei bet kada per istoriją;
   🔁 Dažna kaina / Jau buvo – tokia ar mažesnė kaina per 60 d. jau buvo ankstesnėse akcijose (laukti galima).
 - Prekės lange: leidinio iškarpa / nuotrauka, kiek dienų pasiūlymas galioja ir ar per 60 d. buvo pigiau (`scraper/history.py`, istorija šakoje `hist`).
 - Krepšelis: 📝 pirkinių sąrašas („pienas 2,5, kiaušiniai“) – kurioje parduotuvėje (ar dviejose) visas sąrašas pigiausias; siuntimas žinute.
+  Kiekis skaičiuojamas pakuotėmis pagal reikiamą kiekį (4 × 125 g mocarelos = viena 500 g ar 1 kg pakuotė kitur).
 - Prekės lange: panašios prekės kitose parduotuvėse (bendri pavadinimo žodžiai, ta pati kategorija, palyginimas pagal €/kg).
 - Nuotraukos: Rimi ir Maxima – iš jų e. parduotuvių / pasiūlymų, kitos LT parduotuvės (ir Lidl) – leidinio iškarpos iš akcijuseklys.lt.
 - 🍽️ Savaitės meniu dviem (`menu.json`): kas šeštadienį jį sudaro suplanuota Claude užduotis iš tuo metu akcijose esančių produktų

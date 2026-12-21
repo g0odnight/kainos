@@ -169,7 +169,11 @@ def p_aldi(t, ids=""):
     unit = L[i + 1] if i + 1 < len(L) else ""
     size = re.sub(r"^(sztuka|opak\.|litr|zestaw|para|słoik|butelka|puszka|kubek|tacka|siatka|pęczek|karton)\s*", "", unit, flags=re.I) if SIZE.search(unit) and "=" not in unit else ""
     if not size and re.search(r"cena za kg|^kg$", unit, re.I): size = "1 kg"
-    size = re.sub(r"^(.+?)\.?\s*-\s*\1\.?$", r"\1", size, flags=re.I)   # „400 g - 400 g“ → „400 g“
+    # „400 g - 400 g“, „1,5 l - 1.5 l“, „cena za kg - 1000 g“, „. 4 szt. - 1 Opak.“, „- 1 Szt.“ → vienas dydis
+    size = re.sub(r"^[\s.,-]+", "", size)
+    if " - " in size:
+        a, b = [x.strip(" .,") for x in size.split(" - ", 1)]
+        size = "1 kg" if re.search(r"cena za kg", a, re.I) else a if SIZE.search(a) else b
     deal = []
     hd = " ".join(L[j:nums[0]])
     if re.search(r"(\d+)\s*\+\s*(\d+)\s*GRATIS", hd): deal.append(re.search(r"\d+\s*\+\s*\d+", hd).group(0).replace(" ", "") + " gratis")
