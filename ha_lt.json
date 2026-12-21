@@ -1,54 +1,54 @@
 {
- "updated": "2026-12-21T06:32:48.530889+00:00",
+ "updated": "2026-12-21T22:17:37.106894+00:00",
  "cc": "LT",
  "watch_count": 0,
  "watch": [],
  "top": [
   {
+   "s": "Lidl",
+   "name": "DELUXE Pyragas Panettone, 750 g",
+   "price": 8.99,
+   "eur": 8.99,
+   "old": 11.99,
+   "off": 25,
+   "until": "2026-12-27"
+  },
+  {
    "s": "Rimi",
-   "name": "Mandarinai CLEMENTINES, 1 kg",
+   "name": "Kavos pupelės MERRILD BARISTA CREMOSO, 1 kg",
+   "price": 14.29,
+   "eur": 14.29,
+   "old": 33.99,
+   "off": 58,
+   "until": "2027-01-04"
+  },
+  {
+   "s": "Rimi",
+   "name": "Kavos pupelės MERRILD BARISTA ESPRESSO, 1 kg",
+   "price": 14.29,
+   "eur": 14.29,
+   "old": 33.99,
+   "off": 58,
+   "until": "2027-01-04"
+  },
+  {
+   "s": "Rimi",
+   "name": "ROKIŠKIO NAMINIS sviestas, 82 % rieb., 180 g",
    "price": 1.19,
    "eur": 1.19,
-   "old": 1.99,
-   "off": 40,
+   "old": 2.69,
+   "off": 56,
    "until": "2026-12-28"
   },
   {
-   "s": "IKI",
-   "name": "Atitirpintos skrostos europinės lydekos su galvomis, 1 kg",
-   "price": 9.99,
-   "eur": 9.99,
-   "old": 14.99,
-   "off": 33,
-   "until": "2026-12-27"
-  },
-  {
-   "s": "IKI",
-   "name": "Biskvitinis torto paplotis KOVIS, 400 g",
-   "price": 2.49,
-   "eur": 2.49,
-   "old": 3.69,
-   "off": 33,
-   "until": "2026-12-27"
-  },
-  {
-   "s": "IKI",
-   "name": "Sūris GERMANTO, 2 rūšių, 200 g",
-   "price": 1.99,
-   "eur": 1.99,
-   "old": 2.89,
-   "off": 31,
-   "until": "2026-12-27"
-  },
-  {
-   "s": "IKI",
-   "name": "Malta kava JACOBS KRONUNG, 500 g",
-   "price": 6.29,
-   "eur": 6.29,
-   "old": 8.99,
-   "off": 30,
-   "until": "2026-12-27"
+   "s": "Promo",
+   "name": "Kavos pupelės JACOBS Krönung / Crema / Espresso, 1 kg",
+   "price": 12.99,
+   "eur": 12.99,
+   "old": 28.99,
+   "off": 55,
+   "until": "2027-01-05"
   }
  ],
- "say": "Stebimų prekių akcijose nėra. Geriausia šiandien: Mandarinai CLEMENTINES – Rimi, 1,19 €; Atitirpintos skrostos europinės lydekos su galvomis – IKI, 9,99 €."
+ "say": "Stebimų prekių akcijose nėra. Geriausia šiandien: DELUXE Pyragas Panettone – Lidl, 8,99 €; Kavos pupelės MERRILD BARISTA CREMOSO – Rimi, 14,29 €."
 }
