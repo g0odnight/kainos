@@ -33,8 +33,14 @@ Grupinės nuolaidos be konkrečios kainos („-30 % visiems šampūnams“) rodo
 - Slenkant žemyn parduotuvių ir filtrų juostos pasislepia (lieka paieška), slenkant aukštyn – grįžta.
 - 📈 Kainų istorijos grafikas prekės lange: kada prekė buvo akcijoje, kokia kaina, žemiausia ir įprasta kaina
   (`ph_lt.json` / `ph_pl.json` – kuria `scraper/history.py`, raktas – FNV-1a nuo „parduotuvė|pavadinimas“).
-- Dizainas: Instrument Sans (siauresni lenteliniai skaitmenys kainoms), sąrašas – vienas paviršius su plonais skirtukais,
-  prekių nuotraukos, kaina su sutaupymu ir mini kainos grafiku (iš `ph_*.json`), linijinės ikonos, šviesi ir tamsi tema.
+- Dizainas: Instrument Sans (siauresni lenteliniai skaitmenys kainoms), kaina – kaip lentynos etiketė (dideli eurai,
+  pakelti centai, valiuta po jais; ekrano skaitytuvui – „2,49 €“), sąrašas – vienas paviršius su plonais skirtukais,
+  prekių nuotraukos vienodame fone (be nuotraukos – kategorijos ikona), mini kainos grafikas (iš `ph_*.json`),
+  šviesi ir tamsi tema. Ikonos – [Lucide](https://lucide.dev) (ISC, `fonts/LICENSE-lucide.txt`); sąsajoje emoji nerodomi.
+- Navigacija: stiklinė apatinė juosta su 4 skiltimis ir slenkančiu žymekliu; rūšiavimas – apatinis lapas;
+  paieškos pasiūlymai (paskutinės paieškos, stebimi žodžiai, kategorijos); pridėta prekė „nuskrenda“ į krepšelį,
+  pranešimas apačioje su „Atšaukti“; krepšelyje – „Krepšelis / Pirkinių sąrašas“ skirtukai, suma „prasisuka“;
+  kainų grafiką galima braukti pirštu (rodoma tos dienos kaina); nustatymai – grupės su jungikliais.
 - Gestai: perbrauk prekę dešinėn – į krepšelį, kairėn – paslėpti (su „Atšaukti“; paslėptas grąžina Nustatymai);
   traukti žemyn sąrašo viršuje – patikrinti naujas kainas; prekės langą uždaro nutempimas žemyn; nuotrauka „įskrenda“ į
   prekės langą (View Transitions); paieška balsu (lietuviškai); vibracija pridedant.
