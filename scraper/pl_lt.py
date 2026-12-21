@@ -90,6 +90,15 @@ def prepare(name, vocab):
     return t, sizes, [b for b in brands if not re.fullmatch(r"tanio!?", b, re.I)]
 
 
+def _versions():
+    from importlib import metadata as md
+    out = []
+    for p in ("torch", "stanza", "argostranslate", "ctranslate2"):
+        try: out.append(f"{p} {md.version(p)}")
+        except Exception: pass
+    return ", ".join(out)
+
+
 def translate_all(names, budget=9000, vocab=None):
     import time
     import pl_cat
@@ -97,14 +106,20 @@ def translate_all(names, budget=9000, vocab=None):
     cache = _load(); out = {}
     prep = {n: prepare(n, vocab) for n in dict.fromkeys(names)}
     new = [t for t in dict.fromkeys(p[0] for p in prep.values()) if t and "2|" + t not in cache]
-    tr = _argos() if new else None; t0 = time.time(); done = 0
+    tr = _argos() if new else None; t0 = time.time(); done = 0; errs = 0
     for t in new:
-        if not tr or done >= budget or time.time() - t0 > 2700: break
+        if not tr or done >= budget or time.time() - t0 > 2700 or (errs >= 5 and not done): break
         try:
             v = _norm(tr(t)); done += 1
             if v: cache["2|" + t] = v
-        except Exception: pass
-    print(f"   vertimai: {done} nauji, {len(new) - done} neišversta, iš viso tekstų {len(set(p[0] for p in prep.values()))}")
+        except Exception as e:
+            errs += 1
+            if errs == 1:
+                import traceback
+                tb = traceback.format_exc().strip().splitlines()
+                print("   vertimo klaida:", repr(e)[:300]); print("   " + "\n   ".join(tb[-12:]))
+                print("::warning::PL pavadinimų vertimas neveikia: " + repr(e)[:200] + " | " + _versions())
+    print(f"   vertimai: {done} nauji, {len(new) - done} neišversta, iš viso tekstų {len(set(p[0] for p in prep.values()))}" + (f" ({_versions()})" if errs else ""))
     keep = {"2|" + p[0] for p in prep.values()}
     CACHE.write_text(json.dumps({k: v for k, v in cache.items() if k in keep}, ensure_ascii=False, indent=0, sort_keys=True), encoding="utf-8")
     for n, (t, sizes, brands) in prep.items():
