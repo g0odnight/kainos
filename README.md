@@ -33,6 +33,22 @@ Grupinės nuolaidos be konkrečios kainos („-30 % visiems šampūnams“) rodo
 - Slenkant žemyn parduotuvių ir filtrų juostos pasislepia (lieka paieška), slenkant aukštyn – grįžta.
 - 📈 Kainų istorijos grafikas prekės lange: kada prekė buvo akcijoje, kokia kaina, žemiausia ir įprasta kaina
   (`ph_lt.json` / `ph_pl.json` – kuria `scraper/history.py`, raktas – FNV-1a nuo „parduotuvė|pavadinimas“).
+- Dizainas: Instrument Sans (siauresni lenteliniai skaitmenys kainoms), sąrašas – vienas paviršius su plonais skirtukais,
+  prekių nuotraukos, kaina su sutaupymu ir mini kainos grafiku (iš `ph_*.json`), linijinės ikonos, šviesi ir tamsi tema.
+- Gestai: perbrauk prekę dešinėn – į krepšelį, kairėn – paslėpti (su „Atšaukti“; paslėptas grąžina Nustatymai);
+  traukti žemyn sąrašo viršuje – patikrinti naujas kainas; prekės langą uždaro nutempimas žemyn; nuotrauka „įskrenda“ į
+  prekės langą (View Transitions); paieška balsu (lietuviškai); vibracija pridedant.
+- Prekės lange – patarimas „Pirk dabar / Gali palaukti / Kaina kartojasi“ ir, kai istorijos pakanka, kas kiek dienų prekė
+  būna akcijoje bei kada tikėtina kita.
+- 💪 Pigiausi baltymai: gramai baltymų už 1 € (liesi šaltiniai, be kiaulienos ir žuvies) – juosta, filtras ir rūšiavimas.
+- 💰 Sutaupymai: pažymėjus ✓ „nupirkta“ krepšelyje – kiek sutaupyta šį mėnesį ir per 6 mėn. (saugoma telefone).
+- 💳 Mano lojalumo kortelės (Nustatymai): kainos su kortele, kurios neturi, nerodomos.
+- 👫 Bendras sąrašas dviem telefonams: krepšelis ir pirkinių sąrašas sinchronizuojami per ntfy.sh temą (suspausta,
+  ≤ 4 KB, ntfy laiko 12 val.; kol programėlė atidaryta – iškart). Kviečiama nuoroda `?pair=…`.
+- 🚗 „Ar apsimoka važiuoti į Lenkiją?“ (Krepšelis, kai yra pirkinių sąrašas): pigiausiai kiekviena prekė LT ir PL + kuras.
+- 🏠 Home Assistant: `ha_lt.json` / `ha_pl.json` (kuria `scraper/notify.py --ha` po rinkimo) – REST jutiklis su stebimais
+  žodžiais akcijose, 5 geriausiomis maisto akcijomis ir sakiniu balso pranešimui; YAML – Nustatymuose.
+- Programėlės ikona: ilgai paspaudus – Paieška / Krepšelis / Meniu; „Dalintis → Kainos“ įdeda receptą ar sąrašą į pirkinių sąrašą.
 - 🔔 Pranešimai telefone (Informacija → Nustatymai): po kasdienio rinkimo `scraper/notify.py` siunčia į ntfy.sh temą
   naujai atsiradusias ar atpigusias stebimas prekes (tik kai žodis pavadinimo pradžioje). Tema ir stebimi žodžiai –
   `notify.json`, jį įrašo darbas `notify-cfg` (programėlė jį paleidžia tuo pačiu raktu, kaip ir atnaujinimą).

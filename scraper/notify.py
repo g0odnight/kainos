@@ -6,6 +6,7 @@ notify.json (main šakoje) įrašo programėlė per workflow „notify-cfg“ (t
   python3 scraper/notify.py --save                         # CFG (JSON) -> notify.json; naujai temai – patvirtinimas
   python3 scraper/notify.py --test                         # CFG temai – bandomasis pranešimas + patikrinimas (nieko neįrašo)
   python3 scraper/notify.py --send LT seni.json nauji.json # po rinkimo: naujos ar atpigusios stebimos prekės
+  python3 scraper/notify.py --ha LT prices.json           # ha_lt.json – Home Assistant jutikliui (stebimos + geriausios akcijos)
 
 Atitikimas – kaip programėlėje (žodžiai, linksniai, sinonimai: menu_check.term); PL – ir pagal lietuvišką vertimą."""
 import datetime, json, os, re, sys, time, urllib.parse, urllib.request
@@ -179,6 +180,49 @@ def send(cc, old_path, new_path):
         print(f"ntfy „{w}“: {st}")
 
 
+FOODC = {"vaisiai", "mesa", "pienas", "duona", "kulinarija", "konditerija", "saldyta", "saldumynai", "uzkandziai", "bakaleja",
+         "konservai", "kava", "gerimai", "zuvis"}
+
+
+def ha(cc, path):
+    """Home Assistant REST jutikliui: kiek stebimų žodžių akcijoje, geriausia kiekvieno kaina, 5 geriausios maisto akcijos
+    ir paruoštas sakinys balso pranešimui (lietuviškai)."""
+    j = json.loads(Path(path).read_text(encoding="utf-8"))
+    rs, meta = rows(path)
+    cats = [c["id"] for c in j.get("cats", [])]
+    cur = meta["cur"]
+    def eurp(p): return round(p / meta["rate"], 2) if cur == "PLN" and meta["rate"] and p is not None else p
+    def item(r):
+        nm = re.sub(r"\s+", " ", r["tr"] or r["name"]).strip()
+        off = round((1 - r["price"] / r["old"]) * 100) if r["price"] and r["old"] and r["old"] > r["price"] else 0
+        rd = lambda p: round(p, 2) if p is not None else None
+        return {"s": r["s"], "name": nm[:80], "price": rd(r["price"]), "eur": rd(eurp(r["price"])), "old": rd(r["old"]), "off": off, "until": r["until"]}
+    watch = []
+    for w in load_cfg().get("w") or []:
+        m = [(tier(r, w), r) for r in match(rs, w) if r["price"] is not None]
+        m = [(t, r) for t, r in m if t >= 2]
+        if m:   # geriausia: žodis parašyta forma pavadinimo pradžioje, tada didžiausia nuolaida, tada pigiausia
+            off = lambda r: (1 - r["price"] / r["old"]) if r["old"] and r["old"] > r["price"] else 0
+            b = min(m, key=lambda x: (-x[0], -off(x[1]), x[1]["price"]))[1]
+            watch.append({"w": w, "n": len(m), "best": item(b)})
+    # geriausios maisto akcijos: „retai pigiau“ pirma, tada didžiausia nuolaida
+    aps, items = j.get("ap") or [], j.get("items", [])
+    lowk = {(j["stores"][a[0]], a[1]) for k, a in enumerate(items) if k < len(aps) and aps[k] and aps[k][2]}
+    catk = {(j["stores"][a[0]], a[1]): (cats[a[7]] if cats and a[7] < len(cats) else "") for a in items}
+    cand, seen = [], set()
+    for r in sorted((r for r in rs if r["price"] and r["old"] and r["old"] > r["price"] and catk.get((r["s"], r["name"])) in FOODC),
+                    key=lambda r: ((r["s"], r["name"]) not in lowk, -(1 - r["price"] / r["old"]))):
+        k = norm(r["name"])[:40]
+        if k not in seen: seen.add(k); cand.append(r)
+    top = [item(r) for r in cand[:5]]
+    money1 = lambda p: (f"{p:.2f}".replace(".", ",") + (" zlotų" if cur == "PLN" else " €")) if p is not None else ""
+    say = ("Šiandien akcijoje: " + "; ".join(f"{x['w']} – {x['best']['s']}, {money1(x['best']['price'])}" + (f", pigiau {x['best']['off']} procentų" if x['best']['off'] else "") for x in watch[:5]) + ".") if watch \
+        else ("Stebimų prekių akcijose nėra. Geriausia šiandien: " + "; ".join(f"{t['name'].split(',')[0]} – {t['s']}, {money1(t['price'])}" for t in top[:2]) + ".") if top else ""
+    out = {"updated": j.get("updated"), "cc": cc, "watch_count": len(watch), "watch": watch, "top": top, "say": say}
+    (ROOT / f"ha_{cc.lower()}.json").write_text(json.dumps(out, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
+    print(f"ha_{cc.lower()}.json: stebimų {len(watch)}, geriausių {len(top)}")
+
+
 def save(test=False):
     c = clean_cfg(os.environ.get("CFG", "{}"))
     old = load_cfg()
@@ -209,4 +253,5 @@ if __name__ == "__main__":
     if a[:1] == ["--save"]: save()
     elif a[:1] == ["--test"]: save(test=True)
     elif a[:1] == ["--send"] and len(a) == 4: send(a[1].upper(), a[2], a[3])
+    elif a[:1] == ["--ha"] and len(a) == 3: ha(a[1].upper(), a[2])
     else: print(__doc__)
