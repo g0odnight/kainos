@@ -3,7 +3,7 @@
   python scraper/scrape_pl.py                 # visos
   python scraper/scrape_pl.py --store Dino    # tik viena (kitų duomenys paliekami)
 Kainos zlotais; programėlė rodo ir eurais pagal ECB kursą (rate)."""
-import argparse, datetime, json, os, re, tempfile, time, urllib.request
+import argparse, collections, datetime, json, os, re, tempfile, time, urllib.request
 from playwright.sync_api import sync_playwright
 import categories, pl_lt, pl_cat
 from common import HERE, UA
@@ -94,6 +94,30 @@ def tiles(ctx, url, sel, max_scroll=40):
         print("   puslapis nepavyko:", url, str(e)[:200]); return []
     finally:
         pg.close()
+
+
+def _lev1(a, b):
+    """Ar žodžiai skiriasi ne daugiau kaip viena raide (pakeista, praleista ar pridėta)."""
+    if a == b: return True
+    if abs(len(a) - len(b)) > 1: return False
+    if len(a) == len(b): return sum(x != y for x, y in zip(a, b)) == 1
+    if len(a) > len(b): a, b = b, a
+    i = 0
+    while i < len(a) and a[i] == b[i]: i += 1
+    return a[i:] == b[i + 1:]
+
+
+DIA = set("ąćęłńóśźżéöüáàèìòùâêîôûäëïçñ")
+def _diacritic_diff(a, b):
+    """Ar vienos raidės skirtumas susijęs su diakritiku (pakeista, pridėta ar praleista raidė su ženklu)."""
+    if len(a) == len(b):
+        k = next(i for i, (x, y) in enumerate(zip(a, b)) if x != y)
+        if k >= len(a) - 2 and a[k] in "ąęaeoyiuó" and b[k] in "ąęaeoyiuó": return False   # galūnė („złotą“ ≠ „złote“)
+        return a[k] in DIA or b[k] in DIA
+    if len(a) > len(b): a, b = b, a
+    i = 0
+    while i < len(a) and a[i] == b[i]: i += 1
+    return b[i] in DIA
 
 
 def lines(t):
@@ -429,9 +453,41 @@ def finalize(results, status, only=None):
             while len(t) > 2 and mixed and re.fullmatch(r"[A-ZĄĆĘŁŃÓŚŹŻ]{2,}\W?|[a-z]{1,2}", t[0]) and not kn(t[0]): t.pop(0)
             while len(t) > 2 and (re.fullmatch(r"\W*[A-ZĄĆĘŁŃÓŚŹŻ]{1,5}\W*|[a-ząę]{1,2}|\d{1,2}", t[-1]) and not kn(t[-1]) and t[-1].lower() not in ("g", "kg", "ml", "l", "szt")): t.pop()
             return " ".join(t).strip(" ,.;:-")
-        for r in results["Biedronka"]: r["name"] = tidy(r["name"])
+        # OCR iškraipyti prekių ženklai ir žodžiai: „Nestlć“ -> „Nestlé“ (vienos raidės skirtumas nuo žodžio kitose parduotuvėse)
+        clean = collections.Counter(w for k, rs in results.items() if "Biedronka" not in k for r in rs for w in re.findall(r"[^\W\d_]{5,}", r["name"]))
+        by_len = collections.defaultdict(list)
+        for w, c in clean.items():
+            if c >= 2: by_len[len(w)].append(w)
+        def fix_word(w):
+            # tik tada, kai skiriasi raidė su diakritiku (OCR painioja ó/ö, ć/é, z/ż) – ne linksnių galūnės („głowy“ ≠ „głowa“)
+            if len(w) < 5 or w.lower()[:5] in voc or w in clean: return w
+            for L in (len(w), len(w) - 1, len(w) + 1):
+                for c in by_len.get(L, []):
+                    if c[0].lower() == w[0].lower() and _lev1(w.lower(), c.lower()) and _diacritic_diff(w.lower(), c.lower()):
+                        return c if w[0].isupper() == c[0].isupper() else c.lower()
+            return w
+        def fix(n):
+            n = re.sub(r"[^\W\d_]{5,}", lambda m: fix_word(m.group(0)), n)
+            # pavieniai OCR ženklai: „kC“, „Ji“, „ŻĘ“, „R'“ (ne dydžiai XL/XS ir ne prielinksniai)
+            n = " ".join(w for w in n.split() if not re.fullmatch(r"[a-ząćęłńóśźż][A-ZĄĆĘŁŃÓŚŹŻ]|[A-ZĄĆĘŁŃÓŚŹŻ][a-ząćęłńóśźż]|[ĄĆĘŁŃÓŚŹŻ]{2}|[A-Za-z]'", w.strip(",.;:"))
+                         or w.lower().strip(",.;:") in ("na", "do", "ze", "we", "od", "po", "za", "de", "di", "da", "la", "le", "el", "mr", "dr", "st", "mc", "al", "du"))
+            return re.sub(r"\s+", " ", n).strip(" ,.;:-")
+        for r in results["Biedronka"]: r["name"] = fix(tidy(r["name"]))
         results["Biedronka"] = [r for r in results["Biedronka"] if known(r) and not re.fullmatch(r"WSZYSTKIE( PRODUKTY)?", r["name"], re.I)]
         print(f"   Biedronka po žodyno filtro: {len(results['Biedronka'])} iš {n0}")
+    # dublikatai (tas pats leidinys keliuose puslapiuose ar keliuose leidiniuose): ta pati prekė, kaina ir laikotarpis – lieka viena;
+    # jei vienoje kopijoje nėra pabaigos datos, o kitoje yra (ta pati pradžia) – paliekama su data
+    for k in list(results):
+        seen = {}
+        for r in results[k]:
+            key = (re.sub(r"\W+", " ", r["name"].lower()).strip(), r["price"], r.get("from") or "")
+            f0 = seen.get(key)
+            if not f0: seen[key] = r; continue
+            if not f0.get("until") and r.get("until"): r["deal"] = r.get("deal") or f0.get("deal"); seen[key] = r
+            elif f0.get("until") == r.get("until") or not r.get("until"): f0["deal"] = f0.get("deal") or r.get("deal")
+            else: seen[key + (r.get("until"),)] = r
+        n1 = len(results[k]); results[k] = list(seen.values())
+        if n1 - len(results[k]): print(f"   {k}: pašalinta dublikatų {n1 - len(results[k])}")
     for k in list(results):   # įspėjimai apie alkoholį, šūkiai ir pan.
         results[k] = [r for r in results[k] if not pl_cat.JUNK.search(r["name"])]
     names = [r["name"] for rs in results.values() for r in rs]
@@ -446,9 +502,11 @@ def finalize(results, status, only=None):
             lt = tr.get(r["name"]) or ""
             c = classify_pl(r["name"], lt, s, vocab)
             items.append([stores.index(s), r["name"], r["price"], "l", r["until"] or "", r["from"] or "", r["old"], cat_ids.index(c), r.get("deal") or "", lt, pl_lt.word_gloss(r["name"]), r.get("img") or "", r.get("link") or ""])
+    now_iso = datetime.datetime.now(datetime.timezone.utc).isoformat(timespec="seconds")
     for s in STORES:
         if s in status: status[s]["info"] = STORES[s]["info"]
         else: status[s] = {"info": STORES[s]["info"], "leaflets": 0}
+        if s in results and results[s]: status[s]["t"] = now_iso   # šįkart surinkta (seniems duomenims lieka ankstesnis laikas)
     rate = eur_rate() or old.get("rate") or 4.25
     out = {"v": 11, "country": "PL", "currency": "PLN", "rate": rate, "imgbase": "https://raw.githubusercontent.com/g0odnight/kainos/img/", "run": {"url": os.environ.get("RUN_URL", "")},
            "cats": [{"id": c[0], "name": c[1], "icon": c[2]} for c in categories.META],

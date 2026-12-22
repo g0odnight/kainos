@@ -73,6 +73,17 @@ Grupinės nuolaidos be konkrečios kainos („-30 % visiems šampūnams“) rodo
   (svorio metimui: ~2000 kcal ir ≥130 g baltymų per dieną vienam). Prekės pačios įdedamos į pirkinių sąrašą, patiekalą galima
   pakeisti 🔄 kitu receptu arba pažymėti „Nevalgysim“. Eiga ir taisyklės – `scraper/MENU.md`.
 - Kasdien 08:23 rinkimą paleidžia suplanuota Claude užduotis (GitHub suplanuoti paleidimai dažnai vėluoja kelias valandas).
+- Prekės stebėjimas: ☆ prekės lango apačioje įdeda prekę (pavadinimo pradžią be dydžio, pvz. „pilos sviestas“) į stebimus
+  žodžius – ji rodoma juostoje „Stebimos“, o įjungus pranešimus apie ją pranešama, kai vėl bus akcijoje.
+- Paieškoje surasti žodžiai paryškinami pavadinimuose (ir lietuviškame PL prekių vertime).
+- Pirmą kartą atidarius naujame telefone – trumpas pasisveikinimas (kas čia ir kaip naudotis gestais); nuoroda su `?q=` ar
+  pakvietimu jo nerodo.
+- Rinkimo sveikata: po kiekvieno rinkimo `scraper/health.py` patikrina kiekvieną parduotuvę – ar šįkart atnaujinta, ar prekių
+  nesumažėjo daugiau nei perpus (palyginti su paskutinių dienų mediana), ar veikia PL vertimas – ir įrašo `health_lt.json` /
+  `health_pl.json`. Programėlė problemas rodo nustatymuose (parduotuvės būsena „Įspėjimas“ / „Nėra duomenų“ su priežastimi) ir
+  geltona juostele pasiūlymų viršuje (galima paslėpti, kol neatsiras nauja problema). Įjungus pranešimus telefone, apie naują
+  problemą ar visai nepavykusį rinkimą (darbas `alert`) pranešama per tą pačią ntfy temą.
+- Duomenų kokybė nustatymuose: kiek prekių su nuotrauka, su galiojimo data, su kaina (PL – kiek išversta).
 
 ## Lenkija (jungiklis LT | PL)
 
@@ -80,7 +91,12 @@ Renkama tik iš oficialių parduotuvių svetainių į `prices_pl.json` (kainos z
 Biedronka (leidinio paveikslėlių OCR), Kaufland (sklep.kaufland.pl), Lidl PL (leidinių PDF), Dino, POLOmarket, Aldi, Rossmann, Action.
 Lenkiški pavadinimai išverčiami į lietuvių kalbą (`scraper/pl_lt.py`): prekės ženklai neverčiami, automatinis vertimas (Argos Translate,
 saugomas `pl_lt_cache.json`) tikrinamas pagal lenkų–lietuvių prekių žodyną (`scraper/pl_dict.py`) – jei jame nėra pagrindinio žodžio,
-naudojamas vertimas žodis po žodžio. Todėl ieškoti galima lietuviškai. Kategorijos – `scraper/pl_cat.py` (pagal pagrindinį pavadinimo žodį).
+naudojamas vertimas žodis po žodžio; jei automatinis vertimas praleidžia daugiau nei pusę žodyne žinomų žodžių – irgi.
+Leidinių santrumpos išskleidžiamos prieš verčiant (śmiet. → śmietana, wędz. → wędzony, półtł. → półtłusty), vienetai – lietuviškai
+(szt. → vnt., opak. → pak.). Todėl ieškoti galima lietuviškai. Kategorijos – `scraper/pl_cat.py` (pagal pagrindinį pavadinimo žodį;
+žodyno daiktavardžiai nelaikomi prekės ženklais). Biedronkos OCR klaidos taisomos pagal kitų parduotuvių žodžius, kai skiriasi tik
+raidė su diakritiku („Nestlć“ → „Nestlé“, „Napóć“ → „Napój“), atsitiktiniai dviejų raidžių likučiai išmetami. Ta pati prekė su ta
+pačia kaina ir pradžios data parduotuvėje paliekama viena (jei vienoje kopijoje yra pabaigos data – ta).
 Biedronkos prekių leidinio iškarpos saugomos šakoje `img`. Netinkamos: Netto, Stokrotka (tik paveikslėliai), Carrefour, Hebe (blokuoja automatinį rinkimą).
 
 ## Paleidimas
@@ -97,6 +113,7 @@ Biedronkos prekių leidinio iškarpos saugomos šakoje `img`. Netinkamos: Netto,
 
 - `index.html`, `sw.js`, `manifest.webmanifest`, `icon.svg` – programėlė (PWA, galima „Įdiegti“ į telefono ekraną).
 - `prices.json` – duomenys (generuojami automatiškai, ranka neredaguoti).
+- `health_lt.json`, `health_pl.json` – rinkimo sveikata (kuria `scraper/health.py`; `hist` – prekių kiekis pagal dienas palyginimui).
 - `scraper/scrape.py` – rinkimas; `categories.py` – kategorijos; `stores.json` – parduotuvių nustatymai;
   `leaflets.py`, `lidl.py`, `norfa.py` – PDF skaitymas; `iki.py`, `promo.py`, `silas.py` – OCR (atsarginis); `fixnames.py` – OCR pavadinimų taisymas;
   `recat.py` – kategorijų perskaičiavimas be naujo rinkimo.

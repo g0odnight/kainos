@@ -107,7 +107,7 @@ def translate_all(names, budget=9000, vocab=None):
     cache = _load(); out = {}
     prep = {n: prepare(n, vocab) for n in dict.fromkeys(names)}
     new = [t for t in dict.fromkeys(p[0] for p in prep.values()) if t and "2|" + t not in cache]
-    tr = _argos() if new else None; t0 = time.time(); done = 0; errs = 0
+    tr = _argos() if new else None; t0 = time.time(); done = 0; errs = 0; first_err = "" if tr or not new else "vertimo modeliai neįkelti"
     for t in new:
         if not tr or done >= budget or time.time() - t0 > 1500 or (errs >= 5 and not done): break
         try:
@@ -116,11 +116,16 @@ def translate_all(names, budget=9000, vocab=None):
         except Exception as e:
             errs += 1
             if errs == 1:
+                first_err = repr(e)[:200]
                 import traceback
                 tb = traceback.format_exc().strip().splitlines()
                 print("   vertimo klaida:", repr(e)[:300]); print("   " + "\n   ".join(tb[-12:]))
                 print("::warning::PL pavadinimų vertimas neveikia: " + repr(e)[:200] + " | " + _versions())
     print(f"   vertimai: {done} nauji, {len(new) - done} neišversta, iš viso tekstų {len(set(p[0] for p in prep.values()))}" + (f" ({_versions()})" if errs else ""))
+    try:   # sveikatos patikrai (health.py): ar vertimas veikia
+        st = HERE.parent / "out"; st.mkdir(exist_ok=True)
+        (st / "tr_stats.json").write_text(json.dumps({"new": done, "failed": len(new) - done, "errors": errs or (1 if new and not tr else 0), "err": first_err, "versions": _versions() if errs else ""}), encoding="utf-8")
+    except Exception: pass
     keep = {"2|" + p[0] for p in prep.values()}
     CACHE.write_text(json.dumps({k: v for k, v in cache.items() if k in keep}, ensure_ascii=False, indent=0, sort_keys=True), encoding="utf-8")
     for n, (t, sizes, brands) in prep.items():

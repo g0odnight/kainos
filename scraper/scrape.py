@@ -858,6 +858,9 @@ def finalize(cfg, new, status, old, oldmap, oldimg):
                 out_items.append(it)
     out_items = dedupe(out_items, {stores.index(s) for s in OCR if s in stores})
     out_items.sort(key=lambda x: (x[1], x[2] if x[2] is not None else -1))
+    now_iso = datetime.datetime.now(datetime.timezone.utc).isoformat(timespec="seconds")
+    for _s in cfg:
+        if (_s, "l") in new and new[(_s, "l")] and _s in status: status[_s]["t"] = now_iso   # šįkart surinkta (sveikatos patikrai)
     for _s in cfg:
         if _s not in status and _s in old.get("status", {}): status[_s] = old["status"][_s]   # nevykdyta – paliekam seną informaciją
     out = {"v": 11, "run": {"url": os.environ.get("RUN_URL", ""), "event": os.environ.get("EVENT", "")}, "cats": [{"id": c[0], "name": c[1], "icon": c[2]} for c in categories.META], "updated": datetime.datetime.now(datetime.timezone.utc).isoformat(), "stores": stores, "status": status, "imgp": IMGP, "items": out_items}
