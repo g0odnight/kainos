@@ -1,17 +1,17 @@
 {
- "updated": "2026-12-22T06:32:36.061416+00:00",
+ "updated": "2026-12-22T23:52:56.779490+00:00",
  "cc": "LT",
  "watch_count": 0,
  "watch": [],
  "top": [
   {
-   "s": "Lidl",
-   "name": "DELUXE Pyragas Panettone, 750 g",
-   "price": 8.99,
-   "eur": 8.99,
-   "old": 11.99,
-   "off": 25,
-   "until": "2026-12-27"
+   "s": "Maxima",
+   "name": "Mandarinai, 1 kg",
+   "price": 1.15,
+   "eur": 1.15,
+   "old": 1.99,
+   "off": 42,
+   "until": "2026-12-28"
   },
   {
    "s": "Rimi",
@@ -32,23 +32,23 @@
    "until": "2027-01-04"
   },
   {
-   "s": "Rimi",
-   "name": "ROKIŠKIO NAMINIS sviestas, 82 % rieb., 180 g",
-   "price": 1.19,
-   "eur": 1.19,
-   "old": 2.69,
-   "off": 56,
-   "until": "2026-12-28"
+   "s": "Tau",
+   "name": "Suktininukai su daržovių įdaru, 900 g",
+   "price": 3.79,
+   "eur": 3.79,
+   "old": 8.99,
+   "off": 58,
+   "until": "2027-01-03"
   },
   {
-   "s": "Promo",
-   "name": "Kavos pupelės JACOBS Krönung / Crema / Espresso, 1 kg",
-   "price": 12.99,
-   "eur": 12.99,
-   "old": 28.99,
-   "off": 55,
-   "until": "2027-01-05"
+   "s": "Grūstė",
+   "name": "Konservuoti žirneliai BONDUELLE, 400 g",
+   "price": 0.99,
+   "eur": 0.99,
+   "old": 2.29,
+   "off": 57,
+   "until": "2027-01-01"
   }
  ],
- "say": "Stebimų prekių akcijose nėra. Geriausia šiandien: DELUXE Pyragas Panettone – Lidl, 8,99 €; Kavos pupelės MERRILD BARISTA CREMOSO – Rimi, 14,29 €."
+ "say": "Stebimų prekių akcijose nėra. Geriausia šiandien: Mandarinai – Maxima, 1,15 €; Kavos pupelės MERRILD BARISTA CREMOSO – Rimi, 14,29 €."
 }
