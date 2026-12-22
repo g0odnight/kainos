@@ -84,6 +84,8 @@ Grupinės nuolaidos be konkrečios kainos („-30 % visiems šampūnams“) rodo
   geltona juostele pasiūlymų viršuje (galima paslėpti, kol neatsiras nauja problema). Įjungus pranešimus telefone, apie naują
   problemą ar visai nepavykusį rinkimą (darbas `alert`) pranešama per tą pačią ntfy temą.
 - Duomenų kokybė nustatymuose: kiek prekių su nuotrauka, su galiojimo data, su kaina (PL – kiek išversta).
+- Prekės lange – kada tos parduotuvės kainos patikrintos paskutinį kartą („Kaina patikrinta šiandien 09:12“); jei senesnės nei
+  para (tą dieną parduotuvės surinkti nepavyko) – pažymima geltonai, kad kaina galėjo pasikeisti.
 
 ## Lenkija (jungiklis LT | PL)
 
@@ -106,6 +108,13 @@ Biedronkos prekių leidinio iškarpos saugomos šakoje `img`. Netinkamos: Netto,
   (`scrape.py --part`, `scrape_pl.py --part`, Biedronkos OCR – 3 dalimis `--shard`), o sujungimo darbai (`--merge`) sudaro
   `prices.json` (~10–15 min.) ir `prices_pl.json` (~25 min.), pritaiko istoriją ir įrašo. Šaka `hist` atnaujinama `hist_push.sh`.
 - Bandomasis paleidimas: Run workflow su `dry = true` – rezultatai į šakas `partest-lt`, `partest-pl`, `hist-test`, `img-test`.
+- Prieš įrašant `tests/validate_data.py --fix` patikrina failo struktūrą (parduotuvė, pavadinimas, kaina, datos, kategorija):
+  pavienės netinkamos prekės išmetamos, o iš esmės sugadintas failas neįrašomas – programėlė toliau rodo ankstesnius duomenis
+  (ir, jei įjungti pranešimai, apie tai pranešama).
+- Testai (`.github/workflows/test.yml`, paleidžiami pasikeitus programėlei, rinkimo kodui ar testams):
+  `tests/test_scraper.py` – PL žodynas ir vertimo pasirinkimas, Biedronkos OCR taisymai, dublikatai, rinkimo sveikata, duomenų patikra;
+  `tests/test_app.py` – programėlė naršyklėje be interneto su saugyklos duomenimis (paieška, prekės langas, krepšelis, LT/PL, tema,
+  pasisveikinimas, jokių JavaScript klaidų). Vietoje: `python -m unittest discover -s tests -v` (reikia `pip install playwright`).
 - Programėlėje: mygtukas ↻ (reikia GitHub rakto su teise „Actions: Read and write“ tik šiam repo; raktas saugomas tik telefone).
 - Ranka: **Actions → scrape → Run workflow** (galima nurodyti tik kai kurias parduotuves, pvz. `Šilas`).
 
@@ -114,6 +123,7 @@ Biedronkos prekių leidinio iškarpos saugomos šakoje `img`. Netinkamos: Netto,
 - `index.html`, `sw.js`, `manifest.webmanifest`, `icon.svg` – programėlė (PWA, galima „Įdiegti“ į telefono ekraną).
 - `prices.json` – duomenys (generuojami automatiškai, ranka neredaguoti).
 - `health_lt.json`, `health_pl.json` – rinkimo sveikata (kuria `scraper/health.py`; `hist` – prekių kiekis pagal dienas palyginimui).
+- `tests/` – testai ir duomenų failo patikra (`validate_data.py`).
 - `scraper/scrape.py` – rinkimas; `categories.py` – kategorijos; `stores.json` – parduotuvių nustatymai;
   `leaflets.py`, `lidl.py`, `norfa.py` – PDF skaitymas; `iki.py`, `promo.py`, `silas.py` – OCR (atsarginis); `fixnames.py` – OCR pavadinimų taisymas;
   `recat.py` – kategorijų perskaičiavimas be naujo rinkimo.

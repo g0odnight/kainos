@@ -1,0 +1,34 @@
+name: test
+# Testai paleidžiami, kai keičiasi programėlė, rinkimo kodas ar testai (ne po kiekvieno duomenų atnaujinimo).
+on:
+  push:
+    branches: [main]
+    paths: ["index.html", "sw.js", "manifest.webmanifest", "scraper/*.py", "tests/**", ".github/workflows/test.yml"]
+  pull_request:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  test:
+    name: Testai
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install -q playwright==1.49.0 && python -m playwright install --with-deps chromium
+      - name: JavaScript sintaksė
+        run: |
+          python3 - <<'PY'
+          import re, pathlib
+          s = pathlib.Path("index.html").read_text(encoding="utf-8")
+          js = "\n;\n".join(m for m in re.findall(r"<script(?![^>]*src)[^>]*>(.*?)</script>", s, re.S))
+          pathlib.Path("/tmp/app.js").write_text(js, encoding="utf-8")
+          PY
+          node --check /tmp/app.js && node --check sw.js
+      - name: Duomenų failai
+        run: python3 tests/validate_data.py prices.json prices_pl.json
+      - name: Rinkimo funkcijos ir programėlė naršyklėje
+        run: python -m unittest discover -s tests -v

@@ -36,13 +36,14 @@ def hours(t, now):
     except Exception: return None
 
 
-def check(cc, path):
+def check(cc, path, hp=None, trp=None):
+    """hp – kur rašyti (numatyta health_{cc}.json), trp – vertimo statistika (numatyta out/tr_stats.json)."""
     j = json.loads(pathlib.Path(path).read_text(encoding="utf-8"))
     S, st = j["stores"], j.get("status", {})
     now = datetime.datetime.now(datetime.timezone.utc); day = now.date().isoformat()
     cnt = {s: 0 for s in S}
     for a in j["items"]: cnt[S[a[0]]] += 1
-    hp = ROOT / f"health_{cc.lower()}.json"
+    hp = pathlib.Path(hp or ROOT / f"health_{cc.lower()}.json")
     try: old = json.loads(hp.read_text(encoding="utf-8"))
     except Exception: old = {}
     hist = old.get("hist", {}); stores, problems, keys = {}, [], []
@@ -65,7 +66,7 @@ def check(cc, path):
     tr = None
     if cc == "PL":
         try:
-            tr = json.loads((ROOT / "out" / "tr_stats.json").read_text(encoding="utf-8"))
+            tr = json.loads(pathlib.Path(trp or ROOT / "out" / "tr_stats.json").read_text(encoding="utf-8"))
             if tr.get("errors") and not tr.get("new"):
                 problems.append(f"lenkiškų pavadinimų vertimas neveikia ({(tr.get('err') or '')[:90]})"); keys.append("PL:tr")
         except Exception: tr = None
@@ -80,6 +81,7 @@ def check(cc, path):
         lines = [p for p, k in zip(problems, keys) if k in newk]
         if fixed: lines.append("Jau tvarkoje: " + ", ".join(dict.fromkeys(fixed)))
         ntfy(f"⚠️ Kainos ({cc}): rinkimo problema", lines, out["run"])
+    return out
 
 
 if __name__ == "__main__":

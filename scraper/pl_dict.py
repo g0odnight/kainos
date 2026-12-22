@@ -313,6 +313,38 @@ WORDS.update({
     "matując": "matinantis", "nawilżając": "drėkinantis", "kryjąc": "dengiantis", "rozświetlając": "švytėjimo", "przeciwzmarszcz": "nuo raukšlių",
     "odżywcz": "maitinamasis", "regenerując": "atkuriamasis", "oczyszczając": "valomasis", "złuszczając": "šveičiamasis", "kojąc": "raminamasis",
 })
+# Trečia partija (žaislai, virtuvė, kepimo priedai, drabužiai) – žodžiai, kuriuos automatinis vertimas dažnai iškraipo
+WORDS.update({
+    "robot": "robotas", "pasek": "diržas", "paski=": "diržai", "lukier": "glajus", "lukru=": "glajaus", "pisak": "flomasteris", "żelow": "gelinis",
+    "ciuchci": "traukinukas", "wiatracz": "vėjo malūnėlis", "bieżnik": "stalo takelis", "parownic": "garintuvas", "przytulank": "pliušinis žaislas",
+    "wywrotk": "savivartis", "plastyczn": "plastilino", "bańk": "burbulai", "kompresor": "kompresorius", "posiłek": "patiekalas", "posiłk": "patiekalai",
+    "pełnowartościow": "visavertis", "okolicznościow": "proginis", "butelce=": "buteliuke", "ryflowan": "rifliuotas", "gładk": "lygus",
+    "frezark": "frezeris", "węgorz": "ungurys", "patroszon": "išdarinėtas", "doktor": "gydytojo", "lekarz": "gydytojo", "nożn": "futbolo",
+    "foliow": "folinis", "balon": "balionas", "bolid": "lenktyninis automobilis", "nieprzywierając": "nepridegantis", "powłok": "danga",
+    "fitness": "fitneso", "dobranock": "pasakos prieš miegą", "huśtawk": "sūpynės", "mikrowłók": "mikropluošto", "soda=": "soda",
+    "motocykl": "motociklas", "farm": "ūkis", "maszyn": "mašinos", "rolnicz": "žemės ūkio", "gotow": "paruoštas", "dubajsk": "dubajietiškas",
+    "lusterk": "veidrodėlis", "kapsuł": "kapsulė", "świątyni": "šventykla", "skórki=": "odelės", "skórek=": "odelių", "kuchenn": "virtuvinis",
+    "torb": "krepšys", "wycieraczk": "valytuvas", "dywanik": "kilimėlis", "wieszak": "pakaba", "kosz=": "krepšys", "koszyk": "krepšelis",
+    "pojemnik": "indas", "patelni": "keptuvė", "rondel": "puodas", "garnk": "puodas", "garnek": "puodas", "czajnik": "virdulys", "sztućc": "stalo įrankiai",
+    "noż": "peilis", "deska=": "lentelė", "ręcznik": "rankšluostis", "pościel": "patalynė", "poduszk": "pagalvė", "koc=": "pledas", "koce=": "pledai",
+    "zasłon": "užuolaida", "firan": "užuolaida", "świec": "žvakė", "lampk": "lemputė", "girland": "girlianda", "bombk": "eglutės žaisliukas",
+    "skarpet": "kojinės", "rękawicz": "pirštinės", "czapk": "kepurė", "szalik": "šalikas", "piżam": "pižama", "kapcie=": "šlepetės", "bluz": "džemperis",
+    "spodnie=": "kelnės", "legginsy=": "tamprės", "majtki=": "kelnaitės", "bokserki=": "trumpikės", "biustonosz": "liemenėlė", "kurtk": "striukė",
+    "sweter": "megztinis", "swetr": "megztinis", "koszul": "marškiniai", "kalesony=": "apatinės kelnės", "rajstopy=": "pėdkelnės",
+    "hulajnog": "paspirtukas", "rower": "dviratis", "sanki=": "rogutės", "sanek=": "rogučių", "łyżwy=": "pačiūžos", "kask=": "šalmas",
+    "wózek": "vežimėlis", "domek": "namelis", "garaż": "garažas", "tor=": "trasa", "pistolet": "pistoletas", "miecz": "kardas", "zdalnie": "nuotoliniu būdu",
+    "sterowan": "valdomas", "figur": "figūrėlė", "dinozaur": "dinozauras", "jednorożec": "vienaragis", "jednoroż": "vienaragio",
+    "kieliszk": "taurės", "bluzk": "palaidinė", "farmersk": "ūkininkų",
+})
+PHRASES.update({
+    "robot kuchenny": "virtuvinis kombainas", "robot planetarny": "planetinis kombainas", "robot wielofunkcyjny": "daugiafunkcis kombainas",
+    "robot sprzątający": "robotas dulkių siurblys", "robot odkurzający": "robotas dulkių siurblys", "mix wzorów": "įvairių raštų",
+    "mix kolorów": "įvairių spalvų", "mix smaków": "įvairių skonių", "piłka nożna": "futbolo kamuolys", "masa plastyczna": "plastilinas",
+    "bańki mydlane": "muilo burbulai", "do ubrań": "drabužiams", "do skórek": "odelėms", "do szyb": "langams", "w alkoholu": "alkoholyje",
+    "z/gł": "su galva", "bez/gł": "be galvos", "zdalnie sterowany": "valdomas nuotoliniu būdu", "zdalnie sterowane": "valdomi nuotoliniu būdu",
+    "deska do krojenia": "pjaustymo lentelė", "dla dziewczynek": "mergaitėms", "dla chłopców": "berniukams", "na prezent": "dovanai",
+})
+
 # Lenkiškos parduotuvių santrumpos (dažnos POLOmarket, Dino) – prieš verčiant išskleidžiamos į pilnus žodžius
 ABBR = {"śmiet": "śmietankowe", "trusk": "truskawkowe", "truskawk": "truskawkowe", "czek": "czekoladowe", "wędz": "wędzony", "gor": "gorąco",
         "natur": "naturalny", "kawał": "kawałki", "szarp": "szarpane", "drob": "drobiu", "wołow": "wołowina", "nadzien": "nadzienie",

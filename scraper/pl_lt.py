@@ -133,7 +133,7 @@ def translate_all(names, budget=9000, vocab=None):
         v = pl_dict.choose(t, v if _ok(v) else "") if t else ""
         if not v: v = word_gloss(n)
         if v:
-            v = pl_dict.units(v[0].upper() + v[1:])
+            v = pl_dict.units(v[0].upper() + v[1:]).rstrip(" ,;:")   # „…vamzdelyje,“ + „, 4x50g“ ≠ „,,“
             if sizes: v += ", " + " ".join(dict.fromkeys(sizes))
         if brands: v = (v + " · " if v else "") + " ".join(brands[:3])
         out[n] = v

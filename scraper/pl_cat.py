@@ -66,6 +66,13 @@ STRONG = [
               r"laptop|telewizor|monitor|myszk|klawiatur|pendrive|karta pamięci|\btracer\b|dekoracyj|choinkow|świąteczn[ay] (dekor|ozdob|lamp)|sopel|kompozycj|ciśnieniomierz|wiadr|koszyk|sanki|maselnic|nadziewark|kartka|\belf\b|obraz|trymer|sylwestrow|zimne ognie|rakiet|wulkan|vulkan|petard|fajerwerk|termofor|obrus|spodek|haków|bitów|laminow|zapalniczk|nakładka na|wkład filtr|\bdafi\b|butelk[ai] (do|na|filtr|termi|szklan|sport)|wazon|ramk[ai] na zdj"),
     ("alkoholis", r"zlatý bažant|\btyskie\b|\bżywiec\b(?!.{0,10}zdrój)|\blech\b|\bwarka\b|\bharnaś|\bperła\b|\bokocim|\bheineken|\bcarlsberg|"
                   r"\bsoplica|\bżołądkowa|\bwyborowa|\bżubrówka|\bjack daniel|\bjameson|\bjägermeister"),
+    # žaislai, virtuvė, kepimo priedai ir kt., kuriems pagrindinis žodis nežinomas (dažnai POLOmarket, Kaufland)
+    ("vaikai", r"huśtawk|ciuchci|przytulank|wywrotk|\bbolid|masa plastyczn|bańk\w* mydl|\bmega bańk|polozaur|\bwelly\b|rummikub|\bblocki\b|"
+               r"piłk\w* nożn|mały doktor|zestaw (małego )?(doktora|lekarza)|\bfarma\b.{0,30}(maszyn|zwierz|zabaw|traktor)|maszyny rolnicze|\bjednoroż|zdalnie sterowan"),
+    ("namai", r"(?<!z )\bblach[aęy]\b|\bbieżnik|parownic|wycieraczk|kompresor|mikrowłók|nieprzywierając|\bpasek (męski|damski|do spodni|parciany)"),
+    ("bakaleja", r"\blukier|\bposypk|dr\.? ?oetker(?!.{0,40}(pizz|ristorante|guseppe|feliciana))"),
+    ("alkoholis", r"\bbudweiser\b|\bbudvar\b|\bpilsner urquell\b|\bkozel\b"),
+    ("kosmetika", r"frezark\w* do (skórek|paznokci)|do skórek"),
 ]
 STRONG_RX = [(c, re.compile(r, re.I)) for c, r in STRONG]
 
@@ -76,11 +83,11 @@ HEAD = {
                "porzeczk kaki= persymon kapust brokuł kalafior sałata sałaty rukol szpinak papryka papryki pieczark grzyb podgrzyb "
                "boczniak burak buraki seler pietruszk koper natk cukini bakłażan dynia dyni rzodkiew rzepa owoce owoc warzyw imbir "
                "batat pomelo liczi marakuj kokos pitaj kiwano granaty figa= ziemniaczk",
-    "mesa": "mięs mięso wieprz wołow cielęc jagnię kurczak kurcz drób drobi indyk kaczk kaczka gęś gęsi perliczk pierś piersi udo= uda= "
+    "mesa": "kiełb mięs mięso wieprz wołow cielęc jagnię kurczak kurcz drób drobi indyk kaczk kaczka gęś gęsi perliczk pierś piersi udo= uda= "
             "udka udko podudzi skrzyd noga= nogi= schab karków łopatk boczek boczk żeberk polędwic szynk kiełbas parówk frankfurter "
             "kabanos salami pasztet wątrob wątróbk serca żołąd mielon kotlet golonk stek steki rostbef antrykot tuszk kaszank "
             "salceson mortadel baleron wędlin słonin smalec karkówk kiełbask konin dziczyzn sznycel pieczeń krakowsk kindziuk",
-    "zuvis": "ryba ryby rybn karp łoso łosos śledź śledzi sledz dorsz mintaj morszczuk pstrąg makrel tuńczyk szprot sardyn "
+    "zuvis": "węgorz ryba ryby rybn karp łoso łosos śledź śledzi sledz dorsz mintaj morszczuk pstrąg makrel tuńczyk szprot sardyn "
              "halibut sandacz szczupak tilapi panga krewet kalmar małż ostryg krab surimi kawior ikra matjas matias flądr "
              "dorad okoń sum= śledziowe moskalik szprotk",
     "pienas": "mleko mleka ser= sery= serek serki= twaróg twarożek jogurt kefir maślank śmietan śmietank masło masła margaryn "

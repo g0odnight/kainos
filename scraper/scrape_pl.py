@@ -419,64 +419,69 @@ def load_parts(folder):
     return results, status
 
 
-def finalize(results, status, only=None):
-    try: old = json.loads(OUT.read_text(encoding="utf-8"))
-    except Exception: old = {"stores": [], "items": [], "status": {}}
-    # seni duomenys parduotuvių, kurios nerinktos ar nepavyko
-    for i in old.get("items", []):
-        s = old["stores"][i[0]]
-        if s in results or s not in STORES: continue
-        if i[4] and i[4] < TODAY.isoformat(): continue
-        results.setdefault("_old_" + s, []).append({"name": i[1], "price": i[2], "old": i[6], "from": i[5], "until": i[4], "deal": i[8], "lt": i[9] if len(i) > 9 else "",
-                                                     "img": i[11] if len(i) > 11 else "", "link": i[12] if len(i) > 12 else ""})
-        status[s] = old.get("status", {}).get(s, {})
-    if results.get("Biedronka"):   # OCR šiukšlės: bent vienas žodis turi būti žinomas iš kitų parduotuvių pavadinimų
-        voc = {w.lower()[:5] for k, rs in results.items() if "Biedronka" not in k for r in rs for w in re.findall(r"[A-Za-ząćęłńóśźżĄĆĘŁŃÓŚŹŻ]{4,}", r["name"])}
-        voc |= {w[:5] for w in pl_lt.WORDS if len(w) >= 4} | {"wszys", "produ"}
-        n0 = len(results["Biedronka"])
-        def known(r):
-            ws = [w.lower()[:5] for w in re.findall(r"[A-Za-ząćęłńóśźżĄĆĘŁŃÓŚŹŻ]{4,}", r["name"])]
-            k = sum(w in voc for w in ws if w not in ("wszys", "produ"))
-            return k >= 1 and k >= 0.45 * len(ws)
-        def unglue(w):   # OCR suklijuoja prielinksnį: „zkurczaka“, „dlapsa“, „Płyndo“
-            m = re.fullmatch(r"(z|ze|w|we|do|dla|na)([a-ząćęłńóśźż]{4,})", w)
-            if m and m.group(2)[:5] in voc and w.lower()[:5] not in voc: return m.group(1) + " " + m.group(2)
-            w = re.sub(r"^(dla)(psa|psów|kota|kotów|dzieci)$", r"\1 \2", w)
-            w = re.sub(r"^(Płyn|płyn)(do)$", r"\1 \2", w)
-            return w
-        def tidy(n):   # OCR nuolaužos pavadinimo pradžioje/gale („JRONE Lalka…“, „…Mleczna Dolina, ADA“)
-            n = " ".join(unglue(w) for w in n.split())
-            n = " ".join(w for w in n.split() if not (re.search(r"(.)\1\1", w) and w.lower()[:5] not in voc) and not re.fullmatch(r"[A-ZĄĆĘŁŃÓŚŹŻ]{6,}", w) or w.lower()[:5] in voc)
-            t = n.split()
-            kn = lambda w: re.sub(r"\W", "", w).lower()[:5] in voc
-            mixed = any(re.match(r"[A-ZĄĆĘŁŃÓŚŹŻ][a-ząćęłńóśźż]{2,}", w) for w in t)
-            while len(t) > 2 and mixed and re.fullmatch(r"[A-ZĄĆĘŁŃÓŚŹŻ]{2,}\W?|[a-z]{1,2}", t[0]) and not kn(t[0]): t.pop(0)
-            while len(t) > 2 and (re.fullmatch(r"\W*[A-ZĄĆĘŁŃÓŚŹŻ]{1,5}\W*|[a-ząę]{1,2}|\d{1,2}", t[-1]) and not kn(t[-1]) and t[-1].lower() not in ("g", "kg", "ml", "l", "szt")): t.pop()
-            return " ".join(t).strip(" ,.;:-")
-        # OCR iškraipyti prekių ženklai ir žodžiai: „Nestlć“ -> „Nestlé“ (vienos raidės skirtumas nuo žodžio kitose parduotuvėse)
-        clean = collections.Counter(w for k, rs in results.items() if "Biedronka" not in k for r in rs for w in re.findall(r"[^\W\d_]{5,}", r["name"]))
-        by_len = collections.defaultdict(list)
-        for w, c in clean.items():
-            if c >= 2: by_len[len(w)].append(w)
-        def fix_word(w):
-            # tik tada, kai skiriasi raidė su diakritiku (OCR painioja ó/ö, ć/é, z/ż) – ne linksnių galūnės („głowy“ ≠ „głowa“)
-            if len(w) < 5 or w.lower()[:5] in voc or w in clean: return w
-            for L in (len(w), len(w) - 1, len(w) + 1):
-                for c in by_len.get(L, []):
-                    if c[0].lower() == w[0].lower() and _lev1(w.lower(), c.lower()) and _diacritic_diff(w.lower(), c.lower()):
-                        return c if w[0].isupper() == c[0].isupper() else c.lower()
-            return w
-        def fix(n):
-            n = re.sub(r"[^\W\d_]{5,}", lambda m: fix_word(m.group(0)), n)
-            # pavieniai OCR ženklai: „kC“, „Ji“, „ŻĘ“, „R'“ (ne dydžiai XL/XS ir ne prielinksniai)
-            n = " ".join(w for w in n.split() if not re.fullmatch(r"[a-ząćęłńóśźż][A-ZĄĆĘŁŃÓŚŹŻ]|[A-ZĄĆĘŁŃÓŚŹŻ][a-ząćęłńóśźż]|[ĄĆĘŁŃÓŚŹŻ]{2}|[A-Za-z]'", w.strip(",.;:"))
-                         or w.lower().strip(",.;:") in ("na", "do", "ze", "we", "od", "po", "za", "de", "di", "da", "la", "le", "el", "mr", "dr", "st", "mc", "al", "du"))
-            return re.sub(r"\s+", " ", n).strip(" ,.;:-")
-        for r in results["Biedronka"]: r["name"] = fix(tidy(r["name"]))
-        results["Biedronka"] = [r for r in results["Biedronka"] if known(r) and not re.fullmatch(r"WSZYSTKIE( PRODUKTY)?", r["name"], re.I)]
-        print(f"   Biedronka po žodyno filtro: {len(results['Biedronka'])} iš {n0}")
-    # dublikatai (tas pats leidinys keliuose puslapiuose ar keliuose leidiniuose): ta pati prekė, kaina ir laikotarpis – lieka viena;
-    # jei vienoje kopijoje nėra pabaigos datos, o kitoje yra (ta pati pradžia) – paliekama su data
+# dviejų raidžių žodžiai, kurie nėra OCR likučiai: prielinksniai, vienetai, sutrumpinimai (ok. 1 kg, np., wg)
+OK2 = {"na", "do", "ze", "we", "od", "po", "za", "de", "di", "da", "la", "le", "el", "mr", "dr", "st", "mc", "al", "du", "ml", "kg", "cm", "mm", "cl", "dl", "mg",
+       "nr", "śr", "dł", "zł", "tł", "gł", "sł", "ok", "np", "wg", "op", "xl", "xs", "gr", "or", "in", "it", "ex", "up", "by"}
+EN2 = {"my", "by", "of", "to", "on", "go", "no", "so", "be", "me", "us", "oh", "hi"}   # su didžiąja – prekių pavadinimų dalis
+
+
+def clean_ocr(results):
+    """Biedronkos OCR šiukšlės: bent vienas žodis turi būti žinomas iš kitų parduotuvių pavadinimų; iškraipyti žodžiai
+    taisomi pagal kitų parduotuvių pavadinimus, pavieniai OCR ženklai išmetami. Keičia results["Biedronka"]."""
+    voc = {w.lower()[:5] for k, rs in results.items() if "Biedronka" not in k for r in rs for w in re.findall(r"[A-Za-ząćęłńóśźżĄĆĘŁŃÓŚŹŻ]{4,}", r["name"])}
+    voc |= {w[:5] for w in pl_lt.WORDS if len(w) >= 4} | {"wszys", "produ"}
+    n0 = len(results["Biedronka"])
+    def known(r):
+        ws = [w.lower()[:5] for w in re.findall(r"[A-Za-ząćęłńóśźżĄĆĘŁŃÓŚŹŻ]{4,}", r["name"])]
+        k = sum(w in voc for w in ws if w not in ("wszys", "produ"))
+        return k >= 1 and k >= 0.45 * len(ws)
+    def unglue(w):   # OCR suklijuoja prielinksnį: „zkurczaka“, „dlapsa“, „Płyndo“
+        m = re.fullmatch(r"(z|ze|w|we|do|dla|na)([a-ząćęłńóśźż]{4,})", w)
+        if m and m.group(2)[:5] in voc and w.lower()[:5] not in voc: return m.group(1) + " " + m.group(2)
+        w = re.sub(r"^(dla)(psa|psów|kota|kotów|dzieci)$", r"\1 \2", w)
+        w = re.sub(r"^(Płyn|płyn)(do)$", r"\1 \2", w)
+        return w
+    def tidy(n):   # OCR nuolaužos pavadinimo pradžioje/gale („JRONE Lalka…“, „…Mleczna Dolina, ADA“)
+        n = " ".join(unglue(w) for w in n.split())
+        n = " ".join(w for w in n.split() if not (re.search(r"(.)\1\1", w) and w.lower()[:5] not in voc) and not re.fullmatch(r"[A-ZĄĆĘŁŃÓŚŹŻ]{6,}", w) or w.lower()[:5] in voc)
+        t = n.split()
+        kn = lambda w: re.sub(r"\W", "", w).lower()[:5] in voc
+        mixed = any(re.match(r"[A-ZĄĆĘŁŃÓŚŹŻ][a-ząćęłńóśźż]{2,}", w) for w in t)
+        while len(t) > 2 and mixed and re.fullmatch(r"[A-ZĄĆĘŁŃÓŚŹŻ]{2,}\W?|[a-z]{1,2}", t[0]) and not kn(t[0]): t.pop(0)
+        while len(t) > 2 and (re.fullmatch(r"\W*[A-ZĄĆĘŁŃÓŚŹŻ]{1,5}\W*|[a-ząę]{1,2}|\d{1,2}", t[-1]) and not kn(t[-1]) and t[-1].lower() not in ("g", "kg", "ml", "l", "szt")): t.pop()
+        return " ".join(t).strip(" ,.;:-")
+    # OCR iškraipyti prekių ženklai ir žodžiai: „Nestlć“ -> „Nestlé“ (vienos raidės skirtumas nuo žodžio kitose parduotuvėse)
+    clean = collections.Counter(w for k, rs in results.items() if "Biedronka" not in k for r in rs for w in re.findall(r"[^\W\d_]{5,}", r["name"]))
+    by_len = collections.defaultdict(list)
+    for w, c in clean.items():
+        if c >= 2: by_len[len(w)].append(w)
+    def fix_word(w):
+        # tik tada, kai skiriasi raidė su diakritiku (OCR painioja ó/ö, ć/é, z/ż) – ne linksnių galūnės („głowy“ ≠ „głowa“)
+        # taisomi tik žodžiai su (galimai klaidingu) diakritiku: „Pokćmon“ → „Pokémon“, bet „Pokemon“ paliekamas, koks leidinyje
+        if len(w) < 5 or w.lower()[:5] in voc or w in clean or not DIA & set(w.lower()): return w
+        for L in (len(w), len(w) - 1, len(w) + 1):
+            for c in by_len.get(L, []):
+                if c[0].lower() == w[0].lower() and _lev1(w.lower(), c.lower()) and _diacritic_diff(w.lower(), c.lower()):
+                    return c.upper() if w.isupper() else c[0].upper() + c[1:].lower() if w[0].isupper() else c.lower()   # raidžių dydis – kaip leidinyje
+        return w
+    def junk(w):   # pavieniai OCR ženklai: „kC“, „Ji“, „ai“, „SĘ“, „R'“ (ne vienetai, sutrumpinimai ir prielinksniai)
+        x = w.strip(",.;:")
+        if x.lower() in OK2: return False
+        if re.fullmatch(r"[a-ząćęłńóśźż]{2}|[a-ząćęłńóśźż][A-ZĄĆĘŁŃÓŚŹŻ]|[A-Za-z]'", x): return True
+        if re.fullmatch(r"[A-ZĄĆĘŁŃÓŚŹŻ][a-ząćęłńóśźż]", x): return x.lower() not in EN2   # „My Little Pony“, „No Name“
+        return bool(re.fullmatch(r"[A-ZĄĆĘŁŃÓŚŹŻ]{2,3}", x) and re.search(r"[ĄĆĘŁŃÓŚŹŻ]", x) and x.lower()[:5] not in voc)
+    def fix(n):
+        n = re.sub(r"[^\W\d_]{5,}", lambda m: fix_word(m.group(0)), n)
+        n = " ".join(w for w in n.split() if not junk(w))
+        return re.sub(r"\s+", " ", n).strip(" ,.;:-")
+    for r in results["Biedronka"]: r["name"] = fix(tidy(r["name"]))
+    results["Biedronka"] = [r for r in results["Biedronka"] if known(r) and not re.fullmatch(r"WSZYSTKIE( PRODUKTY)?", r["name"], re.I)]
+    print(f"   Biedronka po žodyno filtro: {len(results['Biedronka'])} iš {n0}")
+
+
+def drop_dups(results):
+    """Dublikatai (tas pats leidinys keliuose puslapiuose ar keliuose leidiniuose): ta pati prekė, kaina ir pradžia – lieka viena;
+    jei vienoje kopijoje nėra pabaigos datos, o kitoje yra – paliekama su data. Keičia results."""
     for k in list(results):
         seen = {}
         for r in results[k]:
@@ -488,6 +493,21 @@ def finalize(results, status, only=None):
             else: seen[key + (r.get("until"),)] = r
         n1 = len(results[k]); results[k] = list(seen.values())
         if n1 - len(results[k]): print(f"   {k}: pašalinta dublikatų {n1 - len(results[k])}")
+
+
+def finalize(results, status, only=None):
+    try: old = json.loads(OUT.read_text(encoding="utf-8"))
+    except Exception: old = {"stores": [], "items": [], "status": {}}
+    # seni duomenys parduotuvių, kurios nerinktos ar nepavyko
+    for i in old.get("items", []):
+        s = old["stores"][i[0]]
+        if s in results or s not in STORES: continue
+        if i[4] and i[4] < TODAY.isoformat(): continue
+        results.setdefault("_old_" + s, []).append({"name": i[1], "price": i[2], "old": i[6], "from": i[5], "until": i[4], "deal": i[8], "lt": i[9] if len(i) > 9 else "",
+                                                     "img": i[11] if len(i) > 11 else "", "link": i[12] if len(i) > 12 else ""})
+        status[s] = old.get("status", {}).get(s, {})
+    if results.get("Biedronka"): clean_ocr(results)
+    drop_dups(results)
     for k in list(results):   # įspėjimai apie alkoholį, šūkiai ir pan.
         results[k] = [r for r in results[k] if not pl_cat.JUNK.search(r["name"])]
     names = [r["name"] for rs in results.values() for r in rs]
