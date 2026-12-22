@@ -132,8 +132,11 @@ KNOWN_BRANDS = re.compile(r"\bK-(Stąd Takie Dobre|Classic|Gold Edition|Bio|Favo
                           r"\bPiątnica\b|\bŁaciate\b|\bZielona Budka\b|\bE\.?\s?Wedel\b|\bWawel\b|\bGoplana\b|\bGrześki\b|\bPrince Polo\b|"
                           r"\bKubuś\b|\bBobo ?Frut\b|\bBoboVita\b|\bMichałki\b|\bKrówka Milanówek\b|\bSmakija\b|\bBakalland\b|\bPrymat\b|"
                           r"\bKamis\b|\bKotlin\b|\bRoleski\b|\bKrakowski Kredens\b|\bDolina Dobra\b|\bLuksja\b|\bZiaja\b|\bBielenda\b|"
-                          r"\bTołpa\b|\bEveline\b|\bSoraya\b|\bDuda\b|\bMorliny\b|\bBerlinki\b|\bTarczyński\b|\bIndykpol\b|\bDrosed\b|"
-                          r"\bAnimex\b|\bGzella\b|\bBiałuch\b|\bSuempol\b|\bLisner\b|\bGraal\b|\bKrakowianka\b|\bSpomlek\b|\bZott\b", re.I)
+                          r"\bTołpa\b|\bEveline\b|\bSoraya\b|\bDuda\b|\bMorliny\b|\bBerlinki\b|\bTarczy[nń]ski\b|\bIndykpol\b|\bDrosed\b|"
+                          r"\bAnimex\b|\bGzella\b|\bBiałuch\b|\bSuempol\b|\bLisner\b|\bGraal\b|\bKrakowianka\b|\bSpomlek\b|\bZott\b|"
+                          r"\bEloy\b|\bBacalis\b|\bLuminica\b|\bMajorette\b|\bNeutrogena\b|\bConchador\b|\bZaZiZo\b|\bBecky's\b|\bSence\b|"
+                          r"\bDonegal\b|\bVavio\b|\bMomMe\b|\bSoxo\b|\bMustela\b|\bArganove\b|\bDiscreet\b|\bSyoss\b|\bGerlach\b|\bCarotina\b|"
+                          r"\bCoca-Cola\b|\bNivea\b|\bWelly\b|\bHomla\b|\bLittlest Pet( Shop)?\b|\bSkarby Serowara\b|\bRefeel\b|\bPsi Patrol\b|\bFruktonada\b|\bKopernik\b|\bCafe d'Or\b", re.I)
 
 
 def _head_cat(tok):
@@ -157,7 +160,8 @@ class Vocab:
     def generic(self, t):
         l = t.lower()
         if l in self.low or l in PREP or _head_cat(l) is not None: return True
-        return len(l) >= 4 and bool(pl_dict.word(l))   # žodyne esantis daiktavardis („Materac“, „Portfel“) – ne prekės ženklas
+        # žodyne esantis daiktavardis („Materac“, „Portfel“, tiksliai įrašytas „Koc“) – ne prekės ženklas
+        return (len(l) >= 4 or l + "=" in pl_dict.WORDS) and bool(pl_dict.word(l))
 
     def split(self, name):
         """-> (bendriniai žodžiai, prekės ženklai) – ženklai lieka originalūs."""

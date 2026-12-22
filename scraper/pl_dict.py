@@ -335,6 +335,16 @@ WORDS.update({
     "wózek": "vežimėlis", "domek": "namelis", "garaż": "garažas", "tor=": "trasa", "pistolet": "pistoletas", "miecz": "kardas", "zdalnie": "nuotoliniu būdu",
     "sterowan": "valdomas", "figur": "figūrėlė", "dinozaur": "dinozauras", "jednorożec": "vienaragis", "jednoroż": "vienaragio",
     "kieliszk": "taurės", "bluzk": "palaidinė", "farmersk": "ūkininkų",
+    "średnic": "skersmuo", "pojemnoś": "talpa", "długoś": "ilgis", "szerokoś": "plotis", "głębokoś": "gylis",
+    "prześcierad": "paklodė", "grafik": "grafika", "urządzen": "prietaisas", "kalambur": "šarados", "groch": "žirniai", "rwaniec": "mielinis pyragas",
+    "piasek": "smėlis", "piasku=": "smėlio", "mop=": "plaušinė šluota", "mopa=": "plaušinės šluotos", "donut": "spurga", "głow": "galva",
+    "nototeni": "nototenija", "irysy=": "irisai", "irys=": "irisas", "przepis": "receptas", "klementyn": "klementinos",
+    "perełk": "perliukai", "zaparzacz": "arbatos sietelis", "podświetlan": "apšviečiamas", "odkrywcz": "tyrinėtojo", "miniaparat": "mini fotoaparatas",
+    "piankolin": "putų plastilinas", "smocz": "drakono", "kreatyn": "kreatinas", "bieliz": "apatiniai", "pomocni": "pagalbininkai",
+    "pianink": "pianinas", "psi=": "šunų", "walkie-talkie": "racijos", "tatar": "tartaras", "cake=": "keksas",
+    "oczyszcz": "valymo", "kawałk": "gabaliukai", "kawałeczk": "gabalėliai", "ciastek=": "sausainių",
+    "niesłodz": "nesaldintas", "zag=": "sutirštintas", "zagęszcz": "sutirštintas", "towarzysk": "stalo", "obrazk": "paveikslėlis", "jak=": "kaip",
+    "lokomotyw": "lokomotyvas", "wagonik": "vagonėlis", "świeci=": "šviečia", "świecą=": "šviečia",
 })
 PHRASES.update({
     "robot kuchenny": "virtuvinis kombainas", "robot planetarny": "planetinis kombainas", "robot wielofunkcyjny": "daugiafunkcis kombainas",
@@ -343,6 +353,7 @@ PHRASES.update({
     "bańki mydlane": "muilo burbulai", "do ubrań": "drabužiams", "do skórek": "odelėms", "do szyb": "langams", "w alkoholu": "alkoholyje",
     "z/gł": "su galva", "bez/gł": "be galvos", "zdalnie sterowany": "valdomas nuotoliniu būdu", "zdalnie sterowane": "valdomi nuotoliniu būdu",
     "deska do krojenia": "pjaustymo lentelė", "dla dziewczynek": "mergaitėms", "dla chłopców": "berniukams", "na prezent": "dovanai",
+    "bez głowy": "be galvos", "z głową": "su galva",
 })
 
 # Lenkiškos parduotuvių santrumpos (dažnos POLOmarket, Dino) – prieš verčiant išskleidžiamos į pilnus žodžius
@@ -357,10 +368,15 @@ ABBR = {"śmiet": "śmietankowe", "trusk": "truskawkowe", "truskawk": "truskawko
 _ABBR_DOT = re.compile(r"(?<![^\W\d_])(" + "|".join(sorted(map(re.escape, ABBR), key=len, reverse=True)) + r")\.", re.I)
 
 
+DIM = {"śr": "średnica", "wys": "wysokość", "dł": "długość", "szer": "szerokość", "gł": "głębokość", "poj": "pojemność", "rozm": "rozmiar"}
+_DIM = re.compile(r"(?<![^\W\d_])(" + "|".join(DIM) + r")\.\s*(?=\d)", re.I)
+
+
 def expand_abbr(text):
     """„lody śmiet.trusk.1L“ -> „lody śmietankowe truskawkowe 1L“. Be taško išskleidžiamos tik „półtł“, „konserw“, „zło“ (aiškios)."""
     t = _ABBR_DOT.sub(lambda m: " " + ABBR[m.group(1).lower()] + " ", text)
     t = re.sub(r"(?<![^\W\d_])(półtł|konserw|zło|trus)(?=\s|$)", lambda m: ABBR[m.group(1).lower()], t, flags=re.I)
+    t = _DIM.sub(lambda m: DIM[m.group(1).lower()] + " ", t)   # „śr. 14 cm“ -> „średnica 14 cm“ (ne „vytos“)
     return re.sub(r"\s+", " ", t).strip()
 
 
@@ -415,9 +431,13 @@ def gloss(text):
     return s, known, total
 
 
+QUANT = {"wszystkie", "wszystkich", "wybrane", "wybranych", "różne", "różnych", "inne", "innych"}
+
+
 def head_lt(text):
-    """Pirmo atpažinto daiktavardžio vertimas (patikrai)."""
+    """Pirmo atpažinto daiktavardžio vertimas (patikrai). „Wszystkie pierniki“ – pagrindinis „pierniki“, ne „wszystkie“."""
     t = text.lower()
+    t = re.sub(r"^(?:(?:" + "|".join(QUANT) + r")\s+)+", "", t)
     for k, v in _PH:
         if t.startswith(k): return v
     for p in WRD.findall(t):
@@ -432,7 +452,8 @@ SYN = {"pašar": ["ėdal", "maist", "pašar"], "virti": ["koldū", "pyrag", "vir
        "figūr": ["figūr", "statul"], "dėlio": ["galvos", "dėlio"], "pliuš": ["pliuš", "žaisl", "mešk"], "pyrag": ["pyrag", "tort", "keks"], "kumpi": ["kump"], "deš": ["dešr"],
        "figū": ["figū", "statul"], "dėli": ["galvos", "dėlio"], "kalė": ["kalėd"], "pliu": ["pliuš", "žaisl"], "pyra": ["pyrag", "tort", "keks"],
        "sald": ["sald"], "sūri": ["sūr"], "kepe": ["kepe"], "kopū": ["kopūs"], "grie": ["grietin"], "pien": ["pien"], "deši": ["dešr", "deše"],
-       "tual": ["tualet"], "parf": ["parfum", "kvep"], "kvep": ["kvep", "parfum"], "kriš": ["kriš"]}
+       "tual": ["tualet"], "parf": ["parfum", "kvep"], "kvep": ["kvep", "parfum"], "kriš": ["kriš"],
+       "priet": ["prietais", "įtais", "įrengin", "aparat"]}
 
 
 def _has(lt, m):

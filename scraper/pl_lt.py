@@ -130,14 +130,43 @@ def translate_all(names, budget=9000, vocab=None):
     CACHE.write_text(json.dumps({k: v for k, v in cache.items() if k in keep}, ensure_ascii=False, indent=0, sort_keys=True), encoding="utf-8")
     for n, (t, sizes, brands) in prep.items():
         v = cache.get("2|" + t, "")
-        v = pl_dict.choose(t, v if _ok(v) else "") if t else ""
+        if v and re.search(r"\bnr\b", n, re.I): v = re.sub(r"\bne\. ?(?=\d)", "nr. ", v)   # automatinis vertimas „nr. 3“ -> „ne. 3“
+        v = pl_dict.choose(t, v if _ok(v) and not _invented(n, v) else "") if t else ""
         if not v: v = word_gloss(n)
         if v:
             v = pl_dict.units(v[0].upper() + v[1:]).rstrip(" ,;:")   # „…vamzdelyje,“ + „, 4x50g“ ≠ „,,“
             if sizes: v += ", " + " ".join(dict.fromkeys(sizes))
+        if not v and sizes: v = " ".join(dict.fromkeys(sizes))   # „Coca-Cola, 500 ml“ -> „500 ml · Coca-Cola“
+        bl = list({b.lower(): b for b in reversed(brands)}.values())[::-1]   # „FUNKO … Funko“ – vienas
+        brands = [b for b in bl if not any(b.lower() != o.lower() and b.lower() in o.lower() for o in bl)]   # „E.WEDEL“, ne „E.WEDEL WEDEL“
         if brands: v = (v + " · " if v else "") + " ".join(brands[:3])
         out[n] = v
     return out
+
+
+EN = set("art piece pieces set pack box bag cup fish meat cheese milk sweet red black white green blue pink gold silver dark light soft hard "
+         "hot cold new old big small fresh frozen smoked dried juice water bread cake candy toy toys game kids baby men women lady home "
+         "garden kitchen glass bottle fig plum pear apple bean beans rice salt oil butter cream".split())   # angliški likučiai („Fig art“)
+
+
+SUSPECT = ("daržov", "skydliauk", "menas", "tekst", "kalba", "nuorod", "degut", "pelėsi", "moliusk", "keter", "monstr")
+
+
+def _invented(src, mt):
+    """Automatinis vertimas prisigalvojo: santrumpa didžiosiomis, kurios nėra originale („AK Advento kalendorius“),
+    ar liko angliškas žodis („pusiau crinkled“)."""
+    low = src.lower()
+    for w in re.findall(r"[^\W\d_]{2,}", mt):
+        if w.isupper() and w.lower() not in low: return True
+        if w.lower() in EN and w.lower() not in low: return True
+        if re.fullmatch(r"[a-z]{4,}(ed|ing)", w) and w not in low: return True
+    # sąvokos, kurias automatinis vertimas dažnai prisigalvoja („šokoladinės daržovės“, „skydliaukės kabanos“, „mangas menas“)
+    m = mt.lower(); g = None
+    for x in SUSPECT:
+        if x in m:
+            g = g if g is not None else pl_dict.gloss(low)[0].lower()
+            if x not in g: return True
+    return False
 
 
 BAD = re.compile(r"#|\b(the|of|my|and|with|for|from|all|in|to|is|it|cock|ass|sex)\b", re.I)

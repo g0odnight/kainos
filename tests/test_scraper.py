@@ -5,7 +5,7 @@ import copy, datetime, json, os, pathlib, sys, tempfile, unittest
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT / "scraper")); sys.path.insert(0, str(ROOT / "tests"))
 os.environ["DRY"] = "true"      # health.py nesiunčia pranešimų
-import pl_dict, health, validate_data
+import pl_dict, pl_lt, health, validate_data
 
 try:
     import scrape_pl          # reikia playwright paketo (importuojamas modulio pradžioje)
@@ -31,6 +31,19 @@ class PlDict(unittest.TestCase):
     def test_praleidziantis_vertimas_keiciamas_zodynu(self):
         t = pl_dict.choose("ser żółty gouda plastry", "Gouda sūris")
         self.assertIn("sūris", t); self.assertIn("griežinėliai", t)
+
+    def test_matmenu_santrumpos(self):
+        self.assertEqual(pl_dict.expand_abbr("Salaterka, śr. 14 cm"), "Salaterka, średnica 14 cm")
+
+    def test_pagrindinis_zodis_ne_kiekis(self):
+        self.assertEqual(pl_dict.head_lt("wszystkie pierniki"), pl_dict.word("pierniki"))
+
+    def test_prisigalvotas_vertimas_atmetamas(self):
+        self.assertTrue(pl_lt._invented("Kalendarz adwentowy Littlest Pet", "AK Advento kalendorius"))
+        self.assertTrue(pl_lt._invented("WSZYSTKIE CZEKOLADY E.WEDEL", "Visos šokoladinės daržovės"))
+        self.assertTrue(pl_lt._invented("Figa sztuka", "Fig art"))
+        self.assertFalse(pl_lt._invented("Mieszanka warzywna Ogórki", "Agurkų daržovių mišinys"))
+        self.assertFalse(pl_lt._invented("Masło extra", "Sviestas ekstra"))
 
 
 @unittest.skipIf(scrape_pl is None, "nėra playwright")
