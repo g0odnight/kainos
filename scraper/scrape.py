@@ -585,6 +585,14 @@ def crawl_akcijuseklys(ctx, slug, store=""):
     r = get(f"{base}/parduotuve/{slug}")
     if r.status != 200: print("   akcijuseklys:", r.status); return {}
     links = list(dict.fromkeys(re.findall(r'href="(/parduotuve/' + re.escape(slug) + r'/br_[0-9a-f]+)"', r.text())))
+    if not (HERE / "debug" / "ak_stores.txt").exists():   # kokios dar parduotuvės yra šaltinyje (derinimui)
+        try:
+            found = {}
+            for src in (r.text(), get(base + "/").text()):
+                for m in re.finditer(r'href="/parduotuve/([a-z0-9-]+)"[^>]*>(.*?)</a>', src, re.S):
+                    found.setdefault(m.group(1), re.sub(r"<[^>]+>|\s+", " ", m.group(2)).strip()[:60])
+            dump("ak_stores.txt", "\n".join(f"{k}\t{v}" for k, v in sorted(found.items())))
+        except Exception as e: print("   akcijuseklys parduotuvių sąrašas:", e)
     today = datetime.date.today().isoformat(); items = {}; seen = {}; old_streak = 0
     for ln in links[:25]:
         r = get(base + ln)
