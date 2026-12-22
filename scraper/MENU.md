@@ -30,11 +30,15 @@ sąrašą ir įdeda jį į krepšelio skiltį „Pirkinių sąrašas“. Nepatin
   `{"t": "Vakarienė", "fixed": true, "name": "Kūčių vakarienė – šventinis stalas", "kcal": 0, "p": 0, "ing": "", "how": "…"}`
   (`fixed` – nekeičiamas, be pirkinių), pastaba dienos `note`.
 - `buy` – to patiekalo pirkiniai, tik akcijose randamos prekės: `{"q": "...", "n": ...}`.
-  `q` – trumpi žodžiai, kaip prasideda prekės pavadinimas („vištų kiaušiniai“, „broilerių filė“, „grūdėta varškė“,
-  „brokoliai“), lietuviškai, vardininku. Tą pačią prekę visur rašyk tais pačiais žodžiais (programėlė sudeda pagal `q`).
+  `q` – trumpi žodžiai, kaip vadinama prekė („vištų kiaušiniai“, „broilerių filė“, „grūdėta varškė“, „brokoliai“), lietuviškai,
+  vardininku (ne „lietiniai su varškės“, o „lietiniai“). Tinka tik pati prekė: „citrinos“ neranda „Arbatos su citrina“.
+  Tą pačią prekę visur rašyk tais pačiais žodžiais (programėlė sudeda pagal `q`).
   `n` – kiek pakuočių (tokių, kokią menu_check rodo kaip pigiausią), trupmenos leidžiamos: 6 kiaušiniai = 0.6,
   250 g iš 500 g pakuotės = 0.5, 300 g iš 1 kg = 0.3. Programėlė savaitės kiekius sudeda ir apvalina aukštyn.
   Ko akcijose nėra – į `extra`.
+- `how` – visi gaminimo žingsniai, kiekvienas atskiru sakiniu (programėlė juos sunumeruoja). Niekada nerašyk „Kaip sekmadienį“,
+  „Žr. vakar“ ir pan.: patiekalą galima pakeisti kitu, todėl kartojamam patiekalui žingsnius pakartok.
+- `ing` – ingredientai per kablelį, kiekis pradžioje („250 g slyvinių pomidorų, 1 mocarela (125 g)“) – programėlė juos rodo sąrašu.
 - `s` – trumpas patiekalo pavadinimas (1–3 žodžiai), rodomas pirkinių sąraše („omletas“, „čili“).
 - `alt` – alternatyvūs receptai keitimui (tos pačios taisyklės, iš tos pačios savaitės akcijų, kitokie nei dienose):
   bent 4 pusryčiai, 3 pietūs, 5 vakarienės (dauguma su `"batch": true`, galima 1 lengva be jo) ir 3 užkandžiai.

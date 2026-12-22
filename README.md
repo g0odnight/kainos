@@ -27,7 +27,10 @@ Grupinės nuolaidos be konkrečios kainos („-30 % visiems šampūnams“) rodo
   tada kitos formos („Sūrio lazdelės“), po skirtuko „Kiti atitikmenys“ – kur žodis tik paminėtas („Bandelė su sūriu“);
   tame pačiame lygyje – dažniausios kategorijos ir pigiausios pirma.
 - Parduotuvių ir kategorijų filtrai, ieškant – greiti kategorijų mygtukai iš rezultatų.
-- Greitas paleidimas: rodomi telefone išsaugoti duomenys, naujesni parsiunčiami fone („🔄 Kainos atnaujintos“).
+- Greitas paleidimas: rodomi telefone išsaugoti duomenys, naujesni parsiunčiami fone („Kainos atnaujintos“). Programėlė veikia ir
+  be interneto (`sw.js`): puslapis atidaromas iš telefono iškart, nauja versija parsiunčiama fone ir pasiūloma „Atnaujinti“.
+  Telefone atidaryta kelias dienas, ji pati pereina į naują dieną: pasibaigusios akcijos dingsta, „Šiandien“ persiskaičiuoja.
+- Telefono „Atgal“ uždaro atidarytą langą (prekę, filtrus, nuotrauką), o ne programėlę.
 - „Šiandien verta“ (be paieškos ir filtrų): juostos 🔥 Retai būna taip pigu, ⭐ stebimos, ⏳ baigiasi, 💸 didžiausios maisto
   nuolaidos, 🆕 nauja šiandien; „Visos ›“ įjungia atitinkamą filtrą.
 - Sąrašas arba tinklelis (▦ / ☰ šalia rūšiavimo): tinklelyje – didelės nuotraukos kaip leidinyje.
@@ -57,7 +60,10 @@ Grupinės nuolaidos be konkrečios kainos („-30 % visiems šampūnams“) rodo
 - 🏠 Home Assistant: `ha_lt.json` / `ha_pl.json` (kuria `scraper/notify.py --ha` po rinkimo) – REST jutiklis su stebimais
   žodžiais akcijose, 5 geriausiomis maisto akcijomis ir sakiniu balso pranešimui; YAML – Nustatymuose.
 - Programėlės ikona: ilgai paspaudus – Paieška / Krepšelis / Meniu; „Dalintis → Kainos“ įdeda receptą ar sąrašą į pirkinių sąrašą.
-- 🔔 Pranešimai telefone (Informacija → Nustatymai): po kasdienio rinkimo `scraper/notify.py` siunčia į ntfy.sh temą
+- 🔔 Pranešimai apie stebimas prekes be jokios kitos programėlės (Nustatymai → Pranešimai): įdiegta programėlė fone patikrina kainas
+  (Periodic Background Sync, `sw.js`) ir praneša, kai stebima prekė atsiranda akcijoje ar atpinga. Kada tikrinti, sprendžia Android
+  (ne dažniau kaip kas 12 val., priklauso nuo to, kaip dažnai programėlė naudojama); reikia Chrome ir įdiegtos programėlės.
+- 🔔 Pranešimai per ntfy (ateina iškart po rinkimo): po kasdienio rinkimo `scraper/notify.py` siunčia į ntfy.sh temą
   naujai atsiradusias ar atpigusias stebimas prekes (tik kai žodis pavadinimo pradžioje). Tema ir stebimi žodžiai –
   `notify.json`, jį įrašo darbas `notify-cfg` (programėlė jį paleidžia tuo pačiu raktu, kaip ir atnaujinimą).
   Nuoroda iš pranešimo `?q=žodis&cc=LT` atidaro paiešką.
@@ -66,8 +72,16 @@ Grupinės nuolaidos be konkrečios kainos („-30 % visiems šampūnams“) rodo
 - „Ar verta skubėti“ (iš kainų istorijos): 🔥 Retai pigiau – bent 3 % pigiau nei bet kada per istoriją;
   🔁 Dažna kaina / Jau buvo – tokia ar mažesnė kaina per 60 d. jau buvo ankstesnėse akcijose (laukti galima).
 - Prekės lange: leidinio iškarpa / nuotrauka, kiek dienų pasiūlymas galioja ir ar per 60 d. buvo pigiau (`scraper/history.py`, istorija šakoje `hist`).
-- Krepšelis: 📝 pirkinių sąrašas („pienas 2,5, kiaušiniai“) – kurioje parduotuvėje (ar dviejose) visas sąrašas pigiausias; siuntimas žinute.
+- Krepšelis: 📝 pirkinių sąrašas („pienas 2,5, kiaušiniai“) – trys planai: vienoje parduotuvėje, dviejose arba kiekviena prekė ten, kur
+  pigiausia; visų parduotuvių palyginimas, bet kurią parinktą prekę galima pakeisti kita, visas planas vienu mygtuku – į krepšelį.
+  Parenkama tik pati prekė (`shopMatch`): „citrinos“ randa „Citrinos MAYER“, bet ne „Arbatą su citrina“ ar „Citrinų rūgštį“ – sprendžiama
+  pagal pavadinimo sandarą (pagrindinis daiktavardis, „su …“, kilmininkas, skonis) ir skyrių. Jei akcijoje yra tik panaši prekė, ji
+  parodoma („Panašu: …“), bet į planą neįskaičiuojama. Tas pats parinkimas – `scraper/menu_check.py` (testas tikrina, kad sutaptų).
+- Krepšelyje kainos seka akcijas: jei prekė atpigo, pabrango ar jos akcija baigėsi, tai parodoma prie prekės ir sumoje.
   Kiekis skaičiuojamas pakuotėmis pagal reikiamą kiekį (4 × 125 g mocarelos = viena 500 g ar 1 kg pakuotė kitur).
+- 💾 Atsarginė kopija (Nustatymai → Tavo duomenys): krepšelis, sąrašai, stebimos prekės ir nustatymai – į failą ir atgal (GitHub raktas
+  į kopiją nededamas).
+- 👩‍🍳 „Gaminti“ (Meniu): receptas dideliu šriftu su ingredientų varnelėmis ir sunumeruotais žingsniais, ekranas tuo metu neužgęsta.
 - Prekės lange: panašios prekės kitose parduotuvėse (bendri pavadinimo žodžiai, ta pati kategorija, palyginimas pagal €/kg).
 - Nuotraukos: Rimi ir Maxima – iš jų e. parduotuvių / pasiūlymų, kitos LT parduotuvės (ir Lidl) – leidinio iškarpos iš akcijuseklys.lt.
 - 🍽️ Savaitės meniu dviem (`menu.json`): kas šeštadienį jį sudaro suplanuota Claude užduotis iš tuo metu akcijose esančių produktų
@@ -87,6 +101,7 @@ Grupinės nuolaidos be konkrečios kainos („-30 % visiems šampūnams“) rodo
 - Duomenų kokybė nustatymuose: kiek prekių su nuotrauka, su galiojimo data, su kaina (PL – kiek išversta).
 - Kaina už 1 kg / l / vnt. (kortelėse ir prekės lange po kaina; rūšiavimas „€ už kg / l / vnt.“): iš kiekio pavadinime, sveriamoms
   prekėms („…, kg“, „na wagę“) – pati kaina, jei pavadinime parašyta „65,07 Eur/kg“ – ta; lenkiškos „szt.“, „rolek“, „prań“, „pary“.
+  Kur kiekis nieko nereiškia (puodo ar kuprinės litrai, sąsiuvinio lapai, lūpų dažai), kaina už kg / l nerodoma.
 - Prekės lange – kada tos parduotuvės kainos patikrintos paskutinį kartą („Kaina patikrinta šiandien 09:12“); jei senesnės nei
   para (tą dieną parduotuvės surinkti nepavyko) – pažymima geltonai, kad kaina galėjo pasikeisti.
 
@@ -97,15 +112,18 @@ Biedronka (leidinio paveikslėlių OCR), Kaufland (sklep.kaufland.pl), Lidl PL (
 Lenkiški pavadinimai išverčiami į lietuvių kalbą (`scraper/pl_lt.py`): prekės ženklai neverčiami, automatinis vertimas (Argos Translate,
 saugomas `pl_lt_cache.json`) tikrinamas pagal lenkų–lietuvių prekių žodyną (`scraper/pl_dict.py`) – jei jame nėra pagrindinio žodžio,
 naudojamas vertimas žodis po žodžio; jei automatinis vertimas praleidžia daugiau nei pusę žodyne žinomų žodžių – irgi.
+Žodis po žodžio verčiama pagal lietuvių kalbos taisykles: būdvardis derinamas su daiktavardžiu („kiełbasa wędzona“ → „dešra rūkyta“),
+po „su“ – įnagininkas („z orzechami“ → „su riešutais“), kilmininkas – prieš daiktavardį („filet z kurczaka“ → „vištienos filė“).
 Leidinių santrumpos išskleidžiamos prieš verčiant (śmiet. → śmietana, wędz. → wędzony, półtł. → półtłusty), vienetai – lietuviškai
 (szt. → vnt., opak. → pak.). Todėl ieškoti galima lietuviškai. Kategorijos – `scraper/pl_cat.py` (pagal pagrindinį pavadinimo žodį;
 žodyno daiktavardžiai nelaikomi prekės ženklais). Biedronkos OCR klaidos taisomos pagal kitų parduotuvių žodžius, kai skiriasi tik
 raidė su diakritiku („Nestlć“ → „Nestlé“, „Napóć“ → „Napój“), atsitiktiniai dviejų raidžių likučiai išmetami. Ta pati prekė su ta
 pačia kaina ir pradžios data parduotuvėje paliekama viena (jei vienoje kopijoje yra pabaigos data – ta).
-Žodyną kas savaitę (ketvirtadienį) papildo suplanuota užduotis: `scraper/tr_review.py list` parodo naujas prekes ir galimas klaidas
+Žodynui papildyti: `scraper/tr_review.py list` parodo naujas prekes ir galimas klaidas
 (lenkiškos raidės ar neišversti žodžiai vertime, kategorija „Kita“), pataisymai įrašomi į `scraper/pl_extra.json` (žodžiai, frazės,
 prekių ženklai, kategorijų taisyklės), `tr_review.py check` parodo, kaip pasikeis vertimai ir kategorijos, `done` – pažymi peržiūrėtas.
-Biedronkos prekių leidinio iškarpos saugomos šakoje `img`. Netinkamos: Netto, Stokrotka (tik paveikslėliai), Carrefour, Hebe (blokuoja automatinį rinkimą).
+Neįmanomos Biedronkos kainos (OCR perskaitė „2,11“ kaip „211“) ir prieštaringos nuolaidos išmetamos (`scrape_pl.py`, `sane`).
+Biedronkos prekių leidinio iškarpos saugomos šakoje `img` (leidinio paveikslėliai – 1146 × 1800, didesnių Biedronka neskelbia). Netinkamos: Netto, Stokrotka (tik paveikslėliai), Carrefour, Hebe (blokuoja automatinį rinkimą).
 
 ## Paleidimas
 
@@ -119,14 +137,16 @@ Biedronkos prekių leidinio iškarpos saugomos šakoje `img`. Netinkamos: Netto,
   (ir, jei įjungti pranešimai, apie tai pranešama).
 - Testai (`.github/workflows/test.yml`, paleidžiami pasikeitus programėlei, rinkimo kodui ar testams):
   `tests/test_scraper.py` – PL žodynas ir vertimo pasirinkimas, Biedronkos OCR taisymai, dublikatai, rinkimo sveikata, duomenų patikra;
-  `tests/test_app.py` – programėlė naršyklėje be interneto su saugyklos duomenimis (paieška, prekės langas, krepšelis, LT/PL, tema,
-  pasisveikinimas, jokių JavaScript klaidų). Vietoje: `python -m unittest discover -s tests -v` (reikia `pip install playwright`).
+  `tests/test_app.py` – programėlė naršyklėje be interneto su saugyklos duomenimis (paieška, prekės langas, „Atgal“, krepšelio kainos,
+  kita diena, bendras sąrašas, pirkinių sąrašo parinkimas, meniu, LT/PL, tema, pasisveikinimas, atsarginė kopija, darbas be ryšio ir
+  nauja versija, pranešimai, jokių JavaScript klaidų). Vietoje: `python -m unittest discover -s tests -v` (reikia `pip install playwright`).
 - Programėlėje: mygtukas ↻ (reikia GitHub rakto su teise „Actions: Read and write“ tik šiam repo; raktas saugomas tik telefone).
 - Ranka: **Actions → scrape → Run workflow** (galima nurodyti tik kai kurias parduotuves, pvz. `Šilas`).
 
 ## Failai
 
-- `index.html`, `sw.js`, `manifest.webmanifest`, `icon.svg` – programėlė (PWA, galima „Įdiegti“ į telefono ekraną).
+- `index.html`, `manifest.webmanifest`, `icon.svg` – programėlė (PWA, galima „Įdiegti“ į telefono ekraną); `sw.js` – darbas be ryšio,
+  naujos versijos ir pranešimai fone; `badge-96.png` – pranešimo ženkliukas.
 - `prices.json` – duomenys (generuojami automatiškai, ranka neredaguoti).
 - `health_lt.json`, `health_pl.json` – rinkimo sveikata (kuria `scraper/health.py`; `hist` – prekių kiekis pagal dienas palyginimui).
 - `tests/` – testai ir duomenų failo patikra (`validate_data.py`).

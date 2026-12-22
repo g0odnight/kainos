@@ -1,27 +1,41 @@
-"""Programėlės dūmų testas naršyklėje: įkeliama su saugykloje esančiais duomenimis (be interneto), tikrinama, kad nėra
-JavaScript klaidų ir veikia pagrindiniai dalykai: paieška, prekės langas, krepšelis, skiltys, LT/PL, tema, pasisveikinimas.
+"""Programėlės testai naršyklėje: įkeliama su saugykloje esančiais duomenimis (be interneto), tikrinama, kad nėra JavaScript
+klaidų ir veikia tai, kuo naudojamasi kasdien: paieška, prekės langas, „Atgal“, krepšelis, pirkinių sąrašas, meniu, LT/PL,
+nustatymai, atsarginė kopija, darbas be ryšio, nauja versija ir pranešimai.
 Reikia: pip install playwright && python -m playwright install chromium"""
-import functools, http.server, pathlib, socketserver, threading, unittest
+import datetime, functools, http.server, json, pathlib, socketserver, sys, threading, unittest
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
+sys.path.insert(0, str(ROOT / "scraper"))
+import menu_check  # noqa: E402
+
 try:
     from playwright.sync_api import sync_playwright
 except ImportError:
     sync_playwright = None
+READY = "typeof DB!='undefined'&&DB&&DB.rows&&DB.rows.length>0"
 
 
-class Quiet(http.server.SimpleHTTPRequestHandler):
+class Srv(http.server.SimpleHTTPRequestHandler):
+    """Failai kaip GitHub Pages: programėlė – aplanke /kainos/, puslapis turi ETag (pagal jį sw.js atpažįsta naują versiją)."""
+    extra = ""
     def log_message(self, *a): pass
+    def do_GET(self):
+        p = self.path.split("?")[0]
+        if p in ("/kainos/", "/kainos/index.html"):
+            b = (ROOT / "index.html").read_bytes() + Srv.extra.encode()
+            self.send_response(200); self.send_header("Content-Type", "text/html; charset=utf-8"); self.send_header("ETag", f'"{hash(b)}"')
+            self.send_header("Content-Length", str(len(b))); self.end_headers(); self.wfile.write(b); return
+        self.path = self.path.replace("/kainos/", "/", 1); super().do_GET()
 
 
 @unittest.skipIf(sync_playwright is None, "nėra playwright")
 class App(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
-        cls.srv = socketserver.ThreadingTCPServer(("127.0.0.1", 0), functools.partial(Quiet, directory=str(ROOT)))
+        cls.srv = socketserver.ThreadingTCPServer(("127.0.0.1", 0), functools.partial(Srv, directory=str(ROOT)))
         cls.srv.daemon_threads = True
         threading.Thread(target=cls.srv.serve_forever, daemon=True).start()
-        cls.url = f"http://127.0.0.1:{cls.srv.server_address[1]}/index.html"
+        cls.url = f"http://localhost:{cls.srv.server_address[1]}/kainos/"
         cls.pw = sync_playwright().start()
         cls.br = cls.pw.chromium.launch()
 
@@ -29,21 +43,28 @@ class App(unittest.TestCase):
     def tearDownClass(cls):
         cls.br.close(); cls.pw.stop(); cls.srv.shutdown(); cls.srv.server_close()
 
-    def open(self, seen=True, **kw):
-        ctx = self.br.new_context(viewport={"width": 390, "height": 844}, service_workers="block", **kw)
-        if seen: ctx.add_init_script("try{localStorage.setItem('onb3','1')}catch(e){}")
-        pg = ctx.new_page(); self.errs = []
-        pg.on("pageerror", lambda e: self.errs.append(str(e)))
+    def ctx(self, seen=True, sw="block", ls=None, **kw):
+        c = self.br.new_context(viewport={"width": 390, "height": 844}, service_workers=sw, locale="lt-LT", timezone_id="Europe/Vilnius", **kw)
+        d = {"onb3": 1, "menuw": "x"} if seen else {}
+        d.update(ls or {})
+        c.add_init_script("try{if(!localStorage.getItem('__i')){localStorage.setItem('__i','1');const d=" + json.dumps(d) + ";for(const k in d)localStorage.setItem(k,JSON.stringify(d[k]))}}catch(e){}")
         # be interneto: tik pačios programėlės failai (nuotraukos ir kt. – nepasiekiami, turi būti rodomos atsarginės ikonos)
-        pg.route("**/*", lambda r: r.continue_() if r.request.url.startswith("http://127.0.0.1") else r.abort())
-        pg.goto(self.url)
-        pg.wait_for_function("typeof DB!='undefined'&&DB&&DB.rows&&DB.rows.length>0", timeout=30000)
-        self.addCleanup(ctx.close)
+        c.route(lambda u: not u.startswith("http://localhost"), lambda r: r.abort())
+        self.addCleanup(c.close)
+        return c
+
+    def open(self, url="", ctx=None, **kw):
+        pg = (ctx or self.ctx(**kw)).new_page(); self.errs = getattr(self, "errs", [])
+        pg.on("pageerror", lambda e: self.errs.append(str(e)))
+        pg.goto(self.url + url); pg.wait_for_function(READY, timeout=30000)
         return pg
 
     def tearDown(self):
         self.assertEqual(getattr(self, "errs", []), [], "JavaScript klaidos")
 
+    def sheet(self, pg): return pg.evaluate("$('#sheet').classList.contains('show')")
+
+    # ---------- paieška ir prekė ----------
     def test_pagrindinis_kelias(self):
         pg = self.open()
         self.assertGreater(pg.evaluate("DB.rows.length"), 100)
@@ -52,21 +73,143 @@ class App(unittest.TestCase):
         pg.fill("#q", "pienas"); pg.wait_for_timeout(700)
         self.assertGreater(pg.evaluate("cur.length"), 0, "paieška nieko nerado")
         self.assertGreater(pg.locator("#res mark").count(), 0, "paieškos žodis neparyškintas")
-        # prekės langas
-        rid = pg.evaluate("cur.find(r=>!r.grp).id")
-        pg.evaluate(f"detail({rid})"); pg.wait_for_timeout(500)
-        self.assertTrue(pg.evaluate("$('#sheet').classList.contains('show')"))
+        # prekės langas ir kiekio mygtukai jame
+        rid = pg.evaluate("cur.find(r=>!r.grp&&live(r)).id")
+        pg.evaluate(f"detail({rid})"); pg.wait_for_timeout(400)
+        self.assertTrue(self.sheet(pg))
         self.assertGreater(pg.locator("#sheetc .pz").count(), 0, "prekės lange nėra kainos")
-        pg.click("#cl3"); pg.wait_for_timeout(500)
-        self.assertFalse(pg.evaluate("$('#sheet').classList.contains('show')"))
-        # į krepšelį
-        pg.evaluate(f"addItem({rid})"); pg.wait_for_timeout(300)
+        pg.click("#sheetc .sticky-b .btn:not(.wt)"); pg.wait_for_timeout(300)
         self.assertEqual(pg.evaluate("ls('cart3').length"), 1)
+        pg.evaluate("closeSheet()"); pg.wait_for_timeout(400)
+        self.assertFalse(self.sheet(pg))
         for t in (2, 4, 3, 1):
-            pg.evaluate(f"tab({t})"); pg.wait_for_timeout(300)
-        pg.evaluate("tab(3)"); pg.wait_for_timeout(300)
-        self.assertIn("Duomenys", pg.inner_text("#info"))
+            pg.evaluate(f"tab({t})"); pg.wait_for_timeout(200)
+        pg.evaluate("tab(3)"); self.assertIn("Kainų duomenys", pg.inner_text("#info"))
 
+    def test_rasybos_klaida(self):
+        pg = self.open()
+        pg.fill("#q", "jogrutas"); pg.wait_for_timeout(900)
+        self.assertIn("jogurt", pg.inner_text("#res").lower(), "nepasiūlyta „jogurtas“")
+
+    def test_atgal(self):
+        """„Atgal“ uždaro langą, paiešką ir skiltį, o ne visą programėlę."""
+        pg = self.open()
+        pg.fill("#q", "pienas"); pg.wait_for_timeout(500)
+        pg.evaluate("detail(cur[0].id)"); pg.wait_for_timeout(300)
+        pg.go_back(); pg.wait_for_timeout(300)
+        self.assertFalse(self.sheet(pg)); self.assertEqual(pg.evaluate("Q"), "pienas")
+        pg.go_back(); pg.wait_for_timeout(300)
+        self.assertEqual(pg.evaluate("Q"), ""); self.assertEqual(pg.evaluate("TAB"), 1)
+        pg.evaluate("tab(2)"); pg.wait_for_timeout(200); pg.go_back(); pg.wait_for_timeout(300)
+        self.assertEqual(pg.evaluate("TAB"), 1)
+        self.assertTrue(pg.url.startswith(self.url), "programėlė užsidarė")
+
+    def test_kiti_langai(self):
+        pg = self.open()
+        for f in ("storeSheet()", "catSheet()", "sortSheet()", "rfSheet()"):
+            pg.evaluate(f); pg.wait_for_timeout(200); self.assertTrue(self.sheet(pg), f); pg.evaluate("closeSheet(true)"); pg.wait_for_timeout(150)
+        # sugrupuotas rodymas plytelėmis ir rūšiavimai
+        pg.click("#vw"); pg.wait_for_timeout(300); self.assertGreater(pg.locator("#res .tile").count(), 10)
+        for s in ("price", "unit", "off", "prot", "az", "rec"):
+            pg.evaluate(f"ls('sort3','{s}');drawList()"); self.assertGreater(pg.evaluate("cur.length"), 0)
+
+    def test_kaina_uz_kieki(self):
+        pg = self.open()
+        u = lambda n, p: pg.evaluate("([n,p])=>{const u=unit(n,p);return u&&[u.l,+u.v.toFixed(2)]}", [n, p])
+        self.assertEqual(u("Pienas 2,5 %, 900 ml", 0.9), ["l", 1.0]); self.assertEqual(u("Mandarinai, 1 kl., kg", 1.5), ["kg", 1.5])
+        self.assertEqual(u("Kiaušiniai L, 10 vnt.", 2.5), ["vnt.", 0.25]); self.assertEqual(u("Mandarynki, nawagę", 6), ["kg", 6])
+        ok = lambda n, c: pg.evaluate("([n,c])=>{const u=unit(n,1);return uOk(u,c,norm(n),1)}", [n, c])
+        self.assertFalse(ok("Sąsiuvinis VARNA, linijomis, 12 l.", "kita")); self.assertFalse(ok("Puodas su dangčiu, 4 l", "namai")); self.assertTrue(ok("Indų ploviklis, 900 ml", "buitine"))
+
+    # ---------- krepšelis ----------
+    def test_krepselio_kainos(self):
+        """Pasikeitusi kaina krepšelyje atnaujinama ir pažymima, pasibaigusi akcija – pranešama."""
+        pg = self.open()
+        pg.evaluate("""()=>{const a=DB.rows.filter(r=>!r.grp&&r.price>1&&live(r)&&r.until>today&&DB.rows.filter(x=>x.s==r.s&&x.name==r.name).length==1).slice(0,2);
+          a.forEach(r=>addItem(r.id,null,true));window.A=a.map(r=>r.name);const it=DB.items.find(i=>i[1]==a[0].name);window.P=it[2];it[2]=+(it[2]/2).toFixed(2);
+          DB.items=DB.items.filter(i=>i[1]!=a[1].name);cart[1].until='2020-01-01';init(DB,false);tab(2)}""")
+        pg.wait_for_timeout(300)
+        self.assertTrue(pg.evaluate("cart[0].price<P&&cart[0].pp==P"), "kaina krepšelyje neatnaujinta")
+        self.assertIn("buvo", pg.inner_text("#cart")); self.assertIn("baigėsi", pg.inner_text("#cart"))
+        pg.click("[data-cx]"); pg.wait_for_timeout(200); self.assertEqual(pg.evaluate("cart.length"), 1)
+        pg.click("#toast .tact"); pg.wait_for_timeout(200); self.assertEqual(pg.evaluate("cart.length"), 2, "atšaukimas neveikia")
+        # kiekis, varnelė, išvalymas su atšaukimu
+        pg.click("[data-p]"); pg.click("[data-ck]"); pg.wait_for_timeout(200)
+        self.assertEqual(pg.evaluate("cart.filter(c=>c.done).length"), 1); self.assertEqual(pg.evaluate("Math.max(...cart.map(c=>c.n))"), 2)
+        pg.click("#clr"); pg.wait_for_timeout(200); self.assertEqual(pg.evaluate("cart.length"), 0)
+        pg.click("#toast .tact"); pg.wait_for_timeout(200); self.assertEqual(pg.evaluate("cart.length"), 2)
+
+    def test_kita_diena(self):
+        """Programėlė palikta atidaryta per naktį: pasibaigę pasiūlymai dingsta patys."""
+        c = self.ctx(); pg = c.new_page(); self.errs = []; pg.on("pageerror", lambda e: self.errs.append(str(e)))
+        pg.clock.install(); pg.goto(self.url); pg.clock.run_for(3000); pg.wait_for_function(READY, timeout=30000)
+        d0 = pg.evaluate("today")
+        pg.evaluate("()=>{const i=DB.items.find(x=>x[4]>today&&x[2]);i[4]=today;window.N=i[1]+'|'+i[2];window.IT=i;init(DB,false)}")
+        pg.clock.fast_forward("24:00:00"); pg.clock.run_for(65000)
+        self.assertEqual(pg.evaluate("today"), (datetime.date.fromisoformat(d0) + datetime.timedelta(days=1)).isoformat())
+        self.assertEqual(pg.evaluate("DB.rows.filter(r=>r.until&&r.until<today).length"), 0)
+
+    def test_bendras_sarasas(self):
+        """Du telefonai: kiekvienos prekės laimi vėlesnis pakeitimas, ištrinta prekė negrįžta."""
+        pg = self.open()
+        r = pg.evaluate("""()=>{const R=DB.rows.filter(r=>!r.grp&&r.price).slice(0,3);R.forEach(r=>addItem(r.id,null,true));cart.forEach(c=>c.t=1000);shop=[{q:'pienas',n:1,t:1000},{q:'duona',n:1,t:1000}];
+          const o=JSON.parse(JSON.stringify(shState()));o.me='kitas';o.cart[0].done=true;o.cart[0].t=2000;o.cart[1].n=5;o.cart[1].t=500;o.cd={[cart[2].k]:3000};o.cart.pop();o.shop=[{q:'pienas',n:3,t:2000},{q:'kava',n:1,t:2000}];o.sd={duona:3000};
+          shMerge(o);return{done:!!cart[0].done,n:cart[1].n,len:cart.length,shop:shop.map(x=>x.q+x.n)}}""")
+        self.assertEqual(r, {"done": True, "n": 1, "len": 2, "shop": ["pienas3", "kava1"]})
+
+    # ---------- pirkinių sąrašas ----------
+    def test_pirkiniu_sarasas(self):
+        pg = self.open(ls={"cseg3": "list"})
+        pg.wait_for_function("MENU"); pg.wait_for_timeout(200)   # savaitės meniu prekės įdedamos pačios – šiam testui išimamos
+        pg.evaluate("shopDel(shop.slice());saveShop();tab(2)"); pg.fill("#shq", "2 pienas, sviestas, duona"); pg.press("#shq", "Enter"); pg.wait_for_timeout(500)
+        self.assertEqual(pg.evaluate("shop.map(x=>x.n+x.q)"), ["2pienas", "1sviestas", "1duona"])
+        self.assertGreater(pg.locator(".pln").count(), 0, "nėra „Kur pirkti“"); self.assertGreater(pg.locator("[data-alt]").count(), 0)
+        # parinktos tik galiojančios ir tau prieinamos kainos
+        self.assertTrue(pg.evaluate("shop.every(x=>{const m=sMatch(x);return !m||Object.values(m.by).every(r=>live(r)&&!needCard(r)&&!r.grp)})"))
+        for b in pg.locator(".pln").all(): b.click(); pg.wait_for_timeout(150)
+        # kita prekė vietoj parinktos
+        pg.locator("[data-alt]").first.click(); pg.wait_for_timeout(300); self.assertTrue(self.sheet(pg))
+        pg.locator("[data-ap]").nth(1).click(); pg.wait_for_timeout(400)
+        self.assertEqual(pg.evaluate("shop.filter(x=>x.pk).length"), 1)
+        pg.click("[data-shall]"); pg.wait_for_timeout(300)
+        self.assertGreaterEqual(pg.evaluate("cart.length"), 1); self.assertEqual(pg.evaluate("CSEG"), "items")
+
+    def test_kas_parenkama_i_sarasa(self):
+        """Pirkinių sąrašas turi parinkti pačią prekę, o ne kitą, kurioje žodis tik paminėtas („Arbata su citrina“)."""
+        N = [("Žalioji arbata TWININGS su citrina, 20 vnt, 32 g", 1.99, "kava"), ("Citrinos MAYER, 1 kg", 1.29, "vaisiai"), ("Citrinų rūgštis RIMI, 30g", .63, "bakaleja"),
+             ("Šunų ėdalas su vištiena NUTRIBALANCE, 1240 g", 1.79, "gyvunai"), ("Viščiukų broilerių blauzdelės, 500 g", 1.29, "mesa"),
+             ("Malta kava LAVAZZA, 250 g", 4.89, "kava"), ("IKI kalakutienos faršas, 500 g", 2.79, "mesa"), ("Kavos pupelės PELLINI, 500 g", 10.99, "kava"), ("Juodosios pupelės RIMI, 400 g", .79, "konservai"),
+             ("Kačių kraikas TOFU BELOCAT, 6 l", 3.39, "gyvunai"), ("Mocarelos sūris FORMAGIA 125g", .99, "pienas"), ("Pica FRYTASTIC su jaut., mocar., piev., 210 g", 1.59, "saldyta"),
+             ("Glaistytas varškės sūrelis MAGIJA, 40 g", .43, "pienas"), ("Varškė ŽEMAITIJOS, 180 g", 1.09, "pienas"), ("Ant kraiko laikomų vištų kiaušiniai, 10 vnt.", 1.69, "pienas"),
+             ("Gaz. gaiv. gėrim. RASA, drak. vais., sk. 2 l", 1.19, "gerimai"), ("Žemės riešutų kremas ALVO, 500 g", 2.58, "uzkandziai"), ("Gaivusis gėrimas COCA COLA, 1,5 l", 1.79, "gerimai")]
+        R = [{"s": "A", "name": n, "price": p, "c": c, "n": menu_check.norm(n + " A"), "u": menu_check.unit(n, p), "uf": (menu_check.unit2(n, p) or (0, ""))[1]} for n, p, c in N]
+        pg = self.open()
+        pg.evaluate("""N=>{const C=[...new Set(N.map(x=>x[2]))];window.TR=mkRows({stores:['A'],cats:C.map(id=>({id})),items:N.map(x=>[0,x[0],x[1],'l','','',null,C.indexOf(x[2]),''])})}""", N)
+        pick = lambda q: pg.evaluate("q=>{const m=shopMatch(q,TR,new Set(['A']));return !m?'':m.near?'panašu: '+m.near.name:m.by.A.name}", q)
+        for q, r in {"citrina": "Citrinos", "citrinos": "Citrinos", "vištiena": "Viščiukų", "faršas": "IKI kalakutienos", "pupelės": "Juodosios", "tofu": "", "mocarela": "Mocarelos", "varškė": "Varškė",
+                     "sūreliai": "Glaistytas", "kiaušiniai": "Ant kraiko", "drakono vaisius": "panašu: Gaz.", "žemės riešutų sviestas": "Žemės riešutų kremas", "kola": "Gaivusis", "kava": "Malta kava"}.items():
+            got = pick(q)
+            self.assertTrue(got.startswith(r) and (r or not got), f"{q}: {got}")
+            # menu_check.py (savaitės meniu sudarymui) turi parinkti tą patį
+            m = menu_check.shop_match(q, R)
+            self.assertEqual(m[0]["A"]["name"] if m else "", "" if got.startswith("panašu") else got, f"menu_check: {q}")
+
+    # ---------- meniu ----------
+    def test_meniu(self):
+        pg = self.open()
+        pg.wait_for_function("MENU"); pg.evaluate("tab(4)"); pg.wait_for_timeout(300)
+        self.assertEqual(pg.locator(".wk button").count(), len(json.loads((ROOT / "menu.json").read_text(encoding="utf-8"))["days"]))
+        self.assertLessEqual(pg.evaluate("document.documentElement.scrollWidth"), 390, "meniu netelpa į plotį")
+        pg.evaluate("mDay=MENU.days[0].date;drawMenu()")
+        pg.locator("[data-mm]:not([disabled])").first.click(); pg.wait_for_timeout(200)
+        pg.locator("[data-mck]").first.click(); pg.wait_for_timeout(300)
+        self.assertGreater(pg.locator("#sheetc .ckr").count(), 0); pg.evaluate("closeSheet(true)"); pg.wait_for_timeout(200)
+        pg.locator("[data-msw]").first.click(); pg.wait_for_timeout(300)
+        if pg.locator("#sheetc [data-mpick]:not([data-mpick=skip]):not([data-mpick=orig])").count():
+            pg.locator("#sheetc [data-mpick]:not([data-mpick=skip]):not([data-mpick=orig])").first.click(); pg.wait_for_timeout(300)
+            self.assertEqual(pg.evaluate("Object.keys(MSW).length"), 1); self.assertGreater(pg.evaluate("shop.filter(x=>x.m).length"), 0)
+
+    # ---------- Lenkija, tema, nustatymai ----------
     def test_lenkija(self):
         pg = self.open()
         pg.click("#ccs [data-cc=PL]")
@@ -78,14 +221,54 @@ class App(unittest.TestCase):
         pg = self.open()
         pg.evaluate("setTheme('dark')"); pg.wait_for_timeout(400)
         self.assertEqual(pg.evaluate("document.documentElement.dataset.theme"), "dark")
-        pg.reload(); pg.wait_for_function("typeof DB!='undefined'&&DB&&DB.rows&&DB.rows.length>0")
+        pg.reload(); pg.wait_for_function(READY)
         self.assertEqual(pg.evaluate("document.documentElement.dataset.theme"), "dark")
 
     def test_pasisveikinimas_naujame_telefone(self):
         pg = self.open(seen=False)
         pg.wait_for_selector("#onbgo", timeout=5000)
         pg.click("#onbgo"); pg.wait_for_timeout(500)
-        self.assertFalse(pg.evaluate("$('#sheet').classList.contains('show')"))
+        self.assertFalse(self.sheet(pg))
+
+    def test_atsargine_kopija(self):
+        pg = self.open(ls={"watch3": ["lavazza"], "ghtok": "github_pat_slaptas"})
+        pg.evaluate("addItem(DB.rows.find(r=>!r.grp&&r.price).id,null,true);tab(3)")
+        with pg.expect_download() as d: pg.click("[data-bk=save]")
+        f = d.value.path(); t = pathlib.Path(f).read_text(encoding="utf-8")
+        self.assertNotIn("slaptas", t, "GitHub raktas pateko į kopiją"); self.assertIn("lavazza", t)
+        pg2 = self.open(); pg2.evaluate("tab(3)")
+        with pg2.expect_file_chooser() as c: pg2.click("[data-bk=load]")
+        c.value.set_files({"name": "k.json", "mimeType": "application/json", "buffer": t.encode()}); pg2.wait_for_selector("#bky")
+        pg2.click("#bky"); pg2.wait_for_timeout(300); pg2.wait_for_function(READY, timeout=30000)
+        self.assertEqual(pg2.evaluate("[watch,cart.length]"), [["lavazza"], 1])
+
+    # ---------- service worker: darbas be ryšio, nauja versija, pranešimai ----------
+    def sw_page(self):
+        c = self.ctx(sw="allow", ls={"watch3": ["pienas"]}); pg = self.open(ctx=c)
+        pg.wait_for_function("navigator.serviceWorker.controller", timeout=20000)
+        pg.wait_for_function("caches.match('prices.json').then(m=>!!m)", timeout=20000); pg.wait_for_function("caches.match('menu.json').then(m=>!!m)", timeout=20000)
+        return c, pg
+
+    def test_be_rysio_ir_nauja_versija(self):
+        c, pg = self.sw_page(); n = pg.evaluate("DB.rows.length")
+        c.set_offline(True); pg.reload(); pg.wait_for_function(READY, timeout=20000)
+        self.assertEqual(pg.evaluate("[demo,DB.rows.length]"), [False, n], "be ryšio nerodomos paskutinės kainos"); c.set_offline(False)
+        try:
+            Srv.extra = "<!-- nauja versija -->"; pg.goto(self.url); pg.wait_for_function("NEWV", timeout=20000)
+            pg.wait_for_function("$('#toast').classList.contains('act')&&/versija/.test($('#toast').textContent)", timeout=15000)
+        finally: Srv.extra = ""
+
+    def test_pranesimai(self):
+        c, pg = self.sw_page(); sw = c.service_workers[0]
+        sw.evaluate("()=>{self.__n=[];self.registration.showNotification=(t,o)=>{self.__n.push([t,o.body]);return Promise.resolve()}}")
+        if not pg.evaluate("pnCan"): self.skipTest("naršyklė nepalaiko periodinio fono tikrinimo")
+        pg.evaluate("async()=>{ls('pn3',{on:1,cc:['LT']});ls('wseen3',[]);await pnSync()}")
+        s = c.new_cdp_session(pg); regs = []; s.on("ServiceWorker.workerRegistrationUpdated", lambda e: regs.extend(e["registrations"])); s.send("ServiceWorker.enable"); pg.wait_for_timeout(500)
+        fire = lambda: (s.send("ServiceWorker.dispatchPeriodicSyncEvent", {"origin": self.url.split("/kainos")[0], "registrationId": regs[-1]["registrationId"], "tag": "kainos"}), pg.wait_for_timeout(2500))
+        fire(); self.assertEqual(len(sw.evaluate("self.__n")), 1, "nepranešta apie stebimą prekę")
+        fire(); self.assertEqual(len(sw.evaluate("self.__n")), 1, "apie tą pačią prekę pranešta antrą kartą")
+        pg.goto(self.url + "?qf=watch&cc=LT"); pg.wait_for_function(READY); pg.wait_for_timeout(300)
+        self.assertEqual(pg.evaluate("[qf,TAB]"), ["watch", 1]); self.assertGreater(pg.evaluate("cur.length"), 0)
 
 
 if __name__ == "__main__":
