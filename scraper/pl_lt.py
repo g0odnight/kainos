@@ -84,8 +84,12 @@ def prepare(name, vocab):
     t = pl_cat.KNOWN_BRANDS.sub(" ", name) if not name.isupper() else name
     for b in sorted(brands, key=len, reverse=True):
         t = re.sub(r"(?<![\w])" + re.escape(b) + r"(?![\w])", " ", t)
+    # „na wagę“ (sveriama) – kaina už kilogramą: rašoma kaip Lietuvos parduotuvėse („Mandarinai, 1 kg“), o ne „mandarinų svoris“
+    weigh = re.search(r"na\s?wag[ęe]\b", t, re.I)
+    if weigh: t = re.sub(r"\W*(?:\bna\s?|(?<=[a-ząćęłńóśźż])na\s?)wag[ęe]\b", " ", t, flags=re.I)
     t = pl_dict.expand_abbr(t)   # „śmiet.trusk.“ -> „śmietankowe truskawkowe“
     sizes = [pl_dict.units(re.sub(r"\s+", " ", m.group(0)).strip()) for m in pl_cat.SIZE.finditer(t)]
+    if weigh and not sizes: sizes = ["1 kg"]
     # techniniai žymėjimai neverčiami („LED“ automatiniam vertimui – „vadovaujama“): perkeliami prie kiekių
     sizes += [m.group(0) for m in SPEC.finditer(t)]; t = SPEC.sub(" ", t)
     t = pl_cat.SIZE.sub(" ", t)

@@ -1,16 +1,69 @@
 """Rinkimo pagalbinių funkcijų testai: PL žodynas ir vertimo pasirinkimas, Biedronkos OCR taisymai, dublikatai,
 rinkimo sveikata ir duomenų failo patikra.   python -m unittest discover -s tests -v"""
-import copy, datetime, json, os, pathlib, sys, tempfile, unittest
+import contextlib, copy, datetime, io, json, os, pathlib, sys, tempfile, unittest
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT / "scraper")); sys.path.insert(0, str(ROOT / "tests"))
 os.environ["DRY"] = "true"      # health.py nesiunčia pranešimų
-import pl_dict, pl_lt, health, validate_data
+import categories, pl_cat, pl_dict, pl_lt, health, validate_data
 
 try:
     import scrape_pl          # reikia playwright paketo (importuojamas modulio pradžioje)
 except ImportError:
     scrape_pl = None
+
+
+class Kategorijos(unittest.TestCase):
+    """Dažniausiai painiotos LT prekės (2026-12-23 peržiūra)."""
+    def test_lietuviski_pavadinimai(self):
+        for cat, names in {
+            "mesa": ["Kiaulienos liežuviai, 1 kg", "Amerikietiški BBQ šonkauliai, šonkauliai mėlynių marinate, 900 g", "Atrinktiems SAMSONO gaminiams", "Virtas KARKOS vyniotinis, 400 g", "Virta KREKENAVOS ARBATINĖ dešra, 700 g"],
+            "zuvis": ["Amerikinių polakų filė, 1 kg", "Ryklinio šamo filė VIKING, 800 g", "Tunui CALVO, saulėgrąžų aliejuje, 6 x 65 g", "Lašišų filė VIČI NORWEGIAN, 160 g"],
+            "pienas": ["Saldintas sutirštintas ROKIŠKIO pienas, 397 g", "Keptas LUKŠIŲ sūris su prieskoniais, 1 kg", "Šviežios plėšomos sūrio dešrelės PIK-NIK, 140 g", "Jogurto gėrimas ACTIMEL, 4x100 g"],
+            "duona": ["Juoda duona su saulėgrąžomis JORĖ, 280 g", "Mini raguoliai 7 DAYS su kakavos skonio įdaru, 185 g"],
+            "konservai": ["Pomidorai savo sultyse, 400 g", "Pomidorų kečupas HEINZ, 570 g", "Sojų padažas KIKKOMAN, 150 ml", "Raugintiems kopūstams, 1 kg"],
+            "vaisiai": ["Pomidorai cherry, 250 g", "Baltagūžiams kopūstams, 1 kg", "Ličiai, 1 kg"],
+            "uzkandziai": ["Džiovintos slyvos be kauliukų, 200 g", "Kukurūzų rutuliukai TAFFEL sūrio skonio, 260 g", "Bulvių lazdelės POMSTICKS, 85 g"],
+            "saldumynai": ["ARBATINIAI sausainiai, 600 g", "Saldainiai FLAKSI, kakavos skonio, 1 kg", "Šokoladiniai saldainiai PAUKŠČIŲ PIENAS, 420 g"],
+            "konditerija": ["Eklerai mini su varškės įdaru, 200 g", "Pyragas su varške ir razinomis, 400 g", "Šakočiams, įv. rūšių"],
+            "kulinarija": ["Didžkukuliai su mėsos NATALI, 400 g", "BALTOJI mišrainė, 350 g"],
+            "gerimai": ["Nealkoholinis alus, 0,5 l", "Gazuotas gėrimas PEPSI, 2 l"],
+            "alkoholis": ["Degtinė NEMIROFF ORIGINAL, dėž. su 3 stiklinėmis, 0,7 l"],
+            "buitine": ["Popieriniai rankšluosčiai GRITE FAMILY XL, 1 vnt"],
+            "kosmetika": ["Kvapusis parfumuotas vanduo BELLAVITA LUXURY, 3 x 20 ml", "Vienkartiniai skutuvai BIC FLEX 4, 3 vnt"],
+            "vaikai": ["Sauskelnės PANDA, 14 vnt", "Spalv. kn. PRINCESĖ. SPALVINK", "Ekologiška tyrelė PONN, 100 g"],
+            "namai": ["Sąsiuvinis VARNA, linijomis, 12 l.", "Lėkštė ORCHIDĖJA, 19cm", "Elementai GP, 6 vnt"],
+            "gyvunai": ["Skanėstas katėms PRIMACAT, pagalvėlės, 60 g", "Kreminiai skanėstai su lašiša SHEBA, 4*12 g"],
+        }.items():
+            for n in names: self.assertEqual(categories.classify(n), cat, n)
+
+    def test_lenkiski_pavadinimai(self):
+        v = pl_cat.Vocab(["Mandarynki", "Koparka"])
+        self.assertEqual(pl_cat.classify("Koparka na gąsienicach zdalnie sterowa.", v, categories.classify("Nuotolinio valdymo ekskavatorius")), "vaikai")
+        self.assertEqual(pl_cat.classify("Kalendarz adwentowy Littlest Pet", v), "vaikai")
+        self.assertEqual(pl_cat.classify("Zestaw 2 naczyń do gotowania Tefal", v), "namai")
+
+
+@unittest.skipIf(scrape_pl is None, "nėra playwright")
+class Patikros(unittest.TestCase):
+    """Lenkijos kainų ir nuolaidų patikros prieš įrašant."""
+    def run_sane(self, *rs):
+        res = {"Biedronka": [dict({"old": None, "deal": ""}, **r) for r in rs]}
+        with contextlib.redirect_stdout(io.StringIO()): scrape_pl.sane(res)
+        return res["Biedronka"]
+
+    def test_neimanoma_kaina_ismetama(self):
+        self.assertEqual(self.run_sane({"name": "Ciasto makowe świąteczne, 550", "price": 211.0}), [])
+        self.assertEqual(len(self.run_sane({"name": "Ciasto makowe świąteczne, 550 g", "price": 21.1})), 1)
+        self.assertEqual(len(self.run_sane({"name": "Robot kuchenny, 1 szt", "price": 499.0})), 1)
+
+    def test_nuolaida_ir_sena_kaina(self):
+        a, b, c = self.run_sane({"name": "Schab, 100 g", "price": 12.99, "old": 16.99, "deal": "−46 %"}, {"name": "Makowiec", "price": 16.99, "old": 31.65, "deal": "−10 %"}, {"name": "Ser", "price": 5.0, "old": 10.0, "deal": "−50 %"})
+        self.assertEqual((a["old"], a["deal"]), (16.99, "antra prekė −46 %")); self.assertEqual((b["old"], b["deal"]), (None, "−10 %")); self.assertEqual(c["old"], 10.0)
+
+    def test_sveriama_preke(self):
+        v = pl_cat.Vocab([])
+        self.assertEqual(pl_lt.prepare("Banan na wagę", v)[:2], ("banan", ["1 kg"])); self.assertEqual(pl_lt.prepare("Mandarynki, nawagę", v)[1], ["1 kg"])
 
 
 class PlDict(unittest.TestCase):
@@ -24,6 +77,15 @@ class PlDict(unittest.TestCase):
     def test_zodynas(self):
         self.assertEqual(pl_dict.word("masło"), "sviestas")
         self.assertEqual(pl_dict.word("ser"), "sūris")
+
+    def test_derinimas_ir_linksniai(self):
+        """Žodis po žodžio verčiamas pavadinimas turi būti taisyklingas: giminė, skaičius, linksnis ir pažyminio vieta."""
+        for pl, lt in {"winogrono jasne bezpestkowe": "vynuogės šviesios be sėklų", "filet z kurczaka": "vištienos filė", "kiełbasa wieprzowa wędzona": "kiaulienos dešra rūkyta",
+                       "jogurt o smaku truskawkowym": "braškių skonio jogurtas", "telewizor z obrotowym ekranem": "televizorius su besisukančiu ekranu", "pizza z salami": "pica su saliamiu",
+                       "kiełbasa z szynki": "dešra iš kumpio", "sok pomarańczowy": "apelsinų sultys", "ciastka bez cukru": "sausainiai be cukraus"}.items():
+            self.assertEqual(pl_dict.gloss(pl)[0], lt, pl)
+        self.assertEqual([pl_dict.inflect("saldus", g) for g in ("f", "mp", "fp")], ["saldi", "saldūs", "saldžios"])
+        self.assertEqual([pl_dict.decline("ekranas", "m", c) for c in "ig"], ["ekranu", "ekrano"])
 
     def test_geras_automatinis_vertimas_paliekamas(self):
         self.assertEqual(pl_dict.choose("masło extra", "Sviestas ekstra"), "Sviestas ekstra")

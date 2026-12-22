@@ -495,6 +495,30 @@ def drop_dups(results):
         if n1 - len(results[k]): print(f"   {k}: pašalinta dublikatų {n1 - len(results[k])}")
 
 
+def sane(results):
+    """Nuskaitymo klaidos, kurios klaidintų ieškant pigiausios prekės. Keičia results.
+    1) dingęs kablelis maisto kainoje („Ciasto makowe 550 g“ – 211 zł, „Maliny mrożone 500 g“ – 131 zł): tokia eilutė išmetama;
+    2) sena kaina neatitinka nurodytos nuolaidos: jei nuolaida dvigubai didesnė – ji antrai prekei, kitaip sena kaina klaidinga ir nerodoma."""
+    n = 0
+    for k, rs in results.items():
+        keep = []
+        for r in rs:
+            p, o, name = r.get("price"), r.get("old"), r["name"].lower()
+            m = re.search(r"(\d+(?:[.,]\d+)?)\s*(kg|g|ml|l)\b", name) or re.search(r",\s*(\d{3})()$", name)
+            q = float(m.group(1).replace(",", ".")) / (1 if m.group(2) in ("kg", "l") else 1000) if m else 0
+            if "Biedronka" in k and p and p >= 60 and float(p).is_integer() and 0 < q <= 1.5 and p / q > 150 and pl_cat.classify(r["name"]) in pl_cat.FOOD - {"alkoholis", "kava"}:
+                n += 1; print("   neįmanoma kaina:", r["name"], p); continue
+            d = re.fullmatch(r"−(\d+) %", (r.get("deal") or "").strip())
+            if d and p and o and o > p:
+                real, x = round((1 - p / o) * 100), int(d.group(1))
+                if abs(real - x) > 6:
+                    if abs(real * 2 - x) <= 3: r["deal"] = f"antra prekė −{x} %"
+                    else: r["old"] = None
+            keep.append(r)
+        results[k] = keep
+    if n: print(f"   išmesta neįmanomų kainų: {n}")
+
+
 def finalize(results, status, only=None):
     try: old = json.loads(OUT.read_text(encoding="utf-8"))
     except Exception: old = {"stores": [], "items": [], "status": {}}
@@ -507,6 +531,7 @@ def finalize(results, status, only=None):
                                                      "img": i[11] if len(i) > 11 else "", "link": i[12] if len(i) > 12 else ""})
         status[s] = old.get("status", {}).get(s, {})
     if results.get("Biedronka"): clean_ocr(results)
+    sane(results)
     drop_dups(results)
     for k in list(results):   # įspėjimai apie alkoholį, šūkiai ir pan.
         results[k] = [r for r in results[k] if not pl_cat.JUNK.search(r["name"])]

@@ -18,6 +18,8 @@ JUNK = re.compile(r"zawiera \d+ ?gram|czystego alkoholu|alkoholu etylowego|jest 
                   r"sprzedaż (alkoholu|napojów alk)|szkodzi zdrowiu|cena regularna$|przy zakupie|^\W*polski\W*$|^\W*[\d\s]+(są|sa)\b|^to wychodzi|^tanio!?$|codziennie niskie ceny|\bbiedronka\b.{0,20}$|^\W*(nasz[aą] spiżarnia|codziennie niskie ceny)\W*\w?\W*$|^[<>{}\[\]|\\~^=]|\ufffd", re.I)
 
 STRONG = [
+    ("vaikai", r"littlest pet|kr[óo]lik .{0,20}(wzor|kolor)|zdalnie sterowa|kopark|wywrotk"),
+    ("namai", r"\btefal\b|\bnaczyń\b(?!.{0,12}(zmywar|\d+ ?(ml|l)\b))(?<!mycia naczyń)(?<!do naczyń)|\bserafin\b|wózek transport|\blampk|odmrażacz|^opask|\bbalon(y|ów)?\b|patyczki zapachow"),
     ("namai", r"komet|fajerwerk|petard|zimne ognie|wyrzutni\w* .{0,40}efekt|\bpluszak\w* dla (psa|kota)"),
     ("vaikai", r"pluszak|maskotk|\blalk[aię]|\bklock|puzzl|ciastolin|play-?doh|piasek kinetyczn|\bpojazd|samoch[oó]d (terenow|zdaln|wyścig)|monster truck|big rigs|"
                r"zestaw (tematyczn|kreatyw|do tworzenia)|thomas|projektor do odrysow|króliczek|zabawk|\bgra (logiczn|planszow)"),
@@ -83,14 +85,14 @@ HEAD = {
                "winogron gruszk śliwk brzoskw nektaryn morel kiwi mango ananas awokad granat arbuz melon truskaw malin borówk jagod "
                "porzeczk kaki= persymon kapust brokuł kalafior sałata sałaty rukol szpinak papryka papryki pieczark grzyb podgrzyb "
                "boczniak burak buraki seler pietruszk koper natk cukini bakłażan dynia dyni rzodkiew rzepa owoce owoc warzyw imbir "
-               "batat pomelo liczi marakuj kokos pitaj kiwano granaty figa= ziemniaczk",
+               "batat pomelo liczi marakuj kokos pitaj kiwano granaty figa= ziemniaczk włoszczyzn avocado",
     "mesa": "kiełb mięs mięso wieprz wołow cielęc jagnię kurczak kurcz drób drobi indyk kaczk kaczka gęś gęsi perliczk pierś piersi udo= uda= "
             "udka udko podudzi skrzyd noga= nogi= schab karków łopatk boczek boczk żeberk polędwic szynk kiełbas parówk frankfurter "
             "kabanos salami pasztet wątrob wątróbk serca żołąd mielon kotlet golonk stek steki rostbef antrykot tuszk kaszank "
             "salceson mortadel baleron wędlin słonin smalec karkówk kiełbask konin dziczyzn sznycel pieczeń krakowsk kindziuk",
     "zuvis": "węgorz ryba ryby rybn karp łoso łosos śledź śledzi sledz dorsz mintaj morszczuk pstrąg makrel tuńczyk szprot sardyn "
              "halibut sandacz szczupak tilapi panga krewet kalmar małż ostryg krab surimi kawior ikra matjas matias flądr "
-             "dorad okoń sum= śledziowe moskalik szprotk",
+             "dorad okoń sum= śledziowe moskalik szprotk nototen pikling",
     "pienas": "mleko mleka ser= sery= serek serki= twaróg twarożek jogurt kefir maślank śmietan śmietank masło masła margaryn "
               "jaja jajk mozzarell mascarpone ricott feta gouda edam camembert brie parmez cheddar halloumi skyr "
               "danon serniczek śmietana tłuszcz benecol turek pleśni",
@@ -104,7 +106,7 @@ HEAD = {
     "saldyta": "lody lód= frytki pizza mrożon",
     "saldumynai": "czekolad cukierk bombonier pralin baton żelk lizak landrynk krówk karmel wafl wafel wafelk ciastk ciasteczk "
                   "herbatnik pierniki pierniczk marcepan chałw raffaello ferrero toffifee delicje michałk mleczko ptasie kinder "
-                  "draż trufl dropsy drops mentos cantuccini pianka guma= gumy= kalendarz mikołaj figurka",
+                  "draż trufl dropsy drops mentos cantuccini pianka guma= gumy= kalendarz mikołaj figurka słodycz",
     "uzkandziai": "chips chipsy chrupk prażynk paluszk krakers popcorn orzesz orzech migdał pistacj nerkow pestk słonecznik "
                   "nachos precl słomk",
     "bakaleja": "makaron spaghetti penne fusilli tagliatelle ryż kasz mąka mąki cukier sól= olej oliwa ocet przypraw pieprz "

@@ -409,31 +409,178 @@ def word(w):
     return None
 
 
+# ---------- derinimas: žodyne būdvardžiai – vyriškosios giminės vienaskaita, o prekė gali būti „vynuogės“, „lėkštė“ ar „pomidorai“ ----------
+ADJ = set("""akrilinis akumuliatorinis amerikietiškas antibakterinis apšviečiamas atkuriamasis atsparus atšaldytas auksinis automatinis aštrus balinamasis baltas baltyminis
+barzdotas bekvapis belaidis belgiškas berniukiškas besisukantis cariškas daugiaaukštis daugiafunkcis daugiaspalvis deimantinis dekoratyvinis dengiantis desertinis didelis didinantis
+dirbtinis drėkinamasis drėkinantis dubajietiškas dvipusis dėliojamas elektrinis elektroninis emaliuotas energinis fiksuojamasis firminis flanelinis folinis frotinis funkcinis garsinis
+gazuotas gelinis geltonas geriamasis gilus glaistytas glotninamasis gofruotas grafinis graikiškas greitas hibridinis higieninis homogenizuotas ilgalaikis ilgas ilginamasis ilginantis
+interaktyvus intymus ispaniškas itališkas izotoninis išdarinėtas išsiplečiantis jaunas juodas kabantis kaimiškas kalėdinis kanapinis karamelinis keptas keraminis kerpantis ketinis kietas
+klasikinis kolekcinis koncentruotas kosmetinis kovinis kreminis krovininis kultinis kvadratinis kvapnus kvietinis kvėpuojantis kūrybinis lakštinis laukinis lavinamasis lengvas lenkiškas
+lenktyninis liesas loginis lydytas lygus magiškas magnetinis maitinamasis matinantis matinis mažas medinis medvilninis megztinis mergaitiškas metalinis metalizuotas mineralinis minkštas
+mirgantis moteriškas mėlynas naminis natūralus naujametinis naujas negazuotas nenugriebtas nepridegantis neriebus nerūdijantis nesaldintas odinis optinis panieruotas parafininis parfumuotas
+paruoštas paryžietiškas pelėsinis pereinantis pieštukinis pikselinis pilkas pilnas pirmas pjaustytas plastikinis plieninis plikytas pliušinis plokščias plėšytas popierinis porcelianinis pradinis
+prancūziškas praturtintas presuotas prieskoninis probiotinis proginis puoselėjantis purus purškiamas pusriebis putojantis raminamasis rankinis raudonas riebus rievėtas riečiantis rifliuotas
+rožinis rudas ruginis rutulinis rūgštus rūkytas saldus satininis sausas sensorinis sicilietiškas sidabrinis silikoninis skystas smūginis spalvotas sportinis standinamasis stangrinamasis
+statybinis stiklinis stiprus storinamasis stovintis sulankstomas supakuotas sutirštintas sviestinis sūdytas tamsus tarkuotas taškinis terminis tradicinis traškus troškintas tualetinis
+universalus užpilamas vaikiškas valdomas valgomas valomasis vanilinis veganiškas vegetariškas veliūrinis vibruojantis vikrus vinilinis violetinis virtas virtuvinis visavertis vyniotas vyriškas
+česnakinis įdarytas įpjautas šaldytas šarminis šiltintas šokantis šokoladinis šveičiamasis švelnus šviesus šviečiantis šviežias žaislinis žalias žieminis avietinis braškinis džiovintas marinuotas raugintas konservuotas cukruotas
+tirpus drėgnas išvalytas skustas sveriamas birus pakuotas egzotinis nešukuotas lieknas ekologiškas sultingas saldžiarūgštis""".split())
+_FPL = {"žuvys", "sultys", "krosnys", "ausys", "durys", "akys"}
+# kilmininkas (pažyminys: „kakavos milteliai“), ne daugiskaitos vardininkas
+_GEN = set("""mėsos duonos kavos arbatos vonios žuvies kakavos jūros baltijos grietinėlės grietinės varškės šeimos žemės sprandinės laktozės speltos menkės lašišos odos druskos rūkyklos
+serijos kolekcijos formos policijos mašinos indaplovės kriauklės sistemos dienos licencijos žąsies gaisrinės sriubos dietos šluotos""".split())
+_ATTR = re.compile(r"^(?!(?:mano|nuo|po|pesto|prosecco|espresso|latte|zero|bio|eko|retro)$)[^\W\d_]+(ų|ienos|[^aeiou]o|io|aus|ies)$")
+_JOIN = {"arba", "ir", "/", "+"}
+
+
+def _gn(w):
+    """Daiktavardžio giminė ir skaičius pagal galūnę: m, f, mp, fp (None – ne vardininkas)."""
+    w = w.lower()
+    if w in _FPL: return "fp"
+    if w in _GEN or re.search(r"(ienos|aus|ies)$", w): return None
+    if re.search(r"(ai|ūs)$", w): return "mp"
+    if re.search(r"(os|ės)$", w): return "fp"
+    if re.search(r"[aė]$", w): return "f"
+    if re.search(r"(as|is|ys|us|uo)$", w): return "m"
+    return None
+
+
+def inflect(a, gn):
+    """„šviesus“ + fp -> „šviesios“, „rūkytas“ + f -> „rūkyta“."""
+    if gn in (None, "m"): return a
+    i = {"f": 0, "mp": 1, "fp": 2}[gn]
+    for end, forms in (("masis", ("moji", "mieji", "mosios")), ("antis", ("anti", "antys", "ančios")), ("intis", ("inti", "intys", "inčios")),
+                       ("us", ("i", "ūs", "ios")), ("ias", ("ia", "i", "ios")), ("as", ("a", "i", "os")), ("is", ("ė", "iai" if a.endswith(("inis", "alaikis", "pusis", "funkcis", "spalvis", "aukštis", "aidis", "vapis", "iebis", "ertis")) else "i", "ės"))):
+        if a.endswith(end):
+            st = a[:-len(end)]
+            if end == "us" and i == 2: st = re.sub(r"d$", "dž", re.sub(r"t$", "č", st))
+            return st + forms[i]
+    return a
+
+
+def _soft(st):
+    """t, d minkštėjimas prieš -i-: „medis“ -> „medžiu“, „saldus“ -> „saldžiu“."""
+    return re.sub(r"d$", "dž", re.sub(r"t$", "č", st))
+
+
+def decline(w, gn, case, adj=False):
+    """Įnagininkas (case „i“, po „su“) arba kilmininkas („g“, po „be“, „iš“, „nuo“) iš vardininko."""
+    k = 0 if case == "i" else 1
+    if adj:
+        w = w if gn == "m" else inflect(w, gn)
+        T = {"m": (("masis", ("muoju", "mojo")), ("antis", ("ančiu", "ančio")), ("intis", ("inčiu", "inčio")), ("ias", ("iu", "io")), ("as", ("u", "o")), ("us", ("~iu", "aus")), ("is", ("iu", "io"))),
+             "f": (("moji", ("mąja", "mosios")), ("anti", ("ančia", "ančios")), ("a", ("a", "os")), ("ė", ("e", "ės")), ("i", ("~ia", "~ios"))),
+             "mp": (("mieji", ("maisiais", "mųjų")), ("antys", ("ančiais", "ančių")), ("iniai", ("iniais", "inių")), ("iai", ("iais", "ių")), ("ūs", ("~iais", "~ių")), ("i", ("ais", "ų"))),
+             "fp": (("mosios", ("mosiomis", "mųjų")), ("ančios", ("ančiomis", "ančių")), ("ios", ("iomis", "ių")), ("os", ("omis", "ų")), ("ės", ("ėmis", "ių")))}[gn]
+    else:
+        T = {"m": (("ias", ("iu", "io")), ("as", ("u", "o")), ("is", ("~iu", "~io")), ("ys", ("~iu", "~io")), ("us", ("umi", "aus")), ("uo", ("iu", "s"))),
+             "f": (("a", ("a", "os")), ("ė", ("e", "ės"))),
+             "mp": (("ai", ("ais", "ų")), ("ūs", ("umis", "ų"))), "fp": (("os", ("omis", "ų")), ("ės", ("ėmis", "~ių")), ("ys", ("imis", "ių")))}[gn]
+    if w == "vanduo": return ("vandeniu", "vandens")[k]
+    for end, f in T:
+        if w.endswith(end):
+            st, r = w[:-len(end)], f[k]
+            return _soft(st) + r[1:] if r.startswith("~") else st + r
+    return w
+
+
+def agree(items):
+    """items – [(tekstas, rūšis)], rūšis: adj, noun, oth arba prep-i / prep-g (prielinksnis, reikalaujantis įnagininko ar kilmininko).
+    Būdvardžiai derinami su pagrindiniu daiktavardžiu, žodžiai po prielinksnio – linksniuojami."""
+    out = [t for t, _ in items]; head, wait, case, sub = None, [], "", None
+    def put(j, f): w = out[j].split(); out[j] = " ".join(w[:-1] + [f(w[-1])])
+    for k, (t, kind) in enumerate(items):
+        l = t.lower()
+        if kind in ("prep-i", "prep-g"): case, sub, wait = kind[-1], None, []; continue
+        if kind == "oth":
+            if l in _JOIN:
+                if case: sub = None                           # „su grybais ir sūriu“ – linksnis galioja ir po „ir“
+                else: head, wait = None, wait if head is None else []
+            elif re.fullmatch(r"[,;:()&]", t): case, sub = "", None
+            continue
+        if case:
+            if kind == "noun":
+                if sub is not None and len(items) > k and _gn(t.split()[-1]) is None: continue
+                g = _gn(t.split()[-1])
+                if g is None: continue
+                put(k, lambda w: decline(w, g, case)); sub = g
+                for j in wait: put(j, lambda w: decline(w, g, case, True))
+                wait = []
+            elif sub: put(k, lambda w: decline(w, sub, case, True))
+            else: wait.append(k)
+            continue
+        if kind == "noun":
+            if head is None:
+                head = _gn(t.split()[-1])
+                for j in wait: put(j, lambda w: inflect(w, head))
+                wait = []
+            continue
+        if head: put(k, lambda w: inflect(w, head))
+        else: wait.append(k)
+    return [x for x in out if x]
+
+
+def _kind(v):
+    w = v.split()[-1].lower() if v.split() else ""
+    if v.startswith(("su ", "be ", "iš ", "nuo ", "ant ")): return "oth"
+    return "adj" if w in ADJ else "noun" if _gn(w) and v.lower() not in ("arba", "du", "trys") and len(w) > 3 else "oth"
+
+
+_INSTR = re.compile(r"(em|ą|ami|imi|ymi|ym|im)$")     # lenkiškas įnagininkas: „z serem“ – su sūriu, bet „z bawełny“ – iš medvilnės
+_OF = {"vištiena", "kalakutiena", "kiauliena", "jautiena", "antis", "žąsis", "lašiša", "menkė", "silkė", "tunas", "upėtakis", "karpis", "kiaulienos", "krūtinėlė", "kumpis", "nugarinė"}
+
+
 def gloss(text):
     """Žodis po žodžio. -> (vertimas, kiek žodžių atpažinta, kiek iš viso)."""
     t = " " + text.lower() + " "
     for k, v in _PH:
         t = re.sub(r"(?<![\w])" + re.escape(k) + r"(?![\w])", " §" + v.replace(" ", "§") + " ", t)
-    out, known, total = [], 0, 0
-    for tok in t.split():
-        if re.fullmatch(r"\d+w\d+", tok): out.append(tok.split("w")[0] + " viename"); continue
-        if tok.startswith("§"):
-            out.append(tok.strip("§").replace("§", " ")); known += 1; total += 1; continue
-        for p in WRD.findall(tok):
-            if re.fullmatch(r"[^\w]", p) or re.fullmatch(r"\d.*", p):
-                out.append(p); continue
-            parts = p.split("-"); vs = []
-            for q in parts:
-                total += 1
-                v = word(q)
-                if v is None: vs.append(q)
-                else:
-                    known += 1; vs.append(v)
-            v = "-".join(x for x in vs if x)
-            if v:
-                if out and out[-1] == "su" and v.startswith("su "): out.pop()
-                out.append(v)
-    s = " ".join(out)
+    toks = []
+    for tok in t.split(): toks += [tok] if tok.startswith("§") or re.fullmatch(r"\d+w\d+", tok) else WRD.findall(tok)
+    out, known, total = [], 0, 0   # out – [(tekstas, rūšis)]
+    for i, p in enumerate(toks):
+        if re.fullmatch(r"\d+w\d+", p): out.append((p.split("w")[0] + " viename", "oth")); continue
+        if p.startswith("§"):
+            v = p.strip("§").replace("§", " "); known += 1; total += 1
+            if out and out[-1][1] == "prep-i" and v.startswith("su "): out.pop()
+            out.append((v, _kind(v))); continue
+        if re.fullmatch(r"[^\w]", p) or re.fullmatch(r"\d.*", p): out.append((p, "oth")); continue
+        if p in ("z", "ze", "bez", "od"):
+            total += 1; known += 1; nx = next((x for x in toks[i + 1:i + 2]), "")
+            if p in ("bez", "od"): out.append(("be" if p == "bez" else "nuo", "prep-g")); continue
+            if nx.startswith("§") or _INSTR.search(nx) or not nx: out.append(("su", "prep-i")); continue
+            v = word(nx) or ""      # „filet z kurczaka“ – „vištienos filė“: be prielinksnio
+            if re.search(r"(ienos|ų)$", v) or v.lower() in _GEN: continue
+            out.append(("" if v in _OF else "iš", "prep-g")); continue
+        parts = p.split("-"); vs = []
+        for q in parts:
+            total += 1
+            v = word(q)
+            if v is None: vs.append(q)
+            else:
+                known += 1; vs.append(v)
+        v = "-".join(x for x in vs if x)
+        if v:
+            if out and out[-1][1] == "prep-i" and v.startswith("su "): out.pop()
+            out.append((v, _kind(v) if any(word(q) for q in parts) else "oth"))
+    # „skonio braškių“ -> „braškių skonio“, „skonio vanilinis“ -> „vanilinio skonio“
+    for i, (v, kd) in enumerate(out):
+        if v == "skonio" and i + 1 < len(out) and re.fullmatch(r"[^\W\d_ ]{3,}", out[i + 1][0]) and out[i + 1][1] != "prep-i":
+            x, xk = out[i + 1]; x = decline(x, "m", "g", True) if xk == "adj" else decline(x, _gn(x), "g") if xk == "noun" and _gn(x) else x
+            out[i], out[i + 1] = (x, "oth"), ("skonio", "oth")
+    # „braškių“ + „skonio“ – vienas pažyminys; pažyminys lietuviškai eina prieš daiktavardį: „dešra kiaulienos“ -> „kiaulienos dešra“
+    i = 1
+    while i < len(out):
+        if out[i][0] == "skonio" and out[i - 1][1] == "oth" and _ATTR.match(out[i - 1][0].lower()): out[i - 1:i + 1] = [(out[i - 1][0] + " skonio", "attr")]
+        i += 1
+    for i in range(len(out)):
+        v, kd = out[i]
+        if kd != "attr" and not (kd == "oth" and " " not in v and (v.lower() in _GEN or _ATTR.match(v.lower()))): continue
+        j = i - 1
+        while j >= 0 and out[j][1] in ("adj", "attr"): j -= 1
+        if j >= 0 and out[j][1] == "noun": out.insert(j, (v, "attr")); del out[i + 1]
+        elif kd == "oth": out[i] = (v, "attr")
+    s = " ".join(agree([(v, "oth" if kd == "attr" else kd) for v, kd in out]))
     s = re.sub(r"\s+([,;:)])", r"\1", re.sub(r"\(\s+", "(", re.sub(r"\s+", " ", s))).strip(" ,;")
     return s, known, total
 
@@ -460,7 +607,9 @@ SYN = {"pašar": ["ėdal", "maist", "pašar"], "virti": ["koldū", "pyrag", "vir
        "figū": ["figū", "statul"], "dėli": ["galvos", "dėlio"], "kalė": ["kalėd"], "pliu": ["pliuš", "žaisl"], "pyra": ["pyrag", "tort", "keks"],
        "sald": ["sald"], "sūri": ["sūr"], "kepe": ["kepe"], "kopū": ["kopūs"], "grie": ["grietin"], "pien": ["pien"], "deši": ["dešr", "deše"],
        "tual": ["tualet"], "parf": ["parfum", "kvep"], "kvep": ["kvep", "parfum"], "kriš": ["kriš"],
-       "priet": ["prietais", "įtais", "įrengin", "aparat"]}
+       "priet": ["prietais", "įtais", "įrengin", "aparat"],
+       "vyram": ["vyr"], "moter": ["moter"], "vaika": ["vaik"], "veidu": ["veid"], "ranko": ["rank"], "kūnui": ["kūn"], "plauk": ["plauk"], "lūpom": ["lūp"], "kojom": ["koj"], "akim": ["aki"], "extr": ["ekstr"],
+       "gaud": ["gouda"], "žąsie": ["žąs"], "kvapn": ["kvap"], "dydi": ["dydž"], "prieš": ["nuo"], "įdėkl": ["įdėkl", "kaseč"], "maka": ["makar"]}
 
 
 def _has(lt, m):
@@ -489,9 +638,13 @@ def choose(text, mt):
     g, kn, tot = gloss(text)
     if not mt: return g if kn else ""
     h = head_lt(text)
+    if kn == tot == 1: return g      # „cukierki“ – „saldainiai“ (automatinis vertimas: „mažas saldainis“)
     if not h or not tot or kn / tot < 0.5: return mt
     m = mt.lower()
     if not _has(h, m): return g
     W = content(text)
-    if len(W) >= 3 and kn / tot >= 0.75 and sum(not _has(v, m) for v in W) / len(W) > 0.5: return g
+    miss = sum(not _has(v, m) for v in W)
+    if len(W) >= 3 and kn / tot >= 0.75 and miss / len(W) > 0.5: return g
+    # visi žodžiai žinomi, o automatinis vertimas kažką praleido ar suprato kitaip („pierś z gęsi“ – „žąsų krūtinėlė“ gerai, „Uszka“ – „ausis“ – ne)
+    if kn == tot and len(W) >= 2 and miss and (len(W) <= 4 or miss / len(W) >= 0.34): return g
     return mt
