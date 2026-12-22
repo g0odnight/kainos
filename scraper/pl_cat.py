@@ -8,6 +8,7 @@ Lenkiškame pavadinime prekės rūšį nusako pirmas daiktavardis („Miska na s
   4) lietuviško vertimo klasifikatorius.
 """
 import re
+import pl_dict
 
 FOOD = {"vaisiai", "mesa", "zuvis", "pienas", "duona", "kulinarija", "konditerija", "saldyta", "saldumynai",
         "uzkandziai", "bakaleja", "konservai", "kava", "gerimai", "alkoholis"}
@@ -21,6 +22,7 @@ STRONG = [
     ("vaikai", r"pluszak|maskotk|\blalk[aię]|\bklock|puzzl|ciastolin|play-?doh|piasek kinetyczn|\bpojazd|samoch[oó]d (terenow|zdaln|wyścig)|monster truck|big rigs|"
                r"zestaw (tematyczn|kreatyw|do tworzenia)|thomas|projektor do odrysow|króliczek|zabawk|\bgra (logiczn|planszow)"),
     ("saldyta", r"mroźna kraina|paluszki rybne"),
+    ("saldumynai", r"\bkinder\b(?!.{0,40}(zabawk|klock|figurk|pluszak))"),
     ("vaikai", r"\bhw\b|hot wheels|samochodzik|\bkolejk|\bvtech\b|\btrefl\b|lisciani|play house|hula-?hop|\bbluey\b|capi-capi|gniotek|toysinn|"
                r"\bferrari\b.{0,30}(lamborghini|porsche)|matchbox|\bpsi patrol|paw patrol|peppa|świnka peppa"),
     ("kosmetika", r"zestaw( prezentowy)?.{0,25}\b(nivea|dove|fa|pantene|walewska|old spice|adidas|playboy|gillette|garnier|ziaja|axe|rexona|palmolive|isana)\b|"
@@ -116,7 +118,15 @@ WORD = re.compile(r"[^\W\d_]+(?:[-'’][^\W\d_]+)*")
 KNOWN_BRANDS = re.compile(r"\bK-(Stąd Takie Dobre|Classic|Gold Edition|Bio|Favourites|Take it Veggie|Purland|Free)\b|\bTANIO!?|"
                           r"\bChef Select\b|\bPilos\b|\bMarinero\b|\bGo Active\b|\bVital Fresh\b|\bKraina Wędlin\b|\bKraina Mięs\b|"
                           r"\bNasza Spiżarnia\b|\bMleczna Dolina\b|\bDobra Kaloria\b|\bBelbake\b|\bFreeway\b|\bSnack Day\b|\bAlesto\b|"
-                          r"\bDeluxe\b|\bFavorina\b|\bOcean Sea\b|\bMilbona\b|\bPikok\b|\bSkiba\b|\bRzeźnik\b", re.I)
+                          r"\bDeluxe\b|\bFavorina\b|\bOcean Sea\b|\bMilbona\b|\bPikok\b|\bSkiba\b|\bRzeźnik\b|"
+                          r"\bMleczna Polana\b|\bMlekovita\b|\bMlekpol\b|\bKinder\b|\bPo Prostu\b|\bJak Dawniej\b|\bWędliniarnia\b|"
+                          r"\bZaczarowany Ogród\b|\bNasze Smaki\b|\bMroźna Kraina\b|\bPlony Natury\b|\bAll Seasons\b|\bFurry Friends\b|"
+                          r"\bKoci Domek Gabi\b|\bSokołów\b|\bŁowicz\b|\bKrakus\b|\bPudliszki\b|\bWiniary\b|\bTymbark\b|\bHortex\b|"
+                          r"\bPiątnica\b|\bŁaciate\b|\bZielona Budka\b|\bE\.?\s?Wedel\b|\bWawel\b|\bGoplana\b|\bGrześki\b|\bPrince Polo\b|"
+                          r"\bKubuś\b|\bBobo ?Frut\b|\bBoboVita\b|\bMichałki\b|\bKrówka Milanówek\b|\bSmakija\b|\bBakalland\b|\bPrymat\b|"
+                          r"\bKamis\b|\bKotlin\b|\bRoleski\b|\bKrakowski Kredens\b|\bDolina Dobra\b|\bLuksja\b|\bZiaja\b|\bBielenda\b|"
+                          r"\bTołpa\b|\bEveline\b|\bSoraya\b|\bDuda\b|\bMorliny\b|\bBerlinki\b|\bTarczyński\b|\bIndykpol\b|\bDrosed\b|"
+                          r"\bAnimex\b|\bGzella\b|\bBiałuch\b|\bSuempol\b|\bLisner\b|\bGraal\b|\bKrakowianka\b|\bSpomlek\b|\bZott\b", re.I)
 
 
 def _head_cat(tok):
@@ -139,7 +149,8 @@ class Vocab:
 
     def generic(self, t):
         l = t.lower()
-        return l in self.low or l in PREP or _head_cat(l) is not None
+        if l in self.low or l in PREP or _head_cat(l) is not None: return True
+        return len(l) >= 4 and bool(pl_dict.word(l))   # žodyne esantis daiktavardis („Materac“, „Portfel“) – ne prekės ženklas
 
     def split(self, name):
         """-> (bendriniai žodžiai, prekės ženklai) – ženklai lieka originalūs."""

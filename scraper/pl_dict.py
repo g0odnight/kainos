@@ -237,6 +237,111 @@ WORDS = {
     "ognie": "ugnys", "efekt": "efektas", "strzał": "šūvių",
 }
 
+# ---- papildymai (2026-12): dažni žodžiai, kurių žodyne trūko (dėl jų automatinis vertimas likdavo nepatikrintas) ----
+WORDS.update({
+    "luz=": "sveriami", "luzem=": "sveriami", "tarty=": "tarkuotas", "tarta=": "pyragas", "dzieci=": "vaikų", "dziecka=": "vaiko", "prysznic": "dušo",
+    "wyrzutni": "saliutų baterija", "półtrwał": "pusiau ilgalaikis", "pary=": "poros", "par=": "porų", "para=": "pora", "mycia=": "plovimo",
+    "pieczenia=": "kepimo", "dzień=": "diena", "dnia=": "dienos", "noc=": "naktis", "nocy=": "nakties", "kości=": "kaulų", "kość=": "kaulas",
+    "suchar": "džiūvėsiai", "such": "sausas", "kształ": "formos", "sztyf": "pieštukas", "gramów=": "gramų", "mieszank": "mišinys",
+    "przeciw": "nuo", "wadze=": "svorio", "przechowywan": "laikymo", "sowa=": "pelėda", "sowy=": "pelėdos", "ptasie=": "paukščių", "ptak": "paukštis",
+    "szczotk": "šepetys", "płacht": "lakštinis", "kuchenn": "virtuvinis", "opask": "juosta", "satynow": "satininis", "pszenic": "kviečių",
+    "pakowania=": "pakavimo", "pakowan": "supakuotas", "życia=": "gyvenimo", "prasowan": "presuotas", "płat=": "filė", "płaty=": "filė",
+    "próżniow": "vakuume", "rolek=": "ritinėlių", "rolki=": "ritinėliai", "rolka=": "ritinėlis", "śniadaniow": "pusryčių", "długopis": "tušinukas",
+    "dług": "ilgas", "przekąsk": "užkandžiai", "szybk": "greitas", "szyb=": "langų", "szyby=": "langų", "niegaz": "negazuotas", "wstążk": "kaspinas",
+    "uzupełnien": "papildymui", "wrażliw": "jautriai", "oddychając": "kvėpuojantis", "palet": "paletė", "stylizacj": "formavimo", "migocząc": "mirgantis",
+    "mata=": "kilimėlis", "maty=": "kilimėliai", "pastylk": "pastilės", "serii=": "serijos", "seria=": "serija", "model": "modelis", "masa=": "masė",
+    "fabryk": "fabrikas", "betlejemsk": "Betliejaus", "żywnoś": "maistas", "cukrem=": "cukrumi", "pingwin": "pingvinas", "napęd": "pavara",
+    "palenia=": "degimo", "wibrator": "vibratorius", "sojow": "sojų", "blond=": "šviesus", "puszce=": "skardinėje", "bezpestkow": "besėklės",
+    "deser": "desertas", "magiczn": "magiškas", "połów": "puselės", "zimne=": "šaltos", "ręczn": "rankinis", "pędzel": "teptukas", "smażen": "kepimo",
+    "stali=": "plieno", "stal=": "plienas", "powerbank": "išorinė baterija", "liściast": "lapinė", "energetyzując": "energinis", "energetyczn": "energinis",
+    "magnetyczn": "magnetinis", "łazienk": "vonios", "środek=": "priemonė", "środki=": "priemonės", "hydrożel": "hidrogelio", "objętoś": "apimtis",
+    "diet": "dietos", "żelatyn": "želatina", "pieca=": "krosnies", "twarogow": "varškės", "pitn": "geriamasis", "łuskan": "lukštenti",
+    "strzyżen": "kirpimo", "beztłuszcz": "neriebus", "słodycz": "saldumynai", "karbowan": "gofruotas", "koron": "karūna", "lawet": "techninės pagalbos auto",
+    "kot=": "katė", "micelarn": "micelinis", "robocz": "darbo", "śwink": "kiaulytė", "płask": "plokščias", "dzwonko=": "griežinys", "dzwonka=": "griežiniai",
+    "dzwonek=": "varpelis", "dzwonki=": "varpeliai", "łyżecz": "šaukšteliai", "drabin": "kopėčios", "kubecz": "puodelis", "laktoz": "laktozės",
+    "udziec": "šlaunis", "udźc": "šlaunys", "puszyst": "purus", "wysokobiałkow": "daug baltymų", "smarowan": "tepimo", "pestek=": "sėklų",
+    "rzepakow": "rapsų", "krojenia=": "pjaustymo", "krojon": "pjaustytas", "magnez": "magnis", "szlachetn": "kilnusis", "klarowan": "lydytas",
+    "galaret": "drebučiai", "drożdżow": "mielinis", "drożdże=": "mielės", "pełnoziarnist": "viso grūdo", "pełnotłust": "nenugriebtas", "pełn": "pilnas",
+    "krajank": "pjaustytas", "wycieraczk": "valytuvas", "dmuchaw": "pūstuvas", "wiertł": "grąžtai", "wkrętak": "atsuktuvas", "szkoł": "mokykla",
+    "materac": "čiužinys", "ziarnist": "grūdinė", "proszku=": "milteliai", "w proszku": "milteliai", "ćwikł": "burokėliai su krienais",
+    "żurek": "raugintų miltų sriuba", "żurku": "raugintų miltų sriubos", "barszcz": "barščiai", "rosół": "sultinys", "flaki": "dryžiai",
+    "bigos": "troškinti kopūstai", "gołąbk": "balandėliai", "kopytk": "kukuliai", "kluski": "kukuliai", "placki": "blynai", "naleśnik": "blynai",
+    "babk": "keksas", "makowiec": "aguonų vyniotinis", "sernik": "varškės pyragas", "piernik": "meduolis", "pierniczk": "meduoliai", "pączk": "spurgos",
+    "faworki": "žagarėliai", "rogal": "ragelis", "kajzerk": "bandelė", "chałk": "pyragėlis", "drożdżówk": "mielinė bandelė", "kruch": "trapus",
+    "polędwic": "nugarinė", "polędwiczk": "išpjova", "karkówk": "sprandinė", "żeberk": "šonkauliai", "golonk": "kojos", "boczek": "šoninė",
+    "słonin": "lašiniai", "kaszank": "kraujinė dešra", "salceson": "skilandis", "pasztet": "paštetas", "pasztecik": "pyragėlis", "parówk": "dešrelės",
+    "kabanos": "kabanosai", "frankfurterk": "dešrelės", "mielon": "malta", "skrzydeł": "sparneliai", "podudzi": "blauzdelės", "ćwiartk": "ketvirčiai",
+    "tuszk": "skerdena", "wątrób": "kepenėlės", "żołąd": "skrandžiai", "serc": "širdelės", "kaczk": "antiena", "gęś": "žąsiena", "perliczk": "patarška",
+    "królik": "triušiena", "dorsz": "menkė", "mintaj": "polakas", "halibut": "paltusas", "pstrąg": "upėtakis", "makrel": "skumbrė", "szprot": "šprotai",
+    "paluszk": "lazdelės", "chrupk": "traškučiai", "wafel": "vaflis", "wafl": "vafliai", "batonik": "batonėlis", "baton=": "batonėlis",
+    "drops": "saldainiai", "landryn": "ledinukai", "żelk": "guminukai", "pianki=": "zefyrai", "krówk": "karvutės (saldainiai)",
+    "praliny": "šokoladiniai saldainiai", "bombonier": "saldainių dėžutė", "kakao=": "kakava", "posypk": "pabarstukai",
+})
+PHRASES.update({
+    "ptasie mleczko": "paukščių pienas (saldainiai)", "w różnej wadze": "įvairaus svorio", "na noc": "nakčiai", "na dzień": "dieną",
+    "pakowany próżniowo": "vakuuminėje pakuotėje", "pakowana próżniowo": "vakuuminėje pakuotėje", "pakowane próżniowo": "vakuuminėje pakuotėje",
+    "na gorąco": "karštai", "na zimno": "šaltai", "w galarecie": "drebučiuose", "w puszce": "skardinėje", "w słoiku": "stiklainyje",
+    "w sosie": "padaže", "w zalewie": "sūryme", "w syropie": "sirupe", "w oleju": "aliejuje", "w czekoladzie": "šokolade",
+    "masło klarowane": "lydytas sviestas", "mleko w proszku": "pieno milteliai", "kawa ziarnista": "kavos pupelės", "kawa mielona": "malta kava",
+    "kawa rozpuszczalna": "tirpi kava", "herbata ekspresowa": "arbata pakeliuose", "herbata liściasta": "biri arbata",
+    "płatki śniadaniowe": "pusryčių dribsniai", "płatki owsiane": "avižiniai dribsniai", "płatki kukurydziane": "kukurūzų dribsniai",
+    "sos do makaronu": "makaronų padažas", "do makaronu": "makaronams", "z kotła": "virtas", "do żucia": "kramtomieji", "patyczki do żucia": "kramtomosios lazdelės",
+    "płyn do szyb": "langų valiklis", "płyn do spryskiwaczy": "langų apiplovimo skystis", "środek do czyszczenia": "valiklis",
+    "do mycia": "plovimui", "do pieczenia": "kepimui", "do smażenia": "kepimui", "do włosów": "plaukams", "do twarzy": "veidui", "do ciała": "kūnui",
+    "do ust": "lūpoms", "do rąk": "rankoms", "do stóp": "pėdoms", "do zębów": "dantims", "pod oczy": "paakiams", "bez laktozy": "be laktozės",
+    "bez cukru": "be cukraus", "bez glutenu": "be glitimo", "bez soli": "be druskos", "bez pestek": "be sėklų", "z pestkami": "su sėklomis",
+    "maska w płachcie": "lakštinė kaukė", "w sztyfcie": "pieštukinis", "w kulce": "rutulinis", "w kostce": "gabalu", "w kostkach": "kubeliais",
+    "w plastrach": "griežinėliais", "w plasterkach": "griežinėliais", "na wagę": "sveriami", "za kg": "už kg", "z kością": "su kaulu",
+})
+
+WORDS.update({
+    "nóżk": "kojelės", "nóżek": "kojelių", "przechodząc": "pereinančių", "deszcz": "lietaus", "brokat": "blizgučių", "świętego=": "šventojo",
+    "palm": "palmės", "wierzb": "gluosnio", "szar": "pilkas", "policzk": "skruostų", "stylu=": "stiliaus", "silikon": "silikoninis",
+    "zapiekan": "apkepas", "diamentow": "deimantinis", "szarpan": "plėšytas", "zewnętrzn": "lauko", "transformator": "transformeris",
+    "metalizowan": "metalizuotas", "tubie=": "tūbelėje", "tubk": "tūbelė", "próchnic": "ėduonies", "zwiększając": "didinantis", "ochron": "apsauga",
+    "układan": "dėliojamas", "belgijsk": "belgiškas", "chłodzon": "atšaldytas", "spadając": "krintančių", "iskier": "kibirkščių", "nasadek": "antgalių",
+    "nasadk": "antgaliai", "serow": "sūrio", "serów=": "sūrių", "wysokoś": "aukštis", "tle=": "fone", "licencj": "licencijos", "żeberek=": "šonkaulių",
+    "marki=": "prekės ženklo", "łagodn": "švelnus", "zalewan": "užpilamas", "płytk": "plytelės", "kielichow": "taurės formos", "wielopędow": "daugiastiebis",
+    "tworzyw": "plastiko", "mikrofal": "mikrobangų", "stojąc": "stovintis", "wielopoziomow": "daugiaaukštis", "szablast": "kardo formos",
+    "młod": "jaunas", "jadaln": "valgomas", "funkcyjn": "funkcinis", "chmurk": "debesėlis", "spożywcz": "maisto", "torcik": "tortas",
+    "rozetk": "rozetė", "babecz": "keksiukai", "śnież": "sniego", "szarpak": "virvinis žaislas", "konstrukcyjn": "konstruktoriaus",
+    "swojsk": "naminis", "karmę=": "pašarą", "kwasem=": "rūgštimi", "kwas=": "rūgštis", "kulce=": "rutulinis", "ssania=": "čiulpti",
+    "podkręcając": "riečiantis", "kostce=": "gabalu", "automatyczn": "automatinis", "miodow": "medaus", "nadwrażliwoś": "jautrumas",
+    "reaktywn": "reaguojanti", "pielęgnując": "puoselėjantis", "musując": "putojantis", "wydłużając": "ilginantis", "rzęs": "blakstienų",
+    "brwi=": "antakių", "paznokc": "nagų", "lakier": "lakas", "pomadk": "lūpdažis", "błyszczyk": "lūpų blizgis", "tusz=": "tušas", "konturówk": "kontūrų pieštukas",
+    "podkład": "makiažo pagrindas", "korektor": "maskuoklis", "puder=": "pudra", "róż do policzków": "skaistalai", "cień=": "šešėliai", "cienie=": "šešėliai",
+    "matując": "matinantis", "nawilżając": "drėkinantis", "kryjąc": "dengiantis", "rozświetlając": "švytėjimo", "przeciwzmarszcz": "nuo raukšlių",
+    "odżywcz": "maitinamasis", "regenerując": "atkuriamasis", "oczyszczając": "valomasis", "złuszczając": "šveičiamasis", "kojąc": "raminamasis",
+})
+# Lenkiškos parduotuvių santrumpos (dažnos POLOmarket, Dino) – prieš verčiant išskleidžiamos į pilnus žodžius
+ABBR = {"śmiet": "śmietankowe", "trusk": "truskawkowe", "truskawk": "truskawkowe", "czek": "czekoladowe", "wędz": "wędzony", "gor": "gorąco",
+        "natur": "naturalny", "kawał": "kawałki", "szarp": "szarpane", "drob": "drobiu", "wołow": "wołowina", "nadzien": "nadzienie",
+        "kiełb": "kiełbasa", "herb": "herbata", "piecz": "pieczony", "grzyb": "grzybowy", "rozp": "rozpuszczalna", "ener": "energetyczny",
+        "energet": "energetyczny", "wiś": "wiśniowe", "miesz": "mieszanka", "inst": "instant", "czerw": "czerwony",
+        "wanil": "waniliowe", "jabłk": "jabłkowe", "niegaz": "niegazowana", "akum": "akumulatorowy", "zewn": "zewnętrzny", "prez": "prezentowy",
+        "półtł": "półtłusty", "atl": "atlantycki", "nieprz": "nieprzywierająca", "cielęci": "cielęciną", "elektr": "elektryczny", "kokos": "kokosowe",
+        "mlecz": "mleczna", "orzech": "orzechowe", "malin": "malinowe", "konserw": "konserwowa", "zło": "złota", "chrup": "chrupiące",
+        "jabł": "jabłkowe", "trus": "truskawkowe"}
+_ABBR_DOT = re.compile(r"(?<![^\W\d_])(" + "|".join(sorted(map(re.escape, ABBR), key=len, reverse=True)) + r")\.", re.I)
+
+
+def expand_abbr(text):
+    """„lody śmiet.trusk.1L“ -> „lody śmietankowe truskawkowe 1L“. Be taško išskleidžiamos tik „półtł“, „konserw“, „zło“ (aiškios)."""
+    t = _ABBR_DOT.sub(lambda m: " " + ABBR[m.group(1).lower()] + " ", text)
+    t = re.sub(r"(?<![^\W\d_])(półtł|konserw|zło|trus)(?=\s|$)", lambda m: ABBR[m.group(1).lower()], t, flags=re.I)
+    return re.sub(r"\s+", " ", t).strip()
+
+
+# vienetai (lenkiškai liekantys kiekiai) -> lietuviškai
+_UNITS = [(re.compile(r"(?i)(?<![^\W\d_])szt\.?(?![^\W\d_])|(?<![^\W\d_])sztuk[ia]?(?![^\W\d_])"), "vnt."), (re.compile(r"(?i)(?<![^\W\d_])opak\.?(?![^\W\d_])"), "pak."),
+          (re.compile(r"(?i)(?<![^\W\d_])rolek(?![^\W\d_])"), "ritin."), (re.compile(r"(?i)(?<![^\W\d_])(?:par[ay]?)(?![^\W\d_])(?=\s*$|\s*[,)])"), "poros"),
+          (re.compile(r"(?i)(?<![^\W\d_])(?:el\.|elementów|elementy)(?![^\W\d_])"), "dal."), (re.compile(r"(?i)(?<![^\W\d_])tabl\.?(?![^\W\d_])"), "tabl.")]
+
+
+def units(s):
+    for rx, v in _UNITS: s = rx.sub(v, s)
+    return re.sub(r"\.\.", ".", s)
+
 _PH = sorted(PHRASES.items(), key=lambda kv: -len(kv[0]))
 _W = sorted(((k.rstrip("="), v, k.endswith("=")) for k, v in WORDS.items()), key=lambda x: -len(x[0]))
 WRD = re.compile(r"[^\W\d_]+(?:-[^\W\d_]+)*|\d+(?:[.,]\d+)?%?|[,;:+&/()]")
@@ -256,6 +361,7 @@ def gloss(text):
         t = re.sub(r"(?<![\w])" + re.escape(k) + r"(?![\w])", " §" + v.replace(" ", "§") + " ", t)
     out, known, total = [], 0, 0
     for tok in t.split():
+        if re.fullmatch(r"\d+w\d+", tok): out.append(tok.split("w")[0] + " viename"); continue
         if tok.startswith("§"):
             out.append(tok.strip("§").replace("§", " ")); known += 1; total += 1; continue
         for p in WRD.findall(tok):
@@ -297,14 +403,35 @@ SYN = {"pašar": ["ėdal", "maist", "pašar"], "virti": ["koldū", "pyrag", "vir
        "tual": ["tualet"], "parf": ["parfum", "kvep"], "kvep": ["kvep", "parfum"], "kriš": ["kriš"]}
 
 
+def _has(lt, m):
+    for w in re.findall(r"[^\W\d_]{4,}", lt.lower()):
+        k = w[:5] if len(w) >= 6 else w[:4]
+        if k in m or any(x in m for x in SYN.get(k, [])): return True
+    return False
+
+
+def content(text):
+    """Atpažinti turiniai žodžiai (ne prielinksniai, ne kiekiai) -> jų vertimai."""
+    t = " " + text.lower() + " "; out = []
+    for k, v in _PH:
+        if re.search(r"(?<![\w])" + re.escape(k) + r"(?![\w])", t):
+            out.append(v); t = re.sub(r"(?<![\w])" + re.escape(k) + r"(?![\w])", " ", t)
+    for p in WRD.findall(t):
+        if len(p) < 4 or re.fullmatch(r"[^\w]|\d.*", p): continue
+        v = word(p)
+        if v and len(v) >= 4 and v not in ("įvairūs", "rūšys", "rinkinys", "vnt.", "pakuotė", "visi", "visų"): out.append(v)
+    return out
+
+
 def choose(text, mt):
-    """Automatinis vertimas, jei jame yra pagrindinis žodis (ar sinonimas); jei ne ir žodynas atpažįsta beveik viską – žodis po žodžio."""
+    """Automatinis vertimas, jei jame yra pagrindinis žodis (ar sinonimas) ir dauguma kitų atpažintų žodžių;
+    kitaip, jei žodynas atpažįsta beveik viską – žodis po žodžio (aiškiau nei sklandus, bet klaidingas vertimas)."""
     g, kn, tot = gloss(text)
     if not mt: return g if kn else ""
     h = head_lt(text)
     if not h or not tot or kn / tot < 0.5: return mt
     m = mt.lower()
-    for w in re.findall(r"[^\W\d_]{4,}", h.lower()):
-        k = w[:5] if len(w) >= 6 else w[:4]
-        if k in m or any(x in m for x in SYN.get(k, [])): return mt
-    return g
+    if not _has(h, m): return g
+    W = content(text)
+    if len(W) >= 3 and kn / tot >= 0.75 and sum(not _has(v, m) for v in W) / len(W) > 0.5: return g
+    return mt

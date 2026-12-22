@@ -81,7 +81,8 @@ def prepare(name, vocab):
     t = pl_cat.KNOWN_BRANDS.sub(" ", name) if not name.isupper() else name
     for b in sorted(brands, key=len, reverse=True):
         t = re.sub(r"(?<![\w])" + re.escape(b) + r"(?![\w])", " ", t)
-    sizes = [re.sub(r"\s+", " ", m.group(0)).strip() for m in pl_cat.SIZE.finditer(t)]
+    t = pl_dict.expand_abbr(t)   # „śmiet.trusk.“ -> „śmietankowe truskawkowe“
+    sizes = [pl_dict.units(re.sub(r"\s+", " ", m.group(0)).strip()) for m in pl_cat.SIZE.finditer(t)]
     t = pl_cat.SIZE.sub(" ", t)
     t = re.sub(r"[®™*]", " ", t)
     t = re.sub(r"\s+([,.;:])", r"\1", re.sub(r"\s+", " ", t))
@@ -127,7 +128,7 @@ def translate_all(names, budget=9000, vocab=None):
         v = pl_dict.choose(t, v if _ok(v) else "") if t else ""
         if not v: v = word_gloss(n)
         if v:
-            v = v[0].upper() + v[1:]
+            v = pl_dict.units(v[0].upper() + v[1:])
             if sizes: v += ", " + " ".join(dict.fromkeys(sizes))
         if brands: v = (v + " · " if v else "") + " ".join(brands[:3])
         out[n] = v
