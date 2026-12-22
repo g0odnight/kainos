@@ -353,7 +353,7 @@ button.srw:active{background:var(--chip)}
 mark{background:color-mix(in srgb,var(--gold) 30%,transparent);color:inherit;border-radius:4px;padding:0 1px;box-decoration-break:clone;-webkit-box-decoration-break:clone}
 .sticky-b .wt{width:56px;flex:none;padding:0}.sticky-b .wt .i{width:20px;height:20px}
 .onb{padding:6px 0 4px}.onbh{padding:4px 2px 14px}.onbh h1{font-size:38px}.onbh p{margin:8px 0 0;color:var(--mu);font-size:15px;line-height:1.45}
-.sst .w2{display:block;color:var(--red);font-size:12px;margin-top:2px}
+.sst .w2{display:block;color:var(--red);font-size:12px;margin-top:2px}.sst .w2.warn{color:var(--warnt)}
 /* traukti žemyn – atnaujinti */
 #ptr{position:fixed;left:50%;top:calc(8px + env(safe-area-inset-top));z-index:7;width:40px;height:40px;margin-left:-20px;border-radius:50%;background:var(--card);box-shadow:0 6px 18px rgba(0,0,0,.16);display:grid;place-items:center;color:var(--ac);opacity:0;transform:translateY(-50px);pointer-events:none}
 #ptr.go .i{animation:sp .9s linear infinite}
@@ -1198,7 +1198,7 @@ function drawInfo(){const st=DB.status||{},el=$("#info");
   const hs=((HL[CC]||{}).stores||{})[s];let cls=n==0?"no":x.warn?"part":"ok",lbl=n==0?"Nėra duomenų":x.warn?"Dalinai":"Veikia";
   if(hs&&hs.state!="ok"){cls=hs.state=="bad"?"no":"part";lbl=hs.state=="bad"?"Nėra duomenų":"Įspėjimas"}
   const src=(x.sources||[]).slice().sort((a,b)=>/akcijuseklys/.test(a)-/akcijuseklys/.test(b)).map(v=>v.replace(/\s*\(.*?\)/g,"")).join(" + ")||SRC[s]||"";
-  h+=`<div class="sst"><div class="mid">${SM(s)}<small>${esc(src)}</small>${hs&&hs.state!="ok"&&hs.msg?`<span class="w2">${esc(hs.msg)}</span>`:x.warn?`<span class="w">${esc(x.warn)}</span>`:""}</div><span class="x2"><b>${n}</b> prek.${disc?`<br>${disc} su nuolaida`:""}${last?`<br>iki ${fd(last)}`:""}</span><span class="bdg ${cls}">${lbl}</span></div>`});
+  h+=`<div class="sst"><div class="mid">${SM(s)}<small>${esc(src)}</small>${hs&&hs.state!="ok"&&hs.msg?`<span class="w2 ${hs.state}">${esc(hs.msg)}</span>`:x.warn?`<span class="w">${esc(x.warn)}</span>`:""}</div><span class="x2"><b>${n}</b> prek.${disc?`<br>${disc} su nuolaida`:""}${last?`<br>iki ${fd(last)}`:""}</span><span class="bdg ${cls}">${lbl}</span></div>`});
  h+=`</div><div class="gnote">Grupinės nuolaidos („−30 % visiems šampūnams“) rodomos su procentu vietoj kainos.${DB.run&&DB.run.url?` <a href="${DB.run.url}" target="_blank" rel="noopener">Rinkimo žurnalas GitHub</a>`:""}</div>`;
  el.innerHTML=h}
 $("#n1").onclick=()=>tab(1);$("#n2").onclick=()=>tab(2);$("#n4").onclick=()=>tab(4);$("#n3").onclick=()=>tab(3);
