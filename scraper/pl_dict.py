@@ -1,8 +1,9 @@
 """Lenkų → lietuvių prekių žodynas (žodžio pradžia → vertimas).
 Naudojamas: 1) patikrinti automatinį vertimą (ar išverstas pagrindinis žodis – „Napój“ turi virsti „gėrimu“, ne „kanapių sėklomis“);
 2) kai automatinis vertimas netinka – verčiama žodis po žodžio (aiškiau nei klaidingas „sklandus“ vertimas).
-Raktas su „=“ gale – tik tikslus žodis. Ilgesni raktai tikrinami pirmiau."""
-import re
+Raktas su „=“ gale – tik tikslus žodis. Ilgesni raktai tikrinami pirmiau.
+Papildymai iš scraper/pl_extra.json (juos kas savaitę peržiūrėjus vertimus įrašo suplanuota užduotis)."""
+import json, pathlib, re
 
 PHRASES = {
     "woda toaletowa": "tualetinis vanduo", "woda perfumowana": "parfumuotas vanduo", "woda kolońska": "odekolonas",
@@ -390,6 +391,11 @@ _UNITS = [(re.compile(r"(?i)(?<![^\W\d_])szt\.?(?![^\W\d_])|(?<![^\W\d_])sztuk[i
 def units(s):
     for rx, v in _UNITS: s = rx.sub(v, s)
     return re.sub(r"\.\.", ".", s)
+
+# kas savaitę peržiūrint vertimus papildomi žodžiai, frazės, prekės ženklai ir kategorijų taisyklės (žr. scraper/tr_review.py)
+try: EXT = json.loads((pathlib.Path(__file__).parent / "pl_extra.json").read_text(encoding="utf-8"))
+except FileNotFoundError: EXT = {}
+WORDS.update(EXT.get("words") or {}); PHRASES.update(EXT.get("phrases") or {})
 
 _PH = sorted(PHRASES.items(), key=lambda kv: -len(kv[0]))
 _W = sorted(((k.rstrip("="), v, k.endswith("=")) for k, v in WORDS.items()), key=lambda x: -len(x[0]))

@@ -400,7 +400,7 @@ const EMRE=new RegExp(Object.keys(EMO).sort((a,b)=>b.length-a.length).join("|"),
 const E=h=>typeof h!="string"||!EMT.test(h)?h:h.replace(/\uFE0F/g,"").split(/(<[^>]*>)/).map((p,i)=>i%2?p:p.replace(EMRE,m=>{const v=EMO[m];return v[0]=="#"?`<span class="flg">${v.slice(1)}</span>`:IC(v,"e"+(m=="⭐"?" gold":""))})).join("");
 // pagrindiniai konteineriai emoji paverčia ikonomis automatiškai (kad nė viena eilutė jų nepraleistų)
 {const d=Object.getOwnPropertyDescriptor(Element.prototype,"innerHTML");["#res","#cart","#info","#menuv","#sheetc","#cats","#stores","#sum"].forEach(q=>{const el=document.querySelector(q);if(el)Object.defineProperty(el,"innerHTML",{get(){return d.get.call(this)},set(v){d.set.call(this,E(v))},configurable:true})})}
-const COL={Maxima:"#e11d2e",Rimi:"#ea6a00",Lidl:"#0b5ed7",IKI:"#7c3aed",Norfa:"#0d9488",Promo:"#475569","Šilas":"#15803d",Vynoteka:"#9f1239",Biedronka:"#d6001c",Kaufland:"#b8001f","Lidl PL":"#0b5ed7",Dino:"#16a34a",POLOmarket:"#c2410c",Aldi:"#1e3a8a",Rossmann:"#be123c",Action:"#0369a1"};
+const COL={Maxima:"#e11d2e",Rimi:"#ea6a00",Lidl:"#0b5ed7",IKI:"#7c3aed",Norfa:"#0d9488",Promo:"#475569","Šilas":"#15803d",Vynoteka:"#9f1239","Aibė":"#65a30d","Express Market":"#db2777","Čia":"#f59e0b",Kubas:"#0891b2","Grūstė":"#92400e","Gulbelė":"#0ea5e9",Koops:"#4d7c0f",Tau:"#6366f1",Biedronka:"#d6001c",Kaufland:"#b8001f","Lidl PL":"#0b5ed7",Dino:"#16a34a",POLOmarket:"#c2410c",Aldi:"#1e3a8a",Rossmann:"#be123c",Action:"#0369a1"};
 const FALLBACK_CATS=[{id:"kita",name:"Kita",icon:"🛒"}];
 let DB={stores:[],rows:[],cats:FALLBACK_CATS,updated:null,status:{}},sel=new Set(),cats=new Set(),cart=[],sortBy="price",Q="",lim=60,demo=false,qf="";
 const $=s=>document.querySelector(s);

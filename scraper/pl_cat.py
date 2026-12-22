@@ -74,6 +74,7 @@ STRONG = [
     ("alkoholis", r"\bbudweiser\b|\bbudvar\b|\bpilsner urquell\b|\bkozel\b"),
     ("kosmetika", r"frezark\w* do (skórek|paznokci)|do skórek"),
 ]
+STRONG += [tuple(x) for x in pl_dict.EXT.get("strong", [])]   # savaitinės peržiūros taisyklės (pl_extra.json)
 STRONG_RX = [(c, re.compile(r, re.I)) for c, r in STRONG]
 
 # žodžių pradžios -> kategorija (tikrinama pagal žodžio vietą pavadinime)
@@ -117,6 +118,7 @@ HEAD = {
     "alkoholis": "piwo piwa wino wina wódk whisk likier rum= gin= szampan prosecco nalewk brandy koniak cydr cider aperitif spirytus "
                  "radler bourbon tequila",
 }
+for _c, _ws in (pl_dict.EXT.get("head") or {}).items(): HEAD[_c] = (HEAD.get(_c, "") + " " + _ws).strip()
 _HEAD = sorted(((w.rstrip("="), c, w.endswith("=")) for c, ws in HEAD.items() for w in ws.split()), key=lambda x: -len(x[0]))
 EXTRA = set("wszystkie wszystkich produkty różne rodzaje rodzajów wybrane wybranych smaki smaków warianty kolory zestaw zestawy duży duża mały mała "
             "nowy nowa świeży świeża świeże polski polska polskie extra classic premium mini maxi xxl giga mega paka opak opakowanie".split())
@@ -137,6 +139,8 @@ KNOWN_BRANDS = re.compile(r"\bK-(Stąd Takie Dobre|Classic|Gold Edition|Bio|Favo
                           r"\bEloy\b|\bBacalis\b|\bLuminica\b|\bMajorette\b|\bNeutrogena\b|\bConchador\b|\bZaZiZo\b|\bBecky's\b|\bSence\b|"
                           r"\bDonegal\b|\bVavio\b|\bMomMe\b|\bSoxo\b|\bMustela\b|\bArganove\b|\bDiscreet\b|\bSyoss\b|\bGerlach\b|\bCarotina\b|"
                           r"\bCoca-Cola\b|\bNivea\b|\bWelly\b|\bHomla\b|\bLittlest Pet( Shop)?\b|\bSkarby Serowara\b|\bRefeel\b|\bPsi Patrol\b|\bFruktonada\b|\bKopernik\b|\bCafe d'Or\b|\bSmakowita\b|\bDan Cake\b", re.I)
+if pl_dict.EXT.get("brands"):   # savaitinės peržiūros prekės ženklai
+    KNOWN_BRANDS = re.compile(KNOWN_BRANDS.pattern + "".join(r"|(?<!\w)" + re.escape(b) + r"(?!\w)" for b in pl_dict.EXT["brands"]), re.I)
 
 
 def _head_cat(tok):

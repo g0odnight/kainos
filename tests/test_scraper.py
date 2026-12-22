@@ -32,6 +32,10 @@ class PlDict(unittest.TestCase):
         t = pl_dict.choose("ser żółty gouda plastry", "Gouda sūris")
         self.assertIn("sūris", t); self.assertIn("griežinėliai", t)
 
+    def test_savaitines_perziuros_papildymai(self):
+        self.assertTrue(set(pl_dict.EXT) >= {"words", "phrases", "brands", "head", "strong"})
+        for k, v in pl_dict.EXT["words"].items(): self.assertEqual(pl_dict.WORDS[k], v)
+
     def test_matmenu_santrumpos(self):
         self.assertEqual(pl_dict.expand_abbr("Salaterka, śr. 14 cm"), "Salaterka, średnica 14 cm")
 

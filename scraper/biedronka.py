@@ -400,7 +400,12 @@ def crawl(ctx, max_pages=700, log=print, img_dir=None, shard=None):
             except Exception: pass
             for r in data:
                 try:
-                    for pgi in r.json().get("images_desktop") or []: imgs += [x for x in pgi.get("images", []) if x]
+                    js = r.json()
+                    if k_l <= 2:   # derinimui: kokius paveikslėlius (raiškas) duoda leidinio API
+                        import pathlib, json as _j
+                        d = pathlib.Path(__file__).parent / "debug"; d.mkdir(exist_ok=True)
+                        (d / f"bied_api_{k_l}.json").write_text(_j.dumps(js, ensure_ascii=False)[:30000], encoding="utf-8")
+                    for pgi in js.get("images_desktop") or []: imgs += [x for x in pgi.get("images", []) if x]
                 except Exception: pass
             # to paties leidinio variantai („sklepy z ladą tradycyjną“ ir pan.) – kitos prekės kai kuriuose puslapiuose
             for alt in dict.fromkeys(re.findall(r"/pl/press,id,\w+,title,[\w-]+", pg.content())):
@@ -419,6 +424,16 @@ def crawl(ctx, max_pages=700, log=print, img_dir=None, shard=None):
                 return urllib.request.urlopen(rq, timeout=60).read()
             except Exception: return None
         with ThreadPoolExecutor(8) as ex: got = list(ex.map(fetch, imgs))
+        if k_l <= 2:
+            try:
+                import pathlib
+                d = pathlib.Path(__file__).parent / "debug"; d.mkdir(exist_ok=True)
+                rows = []
+                for iu, body in list(zip(imgs, got))[:12]:
+                    if body:
+                        im_ = Image.open(io.BytesIO(body)); rows.append(f"{im_.width}x{im_.height}\t{len(body)}\t{iu}")
+                (d / f"bied_imgs_{k_l}.txt").write_text("\n".join(rows), encoding="utf-8")
+            except Exception: pass
         bodies, burls = [], []
         for iu, body in zip(imgs, got):
             if body is None:   # atsarginis būdas – per naršyklę

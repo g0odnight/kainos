@@ -1,0 +1,8 @@
+{
+ "_pastaba": "Lenkų → lietuvių žodyno papildymai. Juos kas savaitę peržiūrėjus naujų prekių vertimus įrašo suplanuota užduotis (scraper/tr_review.py). words: žodžio pradžia (arba tikslus žodis su „=“ gale) → vertimas; phrases: lenkiška frazė → vertimas; brands: prekių ženklai (neverčiami); head: kategorija → pagrindinių žodžių pradžios (per tarpą); strong: [kategorija, reguliarioji išraiška] – tikrinama pirmiausia.",
+ "words": {},
+ "phrases": {},
+ "brands": [],
+ "head": {},
+ "strong": []
+}

@@ -14,6 +14,7 @@ Serverio nėra: GitHub Actions kasdien ~09:00 (Vilniaus laiku) surenka pasiūlym
 | Lidl | lidl.lt leidinių PDF + ne maisto ir kiti leidiniai iš akcijuseklys.lt |
 | Norfa | norfa.lt leidinių PDF + kalėdinis katalogas iš akcijuseklys.lt |
 | IKI, Promo, Šilas, Vynoteka | akcijuseklys.lt (atsarginis variantas IKI, Promo, Šilui – leidinio paveikslėlių OCR) |
+| Aibė, Express Market, Čia, Kubas, Grūstė, Gulbelė, Koops, Tau | akcijuseklys.lt (atskiras rinkimo darbas „maistas“) |
 
 Ta pati prekė iš kelių šaltinių rodoma vieną kartą (ta pati kaina ir panašus pavadinimas).
 Grupinės nuolaidos be konkrečios kainos („-30 % visiems šampūnams“) rodomos kaip „−30 % grupei“.
@@ -84,6 +85,8 @@ Grupinės nuolaidos be konkrečios kainos („-30 % visiems šampūnams“) rodo
   geltona juostele pasiūlymų viršuje (galima paslėpti, kol neatsiras nauja problema). Įjungus pranešimus telefone, apie naują
   problemą ar visai nepavykusį rinkimą (darbas `alert`) pranešama per tą pačią ntfy temą.
 - Duomenų kokybė nustatymuose: kiek prekių su nuotrauka, su galiojimo data, su kaina (PL – kiek išversta).
+- Kaina už 1 kg / l / vnt. (kortelėse ir prekės lange po kaina; rūšiavimas „€ už kg / l / vnt.“): iš kiekio pavadinime, sveriamoms
+  prekėms („…, kg“, „na wagę“) – pati kaina, jei pavadinime parašyta „65,07 Eur/kg“ – ta; lenkiškos „szt.“, „rolek“, „prań“, „pary“.
 - Prekės lange – kada tos parduotuvės kainos patikrintos paskutinį kartą („Kaina patikrinta šiandien 09:12“); jei senesnės nei
   para (tą dieną parduotuvės surinkti nepavyko) – pažymima geltonai, kad kaina galėjo pasikeisti.
 
@@ -99,6 +102,9 @@ Leidinių santrumpos išskleidžiamos prieš verčiant (śmiet. → śmietana, w
 žodyno daiktavardžiai nelaikomi prekės ženklais). Biedronkos OCR klaidos taisomos pagal kitų parduotuvių žodžius, kai skiriasi tik
 raidė su diakritiku („Nestlć“ → „Nestlé“, „Napóć“ → „Napój“), atsitiktiniai dviejų raidžių likučiai išmetami. Ta pati prekė su ta
 pačia kaina ir pradžios data parduotuvėje paliekama viena (jei vienoje kopijoje yra pabaigos data – ta).
+Žodyną kas savaitę (ketvirtadienį) papildo suplanuota užduotis: `scraper/tr_review.py list` parodo naujas prekes ir galimas klaidas
+(lenkiškos raidės ar neišversti žodžiai vertime, kategorija „Kita“), pataisymai įrašomi į `scraper/pl_extra.json` (žodžiai, frazės,
+prekių ženklai, kategorijų taisyklės), `tr_review.py check` parodo, kaip pasikeis vertimai ir kategorijos, `done` – pažymi peržiūrėtas.
 Biedronkos prekių leidinio iškarpos saugomos šakoje `img`. Netinkamos: Netto, Stokrotka (tik paveikslėliai), Carrefour, Hebe (blokuoja automatinį rinkimą).
 
 ## Paleidimas

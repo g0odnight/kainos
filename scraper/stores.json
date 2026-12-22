@@ -223,14 +223,6 @@
     },
     "info": "Gulbelė leidiniai iš akcijuseklys.lt."
   },
-  "Bikuva": {
-    "leaflets": {
-      "enabled": true,
-      "akcijuseklys": "bikuva",
-      "ak_primary": true
-    },
-    "info": "Bikuva leidiniai iš akcijuseklys.lt."
-  },
   "Koops": {
     "leaflets": {
       "enabled": true,
@@ -246,13 +238,5 @@
       "ak_primary": true
     },
     "info": "Tau leidiniai iš akcijuseklys.lt."
-  },
-  "Jupoja": {
-    "leaflets": {
-      "enabled": true,
-      "akcijuseklys": "jupoja",
-      "ak_primary": true
-    },
-    "info": "Jupoja leidiniai iš akcijuseklys.lt."
   }
 }
