@@ -341,10 +341,11 @@ WORDS.update({
     "nototeni": "nototenija", "irysy=": "irisai", "irys=": "irisas", "przepis": "receptas", "klementyn": "klementinos",
     "perełk": "perliukai", "zaparzacz": "arbatos sietelis", "podświetlan": "apšviečiamas", "odkrywcz": "tyrinėtojo", "miniaparat": "mini fotoaparatas",
     "piankolin": "putų plastilinas", "smocz": "drakono", "kreatyn": "kreatinas", "bieliz": "apatiniai", "pomocni": "pagalbininkai",
-    "pianink": "pianinas", "psi=": "šunų", "walkie-talkie": "racijos", "tatar": "tartaras", "cake=": "keksas",
+    "pianink": "pianinas", "psi=": "šunų", "walkie-talkie": "racijos", "tatar": "tartaras",
     "oczyszcz": "valymo", "kawałk": "gabaliukai", "kawałeczk": "gabalėliai", "ciastek=": "sausainių",
     "niesłodz": "nesaldintas", "zag=": "sutirštintas", "zagęszcz": "sutirštintas", "towarzysk": "stalo", "obrazk": "paveikslėlis", "jak=": "kaip",
     "lokomotyw": "lokomotyvas", "wagonik": "vagonėlis", "świeci=": "šviečia", "świecą=": "šviečia",
+    "stolnic": "kočiojimo kilimėlis", "ostrokrzew": "bugienis", "czepek": "kepuraitė", "czepk": "kepuraitė",
 })
 PHRASES.update({
     "robot kuchenny": "virtuvinis kombainas", "robot planetarny": "planetinis kombainas", "robot wielofunkcyjny": "daugiafunkcis kombainas",

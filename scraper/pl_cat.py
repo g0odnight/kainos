@@ -136,7 +136,7 @@ KNOWN_BRANDS = re.compile(r"\bK-(Stąd Takie Dobre|Classic|Gold Edition|Bio|Favo
                           r"\bAnimex\b|\bGzella\b|\bBiałuch\b|\bSuempol\b|\bLisner\b|\bGraal\b|\bKrakowianka\b|\bSpomlek\b|\bZott\b|"
                           r"\bEloy\b|\bBacalis\b|\bLuminica\b|\bMajorette\b|\bNeutrogena\b|\bConchador\b|\bZaZiZo\b|\bBecky's\b|\bSence\b|"
                           r"\bDonegal\b|\bVavio\b|\bMomMe\b|\bSoxo\b|\bMustela\b|\bArganove\b|\bDiscreet\b|\bSyoss\b|\bGerlach\b|\bCarotina\b|"
-                          r"\bCoca-Cola\b|\bNivea\b|\bWelly\b|\bHomla\b|\bLittlest Pet( Shop)?\b|\bSkarby Serowara\b|\bRefeel\b|\bPsi Patrol\b|\bFruktonada\b|\bKopernik\b|\bCafe d'Or\b", re.I)
+                          r"\bCoca-Cola\b|\bNivea\b|\bWelly\b|\bHomla\b|\bLittlest Pet( Shop)?\b|\bSkarby Serowara\b|\bRefeel\b|\bPsi Patrol\b|\bFruktonada\b|\bKopernik\b|\bCafe d'Or\b|\bSmakowita\b|\bDan Cake\b", re.I)
 
 
 def _head_cat(tok):
@@ -169,6 +169,10 @@ class Vocab:
         brands = [m.group(0).strip() for m in KNOWN_BRANDS.finditer(name) if not m.group(0).upper().startswith("TANIO")]
         toks = WORD.findall(n); allcaps = name.upper() == name; gen = []
         for k, t in enumerate(toks):
+            # didžiosiomis parašytas žodis mišriame pavadinime – prekės ženklas („SMAKOWITA Margaryna“, „ALMETTE Puszysty serek“),
+            # nebent kitur jis rašomas mažosiomis ar yra pagrindinis prekės žodis
+            if not allcaps and len(t) >= 4 and t.isupper() and t.lower() not in self.low and _head_cat(t.lower()) is None:
+                brands.append(t); continue
             if self.generic(t) or t.islower(): gen.append(t); continue
             if len(t) == 1: continue
             if allcaps:

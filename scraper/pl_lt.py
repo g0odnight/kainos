@@ -74,6 +74,9 @@ def _argos():
     return _TR
 
 
+SPEC = re.compile(r"(?<![\w-])(?:LED|USB(?:-C)?|RGB|HDMI|UHD|4K|Wi-?Fi|Bluetooth|RC)(?![\w-])")
+
+
 def prepare(name, vocab):
     """Pavadinimas -> (verčiamas bendrinis tekstas, kiekiai, prekės ženklai). Ženklų nevertimam („Piątnica“ ≠ „penktadienis“)."""
     import pl_cat
@@ -83,6 +86,8 @@ def prepare(name, vocab):
         t = re.sub(r"(?<![\w])" + re.escape(b) + r"(?![\w])", " ", t)
     t = pl_dict.expand_abbr(t)   # „śmiet.trusk.“ -> „śmietankowe truskawkowe“
     sizes = [pl_dict.units(re.sub(r"\s+", " ", m.group(0)).strip()) for m in pl_cat.SIZE.finditer(t)]
+    # techniniai žymėjimai neverčiami („LED“ automatiniam vertimui – „vadovaujama“): perkeliami prie kiekių
+    sizes += [m.group(0) for m in SPEC.finditer(t)]; t = SPEC.sub(" ", t)
     t = pl_cat.SIZE.sub(" ", t)
     t = re.sub(r"[®™*]", " ", t)
     t = re.sub(r"\s+([,.;:])", r"\1", re.sub(r"\s+", " ", t))
@@ -149,7 +154,7 @@ EN = set("art piece pieces set pack box bag cup fish meat cheese milk sweet red 
          "garden kitchen glass bottle fig plum pear apple bean beans rice salt oil butter cream".split())   # angliški likučiai („Fig art“)
 
 
-SUSPECT = ("daržov", "skydliauk", "menas", "tekst", "kalba", "nuorod", "degut", "pelėsi", "moliusk", "keter", "monstr")
+SUSPECT = ("daržov", "skydliauk", "menas", "tekst", "kalba", "nuorod", "degut", "pelėsi", "moliusk", "keter", "monstr", "išmat", "vadovauj", "austr")
 
 
 def _invented(src, mt):
