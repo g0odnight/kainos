@@ -39,6 +39,9 @@ def dump(name, text):
         DBG.mkdir(exist_ok=True); (DBG / name).write_text(text, encoding="utf-8")
 
 
+# puslapio eilutės su datomis („Oferta ważna od 17.12 do 23.12“) – galiojimui, kai prekės kortelėje datos nėra
+PAGE_TXT = {}
+PAGE_DATES_JS = r"""()=>document.body.innerText.split('\n').map(s=>s.trim()).filter(s=>s.length<220&&/\d{1,2}\.\d{1,2}/.test(s)&&/(od|do|ważn|wazn|obowiąz|promocj|oferta|gazetk|termin|tydzie)/i.test(s)).slice(0,80).join('\n')"""
 PROMO_DATES = {}   # Rossmann: prekės nr. -> (nuo, iki) iš puslapio duomenų (promotionFrom / promotionTo)
 PD_RX = re.compile(r'"promotionFrom"\s*:\s*"(\d{4}-\d\d-\d\d)T[^"]*"\s*,\s*"promotionTo"\s*:\s*"(\d{4}-\d\d-\d\d)')
 
@@ -50,7 +53,15 @@ def promo_dates(text):
 
 
 def tiles(ctx, url, sel, max_scroll=40):
-    pg = ctx.new_page()
+    pg = ctx.new_page(); jl = []
+    if DEBUG:   # derinimui: JSON atsakymai su datomis (ar puslapis pats gauna galiojimo laikotarpį)
+        def onj(r):
+            try:
+                if "json" in (r.headers.get("content-type") or "") and len(jl) < 10:
+                    t = r.text()
+                    if re.search(r"(?i)(date|valid|termin|promotion|obowiaz|from|to)\"\s*:", t): jl.append(r.url + "\n" + t[:6000])
+            except Exception: pass
+        pg.on("response", onj)
     if "rossmann.pl" in url:
         def on(r):
             if "productscatalog/api" in r.url:
@@ -73,6 +84,11 @@ def tiles(ctx, url, sel, max_scroll=40):
         if "rossmann.pl" in url:
             try: promo_dates(pg.content())
             except Exception: pass
+        PAGE_TXT[url] = pg.evaluate(PAGE_DATES_JS)
+        if DEBUG:
+            key = re.sub(r"\W+", "_", url)[-70:]
+            dump(f"pagedates_{key}.txt", PAGE_TXT[url])
+            if jl: dump(f"pjson_{key}.txt", "\n\n=====\n".join(jl))
         return pg.evaluate(TILES_JS, sel)
     except Exception as e:
         print("   puslapis nepavyko:", url, str(e)[:200]); return []

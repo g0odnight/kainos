@@ -117,6 +117,7 @@ def ocr_image(body):
         return leaflets._run(["tesseract", f.name, "stdout", "-l", "lit+eng", "--psm", "6"], 120)
 
 PDF_DATES = {}
+FLYERS = {}   # pdfUrl -> Lidl leidinio peržiūros JSON (pages[].links – prekių stačiakampiai puslapyje)
 VIEWER_DATES = {}   # peržiūros nuoroda -> (nuo, iki) iš leidinių sąrašo
 STATS, CUR = {}, {"store": ""}
 # prekių nuotraukos: (parduotuvė, pavadinimas, kaina) -> (nuotrauka, leidinio puslapis); AKIMG – akcijuseklys.lt
@@ -167,6 +168,8 @@ def crawl_viewer(ctx, url, store, idx):
                 if isinstance(fl, dict) and fl.get("pdfUrl"):
                     pdfs.add(fl["pdfUrl"])
                     PDF_DATES[fl["pdfUrl"]] = (fl.get("offerStartDate") or fl.get("startDate") or "", fl.get("offerEndDate") or fl.get("endDate") or "")
+                    FLYERS[fl["pdfUrl"]] = fl   # puslapių paveikslėliai ir prekių vietos (Lidl leidinio peržiūra) – nuotraukoms iškirpti
+                    if DEBUG: dump(f"flyer_{store}_{idx}_{len(FLYERS)}.json", json.dumps(fl, ensure_ascii=False))
                 if re.search(r"schwarz|ipaper|enrich|flyer", r.url) and "Statistics" not in r.url and len(bodies) < 8:
                     bodies.append((r.url, json.dumps(data, ensure_ascii=False)[:15000]))
         except Exception: pass
