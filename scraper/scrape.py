@@ -768,7 +768,13 @@ def dedupe(items, only=()):
         if k not in best or _clean_score(it[1]) > _clean_score(best[k][1]): best[k] = it
     return rest + list(best.values())
 
-def cat_of(n, u):
+HOME_STORES = {"Bikuva", "Jupoja"}      # statybos ir namų prekės: ko taisyklės neatpažįsta – „Namai“, ne „Kita“
+
+def cat_of(n, u, store=""):
+    c = _cat_of(n, u)
+    return "namai" if c == "kita" and store in HOME_STORES and not re.search(r"kortel|krepšeli", n.lower()) else c
+
+def _cat_of(n, u):
     path = u[4] if len(u) > 4 and u[4] else None
     if path:                                   # Rimi e. parduotuvė: jos skyriai patikimesni už spėjimą iš pavadinimo
         c = categories.classify_path(path)
@@ -860,7 +866,7 @@ def finalize(cfg, new, status, old, oldmap, oldimg):
                 if store in OCR:
                     n = re.sub(r"\s[\"'|~^]+[^\W\d_]{0,2}(?=\s)", "", fixnames.restore(n, vocab))
                 if fixnames.is_fragment(n): continue
-                it = [stores.index(store), n, p, kind, u[0], u[1], u[2] if len(u) > 2 else None, categories.IDS.index(cat_of(n, u)), u[3] if len(u) > 3 else ""]
+                it = [stores.index(store), n, p, kind, u[0], u[1], u[2] if len(u) > 2 else None, categories.IDS.index(cat_of(n, u, store)), u[3] if len(u) > 3 else ""]
                 im = im or oldimg.get((store, n, p))
                 if im and im[0]: it += [None, None, im[0], im[1] or ""]
                 out_items.append(it)

@@ -70,7 +70,8 @@ self.addEventListener("fetch", e => {
 });
 
 // ---------- pranešimai apie stebimas prekes (Android pažadina pats, kai programėlė įdiegta) ----------
-// cfg įrašo programėlė: stebimų žodžių šablonai, parduotuvės, kortelės ir jau matytos prekės.
+// cfg įrašo programėlė: stebimos frazės ir parinkimo taisyklės (code – tos pačios funkcijos kaip programėlėje), parduotuvės,
+// kortelės ir jau matytos prekės.
 const norm = s => s.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/['’`´]/g, "").replace(/,/g, ".");
 const plu = (n, a, b, c) => { const d = n % 10, h = n % 100; return d == 1 && h != 11 ? a : d == 0 || h > 10 && h < 20 ? c : b };
 async function getJson(f) {
@@ -82,10 +83,13 @@ async function getJson(f) {
 async function check(test) {
   const c = await caches.open(CFG), m = await c.match("cfg"); if (!m) return;
   const f = await m.json(); if (!f.on) return;
-  const T = (f.w || []).filter(w => w.length).map(w => w.map(([a, b]) => [new RegExp(a), b ? new RegExp(b) : null]));
+  let fit = () => 0; try { fit = new Function(f.code + ";return misfit")() } catch (x) { }
+  const rx = ([a, b]) => { const x = new RegExp(a), y = b ? new RegExp(b) : null; return { src: [a, b], test: n => x.test(n) || !!y && y.test(n) } };
+  const T = (f.w || []).map(q => Array.isArray(q) ? { t: q.map(rx) } : { ...q, t: q.t.map(rx) }).filter(q => q.t.length);
   const d = new Date(), today = new Date(d - d.getTimezoneOffset() * 6e4).toISOString().slice(0, 10); let shown = 0;
   for (const cc of f.cc || []) {
     let j; try { j = await getJson(cc == "PL" ? "prices_pl.json" : "prices.json") } catch (x) { continue }
+    const ids = (j.cats || []).map(x => x.id);
     const off = new Set((f.off || {})[cc] || []), nc = ((f.nc || {})[cc] || []).map(([a, s]) => [new RegExp(a, "i"), s]), seen = new Set((f.seen || {})[cc] || []);
     const mon = v => v.toFixed(2).replace(".", ",") + (cc == "PL" ? " zł" : " €"), hit = [];
     for (const a of j.items || []) {
@@ -93,7 +97,8 @@ async function check(test) {
       const s = j.stores[a[0]], dl = a[8] || "";
       if (off.has(s) || dl && nc.some(([r, q]) => (!q || q == s) && r.test(dl))) continue;
       const n = norm(a[1] + " " + (a[9] || "") + " " + (a[10] || "") + " " + s);
-      if (T.some(w => w.every(([x, y]) => x.test(n) || y && y.test(n)))) hit.push({ k: s + "|" + a[1] + "|" + a[2], s, n: a[9] ? a[9].split(" · ")[0] : a[1], p: a[2], o: a[6] > a[2] ? a[6] : 0 });
+      const r = { name: a[1], tr: a[9] || "", c: ids[a[7]] || "" };
+      if (T.some(q => q.t.every(x => x.test(n)) && (!q.W || fit(r, q) < 20))) hit.push({ k: s + "|" + a[1] + "|" + a[2], s, n: a[9] ? a[9].split(" · ")[0] : a[1], p: a[2], o: a[6] > a[2] ? a[6] : 0 });
     }
     const nw = hit.filter(h => !seen.has(h.k)); if (!nw.length) continue;
     nw.sort((a, b) => (b.o ? 1 - b.p / b.o : 0) - (a.o ? 1 - a.p / a.o : 0));

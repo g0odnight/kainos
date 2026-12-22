@@ -8,13 +8,14 @@ notify.json (main šakoje) įrašo programėlė per workflow „notify-cfg“ (t
   python3 scraper/notify.py --send LT seni.json nauji.json # po rinkimo: naujos ar atpigusios stebimos prekės
   python3 scraper/notify.py --ha LT prices.json           # ha_lt.json – Home Assistant jutikliui (stebimos + geriausios akcijos)
 
-Atitikimas – kaip programėlėje (žodžiai, linksniai, sinonimai: menu_check.term); PL – ir pagal lietuvišką vertimą."""
+Atitikimas – kaip programėlėje (žodžiai, linksniai, sinonimai: menu_check.term); PL – ir pagal lietuvišką vertimą.
+Pranešama tik apie pačią prekę („sviestas“ – ne „Sausainiai su sviestu“: menu_check.misfit)."""
 import datetime, json, os, re, sys, time, urllib.parse, urllib.request
 from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE))
-from menu_check import norm, term  # noqa: E402
+from menu_check import misfit, mkq, norm, qfix, term  # noqa: E402
 
 ROOT = HERE.parent
 CFG = ROOT / "notify.json"
@@ -75,20 +76,27 @@ def rows(path):
     except Exception: return [], {}
     from zoneinfo import ZoneInfo
     today = datetime.datetime.now(ZoneInfo("Europe/Vilnius")).date().isoformat()
+    ids = [c["id"] for c in j.get("cats", [])]
     out = []
     for a in j.get("items", []):
         if (a[3] or "l") != "l" or (a[4] and a[4] < today): continue
         st = j["stores"][a[0]]
         tr = a[9] if len(a) > 9 and a[9] else ""
         gl = a[10] if len(a) > 10 and a[10] else ""
-        out.append({"s": st, "name": a[1], "tr": tr, "price": a[2], "old": a[6], "until": a[4] or "", "deal": a[8] or "",
-                    "n": norm(f"{a[1]} {tr} {gl} {st}")})
+        n = norm(f"{a[1]} {tr} {gl} {st}")
+        out.append({"s": st, "name": a[1], "tr": tr, "c": ids[a[7]] if a[7] < len(ids) else "", "price": a[2], "old": a[6], "until": a[4] or "", "deal": a[8] or "",
+                    "n": n + (" " + n.replace("ł", "l") if "ł" in n else "")})
     return out, {"cur": j.get("currency", "EUR"), "rate": j.get("rate")}
 
 
 def match(rs, word):
-    t = [term(x) for x in norm(word).split()]
+    t = [term(x) for x in qfix(norm(word)).split()]
     return [r for r in rs if t and all(x.search(r["n"]) for x in t)] if t else []
+
+
+def fits(r, word):
+    """Tikrai ta prekė, o ne kita, kurioje žodis tik paminėtas (kaip programėlės „Stebimos“)."""
+    return misfit(r, mkq(word)) < 20
 
 
 SUBE = re.compile(r"(^|[^a-z0-9])(su|be)\s+$")
@@ -108,7 +116,7 @@ def _epos(rx, s):
 
 def tier(r, word):
     """Kaip programėlės „Tinkamiausi“ (index.html relTier): 3 – žodis parašyta forma pavadinimo pradžioje,
-    2 – kita forma pačioje pradžioje, 1 – tik paminėtas („Bandelė su sūriu“). Pranešimams – tik 2 ir 3."""
+    2 – kita forma pačioje pradžioje, 1 – tik paminėtas („Bandelė su sūriu“). Pranešimuose – tik rikiavimui (kas tinka – fits)."""
     ws = norm(word).split()
     segs = [r["name"]] + (r["tr"].split(" · ") if r["tr"] else [])
     full, heads = [norm(x) for x in segs], [norm(x.split(",")[0]) for x in segs]
@@ -161,7 +169,7 @@ def send(cc, old_path, new_path):
             k = (r["s"], r["name"])
             if k in seen: continue
             seen.add(k)
-            if tier(r, w) < 2: continue                     # tik paminėta („kava“ – „Kavos puodelis“ ar „su kava“)
+            if not fits(r, w): continue                     # tik paminėta („kava“ – „Kavos puodelis“ ar „su kava“)
             if k not in prev: hits.append((r, None))
             elif r["price"] is not None and prev[k] > 0 and r["price"] < prev[k] - 0.009: hits.append((r, prev[k]))
         hits.sort(key=lambda h: (-tier(h[0], w), -off(h[0]), h[0]["price"] or 0))
@@ -199,8 +207,7 @@ def ha(cc, path):
         return {"s": r["s"], "name": nm[:80], "price": rd(r["price"]), "eur": rd(eurp(r["price"])), "old": rd(r["old"]), "off": off, "until": r["until"]}
     watch = []
     for w in load_cfg().get("w") or []:
-        m = [(tier(r, w), r) for r in match(rs, w) if r["price"] is not None]
-        m = [(t, r) for t, r in m if t >= 2]
+        m = [(tier(r, w), r) for r in match(rs, w) if r["price"] is not None and fits(r, w)]
         if m:   # geriausia: žodis parašyta forma pavadinimo pradžioje, tada didžiausia nuolaida, tada pigiausia
             off = lambda r: (1 - r["price"] / r["old"]) if r["old"] and r["old"] > r["price"] else 0
             b = min(m, key=lambda x: (-x[0], -off(x[1]), x[1]["price"]))[1]

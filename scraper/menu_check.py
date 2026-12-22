@@ -18,7 +18,8 @@ def norm(s):
 
 
 # kaip programėlėje (index.html INFL, AMB, SYN, term2): linksniai, sutrumpinimai („višt.“), sinonimai
-INFL = ("iuose|iomis|uose|iams|iais|imis|omis|emis|umis|ioms|iose|iems|ams|ais|iai|iui|ius|ims|ies|ios|oje|oms|ose|eje|ems|ese|"
+INFL = ("iosiomis|osiomis|iesiems|iaisiais|aisiais|iuosius|uosius|iosios|osios|iajame|ajame|iajam|ajam|iojoje|ojoje|iojo|ojo|iuju|uju|ioji|oji|iaja|aja|"
+        "ieji|asis|ysis|usis|iuose|iomis|uose|iams|iais|imis|omis|emis|umis|ioms|iose|iems|ams|ais|iai|iui|ius|ims|ies|ios|oje|oms|ose|eje|ems|ese|"
         "yje|yse|aus|umi|uje|ums|imi|as|ai|ui|us|is|io|iu|ys|os|es|ei|am|ia|ie|o|a|u|e|i|y")
 AMB = {"saus", "sald", "kons", "salt", "virt", "make", "mine", "kald", "liet"}
 SYN = [(r"^led(ai|u|ams|us|ais)?$", r"(^|[^a-z])(plomb|eskimo|sorbet|gelat|ledin(iai|is) desert)"),
@@ -54,6 +55,8 @@ CNT = re.compile(r"(\d+)\s*(?:x\s*(\d+)\s*)?(vnt|rit|ritin\w*|skalb\w*|tab|tabl\
 def unit2(n, p):
     """Kaip programėlėje (index.html unit): (kaina už kg/l arba už vienetą, tipas) – „w“ (kg/l) arba „vnt.“/„rit.“/„skalb.“."""
     if p is None: return None
+    sizes = {re.sub(r"\s", "", x).lower() for x in re.findall(r"\d+(?:[.,]\d+)?\s*(?:kg|g|ml|l)(?![\wąčęėįšųūž])", n, re.I)}
+    if len(sizes) >= 3 or re.search(r"rinkinys nr", n, re.I): return None      # keli dydžiai viename pavadinime – kaina už kg neaiški
     t = norm(n)
     per = re.search(r"skalb|sauskel|vystykl|\d\s*[-–]\s*\d+(?:\.\d+)?\s*kg", t)
     m = None if per else re.search(r"(\d+(?:\.\d+)?)\s*(?:x\s*(\d+(?:\.\d+)?)\s*)?(kg|g|ml|l)\b", t)
@@ -92,7 +95,8 @@ GENOK = re.compile(r"^(mocarel|mozzarel|fet(a|os)$|rikot|ricot|maskarpon|parmigi
 PETN = re.compile(r"\bkraikas\b|edal|\bed\.|\bdog\b|\bcat\b|(sun|kat|kac)(ims|ems|iukams|iukui)\b|\bsunu\b|\bkaciu\b")
 CATQ = [(re.compile(r"^(obuol|kriaus|banan|apelsin|mandarin|citrin|laim|greipfrut|vynuog|brask|aviet|melyn|silauog|gervuog|spanguol|vysn|tresn|slyv|persik|nektarin|abrikos|mang(as|ai|o)$|ananas|granat|kiv(is|iai)|arbuz|melion|avokad|figos|figa|pomidor|agurk|paprik|bulv|mork|burok|svogun|cesnak|porai|poras|salier|kopust|brokol|spinat|cukinij|baklazan|moliug|ridik|petrazol|krap|bazilik|imbier|gryb|pievagryb|voverait|batat|kalafior|smidr|sparag)"), {"vaisiai", "saldyta", "konservai", "augalai"}),
         (re.compile(r"^(\w{4,}ien(a|os)|mes(a|os)|visciuk\w*|broiler\w*|fars\w*)$"), {"mesa", "saldyta", "kulinarija"}),
-        (re.compile(r"^(zuv(is|ies|ys)|lasis\w*|menk\w*|silk\w*|upetak\w*|skumbr\w*|tun(as|o|ai)|karp\w*|krevet\w*)$"), {"zuvis", "saldyta", "konservai", "kulinarija"})]
+        (re.compile(r"^(zuv(is|ies|ys)|lasis\w*|menk\w*|silk\w*|upetak\w*|skumbr\w*|tun(as|o|ai)|karp\w*|krevet\w*)$"), {"zuvis", "saldyta", "konservai", "kulinarija"}),
+        (re.compile(r"^(kiausin(is|iai)|pienas|sviestas|varske|grietine|kefyras|jogurta(s|i))$"), {"pienas", "saldyta"}, 1)]
 NOTQ = [(re.compile(r"^pupel"), re.compile(r"kav(os|a)\b")),
         (re.compile(r"^kukuruz"), re.compile(r"spragin|traskuc|lazdel|rutuliuk")),
         (re.compile(r"^arbat"), re.compile(r"\bsalt|\bsalat|ice tea|nestea|xixo|fuze|\bgaz|gaiv")),
@@ -104,8 +108,14 @@ NOTQ = [(re.compile(r"^pupel"), re.compile(r"kav(os|a)\b")),
         (re.compile(r"^sviest"), re.compile(r"kunui|kakav\w* sviest")),
         (re.compile(r"^aliej"), re.compile(r"varikl|plauk|kunui")),
         (re.compile(r"^tofu$"), re.compile(r"kraik"))]
-QFIX = [(r"\briesutu (sviest\w*|past\w*)", "riesutu kremas"), (r"\bavizini\w* dribsn\w*", "aviz dribsniai"), (r"\b(riesut\w* )?kesju( riesut\w*)?\b", "anakardziai"),
+IVD = {"asis": "as", "ysis": "ys", "usis": "us", "ioji": "ia", "oji": "a", "ieji": "i", "iosios": "ios", "osios": "os"}
+QFIX = [(r"\b([a-z]{3,}?)(asis|ysis|usis|ioji|oji|ieji|iosios|osios)\b", lambda m: m.group(1) + IVD[m.group(2)]), (r"([a-ząčęėįšųūžł]{2,})-(?=[a-ząčęėįšųūžł]{2,})", r"\1 "), (r"\briesutu sviest\w*", "riesutu kremas"), (r"\bavizini\w* dribsn\w*", "aviz dribsniai"), (r"\b(riesut\w* )?kesju( riesut\w*)?\b", "anakardziai"),
         (r"^kola$|\bkoka kola\b", "cola"), (r"\bparmezan\w*", "parmigiano")]
+def qfix(s):
+    for a, b in QFIX: s = re.sub(a, b, s)
+    return s
+
+
 VAR = {"as": "as|ai", "ai": "as|ai|us|ys", "is": "is|iai|ys", "iai": "is|iai|ys|ius|us", "ys": "ys|iai|is", "us": "us|ai|iai", "a": "a|os", "os": "a|os",
        "e": "e|es", "es": "e|es", "uo": "uo|enys", "enys": "uo|enys"}
 FOODC = {"vaisiai", "mesa", "zuvis", "pienas", "duona", "kulinarija", "konditerija", "saldyta", "saldumynai", "uzkandziai", "bakaleja", "konservai", "kava", "gerimai", "alkoholis"}
@@ -114,9 +124,9 @@ FOODC = {"vaisiai", "mesa", "zuvis", "pienas", "duona", "kulinarija", "konditeri
 class Toks:
     """Pavadinimo žodžiai ir jų požymiai (skyryba, didžiosios raidės) – kaip programėlės toks()."""
     def __init__(self, name):
-        W = [x for x in re.split(r"[\s/]+", name) if any(c.isalnum() for c in x)][:24]
+        W = [x for x in re.split(r"[\s/&+–-]+", re.sub(r"([^\W\d_][.,;:])(?=\w)", r"\1 ", name)) if any(c.isalnum() for c in x)][:24]
         isup = lambda x: (lambda y: len(y) > 1 and y == y.upper())("".join(c for c in x if c.isalpha()))
-        self.W = W; self.w = [re.sub(r"^[^a-z0-9]+|[^a-z0-9]+$", "", norm(x)) for x in W]
+        self.W = W; self.w = [re.sub(r"^[^a-z0-9]+|[^a-z0-9]+$", "", norm(x).replace("ł", "l")) for x in W]
         self.end = [x[-1] in ",;:)" for x in W]; self.dot = [bool(re.search(r"\.[,;]?$", x)) for x in W]
         self.low = [x[0].islower() for x in W]; self.up = [isup(x) for x in W]; self.caps = isup(name)
 
@@ -136,18 +146,32 @@ class Toks:
         return bool(re.search(r"(([^a]|^)is|as|ys|us|a|ė|ai|os|ės|uo|ūs)[,;.)]*$", x)) and not re.search(r"(uot|yt|int|aut|irt|ust|ėt|elt|okl)(a|os)[,;.)]*$|osios[,;.)]*$", x) and self.w[k] not in ("arba", "ar")
 
 
+SZ = re.compile(r"(\d+\s*[x×]\s*)?\d+(?:[.,]\d+)?(?:\s*[–-]\s*\d+(?:[.,]\d+)?)?\s*(kg|g|ml|l|vnt\.?|rit\.?|pak\.?)(?![\wąčęėįšųūž])", re.I)
+
+
+def phrase(name, old=0):
+    """Stebimos prekės frazė (programėlės pjo): pavadinimo pradžia be kiekių; old – senasis variantas jau išsaugotoms frazėms."""
+    def seg(x):
+        b = norm(re.sub(r"\d+([.,]\d+)?\s*%?" if old else r"\S*\d\S*", " ", SZ.sub(" ", x)))
+        L = re.sub(r"[^a-z0-9\s-]", " ", b if old else b.replace("ł", "l")).split()
+        return [w for w in (L if old else [w.strip("-") for w in L]) if len(w) > 1]
+    a = seg(name.split(",")[0] or name)
+    return seg(name) if not old and len(a) == 1 and re.search(r"(u|enos|io|aus)$", a[0]) else a
+
+
 def word_in(T, w, t, last):
     m = re.match(r"([a-z0-9]{3,}?)(iai|enys|ai|as|is|ys|us|uo|os|es|a|e)$", w) if len(w) >= 4 else None
     rx = re.compile("^" + (re.escape(m.group(1)) + "(?:" + VAR[m.group(2)] + ")" if m else re.escape(w)) + "$"); best = (9, -1)
+    am = None if last else re.match(r"([a-z0-9]{3,}?)(ios|ias|ia|as|us|ys|is|os|es|a|e|i)$", w)
     for i, x in enumerate(T.w):
         v = 9
-        if x == w or rx.match(x):
+        if x == w or rx.match(x) or am and re.match(re.escape(am.group(1)) + r"(asis|ysis|usis|i?oji|ieji|i?osios|i?ojo|i?uju)$", x):
             v = 0
             if last:
                 if re.search(r"(os|es)$", x) and not T.caps and not T.end[i] and T.noun(i + 1): v = 2
-                if re.search(r"[aes]$", x) and not re.search(r"(as|is|us|ys)$", x) and (T.su(i) or T.sk(i)): v = 5
+                if re.search(r"[aes]$", x) and not re.search(r"(as|is|us|ys)$", x) and (T.su(i) and (T.caps or not T.up[i]) or T.sk(i)): v = 5
                 if x != w and T.up[i] and not T.caps and any(not u for u in T.up[:i]) and not MEATQ.search(w): v = 50
-        elif t.search(" " + x):
+        elif t.search(" " + x + ("." if T.dot[i] else "")):
             sy = isinstance(t, _Or) and not t.rx[0].search(" " + x)
             v = 5 if T.su(i) else 1 if T.dot[i] and w.startswith(x) else 0 if sy and not re.match(r"(sult|vand)", w) else 2
         if v < best[0]: best = (v, i)
@@ -155,15 +179,24 @@ def word_in(T, w, t, last):
     return best
 
 
-def misfit(r, q, W, t):
+def misfit(r, q):
     """0 – tikrai ta prekė; 20 ir daugiau – kita prekė, kurioje žodis tik paminėtas."""
-    T = r.get("_t") or r.setdefault("_t", Toks(r["name"])); raw = norm(r["name"]); sc, at, up = 0.0, 99, False
+    tr = (r.get("tr") or "").split(" · ")[0]; a = _misfit(r, q, tr or r["name"])
+    return min(a, _misfit(r, q, r["name"])) if tr and a >= 20 else a
+
+
+def _misfit(r, q, name):
+    T = r.setdefault("_t", {}).get(name) or r["_t"].setdefault(name, Toks(name)); W, t = q["W"], q["t"]
+    if len(W) > 1 and any((re.sub(r"[ -]+", " ", re.sub(*QFIX[0], " ".join(phrase(r["name"], k)))) + " ").startswith(re.sub(r"[ -]+", " ", q["s"]) + " ") for k in (0, 1)): return 0
+    raw = norm(r.get("tr") or r["name"]); sc, at, up = 0.0, 99, False
     for k, w in enumerate(W):
         if k > q["h"]: break      # „lietiniai su varške“: po „su“ einantys žodžiai tik tikslina
+        if not w: continue
         last = k == q["h"]; v, i = word_in(T, w, t[k], last)
         if v == 9: sc += 20 if last else 6; continue
+        if v == 2 and last and r["price"] is None and re.search(r"([aeio]ms|ui|ai|ei)$", T.w[i]): v = 0      # grupinė nuolaida: „Kavai LAVAZZA“
         at = min(at, i)
-        if T.up[i] and T.w[i] == w: up = True
+        if T.up[i] and T.w[i] == w and not (i and T.up[i - 1] and T.w[i - 1] not in W): up = True
         if v >= 5: sc += v * 4 if last else 4
         elif v == 2: sc += 1 if not last else .4 if (MEATQ.search(w) or GENOK.search(w)) and re.search(r"(os|es|ies|u)$", T.w[i]) else 20
         else:
@@ -174,32 +207,40 @@ def misfit(r, q, W, t):
     for w in W:
         for a, b in NOTQ:
             if a.search(w) and not b.search(q["s"]) and b.search(raw): sc += 20
-    if q["cat"] and r["c"] not in q["cat"]: sc += 20
-    if not q["pet"] and (r["c"] == "gyvunai" or PETN.search(raw)): sc += 20
+    if q["cat"] and r["c"] not in q["cat"]: sc += 1 if r["c"] == "kita" else 20
+    if not q["pet"] and (q["cat"] or at > 0) and (r["c"] == "gyvunai" or PETN.search(raw)): sc += 20
     if r["c"] == "vaikai": sc += 3
     if raw.startswith("knyga ") and "knyg" not in q["s"]: sc += 200
     if not q["proc"] and (q["cat"] or PROCQ.search(q["s"])) and PROC.search(raw): sc += 1.5
     return sc
 
 
+def mkq(q0):
+    """Ieškoma frazė, paruošta palyginimui: žodžiai, pagrindinis žodis, skyrius, kuriame tokia prekė turi būti."""
+    s = qfix(norm(q0))
+    A = s.split(); W = [re.sub(r"^[^a-z0-9]+|[^a-z0-9]+$", "", w.replace("ł", "l")) for w in A]
+    hs = next((i for i, w in enumerate(W) if i and w in ("su", "be")), 0); h = hs - 1 if hs else len(W) - 1
+    if h > 0 and W[h].endswith("ti"): h -= 1      # „jautiena troškinti“ – jautiena
+    oth, proc = bool(OTHK.search(s)), bool(PROC.search(s)); cat = None
+    if not oth and not proc:
+        for n, (a, c, *one) in enumerate(CATQ):
+            if not (one and len(W) > 1) and any(a.search(w) and (k == h if not n else not (k and W[k - 1] in ("su", "be"))) for k, w in enumerate(W)): cat = c; break
+    return {"s": s, "W": W, "t": [term(w) for w in A], "h": h, "oth": oth, "proc": proc, "cat": cat,
+            "pet": bool(re.search(r"kat(e|in|ems)|kac(iu|ei)|suni(ms|ui)|\bsunu\b|gyvun|kraik|edal|papug", s))}
+
+
 def shop_match(q0, R):
     """Pigiausia tinkama prekė kiekvienoje parduotuvėje: ({parduotuvė: prekė}, lygis); lygis 0 – tikrai ta, 1 – sutrumpinta ar perdirbta. None – nėra."""
-    s = norm(q0)
-    for a, b in QFIX: s = re.sub(a, b, s)
-    W = s.split(); t = [term(w) for w in W]
-    if not t: return None
-    c = [r for r in R if all(x.search(r["n"]) for x in t)]
+    q = mkq(q0)
+    if not q["t"]: return None
+    c = [r for r in R if all(x.search(r["n"]) for x in q["t"])]
     if not c: return None
-    oth, proc = bool(OTHK.search(s)), bool(PROC.search(s))
-    hs = next((i for i, w in enumerate(W) if i and w in ("su", "be")), 0)
-    q = {"s": s, "h": hs - 1 if hs else len(W) - 1, "oth": oth, "proc": proc, "cat": None if oth or proc else next((b for a, b in CATQ if any(a.search(w) and not (i and W[i - 1] in ("su", "be")) for i, w in enumerate(W))), None),
-         "pet": bool(re.search(r"kat(e|in|ems)|kac(iu|ei)|suni(ms|ui)|\bsunu\b|gyvun|kraik|edal|papug", s))}
-    sc = [(misfit(r, q, W, t), r) for r in c]; best = min(x for x, _ in sc)
+    sc = [(misfit(r, q), r) for r in c]; best = min(x for x, _ in sc)
     if best >= 20: return None
     c = [r for x, r in sc if x <= best + .5]
     cc = {}
     for r in c: cc[r["c"]] = cc.get(r["c"], 0) + 1
-    dom = "vaisiai" if cc.get("vaisiai", 0) >= len(c) * .15 and cc.get("vaisiai") and not proc else max(cc, key=cc.get)
+    dom = "vaisiai" if cc.get("vaisiai", 0) >= len(c) * .15 and cc.get("vaisiai") and not q["proc"] else max(cc, key=cc.get)
     c = [r for r in c if r["c"] == dom]
     wu = [r for r in c if r["u"]]; allu = bool(wu) and len(wu) >= 0.6 * len(c)
     if allu:   # lyginama tik to paties tipo kiekiai (kg/l kartu, vienetai atskirai)

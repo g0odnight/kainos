@@ -22,7 +22,7 @@ Grupinės nuolaidos be konkrečios kainos („-30 % visiems šampūnams“) rodo
 ## Programėlės funkcijos
 
 - Paieška lietuviškai: žodis randa savo linksnius („pienas“ → pieno, pienu), bet ne vedinius („pieninis“, „sūrelis“),
-  leidinių sutrumpinimus („višt.“, „kiaul.“, „sausk.“) ir sinonimus (vištiena ↔ viščiukų broilerių, malta mėsa ↔ faršas / smulkinta).
+  įvardžiuotines formas („raudonas vynas“ → „Raudonasis vynas“), leidinių sutrumpinimus („višt.“, „kiaul.“, „sausk.“) ir sinonimus (vištiena ↔ viščiukų broilerių, malta mėsa ↔ faršas / smulkinta).
   Ieškant numatytas rūšiavimas „Tinkamiausi“: pirma prekės, kurių pavadinime žodis toks, kaip parašytas („Sūris DŽIUGAS“),
   tada kitos formos („Sūrio lazdelės“), po skirtuko „Kiti atitikmenys“ – kur žodis tik paminėtas („Bandelė su sūriu“);
   tame pačiame lygyje – dažniausios kategorijos ir pigiausios pirma.
@@ -64,7 +64,7 @@ Grupinės nuolaidos be konkrečios kainos („-30 % visiems šampūnams“) rodo
   (Periodic Background Sync, `sw.js`) ir praneša, kai stebima prekė atsiranda akcijoje ar atpinga. Kada tikrinti, sprendžia Android
   (ne dažniau kaip kas 12 val., priklauso nuo to, kaip dažnai programėlė naudojama); reikia Chrome ir įdiegtos programėlės.
 - 🔔 Pranešimai per ntfy (ateina iškart po rinkimo): po kasdienio rinkimo `scraper/notify.py` siunčia į ntfy.sh temą
-  naujai atsiradusias ar atpigusias stebimas prekes (tik kai žodis pavadinimo pradžioje). Tema ir stebimi žodžiai –
+  naujai atsiradusias ar atpigusias stebimas prekes (tik pačias prekes, ne tas, kuriose žodis paminėtas). Tema ir stebimi žodžiai –
   `notify.json`, jį įrašo darbas `notify-cfg` (programėlė jį paleidžia tuo pačiu raktu, kaip ir atnaujinimą).
   Nuoroda iš pranešimo `?q=žodis&cc=LT` atidaro paiešką.
 - Greitieji filtrai: 🆕 Nauji (atsirado paskutinio rinkimo metu), ⏳ Baigiasi (šiandien ar rytoj), 🔥 Retai pigiau, ⭐ Stebimos (paieškoje ☆).
@@ -76,7 +76,9 @@ Grupinės nuolaidos be konkrečios kainos („-30 % visiems šampūnams“) rodo
   pigiausia; visų parduotuvių palyginimas, bet kurią parinktą prekę galima pakeisti kita, visas planas vienu mygtuku – į krepšelį.
   Parenkama tik pati prekė (`shopMatch`): „citrinos“ randa „Citrinos MAYER“, bet ne „Arbatą su citrina“ ar „Citrinų rūgštį“ – sprendžiama
   pagal pavadinimo sandarą (pagrindinis daiktavardis, „su …“, kilmininkas, skonis) ir skyrių. Jei akcijoje yra tik panaši prekė, ji
-  parodoma („Panašu: …“), bet į planą neįskaičiuojama. Tas pats parinkimas – `scraper/menu_check.py` (testas tikrina, kad sutaptų).
+  parodoma („Panašu: …“), bet į planą neįskaičiuojama. Ta pati taisyklė (`misfit`) – stebimoms prekėms („sviestas“ – ne „Sausainiai
+  su sviestu“) ir pranešimams: `sw.js` gauna tą patį kodą per `kainos-cfg`, o Python atitikmuo – `scraper/menu_check.py` (testas
+  tikrina, kad sutaptų).
 - Krepšelyje kainos seka akcijas: jei prekė atpigo, pabrango ar jos akcija baigėsi, tai parodoma prie prekės ir sumoje.
   Kiekis skaičiuojamas pakuotėmis pagal reikiamą kiekį (4 × 125 g mocarelos = viena 500 g ar 1 kg pakuotė kitur).
 - 💾 Atsarginė kopija (Nustatymai → Tavo duomenys): krepšelis, sąrašai, stebimos prekės ir nustatymai – į failą ir atgal (GitHub raktas
