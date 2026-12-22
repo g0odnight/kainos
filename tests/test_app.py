@@ -194,6 +194,16 @@ class App(unittest.TestCase):
             m = menu_check.shop_match(q, R)
             self.assertEqual(m[0]["A"]["name"] if m else "", "" if got.startswith("panašu") else got, f"menu_check: {q}")
 
+    def test_stebimos_prekes(self):
+        """Stebima „sviestas“ – ne „Sausainiai su sviestu“; žvaigždute pažymėta prekė atpažįstama ir kitą kartą; įvardžiuotinės formos."""
+        N = [("PILOS Sviestas, 82 %, 180 g", .55, "pienas"), ("Sausainiai su sviestu, 200 g", 1.2, "saldumynai"), ("Raudonasis sausas vynas SOLIERA, 0,75 l", 4.95, "alkoholis"),
+             ("Gaz. gėrimas COCA-COLA ZERO, 1,5 l", 1.39, "gerimai"), ("Nealk.b.pus.saus.FREIXENET LEGERO, 0,75l", 6.99, "gerimai")]
+        pg = self.open()
+        got = pg.evaluate("""N=>{const C=[...new Set(N.map(x=>x[2]))],R=mkRows({stores:['A'],cats:C.map(id=>({id})),items:N.map(x=>[0,x[0],x[1],'l','','',null,C.indexOf(x[2]),''])});
+          const w=(...L)=>{watch=L;wre=null;return R.filter(isWatched).map(r=>r.name.slice(0,12))};
+          return[w('sviestas'),w('raudonas vynas'),w('coca cola'),R.every(r=>w(wPhrase(r)).includes(r.name.slice(0,12)))]}""", N)
+        self.assertEqual(got, [["PILOS Sviest"], ["Raudonasis s"], ["Gaz. gėrimas"], True])
+
     # ---------- meniu ----------
     def test_meniu(self):
         pg = self.open()

@@ -187,7 +187,6 @@ def misfit(r, q):
 
 def _misfit(r, q, name):
     T = r.setdefault("_t", {}).get(name) or r["_t"].setdefault(name, Toks(name)); W, t = q["W"], q["t"]
-    if len(W) > 1 and any((re.sub(r"[ -]+", " ", re.sub(*QFIX[0], " ".join(phrase(r["name"], k)))) + " ").startswith(re.sub(r"[ -]+", " ", q["s"]) + " ") for k in (0, 1)): return 0
     raw = norm(r.get("tr") or r["name"]); sc, at, up = 0.0, 99, False
     for k, w in enumerate(W):
         if k > q["h"]: break      # „lietiniai su varške“: po „su“ einantys žodžiai tik tikslina
@@ -212,6 +211,8 @@ def _misfit(r, q, name):
     if r["c"] == "vaikai": sc += 3
     if raw.startswith("knyga ") and "knyg" not in q["s"]: sc += 200
     if not q["proc"] and (q["cat"] or PROCQ.search(q["s"])) and PROC.search(raw): sc += 1.5
+    # stebima frazė – pavadinimo pradžia: tai ta pati prekė, kad ir kaip sudėtingai ji parašyta
+    if sc >= 20 and len(W) > 1 and any((re.sub(r"[ -]+", " ", re.sub(*QFIX[0], " ".join(phrase(r["name"], k)))) + " ").startswith(re.sub(r"[ -]+", " ", q["s"]) + " ") for k in (0, 1)): return 0
     return sc
 
 

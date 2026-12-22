@@ -1210,7 +1210,9 @@ const NOTQ=[[/^pupel/,/kav(os|a)\b/],[/^kukuruz/,/spragin|traskuc|lazdel|rutuliu
 const VAR={as:"as|ai",ai:"as|ai|us|ys",is:"is|iai|ys",iai:"is|iai|ys|ius|us",ys:"ys|iai|is",us:"us|ai|iai",a:"a|os",os:"a|os",e:"e|es",es:"e|es",uo:"uo|enys",enys:"uo|enys"};
 // kaip pavadinime parašytas žodis w: 0 – pagrindinis žodis (vienaskaita ar daugiskaita), 1 – sutrumpintas, 2 – kitas linksnis (pažyminys),
 // 5 – tik paminėtas („su …“, skonis, prekės ženklas), 9 – nėra
-function wordIn(T,w,t,last){const m=w.length>=4&&/^([a-z0-9]{3,}?)(iai|enys|ai|as|is|ys|us|uo|os|es|a|e)$/.exec(w),re=new RegExp("^"+(m?esc_re(m[1])+"(?:"+VAR[m[2]]+")":esc_re(w))+"$"),am=!last&&/^([a-z0-9]{3,}?)(ios|ias|ia|as|us|ys|is|os|es|a|e|i)$/.exec(w);let b={v:9,i:-1};
+function wordIn(T,w,t,last){const C=wordIn.c||(wordIn.c={}),ck=w+(last?"":"~");let c=C[ck];
+ if(!c){const m=w.length>=4&&/^([a-z0-9]{3,}?)(iai|enys|ai|as|is|ys|us|uo|os|es|a|e)$/.exec(w);c=C[ck]={re:new RegExp("^"+(m?esc_re(m[1])+"(?:"+VAR[m[2]]+")":esc_re(w))+"$"),am:!last&&/^([a-z0-9]{3,}?)(ios|ias|ia|as|us|ys|is|os|es|a|e|i)$/.exec(w)}}
+ const re=c.re,am=c.am;let b={v:9,i:-1};
  for(let i=0;i<T.w.length;i++){const x=T.w[i];let v=9;
   if(x===w||re.test(x)||am&&x.startsWith(am[1])&&/^(asis|ysis|usis|i?oji|ieji|i?osios|i?ojo|i?uju)$/.test(x.slice(am[1].length))){v=0;if(last){
    // „Mėlynės šakelė“, „Varškės sūrelis“: po -os/-ės eina kitas daiktavardis – tai kilmininkas, prekė ne ta
@@ -1219,27 +1221,27 @@ function wordIn(T,w,t,last){const m=w.length>=4&&/^([a-z0-9]{3,}?)(iai|enys|ai|a
    if(/[aes]$/.test(x)&&!/(as|is|us|ys)$/.test(x)&&(T.su(i)&&(T.caps||!T.up[i])||T.sk(i)))v=5;
    // „Koldūnai PASAULIO PUODAI“ – prekės ženklas (parašytą tiksliai taip, kaip ieškoma, paliekam)
    if(x!==w&&T.up[i]&&!T.caps&&T.up.slice(0,i).some(u=>!u)&&!MEATQ.test(w))v=50}}
-  else if(t.test(" "+x+(T.dot[i]?".":""))){const ab=T.dot[i]&&w.startsWith(x),sy=t.src[1]&&!new RegExp(t.src[0]).test(" "+x);v=T.su(i)?5:ab?1:sy&&!/^(sult|vand)/.test(w)?0:2}
+  else if(t.test(" "+x+(T.dot[i]?".":""))){const ab=T.dot[i]&&w.startsWith(x),sy=t.src[1]&&!(t.r0||(t.r0=new RegExp(t.src[0]))).test(" "+x);v=T.su(i)?5:ab?1:sy&&!/^(sult|vand)/.test(w)?0:2}
   if(v<b.v)b={v,i};if(!v)break}
  return b}
 function toks(r,nm){const K=nm?"_tn":"_tk";if(r[K])return r[K];const h=r.tr&&!nm?r.tr.split(" · ")[0]:r.name,W=h.replace(/(\p{L}[.,;:])(?=[\p{L}\d])/gu,"$1 ").split(/[\s/&+–-]+/).filter(x=>/[\p{L}\d]/u.test(x)).slice(0,24),w=W.map(x=>norm(x).replace(/ł/g,"l").replace(/^[^a-z0-9]+|[^a-z0-9]+$/g,"")),isUp=x=>{x=x.replace(/[^\p{L}]/gu,"");return x.length>1&&x==x.toUpperCase()};
- const T={w,end:W.map(x=>/[,;:)]$/.test(x)),dot:W.map(x=>/\.[,;]?$/.test(x)),low:W.map(x=>/^\p{Ll}/u.test(x)),up:W.map(isUp),caps:isUp(h),
+ const T={w,raw:norm(r.tr||r.name),end:W.map(x=>/[,;:)]$/.test(x)),dot:W.map(x=>/\.[,;]?$/.test(x)),low:W.map(x=>/^\p{Ll}/u.test(x)),up:W.map(isUp),caps:isUp(h),
   su:i=>{for(let k=i-1;k>=0&&k>=i-5;k--){if(w[k]=="su"||w[k]=="be")return true;if(T.end[k]&&!T.dot[k])return false}return false},
   sk:i=>{for(let k=i+1;k<w.length&&k<=i+6;k++)if(/^(skoni(o|u)|kvapo|aromato)$/.test(w[k])||/^sk(on)?$/.test(w[k])&&T.dot[k])return true;return false},
   noun:k=>k<w.length&&T.low[k]&&(T.dot[k]&&!/^(sver|fas|plaut|sald|vnt|iv|kl|pak|dz)$/.test(w[k])||/(([^a]|^)is|as|ys|us|a|ė|ai|os|ės|uo|ūs)[,;.)]*$/.test(W[k])&&!/(uot|yt|int|aut|irt|ust|ėt|elt|okl)(a|os)[,;.)]*$|osios[,;.)]*$/.test(W[k])&&!["arba","ar"].includes(w[k]))};return r[K]=T}
 // q.h – pagrindinis ieškomos frazės žodis („lietiniai su varške“ – lietiniai), po jo einantys tik tikslina
 // kiek prekė „ne ta“: 0 – tikrai ta; 20 ir daugiau – kita prekė, kurioje žodis tik paminėtas
 function misfit(r,q){const a=misOne(r,q,toks(r));return r.tr&&a>=20?Math.min(a,misOne(r,q,toks(r,1))):a}
-function misOne(r,q,T){const W=q.W,t=q.t,n=W.length,raw=norm(r.tr||r.name);
- // stebima frazė (žvaigždutė) – pavadinimo pradžia: ta pati prekė, kad ir kaip sudėtingai parašyta
- if(n>1&&[0,1].some(k=>(pjo(r,k).join(" ")+" ").replace(QFIX[0][0],QFIX[0][1]).replace(/[- ]+/g," ").startsWith(q.s.replace(/[- ]+/g," ")+" ")))return 0;let sc=0,at=99,up=false;
+function misOne(r,q,T){const W=q.W,t=q.t,n=W.length,raw=T.raw;let sc=0,at=99,up=false;
  for(let k=0;k<n;k++){if(k>q.h)break;if(!W[k])continue;const last=k==q.h,w=W[k],b=wordIn(T,w,t[k],last);if(b.v==9){sc+=last?20:6;continue}if(b.v==2&&last&&r.grp&&/([aeio]ms|ui|ai|ei)$/.test(T.w[b.i]))b.v=0;at=Math.min(at,b.i);if(T.up[b.i]&&T.w[b.i]==w&&!(b.i&&T.up[b.i-1]&&!W.includes(T.w[b.i-1])))up=true;
   if(b.v>=5)sc+=last?b.v*4:4;else if(b.v==2)sc+=!last?1:(MEATQ.test(w)||GENOK.test(w))&&/(os|es|ies|u)$/.test(T.w[b.i])?.4:20;else{sc+=b.v;if(b.v==1&&last&&!q.oth&&OTHK.test(raw))sc+=20}
   if(b.i>7)sc+=2}
  if(!q.oth&&!up&&at<99&&OTHK.test(T.w.slice(0,at).map((x,i)=>x+(T.dot[i]?".":"")).join(" ")))sc+=20;
  for(const w of W)for(const[a,b]of NOTQ)if(a.test(w)&&!b.test(q.s)&&b.test(raw))sc+=20;
  if(q.cat&&!q.cat.includes(r.c))sc+=r.c=="kita"?1:20;if(!q.pet&&(q.cat||at>0)&&(r.c=="gyvunai"||PETN.test(raw)))sc+=20;if(r.c=="vaikai")sc+=3;if(/^knyga /.test(raw)&&!/knyg/.test(q.s))sc+=200;
- if(!q.proc&&(q.cat||PROCQ.test(q.s))&&PROC.test(raw))sc+=1.5;return sc}
+ if(!q.proc&&(q.cat||PROCQ.test(q.s))&&PROC.test(raw))sc+=1.5;
+ // stebima frazė (žvaigždutė) – pavadinimo pradžia: tai ta pati prekė, kad ir kaip sudėtingai ji parašyta
+ return sc>=20&&n>1&&[0,1].some(k=>(pjo(r,k).join(" ")+" ").replace(QFIX[0][0],QFIX[0][1]).replace(/[- ]+/g," ").startsWith(q.s.replace(/[- ]+/g," ")+" "))?0:sc}
 // „kokosų pienas“, „fetos sūris“ – kilmininkas keičia pačią prekę (vien „pienas“ netiktų), „geltoni pomidorai“ – tik tikslina
 const gen=L=>L.slice(0,-1).some(w=>/(u|o)$/.test(w)||/(os|es)$/.test(w)&&!/(os|es)$/.test(L[L.length-1]));
 // ieškoma frazė, paruošta palyginimui: žodžiai, pagrindinis žodis, skyrius, kuriame tokia prekė turi būti
