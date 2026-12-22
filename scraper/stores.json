@@ -174,5 +174,85 @@
       "ak_primary": true
     },
     "info": "Vynotekos leidiniai iš akcijuseklys.lt."
+  },
+  "Aibė": {
+    "leaflets": {
+      "enabled": true,
+      "akcijuseklys": "aibe",
+      "ak_primary": true
+    },
+    "info": "Aibė leidiniai iš akcijuseklys.lt."
+  },
+  "Express Market": {
+    "leaflets": {
+      "enabled": true,
+      "akcijuseklys": "express-market",
+      "ak_primary": true
+    },
+    "info": "Express Market leidiniai iš akcijuseklys.lt."
+  },
+  "Čia": {
+    "leaflets": {
+      "enabled": true,
+      "akcijuseklys": "cia",
+      "ak_primary": true
+    },
+    "info": "Čia leidiniai iš akcijuseklys.lt."
+  },
+  "Kubas": {
+    "leaflets": {
+      "enabled": true,
+      "akcijuseklys": "kubas",
+      "ak_primary": true
+    },
+    "info": "Kubas leidiniai iš akcijuseklys.lt."
+  },
+  "Grūstė": {
+    "leaflets": {
+      "enabled": true,
+      "akcijuseklys": "gruste",
+      "ak_primary": true
+    },
+    "info": "Grūstė leidiniai iš akcijuseklys.lt."
+  },
+  "Gulbelė": {
+    "leaflets": {
+      "enabled": true,
+      "akcijuseklys": "gulbele",
+      "ak_primary": true
+    },
+    "info": "Gulbelė leidiniai iš akcijuseklys.lt."
+  },
+  "Bikuva": {
+    "leaflets": {
+      "enabled": true,
+      "akcijuseklys": "bikuva",
+      "ak_primary": true
+    },
+    "info": "Bikuva leidiniai iš akcijuseklys.lt."
+  },
+  "Koops": {
+    "leaflets": {
+      "enabled": true,
+      "akcijuseklys": "koops",
+      "ak_primary": true
+    },
+    "info": "Koops leidiniai iš akcijuseklys.lt."
+  },
+  "Tau": {
+    "leaflets": {
+      "enabled": true,
+      "akcijuseklys": "tau",
+      "ak_primary": true
+    },
+    "info": "Tau leidiniai iš akcijuseklys.lt."
+  },
+  "Jupoja": {
+    "leaflets": {
+      "enabled": true,
+      "akcijuseklys": "jupoja",
+      "ak_primary": true
+    },
+    "info": "Jupoja leidiniai iš akcijuseklys.lt."
   }
 }

@@ -5,7 +5,8 @@ import json, os
 
 # ilgiausiai trunkančios parduotuvės – atskiruose darbuose; Biedronkos OCR padalintas į 3 dalis
 LT = [{"id": "rimi", "stores": "Rimi"}, {"id": "lidl", "stores": "Lidl"}, {"id": "maxima", "stores": "Maxima"},
-      {"id": "kitos", "stores": "IKI,Norfa,Promo,Šilas,Vynoteka"}]
+      {"id": "kitos", "stores": "IKI,Norfa,Promo,Šilas,Vynoteka"},
+      {"id": "maistas", "stores": "Aibė,Express Market,Čia,Kubas,Grūstė,Gulbelė,Bikuva,Koops,Tau,Jupoja"}]
 SHARDS = 3
 PL = [{"id": f"bied{i}", "stores": "Biedronka", "shard": f"{i}/{SHARDS}"} for i in range(SHARDS)] + \
      [{"id": "rossmann", "stores": "Rossmann"}, {"id": "kitos", "stores": "Kaufland,Lidl PL,Dino,POLOmarket,Aldi,Action"}]

@@ -347,6 +347,7 @@ button.srw:active{background:var(--chip)}
 .sheet.vt>div{animation:none}::view-transition-group(hero){animation-duration:.5s;animation-timing-function:var(--soft)}
 ::view-transition-new(sheet){animation:up .5s var(--soft)}::view-transition-old(sheet){animation:none;opacity:0}
 /* rinkimo įspėjimas, paryškinimas, stebėjimas, pasisveikinimas */
+.upr{font-size:14px;color:var(--mu);margin:4px 0 2px;font-variant-numeric:tabular-nums}.upr b{color:var(--tx);font-weight:650}.upr span{margin-left:4px}
 .dl.old{color:var(--warnt)}.dl.old .i{color:var(--warnt)}
 .hbw{display:flex;gap:6px;margin:12px 0 0}.hb{flex:1;min-width:0;display:flex;align-items:center;gap:10px;border:0;background:var(--warn);color:var(--warnt);border-radius:16px;padding:11px 13px;font-size:13.5px;font-weight:580;text-align:left;line-height:1.35}
 .hb span{flex:1;min-width:0}.hb .i{width:18px;height:18px}.hbx{flex:none;width:44px;border:0;border-radius:16px;background:var(--warn);color:var(--warnt);display:grid;place-items:center;padding:0}.hbx .i{width:16px;height:16px}
@@ -429,14 +430,18 @@ function valid(r){if(r.from&&r.from>today)return `<span class="tg soon">Nuo ${fd
  if(r.until==today)return `<span class="tg end">Baigiasi šiandien</span>`;
  return r.from&&r.until?`<span>${fd(r.from)}–${fd(r.until)}</span>`:r.until?`<span>iki ${fd(r.until)}</span>`:""}
 // kaina už kg / l; jei svorio ar tūrio nėra (arba tai skalbiklis, sauskelnės) – už vienetą: kiaušinį, ritinį, skalbimą, tabletę
-const CNT=/(\d+)\s*(?:x\s*(\d+)\s*)?(vnt|rit|ritin\w*|skalb\w*|tab|tabl\w*|kaps\w*)\.?(?![a-z])/;
+const CNT=/(\d+)\s*(?:x\s*(\d+)\s*)?(vnt|szt|sztuk\w*|rit|ritin\w*|rol(?:ek|ki|ka)|skalb\w*|pran|tab|tabl\w*|kaps\w*|par[ay]?)\.?(?![a-z])/;
 const fam=u=>u?(u.l=="kg"||u.l=="l"?"w":u.l):"";
-function unit(n,p){const t=norm(n),per=/skalb|sauskel|vystykl|\d\s*[-–]\s*\d+(?:\.\d+)?\s*kg/.test(t);
+function unit(n,p){const t=norm(n),per=/skalb|sauskel|vystykl|\bpran(ia|ie)?\b|pieluch|chusteczk|\d\s*[-–]\s*\d+(?:\.\d+)?\s*kg/.test(t);
+ // kaina už kg ar l parašyta pačiame pavadinime („…: g, 65,07 Eur/kg“) – imama tiesiai
+ const w=t.match(/(\d+(?:\.\d+)?)\s*(?:eur|€|zl)\s*\/\s*(kg|l)\b/);if(w)return{v:parseFloat(w[1]),l:w[2],q:0};
+ // sveriama prekė: „Mandarinai, 1 kl., kg“, „Pomarańcza kg“, „Mandarynka na wagę“ – kaina ir yra už kg
+ if(!per&&(/(^|[^0-9])\s*kg\.?$/.test(t)&&!/\d\s*kg\.?$/.test(t)||/\bna wage\b/.test(t)))return{v:p,l:"kg",q:1};
  const m=per?null:t.match(/(\d+(?:\.\d+)?)\s*(?:x\s*(\d+(?:\.\d+)?)\s*)?(kg|g|ml|l)\b/);
  if(m){const q=parseFloat(m[1])*(m[2]?parseFloat(m[2]):1);if(!q)return null;const u=m[3];
   return{v:u=="g"||u=="ml"?p/q*1000:p/q,l:u=="g"||u=="kg"?"kg":"l",q}}
  const c=t.match(CNT);if(!c)return null;const q=parseInt(c[1])*(c[2]?parseInt(c[2]):1);if(!(q>=2&&q<=1000))return null;
- return{v:p/q,l:/^rit/.test(c[3])?"rit.":/^skalb/.test(c[3])?"skalb.":"vnt.",q}}
+ return{v:p/q,l:/^(rit|rol)/.test(c[3])?"rit.":/^(skalb|pran)/.test(c[3])?"skalb.":/^par/.test(c[3])?"pora":"vnt.",q}}
 const SZ=/(\d+\s*[x×]\s*)?\d+(?:[.,]\d+)?(?:\s*[–-]\s*\d+(?:[.,]\d+)?)?\s*(kg|g|ml|l|vnt\.?|rit\.?|pak\.?)(?![\wąčęėįšųūž])/gi;
 const sizeOf=n=>{const m=n.match(SZ);if(!m)return"";const w=m.filter(x=>/(kg|g|ml|l)\b/i.test(x));return (w.length?w[w.length-1]:m[m.length-1]).replace(/\s+/g," ").trim()};
 // Tikslesnė ikona pagal pavadinimą (jei neatpažinta – kategorijos ikona). Tikrinama iš eilės.
@@ -828,9 +833,9 @@ function detail(id){const r=DB.rows[id];if(!r)return;const ct=catOf(r.c),inc=inC
  $("#sheetc").innerHTML=`<button class="shx" id="cl3" aria-label="Uždaryti">${IC("x")}</button><div class="det">
   ${r.img?`<div class="hero" id="pim3"><img src="${esc(r.img)}" alt="" referrerpolicy="no-referrer" data-g="${g}" onerror="imgFail(this);document.getElementById('sv3')?.parentNode.remove()"></div>`:`<div class="hero e">${IC(g)}</div>`}
   <h2>${esc(ttl(r))}</h2>${r.tr?`<div class="sum" style="margin:-2px 0 8px;font-size:14px">${esc(sub(r))} <span style="opacity:.6">${ltMain(r)?"(originalus pavadinimas)":"(automatinis vertimas)"}</span></div>`:""}
-  <div class="meta">${SM(r.s)}${r.sz?`<span class="tg sz">${esc(r.sz)}</span>`:""}${r.u?`<span class="tg">${money(r.u.v)}/${r.u.l}</span>`:""}<span class="tg">${IC(CATIC[r.c]||"shopping-basket")}${esc(ct.name)}</span>${r.until==today||r.from>today?valid(r):""}</div>
+  <div class="meta">${SM(r.s)}${r.sz?`<span class="tg sz">${esc(r.sz)}</span>`:""}<span class="tg">${IC(CATIC[r.c]||"shopping-basket")}${esc(ct.name)}</span>${r.until==today||r.from>today?valid(r):""}</div>
   ${r.grp?`<div class="dpr"><span class="gp">${r.off?"−"+r.off+" %":esc(r.deal)}</span><span class="sum">${r.off?"nuolaida grupei":"akcija"}</span></div>${gdeal(r.deal)?`<div style="margin:6px 0"><span class="deal">${esc(gdeal(r.deal))}</span></div>`:""}<div class="sum" style="margin:6px 0">Nuolaida taikoma nurodytoms prekėms – tikslios kainos leidinyje nėra, ji priklauso nuo pasirinktos prekės.</div>`
-   :`<div class="dpr">${PZ(r.price)}${pnote(r)?`<small class="pn" style="font-size:15px">${pnote(r)}</small>`:""}${r.old?`<s>${money(r.old)}</s><span class="sv">−${r.off} %</span>`:""}</div>${DB.currency=="PLN"?`<div class="sum">≈ ${eur(r.price/DB.rate)}</div>`:""}${r.deal?`<div style="margin:8px 0 2px"><span class="deal" style="font-size:12.5px;padding:3px 9px">${esc(r.deal)}</span></div>`:""}`}
+   :`<div class="dpr">${PZ(r.price)}${pnote(r)?`<small class="pn" style="font-size:15px">${pnote(r)}</small>`:""}${r.old?`<s>${money(r.old)}</s><span class="sv">−${r.off} %</span>`:""}</div>${DB.currency=="PLN"?`<div class="sum">≈ ${eur(r.price/DB.rate)}</div>`:""}${r.u?`<div class="upr"><b>${money(r.u.v)}</b> už ${r.u.l=="kg"||r.u.l=="l"?"1 "+r.u.l:r.u.l=="pora"?"porą":"1 "+r.u.l}${DB.currency=="PLN"&&DB.rate?` <span>≈ ${eur(r.u.v/DB.rate)}</span>`:""}</div>`:""}${r.deal?`<div style="margin:8px 0 2px"><span class="deal" style="font-size:12.5px;padding:3px 9px">${esc(r.deal)}</span></div>`:""}`}
   <div class="dl">${IC("calendar")}<span>${r.from||r.until?"Galioja <b>"+(r.from&&r.until?fd(r.from)+" – "+fd(r.until):r.from?"nuo "+fd(r.from):"iki "+fd(r.until))+"</b>":"Galiojimas nenurodytas"}</span></div>${srcRow(r)}${prot(r)?`<div class="dl">${IC("dumbbell")}<span>Baltymų už 1 €: <b class="pg">≈ ${prot(r)} g</b></span></div>`:""}
   <div id="adv3">${advHtml(r,null)}</div><div class="phc" id="phc" data-id="${r.id}" hidden></div>
   ${r.img||/^https:/.test(r.link||"")?`<div class="imgb">${r.img?`<button class="btn gh" id="sv3">${IC("download")}Išsaugoti nuotrauką</button>`:""}${r.link&&/^https:/.test(r.link)?`<a class="btn gh" href="${esc(r.link)}" target="_blank" rel="noopener">${IC("doc")}Leidinio puslapis</a>`:""}</div>`:""}${simHtml(r)}</div>
