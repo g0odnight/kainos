@@ -18,6 +18,9 @@ JUNK = re.compile(r"zawiera \d+ ?gram|czystego alkoholu|alkoholu etylowego|jest 
                   r"sprzedaż (alkoholu|napojów alk)|szkodzi zdrowiu|cena regularna$|przy zakupie|^\W*polski\W*$|^\W*[\d\s]+(są|sa)\b|^to wychodzi|^tanio!?$|codziennie niskie ceny|\bbiedronka\b.{0,20}$|^\W*(nasz[aą] spiżarnia|codziennie niskie ceny)\W*\w?\W*$|^[<>{}\[\]|\\~^=]|\ufffd", re.I)
 
 STRONG = [
+    # prekės ženklai, pagal kuriuos skyrius aiškus (pats ženklas verčiant ir ieškant pagrindinio žodžio išimamas)
+    ("kosmetika", r"\bcolgate\b"), ("buitine", r"płyn myjący|robotów mopuj|rol(k\w*|ek) do (czyszczenia )?ubrań"), ("zuvis", r"\brybhand\b"),
+    ("vaikai", r"toys for boys|piratix|fuggler|znikopis|\bauto\b.{0,12}(jeep|z napędem)"), ("saldumynai", r"\bdelicje\b|raffaello|toffifee|zozole|bombonier"),
     ("vaikai", r"littlest pet|kr[óo]lik .{0,20}(wzor|kolor)|zdalnie sterowa|kopark|wywrotk"),
     ("namai", r"\btefal\b|\bnaczyń\b(?!.{0,12}(zmywar|\d+ ?(ml|l)\b))(?<!mycia naczyń)(?<!do naczyń)|\bserafin\b|wózek transport|\blampk|odmrażacz|^opask|\bbalon(y|ów)?\b|patyczki zapachow"),
     ("namai", r"komet|fajerwerk|petard|zimne ognie|wyrzutni\w* .{0,40}efekt|\bpluszak\w* dla (psa|kota)"),
@@ -145,6 +148,12 @@ if pl_dict.EXT.get("brands"):   # savaitinės peržiūros prekės ženklai
     KNOWN_BRANDS = re.compile(KNOWN_BRANDS.pattern + "".join(r"|(?<!\w)" + re.escape(b) + r"(?!\w)" for b in pl_dict.EXT["brands"]), re.I)
 
 
+# kai pavadinime liko tik prekės ženklai („Coca-Cola, Fanta, Sprite“)
+BRAND_CAT = [("gerimai", r"coca[- ]cola|\bpepsi\b|\bfanta\b|\bsprite\b|mirinda|schweppes|\bkinley\b|\b7 ?up\b|oshee|red bull|\bmonster\b(?=.*\d ?m?l)|monster (energy|ultra)|hellena|cisowianka|ustronianka|piccolo"),
+             ("saldumynai", r"ferrero|\bmerci\b|knoppers|\bmentos\b|\bmilka\b|\bkinder\b|\bwawel\b|michaszki|fruktonada|\bskittles\b|\bsnickers\b|\btwix\b|\bmars\b"),
+             ("bakaleja", r"pasta la vista|\blubella\b"), ("gyvunai", r"\bwhiskas|\bfelix\b|\bpedigree")]
+
+
 def _head_cat(tok):
     for w, c, exact in _HEAD:
         if (tok == w) if exact else tok.startswith(w): return c
@@ -202,6 +211,7 @@ def classify(name, vocab=None, lt_cat=None, store=""):
         if not c:
             # sudėtiniai: „krem orzechowy“, „owoce morza“…
             if re.search(r"owoce morza", n): c = "zuvis"
+    if not c: c = next((x for x, rx in BRAND_CAT if re.search(rx, n)), None)
     if c == "vaisiai" and re.search(r"kiszon|konserw|marynow|w (puszce|słoiku|zalewie|syropie)|krojone", n): c = "konservai"
     if c == "vaisiai" and re.search(r"suszon|kandyzow", n): c = "bakaleja"
     if c == "mesa" and re.search(r"\bpizz", n): c = "saldyta"

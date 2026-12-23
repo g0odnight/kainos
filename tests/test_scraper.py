@@ -5,7 +5,7 @@ import contextlib, copy, datetime, io, json, os, pathlib, sys, tempfile, unittes
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT / "scraper")); sys.path.insert(0, str(ROOT / "tests"))
 os.environ["DRY"] = "true"      # health.py nesiunčia pranešimų
-import categories, pl_cat, pl_dict, pl_lt, health, validate_data
+import biedronka, categories, history, pl_cat, pl_dict, pl_lt, health, validate_data
 
 try:
     import scrape_pl          # reikia playwright paketo (importuojamas modulio pradžioje)
@@ -77,6 +77,14 @@ class PlDict(unittest.TestCase):
     def test_zodynas(self):
         self.assertEqual(pl_dict.word("masło"), "sviestas")
         self.assertEqual(pl_dict.word("ser"), "sūris")
+
+    def test_klaidingas_automatinis_vertimas_pakeiciamas(self):
+        """Tikri nesusipratimai: automatinis vertimas apie ką kita – imamas žodynas."""
+        for pl, mt, lt in [("krówka mleczna luz", "šviežių vištų medus", "pieno karvutės (saldainiai) sveriamos"), ("praliny orzechowe", "ferero prinines", "riešutų šokoladiniai saldainiai"),
+                           ("filety śledziowe w śmietanie", "menkių filė grietinėlės", "silkių filė grietinėje")]:
+            self.assertEqual(pl_dict.choose(pl, mt), lt, pl)
+        self.assertTrue(pl_lt._invented("Bochen w stylu rustykalnym", "weather forecast"))
+        self.assertEqual(pl_lt.prepare("Napój gazowany Coca Cola, Fanta lub Sprite", pl_cat.Vocab(["napój gazowany lub"], pl_lt.WORDS))[0], "napój gazowany")
 
     def test_derinimas_ir_linksniai(self):
         """Žodis po žodžio verčiamas pavadinimas turi būti taisyklingas: giminė, skaičius, linksnis ir pažyminio vieta."""
@@ -160,6 +168,27 @@ class Ocr(unittest.TestCase):
 
 
 @unittest.skipIf(scrape_pl is None, "nėra playwright")
+class Kiekiai(unittest.TestCase):
+    """Biedronka: pakuotės dydis iš kainos už kg / l, kuri leidinyje visada parašyta po pavadinimu."""
+    def test_dydis_is_kainos_uz_kg(self):
+        for price, line, size in [(3.79, "37,90 zł/kg", "100 g"), (5.99, "29,95 zł/kg", "200 g"), (12.99, "1,30 zł/100 g", "1 kg"), (2.49, "7,55 zł/l", "330 ml"),
+                                  (6.99, "3,50 zł/l", "2 l"), (22.99, "44,21 zł/kg", "520 g")]:
+            self.assertEqual(biedronka._size(price, ["Pavadinimas", line]), size, line)
+
+    def test_nepatikimas_dydis_nerasomas(self):
+        self.assertEqual(biedronka._size(9.99, ["18,33 zł/l"]), "")                                  # 545 ml – blogai perskaityta kaina
+        self.assertEqual(biedronka._size(12.99, ["Cena za 1 kg przed obniżką: 64,90 zł/kg"]), "")    # sena kaina
+
+    def test_istorija_pereina_prie_pavadinimo_su_dydziu(self):
+        with tempfile.TemporaryDirectory() as d:
+            here, history.HERE = history.HERE, pathlib.Path(d) / "scraper"; history.HERE.mkdir()
+            try:
+                out = lambda n: {"stores": ["B"], "items": [[0, n, 5.99, "l", "", "", None, 0, ""]]}
+                history.apply(out("Masło Ekstra"), "xx", datetime.date(2026, 12, 1))
+                self.assertEqual(history.apply(out("Masło Ekstra, 200 g"), "xx", datetime.date(2026, 12, 2))["fs"], [1])
+            finally: history.HERE = here
+
+
 class Dublikatai(unittest.TestCase):
     def test_lieka_viena_su_data(self):
         r = {"Dino": [{"name": "Masło Extra 200 g", "price": 5.99, "from": "2026-12-21", "until": "", "deal": ""},

@@ -59,6 +59,11 @@ def apply(out, country, day=None, save=True):
     fs, lo, ap = [], [], []
     # ta pati prekė gali būti kelis kartus (kortelės / be kortelės, keli leidiniai) – istorijai imama mažiausia dienos kaina
     keys = [key(out["stores"][it[0]], it[1]) for it in out["items"]]
+    # pavadinimas papildytas kiekiu („…, 200 g“) – ta pati prekė: ankstesnė istorija perkeliama
+    kset = set(keys)
+    for k in kset - hist.keys():
+        b = re.sub(r",? \d+(?:[.,]\d+)? ?(?:kg|g|ml|l)$", "", k)
+        if b != k and b in hist and b not in kset: hist[k] = hist.pop(b)
     dmin = {}
     for k, it in zip(keys, out["items"]):
         if it[2] is not None: dmin[k] = min(dmin.get(k, it[2]), it[2])

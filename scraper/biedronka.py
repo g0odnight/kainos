@@ -107,8 +107,9 @@ def _tscore(ls):
     return sum(1 if re.fullmatch(r"[A-ZĄĆĘŁŃÓŚŹŻ]?[a-ząćęłńóśźż]{2,}", w) else 0.3 if len(w) >= 3 and re.search(r"[aeiouyąęó]", w, re.I) else -0.3 for w in ws)
 
 
-def _text(img, names=False):
-    """Tekstas iš srities: tamsus tekstas ant šviesaus, šviesus ant tamsaus ir vien baltos raidės (balta ant raudono)."""
+def _text(img, names=False, every=None):
+    """Tekstas iš srities: tamsus tekstas ant šviesaus, šviesus ant tamsaus ir vien baltos raidės (balta ant raudono).
+    every – sąrašas, į kurį sudedamos visų variantų eilutės (kainai už kg / l ieškoti)."""
     best, bs = [], -9
     a = np.asarray(img.convert("RGB")).astype(np.int16)
     for mode in ((0, 1, 2) if names else (0, 1)):
@@ -121,6 +122,7 @@ def _text(img, names=False):
         b = io.BytesIO(); g.save(b, "PNG")
         t = subprocess.run(["tesseract", "stdin", "stdout", "-l", "pol", "--psm", "6"], input=b.getvalue(), capture_output=True, timeout=60).stdout.decode("utf-8", "replace")
         ls = [re.sub(r"\s+", " ", x).strip() for x in t.splitlines() if x.strip()]
+        if every is not None: every += ls
         sc = _tscore(ls) if names else sum(len(re.findall(r"[a-ząćęłńóśźż0-9]{2,}", x, re.I)) for x in ls)
         if sc > bs: best, bs = ls, sc
     return best
@@ -139,6 +141,8 @@ def _clean_tokens(x):
 
 def _name_from(lines):
     out = []
+    # po pavadinimo visada eina kaina už kg / l; kai ji perskaityta, pavadinimas gali būti ir ilgesnis nei 3 eilutės
+    end = next((i for i, x in enumerate(lines) if i and re.search(r"\d\s*z[łltI1!]?\s*/", x)), 0); lim = 5 if 3 < end <= 6 else 3
     for raw in lines:
         for x in [p.strip() for p in raw.split("|")]:
             if not x or SKIP_LN.search(x): continue
@@ -149,7 +153,7 @@ def _name_from(lines):
             if not re.search(r"[A-Za-ząćęłńóśźżĄĆĘŁŃÓŚŹŻ]{3}", x): continue
             if not out and not re.match(r"[A-ZĄĆĘŁŃÓŚŹŻ]", x): continue
             out.append(x)
-            if len(out) >= 3: return _fin(out)
+            if len(out) >= lim: return _fin(out)
     return _fin(out)
 
 
@@ -158,6 +162,32 @@ def _fin(out):
     n = re.sub(r"\s+,", ",", n)
     n = re.sub(r"(,\s*\d{1,2})+$", "", n).strip(" ,")   # „…, 5“ – nuskaityti kiekio likučiai
     return n if len(re.findall(r"[A-Za-ząćęłńóśźż]", n)) >= 5 else ""
+
+
+UPRICE = re.compile(r"(?<![\d,.])(\d{1,3}(?: \d{3})?)\s?[,.]\s?(\d{2})\s*z[łltI1!]?\s*[/1I|l]\s*(kg|[1lI] ?kg|[lI]\b|[1I] ?[lI]\b|100 ?g|100 ?ml)", re.I)
+SIZE_RX = re.compile(r"\d\s*(?:kg|g|ml|l|szt|rolek|sztuk)\b", re.I)
+
+
+def _size(price, lines):
+    """Kiekis iš kainos už kg / l prie pavadinimo („29,95 zł/kg“, kaina 5,99 → „200 g“). "" – nėra ar nepatikima."""
+    for t in lines:
+        for m in UPRICE.finditer(t):
+            u = int(m.group(1).replace(" ", "")) + int(m.group(2)) / 100
+            if re.search(r"przed|poza|najni|cena", t[:m.start()], re.I) or not u: continue      # sena kaina už kg
+            un = m.group(3).lower().replace(" ", ""); vol = "kg" not in un and "g" not in un
+            if "100" in un: u *= 10
+            q = price / u * 1000
+            if not 8 <= q <= 12000: continue
+            err = 0.006 / price + 0.006 / u + 0.002                                          # kainų apvalinimas iki grašo
+            # tik įprasti pakuočių dydžiai: „545 ml“ dažniausiai reiškia blogai perskaitytą kainą už litrą
+            steps = (1000, 500, 250, 100, 50, 25, 10, 5) if q <= 202 else (1000, 500, 250, 100, 50, 25, 10) if q <= (510 if vol else 1010) else (1000, 500, 250, 100, 50) if q <= 1010 else (1000, 500, 250, 100)
+            step = next((st for st in steps if abs(round(q / st) * st - q) <= q * err and round(q / st)), None)
+            if not step and vol and abs(q - 555) <= q * err: step = 555
+            if not step: continue
+            v = round(q / step) * step
+            if v >= 1000: return f"{v / 1000:g} ".replace(".", ",") + ("l" if vol else "kg")
+            return f"{v} " + ("ml" if vol else "g")
+    return ""
 
 
 SHORT_OK = {"z", "w", "i", "na", "do", "od", "lub", "ze", "we", "g", "kg", "ml", "l", "szt", "op", "xl", "1", "2", "3"}
@@ -275,10 +305,14 @@ def parse_price_tags(a, heads, year):
             if q: parts.append(f"perkant {q.group(1)} vnt.")
             deal = ", ".join(parts)
         # pavadinimas: po lentele, o jei nėra – dešinėje
-        cands = [_name_from(_text(Image.fromarray(a[y1:min(H, y1 + int(h * 1.3)), max(0, x0 - 10):min(W, x0 + int(w * 2.3))].astype("uint8")), True)),
-                 _name_from(_text(Image.fromarray(a[max(0, hy0 - int(h * 0.15)):min(H, y1 + int(h * 0.3)), x1:min(W, x1 + int(w * 1.9))].astype("uint8")), True))]
+        ev = [[], []]
+        cands = [_name_from(_text(Image.fromarray(a[y1:min(H, y1 + int(h * 1.3)), max(0, x0 - 10):min(W, x0 + int(w * 2.3))].astype("uint8")), True, ev[0])),
+                 _name_from(_text(Image.fromarray(a[max(0, hy0 - int(h * 0.15)):min(H, y1 + int(h * 0.3)), x1:min(W, x1 + int(w * 1.9))].astype("uint8")), True, ev[1]))]
         name = max(cands, key=_nscore)
         if _nscore(name) < 1.5: continue
+        if not SIZE_RX.search(name) and not re.search(r"na ?wag", name, re.I):      # pavadinime kiekio nėra – iš kainos už kg / l po pavadinimu
+            sz = _size(price, ev[cands.index(name)])
+            if sz: name += ", " + sz
         # sena kaina: „Cena za 1 szt. poza promocją: 15,99“
         old = None
         reg = a[max(0, y0 - h):min(H, y1 + int(h * 1.6)), max(0, x0 - 20):min(W, x1 + int(w * 1.8))]

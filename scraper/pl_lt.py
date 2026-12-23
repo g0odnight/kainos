@@ -96,6 +96,8 @@ def prepare(name, vocab):
     t = re.sub(r"[®™*]", " ", t)
     t = re.sub(r"\s+([,.;:])", r"\1", re.sub(r"\s+", " ", t))
     t = re.sub(r"([,;:])(?:\s*[,;:])+", r"\1", t).strip(" ,.;:-–|/+")
+    # išėmus prekės ženklus lieka kabantys jungtukai: „napój gazowany , lub“
+    t = re.sub(r"^(?:(?:lub|albo|i|oraz)\b[\s,]*)+|(?:[\s,]*\b(?:lub|albo|i|oraz))+$", "", re.sub(r"\b(lub|albo|i|oraz)(?:[\s,]+(?:lub|albo|i|oraz))+\b", r"\1", t, flags=re.I), flags=re.I).strip(" ,.;:-–|/+")
     t = t.lower()
     return t, sizes, [b for b in brands if not re.fullmatch(r"tanio!?", b, re.I)]
 
@@ -165,6 +167,8 @@ def _invented(src, mt):
     """Automatinis vertimas prisigalvojo: santrumpa didžiosiomis, kurios nėra originale („AK Advento kalendorius“),
     ar liko angliškas žodis („pusiau crinkled“)."""
     low = src.lower()
+    # „weather forecast“, „pseudocellata“ – svetimi žodžiai, kurių originale nėra
+    if any(re.search(r"[wqx]", w) and w not in low for w in re.findall(r"[^\W\d_]{3,}", mt.lower())): return True
     for w in re.findall(r"[^\W\d_]{2,}", mt):
         if w.isupper() and w.lower() not in low: return True
         if w.lower() in EN and w.lower() not in low: return True
