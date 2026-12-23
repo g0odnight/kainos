@@ -62,8 +62,8 @@ def apply(out, country, day=None, save=True):
     # pavadinimas papildytas kiekiu („…, 200 g“) – ta pati prekė: ankstesnė istorija perkeliama
     kset = set(keys)
     for k in kset - hist.keys():
-        b = re.sub(r",? \d+(?:[.,]\d+)? ?(?:kg|g|ml|l)$", "", k)
-        if b != k and b in hist and b not in kset: hist[k] = hist.pop(b)
+        for b in (re.sub(r",? \d+(?:[.,]\d+)? ?(?:kg|g|ml|l)$", "", k), re.sub(r"(\d),(\d)", r"\1, \2", k)):      # ir „1, 5 kg“ -> „1,5 kg“
+            if b != k and b in hist and b not in kset: hist[k] = hist.pop(b); break
     dmin = {}
     for k, it in zip(keys, out["items"]):
         if it[2] is not None: dmin[k] = min(dmin.get(k, it[2]), it[2])

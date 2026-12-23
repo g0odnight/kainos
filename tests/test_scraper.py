@@ -181,6 +181,11 @@ class Kiekiai(unittest.TestCase):
                                   (6.99, "3,50 zł/l", "2 l"), (22.99, "44,21 zł/kg", "520 g")]:
             self.assertEqual(biedronka._size(price, ["Pavadinimas", line]), size, line)
 
+    def test_desimtainis_kablelis_lieka(self):
+        self.assertEqual(biedronka._name_from(["Pomarańcze,opak. 1,5 kg", "3,99 zł/kg"]), "Pomarańcze, opak. 1,5 kg")
+        self.assertEqual(biedronka._fin(["Napój gazowany", "1,75"]), "Napój gazowany 1,75")
+        self.assertEqual(biedronka._fin(["Ser plastry", "Morski, 5"]), "Ser plastry Morski")
+
     def test_nepatikimas_dydis_nerasomas(self):
         self.assertEqual(biedronka._size(9.99, ["18,33 zł/l"]), "")                                  # 545 ml – blogai perskaityta kaina
         self.assertEqual(biedronka._size(12.99, ["Cena za 1 kg przed obniżką: 64,90 zł/kg"]), "")    # sena kaina

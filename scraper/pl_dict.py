@@ -429,7 +429,7 @@ universalus užpilamas vaikiškas valdomas valgomas valomasis vanilinis veganiš
 tirpus drėgnas išvalytas skustas sveriamas birus pakuotas egzotinis nešukuotas lieknas ekologiškas sultingas saldžiarūgštis
 norvegiškas argentinietiškas tropinis aromatingas smulkintas spaustas plonas slaviškas daugiagrūdis senoviškas granuliuotas sodrus kilpinis termoaktyvus pažeistas intensyvus gaivinantis daugkartinis apvalus
 neslystantis sieninis teminis plaukiojantis hipoalerginis plaunamasis prabangus užpakalinis neutralizuojantis stiprinantis maitinantis raminantis atkuriantis valantis glotninantis dvifazis specializuotas
-turistinis kelioninis čigoniškas ilgagrūdis lubinis viskoelastinis dažantis įspūdingas maskuojantis delikatesinis""".split())
+turistinis kelioninis čigoniškas ilgagrūdis lubinis viskoelastinis dažantis įspūdingas maskuojantis delikatesinis rinktinis""".split())
 _FPL = {"žuvys", "sultys", "krosnys", "ausys", "durys", "akys"}
 # kilmininkas (pažyminys: „kakavos milteliai“), ne daugiskaitos vardininkas
 _GEN = set("""mėsos duonos kavos arbatos vonios žuvies kakavos jūros baltijos grietinėlės grietinės varškės šeimos žemės sprandinės laktozės speltos menkės lašišos odos druskos rūkyklos

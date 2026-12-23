@@ -133,7 +133,7 @@ SKIP_LN = re.compile(DAYS + r"|\d{1,2}\.\d{1,2}\s*[-–]|\b(OD|DO)\s*\d{1,2}[.,]
 
 
 def _clean_tokens(x):
-    toks = re.sub(r",(?=\S)", ", ", x).split()
+    toks = re.sub(r"(?<!\d),(?=\S)|,(?=[^\s\d])", ", ", x).split()      # „1,5 kg“ lieka kartu
     keep = [t for t in toks if re.fullmatch(r"[A-Za-ząćęłńóśźżĄĆĘŁŃÓŚŹŻ'’-]{2,}[,.]?|\d+(?:[,.]\d+)?[,.]?|[gl]|kg|ml|szt\.?|opak\.?|op\.?|[zwi]|x\d+|\d+x\d+", t)
             and (len(t) < 3 or re.search(r"[aeiouyąęó\d]", t, re.I))]
     return " ".join(keep)
@@ -160,7 +160,7 @@ def _name_from(lines):
 def _fin(out):
     n = re.sub(r"\s+", " ", " ".join(out)).strip(" ,.;:-|")
     n = re.sub(r"\s+,", ",", n)
-    n = re.sub(r"(,\s*\d{1,2})+$", "", n).strip(" ,")   # „…, 5“ – nuskaityti kiekio likučiai
+    n = re.sub(r"(?:(?<!\d),\s*\d{1,2}|,\s+\d{1,2})+$", "", n).strip(" ,")   # „…, 5“ – nuskaityti kiekio likučiai
     return n if len(re.findall(r"[A-Za-ząćęłńóśźż]", n)) >= 5 else ""
 
 
