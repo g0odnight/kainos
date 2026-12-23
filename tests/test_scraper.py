@@ -92,6 +92,14 @@ class PlDict(unittest.TestCase):
             self.assertEqual(pl_lt.compose(*a), lt)
         self.assertNotEqual(pl_cat.classify("Kurkuma 100g", None, "kita"), "kita")
 
+    def test_sveriamos_prekes_svoris(self):
+        """Dėžės ar gabalo svoris lietuviškame pavadinime nerodomas – kaina yra už 1 kg."""
+        V = pl_cat.Vocab([])
+        for n, t in [("Cukierki Zozole Cola 8,5kg luz", "cukierki"), ("Ser salami max. 2kg", "ser salami"), ("Śledź solony 4kg luz", "śledź solony luz"), ("Ser tł max4kg", "ser")]:
+            text, sizes, _ = pl_lt.prepare(n, V)
+            self.assertEqual(sizes, ["1 kg"], n); self.assertTrue(text.startswith(t.split()[0]) and not any(c.isdigit() for c in text) and "max" not in text, text)
+        self.assertEqual(pl_lt.prepare("Napój Pepsi Max 330ml", V)[1], ["330ml"])
+
     def test_derinimas_ir_linksniai(self):
         """Žodis po žodžio verčiamas pavadinimas turi būti taisyklingas: giminė, skaičius, linksnis ir pažyminio vieta."""
         for pl, lt in {"winogrono jasne bezpestkowe": "vynuogės šviesios be sėklų", "filet z kurczaka": "vištienos filė", "kiełbasa wieprzowa wędzona": "kiaulienos dešra rūkyta",

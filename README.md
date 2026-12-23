@@ -23,9 +23,10 @@ Grupinės nuolaidos be konkrečios kainos („-30 % visiems šampūnams“) rodo
 
 - Paieška lietuviškai: žodis randa savo linksnius („pienas“ → pieno, pienu), bet ne vedinius („pieninis“, „sūrelis“),
   įvardžiuotines formas („raudonas vynas“ → „Raudonasis vynas“), leidinių sutrumpinimus („višt.“, „kiaul.“, „sausk.“) ir sinonimus (vištiena ↔ viščiukų broilerių, malta mėsa ↔ faršas / smulkinta).
-  Ieškant numatytas rūšiavimas „Tinkamiausi“: pirma prekės, kurių pavadinime žodis toks, kaip parašytas („Sūris DŽIUGAS“),
-  tada kitos formos („Sūrio lazdelės“), po skirtuko „Kiti atitikmenys“ – kur žodis tik paminėtas („Bandelė su sūriu“);
-  tame pačiame lygyje – dažniausios kategorijos ir pigiausios pirma.
+  Ieškant numatytas rūšiavimas „Tinkamiausi“: pirma – tikrai ta prekė (ta pati taisyklė kaip pirkinių sąraše: „faršas“ – ne
+  „Malta kava“, „paprika“ – ne „Malta paprika, 25 g“), pigiausia už kg / l / vnt., po to „Kiti atitikmenys“, kur žodis tik paminėtas.
+  Tinka ir atvirkščiai parašytos frazės: „sultys apelsinų“, „kava malta“, „kremas veidui“.
+- Kaina už kg: „8,5kg luz“, „max. 2kg“, „~2,5 kg“, „Apie 1,8–2,5 kg“ pavadinime – dėžės ar gabalo svoris, o kaina yra už 1 kg (`byKg`).
 - Parduotuvių ir kategorijų filtrai, ieškant – greiti kategorijų mygtukai iš rezultatų.
 - Greitas paleidimas: rodomi telefone išsaugoti duomenys, naujesni parsiunčiami fone („Kainos atnaujintos“). Programėlė veikia ir
   be interneto (`sw.js`): puslapis atidaromas iš telefono iškart, nauja versija parsiunčiama fone ir pasiūloma „Atnaujinti“.

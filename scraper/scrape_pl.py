@@ -186,7 +186,10 @@ def p_polo(t):
     m = re.search(r"^(\d{1,5})\s*/\s*(?:\d+\s*)?([A-ZĄĆĘŁŃÓŚŹŻ]+)", t, re.M | re.I)
     if not m: return None
     s = m.group(1); price = int(s[:-2] or 0) + int(s[-2:]) / 100
-    if m.group(2).upper() == "KG" and not SIZE.search(name): name += ", 1 kg"
+    if m.group(2).upper() == "KG":
+        if not SIZE.search(name): name += ", 1 kg"
+        # „Mango 4 kg“ – dėžės svoris, o kaina už kg („8,5kg luz“, „max. 2kg“ programėlė atpažįsta pati)
+        elif re.search(r"\d\s*kg\b", name, re.I) and not re.search(r"\bluz(em)?(?![a-z])|\bmax\b|\b1\s*kg\b", name, re.I): name += ", kg"
     mg = re.search(r"(\d+)\s*\+\s*(\d+)\s*GRATIS", t, re.I)
     if mg: deal.append(f"{mg.group(1)}+{mg.group(2)} gratis")
     if re.search(r"POLOKART", t, re.I): deal.append("su POLOkarta")

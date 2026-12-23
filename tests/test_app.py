@@ -86,6 +86,34 @@ class App(unittest.TestCase):
             pg.evaluate(f"tab({t})"); pg.wait_for_timeout(200)
         pg.evaluate("tab(3)"); self.assertIn("Kainų duomenys", pg.inner_text("#info"))
 
+    def test_paieskos_tvarka(self):
+        """Pirmiausia – tikrai ta prekė, pigiausia už kg (kaip pirkinių sąraše); kitos, kur žodis tik paminėtas, – po „Kiti atitikmenys“."""
+        N = [("Malta kava JACOBS, 100 g", 2.4, "kava"), ("EKSTRA kiaulienos faršas, 1 kg", 3.99, "mesa"), ("Šviežia smulkinta jautiena, 400 g", 3.5, "mesa"),
+             ("Cinamoninis cukrus DR. OETKER, 20 g", .23, "bakaleja"), ("Cukrus NS, 1 kg", .69, "bakaleja"), ("Vanilinis cukrus, 16 g", .22, "bakaleja"),
+             ("Bulvės sveriamos, 1 kg", .99, "vaisiai"), ("Fasuotos bulvės, 2 kg", 2.19, "vaisiai"), ("Bulvių krakmolas, 500 g", .8, "bakaleja"),
+             ("Šokoladas VELICHE, 10 kg", 12.94, "saldumynai")] + [(f"Šokoladas {b}, 100 g", 1 + i / 10, "saldumynai") for i, b in enumerate(("MILKA", "RITTER", "KARŪNA", "MIO", "MANGO"))]
+        pg = self.open()
+        pg.evaluate("""N=>{const C=[...new Set(N.map(x=>x[2]))];sel=new Set(['A']);NOCARD=new Set();HID=new Set();DB={...DB,stores:['A'],cats:C.map(id=>({id,name:id,icon:''})),_voc:null,_nm:null,_df:null};DBV++;
+          DB.rows=mkRows({stores:['A'],cats:DB.cats,items:N.map(x=>[0,x[0],x[1],'l','','',null,C.indexOf(x[2]),''])})}""", N)
+        def top(q): return pg.evaluate("q=>{$('#q').value=Q=q;drawList();return cur.map(r=>r.name.split(',')[0])}", q)
+        self.assertEqual(top("faršas"), ["EKSTRA kiaulienos faršas", "Šviežia smulkinta jautiena", "Malta kava JACOBS"])
+        self.assertIn("Kiti atitikmenys", pg.inner_text("#res")); self.assertIn("Pigiausia už kg", pg.inner_text("#res"))
+        self.assertEqual(top("cukrus"), ["Cukrus NS", "Cinamoninis cukrus DR. OETKER", "Vanilinis cukrus"])
+        self.assertEqual(top("bulvės"), ["Bulvės sveriamos", "Fasuotos bulvės", "Bulvių krakmolas"])
+        self.assertEqual(top("šokoladas")[-1], "Šokoladas VELICHE")   # „10 kg“ – klaidingas kiekis šaltinyje
+        self.assertEqual(len(top("bul")), 3)                          # nebaigtas rašyti žodis
+
+    def test_sveriamos_prekes_kaina_uz_kg(self):
+        """„8,5kg luz“, „max. 2kg“, „~2,5 kg“ – dėžės ar gabalo svoris, kaina yra už 1 kg (ir menu_check.py)."""
+        L = [("Cukierki Zozole Cola 8,5kg luz", 11.9, "saldumynai", "A", 11.9), ("Ser Królewski max. 5kg", 32.9, "pienas", "A", 32.9), ("Mocarelos sūris HOCHLAND, ~2,5 kg", 6.2, "pienas", "Promo", 6.2),
+             ("Avienos kumpis, Apie 1,8-2,5 kg", 16.99, "mesa", "Lidl", 16.99), ("IŠKYLOS užkandžių rinkinys, ~1,2 kg", 12, "uzkandziai", "Grūstė", 10), ("Sultys GRANINI,75 l", 1.5, "gerimai", "A", 2),
+             ("Jūrgaidžio filė, 100–150 g, 1 kg", 7.99, "saldyta", "Promo", 7.99), ("Rowerek max 25 kg", 199, "vaikai", "A", None), ("Miltai, 2 kg", 1.5, "bakaleja", "A", .75), ("Napój Pepsi Max 330ml", 3.3, "gerimai", "A", 10)]
+        pg = self.open()
+        got = pg.evaluate("""L=>{const C=[...new Set(L.map(x=>x[2]))],S=[...new Set(L.map(x=>x[3]))];return mkRows({stores:S,cats:C.map(id=>({id})),items:L.map(x=>[S.indexOf(x[3]),x[0],x[1],'l','','',null,C.indexOf(x[2]),''])}).map(r=>r.u&&Math.round(r.u.v*100)/100)}""", L)
+        self.assertEqual(got, [x[4] for x in L])
+        for n, p, c, st, v in L:
+            if v is not None: self.assertAlmostEqual(menu_check.unit(n, p, st, c), v, 2, n)
+
     def test_rasybos_klaida(self):
         pg = self.open()
         pg.fill("#q", "jogrutas"); pg.wait_for_timeout(900)
@@ -181,13 +209,15 @@ class App(unittest.TestCase):
              ("Malta kava LAVAZZA, 250 g", 4.89, "kava"), ("IKI kalakutienos faršas, 500 g", 2.79, "mesa"), ("Kavos pupelės PELLINI, 500 g", 10.99, "kava"), ("Juodosios pupelės RIMI, 400 g", .79, "konservai"),
              ("Kačių kraikas TOFU BELOCAT, 6 l", 3.39, "gyvunai"), ("Mocarelos sūris FORMAGIA 125g", .99, "pienas"), ("Pica FRYTASTIC su jaut., mocar., piev., 210 g", 1.59, "saldyta"),
              ("Glaistytas varškės sūrelis MAGIJA, 40 g", .43, "pienas"), ("Varškė ŽEMAITIJOS, 180 g", 1.09, "pienas"), ("Ant kraiko laikomų vištų kiaušiniai, 10 vnt.", 1.69, "pienas"),
+             ("Apelsinų sultys CIDO, 1 l", 1.79, "gerimai"), ("Maitinamasis veido kremas MARGARITA, 75 ml", 3.79, "kosmetika"), ("Konservuotas ėdalas katėms BRIT, 100 g", .69, "gyvunai"),
              ("Gaz. gaiv. gėrim. RASA, drak. vais., sk. 2 l", 1.19, "gerimai"), ("Žemės riešutų kremas ALVO, 500 g", 2.58, "uzkandziai"), ("Gaivusis gėrimas COCA COLA, 1,5 l", 1.79, "gerimai")]
-        R = [{"s": "A", "name": n, "price": p, "c": c, "n": menu_check.norm(n + " A"), "u": menu_check.unit(n, p), "uf": (menu_check.unit2(n, p) or (0, ""))[1]} for n, p, c in N]
+        R = [{"s": "A", "name": n, "price": p, "c": c, "n": menu_check.norm(n + " A"), "u": menu_check.unit(n, p, "A", c), "uf": (menu_check.unit2(n, p, "A", c) or (0, ""))[1]} for n, p, c in N]
         pg = self.open()
         pg.evaluate("""N=>{const C=[...new Set(N.map(x=>x[2]))];window.TR=mkRows({stores:['A'],cats:C.map(id=>({id})),items:N.map(x=>[0,x[0],x[1],'l','','',null,C.indexOf(x[2]),''])})}""", N)
         pick = lambda q: pg.evaluate("q=>{const m=shopMatch(q,TR,new Set(['A']));return !m?'':m.near?'panašu: '+m.near.name:m.by.A.name}", q)
         for q, r in {"citrina": "Citrinos", "citrinos": "Citrinos", "vištiena": "Viščiukų", "faršas": "IKI kalakutienos", "pupelės": "Juodosios", "tofu": "", "mocarela": "Mocarelos", "varškė": "Varškė",
-                     "sūreliai": "Glaistytas", "kiaušiniai": "Ant kraiko", "drakono vaisius": "panašu: Gaz.", "žemės riešutų sviestas": "Žemės riešutų kremas", "kola": "Gaivusis", "kava": "Malta kava"}.items():
+                     "sūreliai": "Glaistytas", "kiaušiniai": "Ant kraiko", "drakono vaisius": "panašu: Gaz.", "žemės riešutų sviestas": "Žemės riešutų kremas", "kola": "Gaivusis", "kava": "Malta kava",
+                     "sultys apelsinų": "Apelsinų sultys", "kava malta": "Malta kava", "kremas veidui": "Maitinamasis", "kačių maistas": "Konservuotas ėdalas"}.items():
             got = pick(q)
             self.assertTrue(got.startswith(r) and (r or not got), f"{q}: {got}")
             # menu_check.py (savaitės meniu sudarymui) turi parinkti tą patį
@@ -267,6 +297,12 @@ class App(unittest.TestCase):
             Srv.extra = "<!-- nauja versija -->"; pg.goto(self.url); pg.wait_for_function("NEWV", timeout=20000)
             pg.wait_for_function("$('#toast').classList.contains('act')&&/versija/.test($('#toast').textContent)", timeout=15000)
         finally: Srv.extra = ""
+
+    def test_pranesimu_kodas_savarankiskas(self):
+        """sw.js taisyklę gauna tekstu (pnCode) – jame turi būti viskas, ko jai reikia (tikrinama tuščiame lange)."""
+        pg = self.open()
+        self.assertTrue(pg.evaluate("""()=>{const f=document.createElement('iframe');document.body.append(f);const g=new f.contentWindow.Function(pnCode()+';return misfit')(),Q=['bulvės','sviestas','vištienos filė','kava'].map(mkQ);
+          return DB.rows.filter((r,i)=>i%7==0).every(r=>Q.every(q=>Math.abs(g({...r,_tk:0,_tn:0},q)-misfit(r,q))<1e-9))}"""))
 
     def test_pranesimai(self):
         c, pg = self.sw_page(); sw = c.service_workers[0]

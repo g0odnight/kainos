@@ -489,7 +489,11 @@ function valid(r){if(r.from&&r.from>today)return `<span class="tg soon">Nuo ${fd
 // kaina už kg / l; jei svorio ar tūrio nėra (arba tai skalbiklis, sauskelnės) – už vienetą: kiaušinį, ritinį, skalbimą, tabletę
 const CNT=/(\d+)\s*(?:x\s*(\d+)\s*)?(vnt|szt|sztuk\w*|rit|ritin\w*|rol(?:ek|ki|ka)|skalb\w*|pran|tab|tabl\w*|kaps\w*|par[ay]?)\.?(?![a-z])/;
 const fam=u=>u?(u.l=="kg"||u.l=="l"?"w":u.l):"";
-function unit(n,p){const t=norm(n),per=/skalb|sauskel|vystykl|\bpran(ia|ie)?\b|pieluch|chusteczk|\d\s*[-–]\s*\d+(?:\.\d+)?\s*kg/.test(t);
+// sveriama prekė, kurios pavadinime – dėžės ar gabalo svoris („8,5kg luz“, „max. 2kg“, „~2,5 kg“, „Apie 1,8–2,5 kg“): kaina yra už 1 kg
+const byKg=(n,s,c)=>{if(!FOOD.includes(c))return false;const t=norm(n);return /\bluz(em)?(?![a-z])/.test(t)&&/\d\s*kg/.test(t)||/\bmax\.?\s*\d+(\.\d+)?\s*k?g\b/.test(t)||/~\s*kg\b/.test(t)||/\bapie\s+\d[\d.\s–-]*kg\b/.test(t)||/\d\s*[-–]\s*\d+(\.\d+)?\s*kg\b/.test(t)||s=="Promo"&&/~\s*\d+(\.\d+)?\s*k?g\b/.test(t)&&!/rinkin/.test(t)};
+function unit(n,p,st,cat){if(byKg(n,st,cat))return{v:p,l:"kg",q:1};
+ // „GRANINI,75 l“ – 0,75 l; „100–150 g, 1 kg“ – gabalėliai, pakuotė – 1 kg
+ const t=norm(n).replace(/(^|[^\d\s])\.(\d{2,3}) ?(l|kg)\b/,"$1 0.$2 $3").replace(/\d+\s*[-–]\s*\d+ ?g\b(?=.*\b1 ?kg\b)/,""),per=/skalb|sauskel|vystykl|\bpran(ia|ie)?\b|pieluch|chusteczk|\d\s*[-–]\s*\d+(?:\.\d+)?\s*kg/.test(t);
  // kaina už kg ar l parašyta pačiame pavadinime („…: g, 65,07 Eur/kg“) – imama tiesiai
  const w=t.match(/(\d+(?:\.\d+)?)\s*(?:eur|€|zl)\s*\/\s*(kg|l)\b/);if(w)return{v:parseFloat(w[1]),l:w[2],q:0};
  // sveriama prekė: „Mandarinai, 1 kl., kg“, „Pomarańcza kg“, „Mandarynka na wagę“ – kaina ir yra už kg
@@ -500,7 +504,7 @@ function unit(n,p){const t=norm(n),per=/skalb|sauskel|vystykl|\bpran(ia|ie)?\b|p
  const c=t.match(CNT);if(!c)return null;const q=parseInt(c[1])*(c[2]?parseInt(c[2]):1);if(!(q>=2&&q<=1000))return null;
  return{v:p/q,l:/^(rit|rol)/.test(c[3])?"rit.":/^(skalb|pran)/.test(c[3])?"skalb.":/^par/.test(c[3])?"pora":"vnt.",q}}
 // ne puodams, sąsiuviniams („12 l.“), šiukšlių maišams, žaislams ar kvepalams – ten €/l nieko nesako
-const NOU=/puod|stiklin|stiklain|taure|gertuv|termos|dubuo|duben|konteiner|kibir|asot|kavinuk|arbatinuk|virdul|gruzdin|kuprin|lentyn|stelaz|sasiuvin|\bsas\.|kastuv|zvak|ranksluost|popier|maise|maisai|plastilin|klij|slime|zaisl|garnek|garnk|kielisz|\bmisk|brytfan|pojemnik|\bkosz|dzban|czajnik|kubek|kubecz|szklank|\bworki|lampk|papier|swiec|wiadr|\bklej|masa plast|piasek|obciaz|nosnosc|gasnic|grindu/;
+const NOU=/puod|stiklin|stiklain|taure|gertuv|termos|dubuo|duben|konteiner|kibir|asot|kavinuk|arbatinuk|virdul|gruzdin|kuprin|lentyn|stelaz|sasiuvin|\bsas\.|kastuv|zvak|ranksluost|popier|maise|maisai|plastilin|klij|slime|zaisl|garnek|garnk|kielisz|\bmisk|brytfan|pojemnik|\bkosz|dzban|czajnik|kubek|kubecz|szklank|\bworki|lampk|papier|swiec|wiadr|\bklej|masa plast|piasek|obciaz|nosnosc|gasnic|grindu|\bmaks?\.? ?\d+ ?kg|\bmax\.? ?\d+ ?kg/;
 const uOk=(u,c,n,p)=>!u||u.l!="kg"&&u.l!="l"||!(c=="namai"||c=="augalai"||c=="kosmetika"&&p/u.v<.1||/^(vaikai|kita|buitine|gerimai|kava)$/.test(c)&&NOU.test(n));
 const SZ=/(\d+\s*[x×]\s*)?\d+(?:[.,]\d+)?(?:\s*[–-]\s*\d+(?:[.,]\d+)?)?\s*(kg|g|ml|l|vnt\.?|rit\.?|pak\.?)(?![\wąčęėįšųūž])/gi;
 const sizeOf=n=>{const m=n.match(SZ);if(!m)return"";const w=m.filter(x=>/(kg|g|ml|l)\b/i.test(x));return (w.length?w[w.length-1]:m[m.length-1]).replace(/\s+/g," ").trim()};
@@ -583,8 +587,8 @@ function mkRows(j){const P=j.imgp||{},CATS=Array.isArray(j.cats)&&j.cats.length?
  // nuotraukų adresai sutrumpinti: „a|…“ = j.imgp.a + …; santykinis kelias – iš j.imgbase (iškarpų šaka)
  const xu=v=>{if(!v)return"";if(/^https?:/.test(v))return v;const m=/^([a-z])\|(.*)$/.exec(v);return m&&P[m[1]]?P[m[1]]+m[2]:(j.imgbase||"")+v};
  return j.items.map((a,k)=>[a,k]).filter(([a])=>(a[3]||"l")=="l"&&!(a[4]&&a[4]<today)).map(([a,k],i)=>{const old=a[6]&&a[6]>a[2]?a[6]:null;
-  const grp=a[2]==null,c=(CATS[a[7]]||CATS[CATS.length-1]).id,n=norm(a[1]+" "+(a[9]||"")+" "+(a[10]||"")+" "+j.stores[a[0]]).replace(/^.*ł.*$/,x=>x+" "+x.replace(/ł/g,"l")),u=grp||multi(a[1])?null:unit(a[1],/kaina už (\d+) vnt/.test(a[8]||"")?a[2]/+/kaina už (\d+) vnt/.exec(a[8])[1]:a[2]);
-  return{id:i,fs:j.fs?j.fs[k]:null,lo:j.lo?j.lo[k]:null,ap:j.ap?j.ap[k]:null,s:j.stores[a[0]],name:a[1],tr:a[9]||"",g:a[10]||"",img:xu(a[11]),link:xu(a[12]),price:a[2],grp,deal:a[8]||"",until:a[4]||"",from:a[5]||"",old,off:grp?gpct(a[8]):old?Math.round((1-a[2]/old)*100):+((/^−(\d+) %$/.exec(a[8]||"")||[])[1]||0),c,n,u:uOk(u,c,n,a[2])?u:null,sz:multi(a[1])?"":sizeOf(a[1])}})}
+  const grp=a[2]==null,c=(CATS[a[7]]||CATS[CATS.length-1]).id,n=norm(a[1]+" "+(a[9]||"")+" "+(a[10]||"")+" "+j.stores[a[0]]).replace(/^.*ł.*$/,x=>x+" "+x.replace(/ł/g,"l")),u=grp||multi(a[1])?null:unit(a[1],/kaina už (\d+) vnt/.test(a[8]||"")?a[2]/+/kaina už (\d+) vnt/.exec(a[8])[1]:a[2],j.stores[a[0]],c);
+  return{id:i,fs:j.fs?j.fs[k]:null,lo:j.lo?j.lo[k]:null,ap:j.ap?j.ap[k]:null,s:j.stores[a[0]],name:a[1],tr:a[9]||"",g:a[10]||"",img:xu(a[11]),link:xu(a[12]),price:a[2],grp,deal:a[8]||"",until:a[4]||"",from:a[5]||"",old,off:grp?gpct(a[8]):old?Math.round((1-a[2]/old)*100):+((/^−(\d+) %$/.exec(a[8]||"")||[])[1]||0),c,n,u:uOk(u,c,n,a[2])?u:null,sz:multi(a[1])?"":byKg(a[1],j.stores[a[0]],c)?"kaina už kg":sizeOf(a[1])}})}
 // Greitas paleidimas: iškart rodomi telefone išsaugoti duomenys, o naujesni parsiunčiami fone ir pakeičia juos
 // (jei atidarytas prekės langas – kai jis uždaromas). NETP – kada baigtas tikrinimas internete.
 let LSEQ=0,NETP=Promise.resolve(),PEND=null;
@@ -641,7 +645,9 @@ const SYN=[[/^led(ai|u|ams|us|ais)?$/,/(^|[^a-z])(plomb|eskimo|sorbet|gelat|ledi
  [/^(malt(a|os|ai|oji|osios)?|fars(as|o|ai|u)?|smulkint(a|os|ai|as|i)?)$/,/(^|[^a-z])(malt|smulkint|fars)/],
  [/^mes(a|os|ai|oje)$/,/(^|[^a-z])(kiaulien|jautien|vistien|kalakutien|avien|erien|triusien|antien|zasien|versien|fars|visciuk|broiler|kiaul\.|jaut\.|vist\.|kalak\.)/],
  [/^sauskeln/,/(^|[^a-z])(sausk\.|sauskel)/],[/^(cipsai|cipsu|cips)$/,/(^|[^a-z])(traskuc|chips)/],[/^traskuc/,/(^|[^a-z])(cips|chips)/],
- [/^vand(uo|ens|eni|eniu)$/,/(^|[^a-z])vanden/],[/^sult(ys|ims|is)$/,/(^|[^a-z])sulc(iu|ia)/],[/^dezodorant/,/(^|[^a-z])(dez\.|dezodor)/]];
+ [/^vand(uo|ens|eni|eniu)$/,/(^|[^a-z])vanden/],[/^sult(ys|ims|is)$/,/(^|[^a-z])sulc(iu|ia)/],[/^dezodorant/,/(^|[^a-z])(dez\.|dezodor)/],
+ [/^(kaciu|kat(es?|ems|ei|inui|inams))$/,/(^|[^a-z])(kat(em|ei|in)|kaci(u|uk))/],[/^(sunu|suo|sun(ims|iui|iukams))$/,/(^|[^a-z])(sun(ims|iui|iuk)|sunu\b)/],
+ [/^maist(as|o)$/,/(^|[^a-z])(edal|ed\.|pasar)/],[/^(edal|pasar)(as|o)$/,/(^|[^a-z])(edal|ed\.|pasar|maist)/]];
 // pos – kelintas pavadinimo žodis atitinka (0 – pirmas), ex – parašyta forma tiksliai
 const tpos=(re,s)=>{const m=re.exec(s);return m?(s.slice(0,m.index+m[1].length).match(/[a-z0-9]+/g)||[]).length:99};
 // tiksli forma nesiskaito po „su“/„be“: be diakritikų „su grietine“ = „grietinė“, „su mėsa“ = „mėsa“
@@ -658,7 +664,7 @@ function relTier(r,T){const S=segs(r),H=heads(r),lim=1+T.length;let sc=0;
  for(const t of T){let p=99,e=99;for(const x of S)p=Math.min(p,t.pos(x));for(const x of H)e=Math.min(e,epos(t.ex,x));
   sc+=e<=7?3:p<=1?2:p<=lim+1?1:0}
  sc/=T.length||1;return sc>=2.5?3:sc>=1.5?2:1}
-const IVD={asis:"as",ysis:"ys",usis:"us",ioji:"ia",oji:"a",ieji:"i",iosios:"ios",osios:"os"},QFIX=[[/\b([a-z]{3,}?)(asis|ysis|usis|ioji|oji|ieji|iosios|osios)\b/g,(m,a,b)=>a+IVD[b]],[/([a-ząčęėįšųūžł]{2,})-(?=[a-ząčęėįšųūžł]{2,})/g,"$1 "],[/\briesutu sviest\w*/g,"riesutu kremas"],[/\bavizini\w* dribsn\w*/g,"aviz dribsniai"],[/\b(riesut\w* )?kesju( riesut\w*)?\b/g,"anakardziai"],[/^kola$|\bkoka kola\b/g,"cola"],[/\bparmezan\w*/g,"parmigiano"]];
+const IVD={asis:"as",ysis:"ys",usis:"us",ioji:"ia",oji:"a",ieji:"i",iosios:"ios",osios:"os"},QFIX=[[/\b([a-z]{3,}?)(asis|ysis|usis|ioji|oji|ieji|iosios|osios)\b/g,(m,a,b)=>a+IVD[b]],[/([a-ząčęėįšųūžł]{2,})-(?=[a-ząčęėįšųūžł]{2,})/g,"$1 "],[/\briesutu sviest\w*/g,"riesutu kremas"],[/\bavizini\w* dribsn\w*|\bdribsn\w* avizini\w*/g,"aviz dribsniai"],[/\b(riesut\w* )?kesju( riesut\w*)?\b/g,"anakardziai"],[/^kola$|\bkoka kola\b/g,"cola"],[/\bparmezan\w*/g,"parmigiano"]];
 const qfix=q=>{for(const[a,b]of QFIX)q=q.replace(a,b);return q};
 const terms=()=>qfix(norm(Q)).split(/\s+/).filter(Boolean).map(term2);
 const matchQ=(r,t)=>t.every(x=>x.test(r.n));
@@ -788,7 +794,7 @@ addEventListener("keydown",e=>{const t=e.target,inp=/^(INPUT|TEXTAREA|SELECT)$/.
 
 // ---------- sąrašas ----------
 // „€ už kg / l / vnt.“: pirmiausia to tipo kiekiai, kurių sąraše daugiausia (ieškant kiaušinių – už vnt.)
-let famOrd={};const key=r=>sortBy=="prot"?(prot(r)?-prot(r):1e9):sortBy=="unit"?(r.u?(famOrd[fam(r.u)]||0)*1e6+r.u.v:1e9):sortBy=="off"?-r.off:r.grp?1e9:sortBy=="desc"?-r.price:r.price;
+let famOrd={},RU="";const bLbl=r=>"Pigiausia"+(sortBy=="rel"&&RU&&r.u?" už "+r.u.l:""),key=r=>sortBy=="prot"?(prot(r)?-prot(r):1e9):sortBy=="unit"?(r.u?(famOrd[fam(r.u)]||0)*1e6+r.u.v:1e9):sortBy=="off"?-r.off:r.grp?1e9:sortBy=="desc"?-r.price:r.price;
 const cmp=(a,b)=>sortBy=="az"?a.name.localeCompare(b.name,"lt"):key(a)-key(b)||(a.price||0)-(b.price||0);
 // kas yra rodoma kaina: „/vnt.“ (vieneto kaina, kai akcija „2 vnt. už“ ar „1+1“), „už N vnt.“ (kaina už kelis kartu)
 const pnote=r=>{const d=r.deal||"",m=/kaina už (\d+) vnt/.exec(d);return m?`už ${m[1]} vnt.`:/vnt\. už|\d\+\d/.test(d)?"/vnt.":""};
@@ -809,7 +815,7 @@ function hl(text){const q=Q.trim();if(!q||!text)return esc(text||"");if(q!=HLQ){
 const dealT=r=>{if(!r.deal||r.grp)return"";const m=/^−(\d+) %$/.exec(r.deal);return m&&r.off&&Math.abs(+m[1]-r.off)<=4?"":r.deal};
 function card(r,best){const inc=inCart(r),D=PHX&&!r.grp?phData(r,PHX):null,dt=r.grp?gdeal(r.deal):dealT(r);
  return `<div class="card ${best?"best":""}" data-id="${r.id}" tabindex="0"><div class="cw"><div class="cl">${thumb(r,"ic")}${r.off>=5&&!r.grp?`<span class="off">−${r.off}%</span>`:""}</div>
- <div class="mid"><div class="nm">${hl(ttl(r))}</div>${r.tr?`<div class="trn">${hl(sub(r))}</div>`:""}<div class="meta">${SM(r.s)}${best?'<span class="tg new">Pigiausia</span>':""}${isNew(r)?`<span class="tg new">Nauja</span>`:""}${r.sz?`<span class="tg sz">${esc(nb(r.sz))}</span>`:""}${r.u?`<span>${money(r.u.v)}/${r.u.l}</span>`:""}${valid(r)}${apTag(r)}${dt&&!(r.grp&&!r.off)?`<span class="deal">${esc(dt)}</span>`:""}${spark(D,r)}</div></div>
+ <div class="mid"><div class="nm">${hl(ttl(r))}</div>${r.tr?`<div class="trn">${hl(sub(r))}</div>`:""}<div class="meta">${SM(r.s)}${best?`<span class="tg new">${bLbl(r)}</span>`:""}${isNew(r)?`<span class="tg new">Nauja</span>`:""}${r.sz?`<span class="tg sz">${esc(nb(r.sz))}</span>`:""}${r.u&&r.sz!="kaina už kg"?`<span>${money(r.u.v)}/${r.u.l}</span>`:""}${valid(r)}${apTag(r)}${dt&&!(r.grp&&!r.off)?`<span class="deal">${esc(dt)}</span>`:""}${spark(D,r)}</div></div>
  <div class="rc"><div class="pr">${r.grp?(r.off?`<b class="gp">−${r.off} %</b><span class="pn">grupei</span>`:`<b class="gp gt">${esc(r.deal)}</b>`):`<span class="pp">${PZ(r.price)}${pnote(r)?`<small class="pn">${pnote(r)}</small>`:""}</span>${eqv(r.price)}${r.old?`<s>${money(r.old)}</s>`:""}`}</div>
  <button class="add ${inc?"in":""}" data-add="${r.id}" aria-label="Į krepšelį: ${esc(r.name)}">${inc?addLbl(inc.n):IC("plus")}</button></div></div></div>`}
 // mini kainos grafikas kortelėje (paskutinės ~30 d.): žalias – dabar pigiausia per istoriją
@@ -823,7 +829,7 @@ function spark(D,r){if(!D||D.one||r.price==null)return"";const {P,E,day}=D,xa=Ma
 // plytelė: didelė nuotrauka (ar ikona), nuolaida, parduotuvė, kaina – tinkleliui ir „Šiandien verta“ juostoms
 function tile(r,best,ex){const inc=inCart(r),g=GL(r);
  return `<div class="tile ${best?"best":""}" data-id="${r.id}" tabindex="0"><div class="ti ${r.img?"":"e"}">${r.img?`<img src="${esc(r.img)}" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer" data-g="${g}" onload="this.classList.add('ok')" onerror="imgFail(this)">`:IC(g)}
-  ${best?'<span class="bt">Pigiausia</span>':r.off>=5?`<span class="off">−${r.off}%</span>`:""}${SM(r.s)}${isNew(r)?`<span class="tg new">Nauja</span>`:r.ap&&r.ap[2]&&!r.grp?`<span class="tg hot" title="Retai būna taip pigu">${IC("flame")}</span>`:""}</div>
+  ${best?`<span class="bt">${bLbl(r)}</span>`:r.off>=5?`<span class="off">−${r.off}%</span>`:""}${SM(r.s)}${isNew(r)?`<span class="tg new">Nauja</span>`:r.ap&&r.ap[2]&&!r.grp?`<span class="tg hot" title="Retai būna taip pigu">${IC("flame")}</span>`:""}</div>
   <div class="tn">${hl(ttl(r))}</div>
   <div class="tp">${r.grp?`<b class="gp">${r.off?"−"+r.off+" % grupei":esc(r.deal)}</b>`:`<span class="pp">${PZ(r.price)}${pnote(r)?`<small class="pn">${pnote(r)}</small>`:""}</span>${r.old?`<s>${money(r.old)}</s>`:""}${eqv(r.price)}`}</div>
   <div class="tm">${ex||""}${(d=>d&&!(r.grp&&!r.off)?`<span class="deal">${esc(d)}</span>`:"")(r.grp?gdeal(r.deal):dealT(r))}${r.u?`<span>${money(r.u.v)}/${r.u.l}</span>`:""}${r.until&&r.until<=tomorrow||!live(r)?valid(r):r.until?`<span>iki ${fd(r.until)}</span>`:""}</div>
@@ -881,9 +887,15 @@ const goHome=()=>{$("#q").value="";Q="";cats.clear();ls("cats3",[]);qf="";tmpSor
 function drawList(){if(Q.trim()||qf||cats.size)lay("flt",goHome);else unlay("flt");const bar=$(".bar"),res=$("#res");if(bar.parentNode==res)res.before(bar);BC=null;sortBy=effSort();sortLbl();drawCats();const q=Q.trim();$("#x").hidden=!q;
  const wq=$("#wq");wq.hidden=!q;const on=q&&watch.includes(norm(q));wq.classList.toggle("on",!!on);
  const L0=list();if(sortBy=="unit"){const fc={};L0.forEach(r=>{if(r.u)fc[fam(r.u)]=(fc[fam(r.u)]||0)+1});famOrd={};Object.keys(fc).sort((a,b)=>fc[b]-fc[a]).forEach((f,i)=>famOrd[f]=i)}
- // „Tinkamiausi“: lygis → dažniausia rastų prekių kategorija (ieškant „vištiena“ – mėsa, ne sultiniai) → kaina
- if(sortBy=="rel"){const T=terms(),cc={};L0.forEach(r=>{r._rt=relTier(r,T);if(r._rt>1)cc[r.c]=(cc[r.c]||0)+r._rt-1});
-  const dom=Object.keys(cc).sort((a,b)=>cc[b]-cc[a])[0];cur=L0.sort((a,b)=>b._rt-a._rt||(a.c!=dom)-(b.c!=dom)||a.grp-b.grp||(a.price||0)-(b.price||0))}
+ // „Tinkamiausi“: 3 – tikrai ta prekė (ta pati taisyklė kaip pirkinių sąraše), 2 ir 1 – žodis tik paminėtas; nebaigtam rašyti žodžiui – pagal vietą pavadinime
+ if(sortBy=="rel"){const T=terms(),mq=mkQ(Q),mx=mq.W.some(w=>w.length>2),cc={},fc={};let bm=99;L0.forEach(r=>{r._mf=mx?misfit(r,mq):99;if(r._mf<bm)bm=r._mf});
+  const hit=bm<20,lv=r=>r._mf>bm+.5?1:0;L0.forEach(r=>{r._rt=hit&&r._mf<20?3:Math.min(relTier(r,T),hit?2:3);if(hit?!lv(r):r._rt>1)cc[r.c]=(cc[r.c]||0)+(hit?1:r._rt-1)});
+  const dom=hit&&!mq.proc&&cc.vaisiai>=Object.values(cc).reduce((a,b)=>a+b,0)*.15?"vaisiai":Object.keys(cc).sort((a,b)=>cc[b]-cc[a])[0];
+  // tame pačiame lygyje – pagal €/kg, €/l ar €/vnt., kai kiekis žinomas daugumai (20 g cinamoninio cukraus už 0,23 € – ne pigiausias cukrus)
+  const A=hit?L0.filter(r=>!lv(r)&&r.c==dom&&!r.grp):[],U=A.filter(r=>r.u);U.forEach(r=>fc[fam(r.u)]=(fc[fam(r.u)]||0)+1);
+  RU=U.length&&U.length>=.6*A.length?Object.keys(fc).sort((a,b)=>fc[b]-fc[a])[0]:"";const W=U.filter(r=>fam(r.u)==RU).map(r=>r.u.v).sort((a,b)=>a-b),md=W.length>4?W[W.length>>1]:0,
+   v=r=>!RU||r._rt<3?r.price||0:r.u&&fam(r.u)==RU?(badKg(r,md)?1e5:0)+r.u.v:1e6+(r.price||0);
+  cur=L0.sort((a,b)=>b._rt-a._rt||(a.c!=dom)-(b.c!=dom)||a.grp-b.grp||lv(a)-lv(b)||v(a)-v(b)||(a.price||0)-(b.price||0))}
  else if(sortBy=="rec"){const T=tasteRe();L0.forEach(r=>r._rs=recScore(r,T));cur=L0.sort((a,b)=>b._rs-a._rs||(a.price||0)-(b.price||0));
   // įvairovė: kiekviena paskesnė tos pačios rūšies prekė (pagal ikoną ir parduotuvę) šiek tiek nuleidžiama, kad iš eilės neitų dešimt kavų
   const n=Math.min(500,cur.length),seen={},top=cur.slice(0,n);top.forEach(r=>{const g=GL(r),k=seen[g]=(seen[g]||0)+1,m=seen[r.s]=(seen[r.s]||0)+1;r._rs-=Math.min(40,(k-1)*3.2+(m-1)*.35)});top.sort((a,b)=>b._rs-a._rs);cur=top.concat(cur.slice(n))}
@@ -1197,15 +1209,15 @@ function shopParse(t){return t.split(/[;\n]|,\s+/).map(x=>x.trim()).filter(Boole
 // tik jau galiojančios kainos ir be kortelių, kurių neturi; pk – tavo pasirinkta prekė toje parduotuvėje (vietoj automatinės)
 // Kuri prekė tikrai yra tai, ko ieškoma, sprendžiama pagal pavadinimo sandarą: „Citrinos MAYER“ – citrinos, o „Arbata su citrina“,
 // „Citrinų rūgštis“, „Gėrimas RASA, drakono vaisių“ – kitos prekės, kuriose žodis tik paminėtas. Tokios neparenkamos (rodoma „Panašu“).
-const PROC=/(^|[^a-z])(kept|kep\.|rukyt|ruk\.|vytint|keps|marin|mar\.|dziov|dz\.|konserv|kons\.|traskuc|paniru|skonio|sk\.|uzkand|guminuk|saldain|gerim|padaz|sriub|pyrag|sausain|troskin|maltin|desr|salot|pastet|kokteil|desert|batonel|putpel|tyrel|sultin|teslo|kump|raugint|slapim|korejiet|savo sult|nulupt|liezuv|kepen|sirdel|skrandel|uztepel|drebuc|garnyr|saltien|kasel|juostel|juostos|sardel|sosis|karpac|kumpel|slegt)/,PROCQ=/^(duon|kiausin|suris|suriai|riesut|pupel|jogurt)/;
-const OTHK=/(^|[^a-z])(gerim(as|ai)|gerim\.|sultys|sulc|nektar|limonad|cola\b|pepsi|gira\b|sriub(a|os)\b|pyrag|keks|bandel|spurg|sausain|sald\.|saldain|guminuk|traskuc|cipsai|padaz|kokteil|desert|jogurt|surel|led(ai|as|u|in\w*)\b|plombyr|arbat|sampun|duso|muil|losjon|kremas|zvak|kvap|dvelksm|batonel|sokolad|zefyr|marmelad|vafli|likeri|degtin|trauktin|uogien|dzem|sirup|glotn|tyrel|kos(e|es)\b|ryziai|makaron|pica\b|edal|ed\.|kraikas|sultin|konstruktor|knyga|zaisl|brusket|skrebuc|duonel|duoniuk|kreker|trapuc|riesut|prieskon|sekl|branduol|rugst|aliejus|actas|dazai|misin|desr|pastet|sakel|dekorac|servetel|maisel|valikl|daili|sufle)/;
+const PROC=/(^|[^a-z])(kept|kep\.|rukyt|ruk\.|vytint|keps|marin|mar\.|dziov|dz\.|konserv|kons\.|traskuc|paniru|skonio|sk\.|uzkand|guminuk|saldain|gerim|padaz|sriub|pyrag|sausain|troskin|maltin|desr|salot|pastet|kokteil|desert(?!in)|batonel|putpel|tyrel|sultin|teslo|kump|raugint|slapim|korejiet|savo sult|nulupt|liezuv|kepen|sirdel|skrandel|uztepel|drebuc|garnyr|saltien|kasel|juostel|juostos|sardel|sosis|karpac|kumpel|slegt)/,PROCQ=/^(duon|kiausin|suris|suriai|riesut|pupel|jogurt)/;
+const OTHK=/(^|[^a-z])(gerim(as|ai)|gerim\.|sultys|sulc|nektar|limonad|cola\b|pepsi|gira\b|sriub(a|os)\b|pyrag|keks|bandel|spurg|sausain|sald\.|saldain|guminuk|traskuc|cipsai|padaz|kokteil|desert(?!in)|jogurt|surel|led(ai|as|u|in\w*)\b|plombyr|arbat|sampun|duso|muil|losjon|kremas|zvak|kvap|dvelksm|batonel|sokolad|zefyr|marmelad|vafli|likeri|degtin|trauktin|uogien|dzem|sirup|glotn|tyrel|kos(e|es)\b|ryziai|makaron|pica\b|edal|ed\.|kraikas|sultin|konstruktor|knyga|zaisl|brusket|skrebuc|duonel|duoniuk|kreker|trapuc|riesut|prieskon|sekl|branduol|rugst|aliejus|actas|dazai|misin|desr|pastet|sakel|dekorac|servetel|maisel|valikl|daili|sufle)/;
 const MEATQ=/^(\w+ien(a|os)|mes(a|os)|lasis\w*|menk\w*|upetak\w*|silk\w*|skumbr\w*|tun(as|o|ai)|krevet\w*|karp\w*|visciuk\w*|broiler\w*|zuv\w*|fars\w*)$/,GENOK=/^(mocarel|mozzarel|fet(a|os)$|rikot|ricot|maskarpon|parmigian)/;
 // ne iš tų skyrių – vadinasi, ne ta prekė („Šunų ėdalas su vištiena“, „Imbieras šokolade“, „Malta kava“ ieškant faršo)
 const CATQ=[[/^(obuol|kriaus|banan|apelsin|mandarin|citrin|laim|greipfrut|vynuog|brask|aviet|melyn|silauog|gervuog|spanguol|vysn|tresn|slyv|persik|nektarin|abrikos|mang(as|ai|o)$|ananas|granat|kiv(is|iai)|arbuz|melion|avokad|figos|figa|pomidor|agurk|paprik|bulv|mork|burok|svogun|cesnak|porai|poras|salier|kopust|brokol|spinat|cukinij|baklazan|moliug|ridik|petrazol|krap|bazilik|imbier|gryb|pievagryb|voverait|batat|kalafior|smidr|sparag)/,["vaisiai","saldyta","konservai","augalai"]],
  [/^(\w{4,}ien(a|os)|mes(a|os)|visciuk\w*|broiler\w*|fars\w*)$/,["mesa","saldyta","kulinarija"]],[/^(zuv(is|ies|ys)|lasis\w*|menk\w*|silk\w*|upetak\w*|skumbr\w*|tun(as|o|ai)|karp\w*|krevet\w*)$/,["zuvis","saldyta","konservai","kulinarija"]],
  [/^(kiausin(is|iai)|pienas|sviestas|varske|grietine|kefyras|jogurta(s|i))$/,["pienas","saldyta"],1]];
 // žodis reiškia kitą prekę: [ieškomas žodis, ko pavadinime neturi būti]
-const NOTQ=[[/^pupel/,/kav(os|a)\b/],[/^kukuruz/,/spragin|traskuc|lazdel|rutuliuk/],[/^arbat/,/\bsalt|\bsalat|ice tea|nestea|xixo|fuze|\bgaz|gaiv/],[/^drusk/,/voni|technin|indaplov|kelia|barstom/],[/^(jaut|kalakut|vist)ien/,/kiaulien/],[/^cukr/,/pudra|vanilin/],
+const NOTQ=[[/^pupel/,/kav(os|a)\b/],[/^kukuruz/,/spragin|traskuc|lazdel|rutuliuk/],[/^arbat/,/\bsalt|\bsalat|ice tea|nestea|xixo|fuze|\bgaz|gaiv|\d ?(ml|l)\b/],[/^kava$/,/\bsalt|gerim|\d ?(ml|l)\b/],[/^drusk/,/voni|technin|indaplov|kelia|barstom/],[/^(jaut|kalakut|vist)ien/,/kiaulien/],[/^cukr/,/pudra|vanilin/],
  [/^pien(as|o)$/,/sokolad|kunui|veid|plauk/],[/^zel(e|es)$/,/plauk|skalb|duso/],[/^sviest/,/kunui|kakav\w* sviest/],[/^aliej/,/varikl|plauk|kunui/],[/^tofu$/,/kraik/],[/^makaron/,/greit|momentin|mivina|instant/]],PETN=/\bkraikas\b|edal|\bed\.|\bdog\b|\bcat\b|(sun|kat|kac)(ims|ems|iukams|iukui)\b|\bsunu\b|\bkaciu\b/;
 const VAR={as:"as|ai",ai:"as|ai|us|ys",is:"is|iai|ys",iai:"is|iai|ys|ius|us",ys:"ys|iai|is",us:"us|ai|iai",a:"a|os",os:"a|os",e:"e|es",es:"e|es",uo:"uo|enys",enys:"uo|enys"};
 // kaip pavadinime parašytas žodis w: 0 – pagrindinis žodis (vienaskaita ar daugiskaita), 1 – sutrumpintas, 2 – kitas linksnis (pažyminys),
@@ -1224,11 +1236,13 @@ function wordIn(T,w,t,last){const C=wordIn.c||(wordIn.c={}),ck=w+(last?"":"~");l
   else if(t.test(" "+x+(T.dot[i]?".":""))){const ab=T.dot[i]&&w.startsWith(x),sy=t.src[1]&&!(t.r0||(t.r0=new RegExp(t.src[0]))).test(" "+x);v=T.su(i)?5:ab?1:sy&&!/^(sult|vand)/.test(w)?0:2}
   if(v<b.v)b={v,i};if(!v)break}
  return b}
+// būdvardis ar dalyvis po daiktavardžio: „Bulvės sveriamos“, „Vynuogės šviesios“, „Morkos plautos“ – ta pati prekė
+const ADJN=/([yiau]nt|uot|yt|aut|irt|ust|ūst|ėt|elt|ept|upt|okl|išk|[aio]m)(a|os)[,;.)]*$|osios[,;.)]*$|^(raudon|gelton|balt|juod|žali|šviesi|tamsi|saldži|švieži|didel|maž|jaun|stambi|smulki|kiet|minkšt|naujos)(a|os|ės|ė)?[,;.)]*$/;
 function toks(r,nm){const K=nm?"_tn":"_tk";if(r[K])return r[K];const h=r.tr&&!nm?r.tr.split(" · ")[0]:r.name,W=h.replace(/(\p{L}[.,;:])(?=[\p{L}\d])/gu,"$1 ").split(/[\s/&+–-]+/).filter(x=>/[\p{L}\d]/u.test(x)).slice(0,24),w=W.map(x=>norm(x).replace(/ł/g,"l").replace(/^[^a-z0-9]+|[^a-z0-9]+$/g,"")),isUp=x=>{x=x.replace(/[^\p{L}]/gu,"");return x.length>1&&x==x.toUpperCase()};
  const T={w,raw:norm(r.tr||r.name),end:W.map(x=>/[,;:)]$/.test(x)),dot:W.map(x=>/\.[,;]?$/.test(x)),low:W.map(x=>/^\p{Ll}/u.test(x)),up:W.map(isUp),caps:isUp(h),
   su:i=>{for(let k=i-1;k>=0&&k>=i-5;k--){if(w[k]=="su"||w[k]=="be")return true;if(T.end[k]&&!T.dot[k])return false}return false},
   sk:i=>{for(let k=i+1;k<w.length&&k<=i+6;k++)if(/^(skoni(o|u)|kvapo|aromato)$/.test(w[k])||/^sk(on)?$/.test(w[k])&&T.dot[k])return true;return false},
-  noun:k=>k<w.length&&T.low[k]&&(T.dot[k]&&!/^(sver|fas|plaut|sald|vnt|iv|kl|pak|dz)$/.test(w[k])||/(([^a]|^)is|as|ys|us|a|ė|ai|os|ės|uo|ūs)[,;.)]*$/.test(W[k])&&!/(uot|yt|int|aut|irt|ust|ėt|elt|okl)(a|os)[,;.)]*$|osios[,;.)]*$/.test(W[k])&&!["arba","ar"].includes(w[k]))};return r[K]=T}
+  noun:k=>k<w.length&&T.low[k]&&(T.dot[k]&&!/^(sver|fas|plaut|sald|vnt|iv|kl|pak|dz)$/.test(w[k])||/(([^a]|^)is|as|ys|us|a|ė|ai|os|ės|uo|ūs)[,;.)]*$/.test(W[k])&&!ADJN.test(W[k])&&!["arba","ar"].includes(w[k]))};return r[K]=T}
 // q.h – pagrindinis ieškomos frazės žodis („lietiniai su varške“ – lietiniai), po jo einantys tik tikslina
 // kiek prekė „ne ta“: 0 – tikrai ta; 20 ir daugiau – kita prekė, kurioje žodis tik paminėtas
 function misfit(r,q){const a=misOne(r,q,toks(r));return r.tr&&a>=20?Math.min(a,misOne(r,q,toks(r,1))):a}
@@ -1245,9 +1259,18 @@ function misOne(r,q,T){const W=q.W,t=q.t,n=W.length,raw=T.raw;let sc=0,at=99,up=
 // „kokosų pienas“, „fetos sūris“ – kilmininkas keičia pačią prekę (vien „pienas“ netiktų), „geltoni pomidorai“ – tik tikslina
 const gen=L=>L.slice(0,-1).some(w=>/(u|o)$/.test(w)||/(os|es)$/.test(w)&&!/(os|es)$/.test(L[L.length-1]));
 // ieškoma frazė, paruošta palyginimui: žodžiai, pagrindinis žodis, skyrius, kuriame tokia prekė turi būti
-function mkQ(q0){const s=qfix(norm(q0)),A=s.split(/\s+/).filter(Boolean),W=A.map(w=>w.replace(/ł/g,"l").replace(/^[^a-z0-9]+|[^a-z0-9]+$/g,"")),hs=W.findIndex((w,i)=>i&&(w=="su"||w=="be")),h0=hs>0?hs-1:W.length-1,h=h0>0&&/ti$/.test(W[h0])?h0-1:h0,   // „jautiena troškinti“ – jautiena
+// pagrindinis žodis paprastai paskutinis („apelsinų sultys“), bet žmonės rašo ir atvirkščiai: „sultys apelsinų“, „kava malta“,
+// „kremas veidui“, „jautiena troškinti“ – sultys, kava, kremas, jautiena („ėdalas katėms“ – ne: katėms čia svarbiausia)
+const ADJQ=/(isk|uot|[iyu]nt|yt|aut|irt|elt|ept|upt|ust)(as|a|i|os)$|[^a]in(is|e|iai|es)$|^(raudon|balt|juod|gelton|zali?|rud|tamsi?|sviesi?|saldz?i?|rugs(ci)?|karc?t?i?|astri?|sviezi?|didel|didzi|maz|stambi?|smulki?|jaun|lies|riebi?|kiet|minkst|malt|aitri?)(as|a|i|os|us|iai|es|e|is)$/,
+ NOUNIN=/^(krutin|sonin|sprandin|nugarin|mentin|kepsnin|lazdin|paplotin)/,AGR=[[/(as|is|ys|us)$/,/(as|is|us)$/],[/(ai|us|ys)$/,/(i|us)$/],[/(a|e)$/,/(a|e)$/],[/(os|es|ys)$/,/(os|es)$/]];
+function headW(W,h){while(h>0){const w=W[h],p=W[h-1];if(!p||p.length<3||/^(kat|kac|sun|gyvun|pauks|papug|ziurken)/.test(w))break;const adj=x=>ADJQ.test(x)&&!NOUNIN.test(x);
+  if(/ti$/.test(w)||w.length>4&&/(ui|[aeio]ms)$/.test(w)||adj(w)&&AGR.some(([a,b])=>a.test(p)&&b.test(w))||w.length>3&&!adj(p)&&(/[^fu]u$/.test(w)&&!/(u|o|os|es|aus)$/.test(p)||/ienos$/.test(w)&&!/(u|io)$/.test(p)))h--;else break}
+ return h}
+function mkQ(q0){const s=qfix(norm(q0)),A=s.split(/\s+/).filter(Boolean),W=A.map(w=>w.replace(/ł/g,"l").replace(/^[^a-z0-9]+|[^a-z0-9]+$/g,"")),hs=W.findIndex((w,i)=>i&&(w=="su"||w=="be")),h=headW(W,hs>0?hs-1:W.length-1),
   oth=OTHK.test(s),proc=PROC.test(s),i=oth||proc?-1:CATQ.findIndex((x,n)=>!(x[2]&&W.length>1)&&W.some((w,k)=>x[0].test(w)&&(n?W[k-1]!="su"&&W[k-1]!="be":k==h)));
  return{s,W,t:A.map(term2),h,oth,proc,cat:i<0?null:CATQ[i][1],pet:/kat(e|in|ems)|kac(iu|ei)|suni(ms|ui)|\bsunu\b|gyvun|kraik|edal|papug/.test(s)}}
+// klaidingas kiekis pavadinime (šokoladas „10 kg“ už 12,94 €): didelė pakuotė, o kaina už kg 5 kartus mažesnė nei kitų
+const badKg=(r,md)=>r.u.l=="kg"&&r.price/r.u.v>=5&&r.u.v*5<md;
 function shopMatch(q0,R=DB.rows,S=sel,pk=null){const q=mkQ(q0),W=q.W,t=q.t;if(!t.length)return null;const own=R===DB.rows,ok=r=>!r.grp&&r.price!=null&&S.has(r.s)&&live(r)&&!(own&&(needCard(r)||isHid(r)));
  const pr=pk&&pk.s?R.filter(r=>r.s==pk.s&&r.name==pk.name&&ok(r)).sort((a,b)=>a.price-b.price)[0]:null,none=near=>pr?{by:{[pr.s]:pr},n:1,allU:false,packs:(r,n)=>n,pk:pr.s,c:[pr]}:near?{by:{},n:0,allU:false,packs:(r,n)=>n,pk:"",c:[],near}:null;
  let c=R.filter(r=>ok(r)&&t.every(x=>x.test(r.n)));
@@ -1263,7 +1286,7 @@ function shopMatch(q0,R=DB.rows,S=sel,pk=null){const q=mkQ(q0),W=q.W,t=q.t;if(!t
  const val=r=>allU?r.u.v:r.price,by={};
  c.forEach(r=>{if(!by[r.s]||val(r)<val(by[r.s]))by[r.s]=r});
  // aiškiai ne ta prekė (pvz. bananų tyrelė vietoj bananų): daugiau nei 3 kartus brangesnė už kitų parduotuvių vidurkį
- const vs=Object.values(by).map(val).sort((a,b)=>a-b);if(vs.length>=3){const md=vs[vs.length>>1];for(const k in by)if(val(by[k])>md*3)delete by[k]}
+ const vs=Object.values(by).map(val).sort((a,b)=>a-b);if(vs.length>=3){const md=vs[vs.length>>1];for(const k in by)if(val(by[k])>md*3||allU&&badKg(by[k],md))delete by[k]}
  // pakuočių skaičius kiekvienai parduotuvei: „n“ – kiek pigiausios pakuotės; kitur pakuotė gali būti kitokio dydžio
  // (125 g ir 1 kg), todėl skaičiuojam pagal reikiamą kiekį ir apvalinam iki sveikų pakuočių
  const ref=Object.values(by).sort((a,b)=>a.price-b.price)[0],qq=r=>r.u&&r.u.v>0?r.price/r.u.v:0;
@@ -1514,7 +1537,7 @@ async function pnClick(b){const n=PN(),v=b.dataset.pn;if(b.classList.contains("t
 // ką tikrinti fone (stebimi žodžiai, parduotuvės, kortelės, jau matytos prekės) – į saugyklą, kurią skaito sw.js
 // parinkimo taisyklės sw.js – tas pats kodas, kad pranešimai ir programėlė visada sutaptų
 const ser=v=>typeof v=="function"||v instanceof RegExp?v.toString():Array.isArray(v)?"["+v.map(ser)+"]":JSON.stringify(v);
-const pnCode=()=>Object.entries({norm,esc_re,IVD,QFIX,qfix,SZ,pjo,PROC,PROCQ,OTHK,MEATQ,GENOK,CATQ,NOTQ,PETN,VAR,wordIn,toks,misOne,misfit}).map(([k,v])=>`const ${k}=${ser(v)}`).join(";");
+const pnCode=()=>Object.entries({norm,esc_re,IVD,QFIX,qfix,SZ,pjo,PROC,PROCQ,OTHK,MEATQ,GENOK,CATQ,NOTQ,PETN,VAR,ADJN,wordIn,toks,misOne,misfit}).map(([k,v])=>`const ${k}=${ser(v)}`).join(";");
 async function pnSync(){if(!pnCan||!window.caches)return;const n=PN();try{if(!n.on&&!(await caches.has("kainos-cfg")))return;
   const c=await caches.open("kainos-cfg"),m=await c.match("cfg"),o=m?await m.json():{},off={},nc={},seen={};
   for(const x of["LT","PL"]){const k=a=>x=="PL"?a+"_pl":a,kn=ls(k("known3"))||[],sl=new Set(ls(k("sel3"))||[]),no=new Set(ls(k("nocard3"))||[]);off[x]=sl.size?kn.filter(s=>!sl.has(s)):[];

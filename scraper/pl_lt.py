@@ -87,6 +87,11 @@ def prepare(name, vocab):
     # „na wagę“ (sveriama) – kaina už kilogramą: rašoma kaip Lietuvos parduotuvėse („Mandarinai, 1 kg“), o ne „mandarinų svoris“
     weigh = re.search(r"na\s?wag[ęe]\b", t, re.I)
     if weigh: t = re.sub(r"\W*(?:\bna\s?|(?<=[a-ząćęłńóśźż])na\s?)wag[ęe]\b", " ", t, flags=re.I)
+    # „8,5kg luz“, „max. 2kg“ – dėžės ar gabalo svoris, o kaina yra už 1 kg (programėlėje byKg)
+    if re.search(r"\bluz(em)?(?![a-z])", t, re.I) and re.search(r"\d\s*kg", t, re.I):
+        weigh = True; t = re.sub(r"[\s,]*\d+(?:[.,]\d+)?\s*kg\b", " ", t, flags=re.I)
+    elif re.search(r"\bmax\.?\s*\d+(?:[.,]\d+)?\s*k?g\b", t, re.I):
+        weigh = True; t = re.sub(r"[\s,]*\bmax\.?\s*\d+(?:[.,]\d+)?\s*k?g\b", " ", t, flags=re.I)
     t = pl_dict.expand_abbr(t)   # „śmiet.trusk.“ -> „śmietankowe truskawkowe“
     sizes = [pl_dict.units(re.sub(r"\s+", " ", m.group(0)).strip()) for m in pl_cat.SIZE.finditer(t)]
     if weigh and not sizes: sizes = ["1 kg"]

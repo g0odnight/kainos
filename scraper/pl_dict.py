@@ -359,7 +359,7 @@ PHRASES.update({
 })
 
 # Lenkiškos parduotuvių santrumpos (dažnos POLOmarket, Dino) – prieš verčiant išskleidžiamos į pilnus žodžius
-ABBR = {"śmiet": "śmietankowe", "trusk": "truskawkowe", "truskawk": "truskawkowe", "czek": "czekoladowe", "wędz": "wędzony", "gor": "gorąco",
+ABBR = {"szyn": "szynki", "karm": "karmelowe", "sł": "słone", "galar": "galaretki", "nadz": "nadzieniem", "rozpuszczal": "rozpuszczalne", "śmiet": "śmietankowe", "trusk": "truskawkowe", "truskawk": "truskawkowe", "czek": "czekoladowe", "wędz": "wędzony", "gor": "gorąco",
         "natur": "naturalny", "kawał": "kawałki", "szarp": "szarpane", "drob": "drobiu", "wołow": "wołowina", "nadzien": "nadzienie",
         "kiełb": "kiełbasa", "herb": "herbata", "piecz": "pieczony", "grzyb": "grzybowy", "rozp": "rozpuszczalna", "ener": "energetyczny",
         "energet": "energetyczny", "wiś": "wiśniowe", "miesz": "mieszanka", "inst": "instant", "czerw": "czerwony",
@@ -379,7 +379,7 @@ _DIM = re.compile(r"(?<![^\W\d_])(" + "|".join(DIM) + r")\.\s*(?=\d)", re.I)
 def expand_abbr(text):
     """„lody śmiet.trusk.1L“ -> „lody śmietankowe truskawkowe 1L“. Be taško išskleidžiamos tik „półtł“, „konserw“, „zło“ (aiškios)."""
     t = _ABBR_DOT.sub(lambda m: " " + ABBR[m.group(1).lower()] + " ", text)
-    t = re.sub(r"(?<![^\W\d_])(półtł|konserw|zło|trus)(?=\s|$)", lambda m: ABBR[m.group(1).lower()], t, flags=re.I)
+    t = re.sub(r"(?<![^\W\d_])(półtł|konserw|zło|trus|galar|nadz|rozpuszczal)(?=\s|$)", lambda m: ABBR[m.group(1).lower()], t, flags=re.I)
     t = _DIM.sub(lambda m: DIM[m.group(1).lower()] + " ", t)   # „śr. 14 cm“ -> „średnica 14 cm“ (ne „vytos“)
     return re.sub(r"\s+", " ", t).strip()
 
