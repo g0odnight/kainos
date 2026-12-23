@@ -148,6 +148,14 @@ if pl_dict.EXT.get("brands"):   # savaitinės peržiūros prekės ženklai
     KNOWN_BRANDS = re.compile(KNOWN_BRANDS.pattern + "".join(r"|(?<!\w)" + re.escape(b) + r"(?!\w)" for b in pl_dict.EXT["brands"]), re.I)
 
 
+# retesni daiktai, kurių pagrindinio žodžio sąrašuose nėra (2026-12-23 „Kitos“ peržiūra)
+LAST_CAT = [("vaisiai", r"jeżyn|physalis|pitaha[jy]|^por\b|klementynk"), ("mesa", r"ogonówk"), ("zuvis", r"\bmirun"), ("bakaleja", r"kurkum|\bgroch\b|soda oczyszcz|amoniak|borowik krojon"),
+            ("saldyta", r"mieszanka zimowa"), ("konditerija", r"tiramisu|strudel"), ("pienas", r"almette|serenada"), ("konservai", r"antipasti"), ("saldumynai", r"w alkoholu|w likierze"),
+            ("gerimai", r"ice tea|nestea|0,0 ?%"), ("alkoholis", r"guinness|\bargus\b|perlenbacher"), ("kosmetika", r"kreatyn|witamin"), ("gyvunai", r"zgrzebł|dla szczeni"),
+            ("vaikai", r"kookyloos|(middle|tech) truck|smashers|hula ?-?hop|skakank|mojipops|sticki rolls|\bpopper\b|taczka|do piasku|łopata \+|^garaż|^domek|skala 1[:/]|k-pop|bańki|zielona sowa|dobranoc|\bnan nestle|auta\b|auto wyścig|atelier ?glamour|dla dziewcząt|pieczątk|ukulele|organy elektr|mikrofon|kolekcjoner|luminki|wóz strażack|stitch|\bserso\b"),
+            ("namai", r"akcesoria|spryskiw|płyn zimowy|gaśnic|drabin|bagażnik|wózek na|brytfann|soda ?stream|bluza|kardigan|polar męsk|naszyjnik|przewody|kołnierz|wkład zalew|wiatraczek|tasiemk|taśma|osłona|aparat|zestaw (obiad|płyt|kołk|do sprz)|kołków|fontann|generator|wilgoci|głowa do")]
+
+
 # kai pavadinime liko tik prekės ženklai („Coca-Cola, Fanta, Sprite“)
 BRAND_CAT = [("gerimai", r"coca[- ]cola|\bpepsi\b|\bfanta\b|\bsprite\b|mirinda|schweppes|\bkinley\b|\b7 ?up\b|oshee|red bull|\bmonster\b(?=.*\d ?m?l)|monster (energy|ultra)|hellena|cisowianka|ustronianka|piccolo"),
              ("saldumynai", r"ferrero|\bmerci\b|knoppers|\bmentos\b|\bmilka\b|\bkinder\b|\bwawel\b|michaszki|fruktonada|\bskittles\b|\bsnickers\b|\btwix\b|\bmars\b"),
@@ -211,6 +219,8 @@ def classify(name, vocab=None, lt_cat=None, store=""):
         if not c:
             # sudėtiniai: „krem orzechowy“, „owoce morza“…
             if re.search(r"owoce morza", n): c = "zuvis"
+    if not c: c = lt_cat
+    if not c: c = next((x for x, rx in LAST_CAT if re.search(rx, n)), None)
     if not c: c = next((x for x, rx in BRAND_CAT if re.search(rx, n)), None)
     if c == "vaisiai" and re.search(r"kiszon|konserw|marynow|w (puszce|słoiku|zalewie|syropie)|krojone", n): c = "konservai"
     if c == "vaisiai" and re.search(r"suszon|kandyzow", n): c = "bakaleja"
@@ -218,7 +228,7 @@ def classify(name, vocab=None, lt_cat=None, store=""):
     if c in FOOD and c not in ("saldyta", "alkoholis", "gerimai", "kava") and re.search(r"mrożon|mrozon", n): c = "saldyta"
     if not c: c = lt_cat or "kita"
     if store == "Rossmann" and (c in FOOD or c == "kita") and not re.search(r"herbat|kawa|czekolad|baton|cukierk|napój|sok\b|przekąsk|chips|żelk|orzech", n): c = "kosmetika"
-    if store == "Action" and c == "kita": c = "namai"
+    if store in ("Action", "Aldi") and c == "kita": c = "namai"      # Aldi be skyriaus lieka fejerverkai ir namų prekės
     return c
 
 
