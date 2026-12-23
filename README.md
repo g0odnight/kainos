@@ -84,6 +84,7 @@ Grupinės nuolaidos be konkrečios kainos („-30 % visiems šampūnams“) rodo
 - Krepšelyje kainos seka akcijas: jei prekė atpigo, pabrango ar jos akcija baigėsi, tai parodoma prie prekės ir sumoje.
   Kiekis skaičiuojamas pakuotėmis pagal reikiamą kiekį (4 × 125 g mocarelos = viena 500 g ar 1 kg pakuotė kitur).
   Savaitės meniu pridėjus savaitės viduryje, perkama tik likusioms dienoms („Pirkiniai nuo … d.“).
+  Kiekvienoje parduotuvėje prekės išdėstytos skyrių eile (kaip krepšelyje).
 - 💾 Atsarginė kopija (Nustatymai → Tavo duomenys): krepšelis, sąrašai, stebimos prekės ir nustatymai – į failą ir atgal (GitHub raktas
   į kopiją nededamas).
 - 👩‍🍳 „Gaminti“ (Meniu): receptas dideliu šriftu su ingredientų varnelėmis ir sunumeruotais žingsniais, ekranas tuo metu neužgęsta.
