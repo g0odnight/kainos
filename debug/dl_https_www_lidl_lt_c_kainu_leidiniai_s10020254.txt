@@ -1,0 +1,4 @@
+<a href="https://www.lidl.lt/l/lt/leidinys/ne-maisto-prekiu-pasiulymai-20261221-kw52/ar/0?lf=HHZ" target="_self" class="flyer" id="flyer-01a289a9-d7d7-7418-a4c5-5006572b5ccc" data-track-flyer="" data-track-id="01a289a9-d7d7-7418-a4c5-5006572b5ccc" data-track-name="NE MAISTO PREKIŲ PASIŪLYMAI" data-track-type="flyer">
+
+        <div class="flyer__image_wrapper">
+        <img data-leaflet-image="" class="flyer__image" src="https://imgproxy.leaflets.schwarz/PQ0X2TrlNnbc7MuHpDFWyqlCT5rndejW_SQ4jfEfB1M/rs:fit:400:400:1/g:no/czM6Ly9sZWFmbGV0cy9pbWFnZXMvMDFhMjg5YTktZDdkNy03NDE4LWE0YzUtNTAwNjU3MmI1Y2Nj
