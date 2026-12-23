@@ -124,6 +124,8 @@ pačia kaina ir pradžios data parduotuvėje paliekama viena (jei vienoje kopijo
 Žodynui papildyti: `scraper/tr_review.py list` parodo naujas prekes ir galimas klaidas
 (lenkiškos raidės ar neišversti žodžiai vertime, kategorija „Kita“), pataisymai įrašomi į `scraper/pl_extra.json` (žodžiai, frazės,
 prekių ženklai, kategorijų taisyklės), `tr_review.py check` parodo, kaip pasikeis vertimai ir kategorijos, `done` – pažymi peržiūrėtas.
+Biedronkos pakuotės dydis nustatomas iš kainos už kg / l, kuri leidinyje visada parašyta po pavadinimu („5,99“ ir „29,95 zł/kg“ → „200 g“),
+todėl matyti ir kaina už kg, ir kad mėsos kaina yra už 100 g. Įrašai be prekės pavadinimo („RÓŻNE RODZAJE“) išmetami.
 Neįmanomos Biedronkos kainos (OCR perskaitė „2,11“ kaip „211“) ir prieštaringos nuolaidos išmetamos (`scrape_pl.py`, `sane`).
 Biedronkos prekių leidinio iškarpos saugomos šakoje `img` (leidinio paveikslėliai – 1146 × 1800, didesnių Biedronka neskelbia). Netinkamos: Netto, Stokrotka (tik paveikslėliai), Carrefour, Hebe (blokuoja automatinį rinkimą).
 
