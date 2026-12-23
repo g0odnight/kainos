@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-22T23:52:56.779490+00:00",
+ "updated": "2026-12-23T01:32:44.520946+00:00",
  "cc": "LT",
  "watch_count": 0,
  "watch": [],
@@ -14,41 +14,41 @@
    "until": "2026-12-28"
   },
   {
-   "s": "Rimi",
-   "name": "Kavos pupelės MERRILD BARISTA CREMOSO, 1 kg",
-   "price": 14.29,
-   "eur": 14.29,
-   "old": 33.99,
-   "off": 58,
+   "s": "Maxima",
+   "name": "Gėrimas COCA-COLA; FANTA; SPRITE, 11 rūšių, 3 skard. × 330 ml",
+   "price": 0.66,
+   "eur": 0.66,
+   "old": 3.27,
+   "off": 80,
    "until": "2027-01-04"
   },
   {
-   "s": "Rimi",
-   "name": "Kavos pupelės MERRILD BARISTA ESPRESSO, 1 kg",
-   "price": 14.29,
-   "eur": 14.29,
-   "old": 33.99,
-   "off": 58,
-   "until": "2027-01-04"
+   "s": "Maxima",
+   "name": "Glaistytas varškės sūrelis MAGIJA, 14 rūšių, 3,4–24 % rieb., 3 vnt. × 40–45 g",
+   "price": 0.4,
+   "eur": 0.4,
+   "old": 1.95,
+   "off": 80,
+   "until": "2026-12-28"
   },
   {
-   "s": "Tau",
-   "name": "Suktininukai su daržovių įdaru, 900 g",
-   "price": 3.79,
-   "eur": 3.79,
-   "old": 8.99,
-   "off": 58,
-   "until": "2027-01-03"
+   "s": "Maxima",
+   "name": "Atšaldytos surimio lazdelės VIČI CLASSIC, 2 pak. × 300 g",
+   "price": 1.75,
+   "eur": 1.75,
+   "old": 5.58,
+   "off": 69,
+   "until": "2026-12-28"
   },
   {
-   "s": "Grūstė",
-   "name": "Konservuoti žirneliai BONDUELLE, 400 g",
-   "price": 0.99,
-   "eur": 0.99,
-   "old": 2.29,
-   "off": 57,
-   "until": "2027-01-01"
+   "s": "Maxima",
+   "name": "Bulvių traškučiai ESTRELLA, 5 rūšių, 2 pak. × 180 g",
+   "price": 1.65,
+   "eur": 1.65,
+   "old": 4.98,
+   "off": 67,
+   "until": "2026-12-24"
   }
  ],
- "say": "Stebimų prekių akcijose nėra. Geriausia šiandien: Mandarinai – Maxima, 1,15 €; Kavos pupelės MERRILD BARISTA CREMOSO – Rimi, 14,29 €."
+ "say": "Stebimų prekių akcijose nėra. Geriausia šiandien: Mandarinai – Maxima, 1,15 €; Gėrimas COCA-COLA; FANTA; SPRITE – Maxima, 0,66 €."
 }
