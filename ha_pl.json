@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-22T23:59:44.128700+00:00",
+ "updated": "2026-12-23T00:21:35.222769+00:00",
  "cc": "PL",
  "watch_count": 0,
  "watch": [],
@@ -15,7 +15,7 @@
   },
   {
    "s": "Kaufland",
-   "name": "Rūkytas kumpis, 100 g · Olewnik",
+   "name": "Kumpis wędzarza, 100 g · Olewnik",
    "price": 1.99,
    "eur": 0.45,
    "old": 4.99,
@@ -33,7 +33,7 @@
   },
   {
    "s": "Biedronka",
-   "name": "Pomidorai paprikėlės raudoni, apelsinų",
+   "name": "Pomidorai paprikėlės raudoni, apelsinų, 1 kg",
    "price": 12.99,
    "eur": 2.93,
    "old": 29.99,
@@ -50,5 +50,5 @@
    "until": "2026-12-23"
   }
  ],
- "say": "Stebimų prekių akcijose nėra. Geriausia šiandien: Desertiniai apelsinai – Biedronka, 1,99 zlotų; Rūkytas kumpis – Kaufland, 1,99 zlotų."
+ "say": "Stebimų prekių akcijose nėra. Geriausia šiandien: Desertiniai apelsinai – Biedronka, 1,99 zlotų; Kumpis wędzarza – Kaufland, 1,99 zlotų."
 }
