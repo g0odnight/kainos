@@ -491,21 +491,21 @@ const CNT=/(\d+)\s*(?:x\s*(\d+)\s*)?(vnt|szt|sztuk\w*|rit|ritin\w*|rol(?:ek|ki|k
 const fam=u=>u?(u.l=="kg"||u.l=="l"?"w":u.l):"";
 // sveriama prekė, kurios pavadinime – dėžės ar gabalo svoris („8,5kg luz“, „max. 2kg“, „~2,5 kg“, „Apie 1,8–2,5 kg“): kaina yra už 1 kg
 const byKg=(n,s,c)=>{if(!FOOD.includes(c))return false;const t=norm(n);return /\bluz(em)?(?![a-z])/.test(t)&&/\d\s*kg/.test(t)||/\bmax\.?\s*\d+(\.\d+)?\s*k?g\b/.test(t)||/~\s*kg\b/.test(t)||/\bapie\s+\d[\d.\s–-]*kg\b/.test(t)||/\d\s*[-–]\s*\d+(\.\d+)?\s*kg\b/.test(t)||s=="Promo"&&/~\s*\d+(\.\d+)?\s*k?g\b/.test(t)&&!/rinkin/.test(t)};
-function unit(n,p,st,cat){if(byKg(n,st,cat))return{v:p,l:"kg",q:1};
+function unit(n,p,st,cat,dn){if(byKg(n,st,cat))return{v:p,l:"kg",q:1};
  // „GRANINI,75 l“ – 0,75 l; „100–150 g, 1 kg“ – gabalėliai, pakuotė – 1 kg
- const t=norm(n).replace(/(^|[^\d\s])\.(\d{2,3}) ?(l|kg)\b/,"$1 0.$2 $3").replace(/\d+\s*[-–]\s*\d+ ?g\b(?=.*\b1 ?kg\b)/,""),per=/skalb|sauskel|vystykl|\bpran(ia|ie)?\b|pieluch|chusteczk|\d\s*[-–]\s*\d+(?:\.\d+)?\s*kg/.test(t);
+ const t=norm(n).replace(/(^|[^\d\s])\.(\d{2,3}) ?(l|kg)\b/,"$1 0.$2 $3").replace(/\d+\s*[-–]\s*\d+ ?g\b(?=.*\b1 ?kg\b)/,"").replace(/(\d\/\d+)\.(\d{3} ?(?:g|ml))\b/,"$1 $2"),per=/skalb|sauskel|vystykl|\bpran(ia|ie)?\b|pieluch|chusteczk|\d\s*[-–]\s*\d+(?:\.\d+)?\s*kg/.test(t);
  // kaina už kg ar l parašyta pačiame pavadinime („…: g, 65,07 Eur/kg“) – imama tiesiai
  const w=t.match(/(\d+(?:\.\d+)?)\s*(?:eur|€|zl)\s*\/\s*(kg|l)\b/);if(w)return{v:parseFloat(w[1]),l:w[2],q:0};
  // sveriama prekė: „Mandarinai, 1 kl., kg“, „Pomarańcza kg“, „Mandarynka na wagę“ – kaina ir yra už kg
  if(!per&&(/(^|[^0-9])\s*kg\.?$/.test(t)&&!/\d\s*kg\.?$/.test(t)||/\bna ?wage\b|[a-z]na wage\b/.test(t)))return{v:p,l:"kg",q:1};
- const m=per?null:t.match(/(\d+(?:\.\d+)?)\s*(?:x\s*(\d+(?:\.\d+)?)\s*)?(kg|g|ml|l)\b/);
- if(m){const q=parseFloat(m[1])*(m[2]?parseFloat(m[2]):1);if(!q)return null;const u=m[3];
+ const m=per?null:t.match(/(?:(\d+(?:\.\d+)?)\s*(?:(?:vnt|vet|szt|pak|but|skard|rit|kub|maisel\w*)\.?\s*)?(?:[x×]|\bpo\b)\s*(?:\d+(?:\.\d+)?\s*[-–]\s*)?)?(\d+(?:\.\d+)?)\s*(kg|g|ml|l)\b/);
+ if(m){const q=parseFloat(m[2])*(m[1]&&!(dn&&+m[1]==dn)?parseFloat(m[1]):1);if(!q)return null;const u=m[3];
   return{v:u=="g"||u=="ml"?p/q*1000:p/q,l:u=="g"||u=="kg"?"kg":"l",q}}
  const c=t.match(CNT);if(!c)return null;const q=parseInt(c[1])*(c[2]?parseInt(c[2]):1);if(!(q>=2&&q<=1000))return null;
  return{v:p/q,l:/^(rit|rol)/.test(c[3])?"rit.":/^(skalb|pran)/.test(c[3])?"skalb.":/^par/.test(c[3])?"pora":"vnt.",q}}
 // ne puodams, sąsiuviniams („12 l.“), šiukšlių maišams, žaislams ar kvepalams – ten €/l nieko nesako
 const NOU=/puod|stiklin|stiklain|taure|gertuv|termos|dubuo|duben|konteiner|kibir|asot|kavinuk|arbatinuk|virdul|gruzdin|kuprin|lentyn|stelaz|sasiuvin|\bsas\.|kastuv|zvak|ranksluost|popier|maise|maisai|plastilin|klij|slime|zaisl|garnek|garnk|kielisz|\bmisk|brytfan|pojemnik|\bkosz|dzban|czajnik|kubek|kubecz|szklank|\bworki|lampk|papier|swiec|wiadr|\bklej|masa plast|piasek|obciaz|nosnosc|gasnic|grindu|\bmaks?\.? ?\d+ ?kg|\bmax\.? ?\d+ ?kg/;
-const uOk=(u,c,n,p)=>!u||u.l!="kg"&&u.l!="l"||!(c=="namai"||c=="augalai"||c=="kosmetika"&&p/u.v<.1||/^(vaikai|kita|buitine|gerimai|kava)$/.test(c)&&NOU.test(n));
+const uOk=(u,c,n,p)=>!u||u.l!="kg"&&u.l!="l"||!(c=="namai"||c=="augalai"||c=="kosmetika"&&p/u.v<.1||c=="vaikai"&&p/u.v>5||/^(vaikai|kita|buitine|gerimai|kava)$/.test(c)&&NOU.test(n));
 const SZ=/(\d+\s*[x×]\s*)?\d+(?:[.,]\d+)?(?:\s*[–-]\s*\d+(?:[.,]\d+)?)?\s*(kg|g|ml|l|vnt\.?|rit\.?|pak\.?)(?![\wąčęėįšųūž])/gi;
 const sizeOf=n=>{const m=n.match(SZ);if(!m)return"";const w=m.filter(x=>/(kg|g|ml|l)\b/i.test(x));return (w.length?w[w.length-1]:m[m.length-1]).replace(/\s+/g," ").trim()};
 // Tikslesnė ikona pagal pavadinimą (jei neatpažinta – kategorijos ikona). Tikrinama iš eilės.
@@ -587,7 +587,7 @@ function mkRows(j){const P=j.imgp||{},CATS=Array.isArray(j.cats)&&j.cats.length?
  // nuotraukų adresai sutrumpinti: „a|…“ = j.imgp.a + …; santykinis kelias – iš j.imgbase (iškarpų šaka)
  const xu=v=>{if(!v)return"";if(/^https?:/.test(v))return v;const m=/^([a-z])\|(.*)$/.exec(v);return m&&P[m[1]]?P[m[1]]+m[2]:(j.imgbase||"")+v};
  return j.items.map((a,k)=>[a,k]).filter(([a])=>(a[3]||"l")=="l"&&!(a[4]&&a[4]<today)).map(([a,k],i)=>{const old=a[6]&&a[6]>a[2]?a[6]:null;
-  const grp=a[2]==null,c=(CATS[a[7]]||CATS[CATS.length-1]).id,n=norm(a[1]+" "+(a[9]||"")+" "+(a[10]||"")+" "+j.stores[a[0]]).replace(/^.*ł.*$/,x=>x+" "+x.replace(/ł/g,"l")),u=grp||multi(a[1])?null:unit(a[1],/kaina už (\d+) vnt/.test(a[8]||"")?a[2]/+/kaina už (\d+) vnt/.exec(a[8])[1]:a[2],j.stores[a[0]],c);
+  const grp=a[2]==null,c=(CATS[a[7]]||CATS[CATS.length-1]).id,n=norm(a[1]+" "+(a[9]||"")+" "+(a[10]||"")+" "+j.stores[a[0]]).replace(/^.*ł.*$/,x=>x+" "+x.replace(/ł/g,"l")),u=grp||multi(a[1])?null:unit(a[1],/kaina už (\d+) vnt/.test(a[8]||"")?a[2]/+/kaina už (\d+) vnt/.exec(a[8])[1]:a[2],j.stores[a[0]],c,+(/(\d+) vnt\. už|kaina už (\d+) vnt/.exec(a[8]||"")||[]).slice(1).find(x=>x)||0);
   return{id:i,fs:j.fs?j.fs[k]:null,lo:j.lo?j.lo[k]:null,ap:j.ap?j.ap[k]:null,s:j.stores[a[0]],name:a[1],tr:a[9]||"",g:a[10]||"",img:xu(a[11]),link:xu(a[12]),price:a[2],grp,deal:a[8]||"",until:a[4]||"",from:a[5]||"",old,off:grp?gpct(a[8]):old?Math.round((1-a[2]/old)*100):+((/^−(\d+) %$/.exec(a[8]||"")||[])[1]||0),c,n,u:uOk(u,c,n,a[2])?u:null,sz:multi(a[1])?"":byKg(a[1],j.stores[a[0]],c)?"kaina už kg":sizeOf(a[1])}})}
 // Greitas paleidimas: iškart rodomi telefone išsaugoti duomenys, o naujesni parsiunčiami fone ir pakeičia juos
 // (jei atidarytas prekės langas – kai jis uždaromas). NETP – kada baigtas tikrinimas internete.
@@ -1263,10 +1263,11 @@ const gen=L=>L.slice(0,-1).some(w=>/(u|o)$/.test(w)||/(os|es)$/.test(w)&&!/(os|e
 // „kremas veidui“, „jautiena troškinti“ – sultys, kava, kremas, jautiena („ėdalas katėms“ – ne: katėms čia svarbiausia)
 const ADJQ=/(isk|uot|[iyu]nt|yt|aut|irt|elt|ept|upt|ust)(as|a|i|os)$|[^a]in(is|e|iai|es)$|^(raudon|balt|juod|gelton|zali?|rud|tamsi?|sviesi?|saldz?i?|rugs(ci)?|karc?t?i?|astri?|sviezi?|didel|didzi|maz|stambi?|smulki?|jaun|lies|riebi?|kiet|minkst|malt|aitri?)(as|a|i|os|us|iai|es|e|is)$/,
  NOUNIN=/^(krutin|sonin|sprandin|nugarin|mentin|kepsnin|lazdin|paplotin)/,AGR=[[/(as|is|ys|us)$/,/(as|is|us)$/],[/(ai|us|ys)$/,/(i|us)$/],[/(a|e)$/,/(a|e)$/],[/(os|es|ys)$/,/(os|es)$/]];
-function headW(W,h){while(h>0){const w=W[h],p=W[h-1];if(!p||p.length<3||/^(kat|kac|sun|gyvun|pauks|papug|ziurken)/.test(w))break;const adj=x=>ADJQ.test(x)&&!NOUNIN.test(x);
-  if(/ti$/.test(w)||w.length>4&&/(ui|[aeio]ms)$/.test(w)||adj(w)&&AGR.some(([a,b])=>a.test(p)&&b.test(w))||w.length>3&&!adj(p)&&(/[^fu]u$/.test(w)&&!/(u|o|os|es|aus)$/.test(p)||/ienos$/.test(w)&&!/(u|io)$/.test(p)))h--;else break}
+const STW=/^(maxima|rimi|lidl|iki|norfa|promo|silas|vynoteka|aibe|kubas|koops|gulbele|gruste|biedronka|kaufland|dino|polomarket|aldi|rossmann|action)$/;
+function headW(W,h){while(h>0&&!W[h])h--;while(h>0){const w=W[h];let j=h-1;while(j>0&&!W[j])j--;const p=W[j];if(!p||p.length<3||/^(kat|kac|sun|gyvun|pauks|papug|ziurken)/.test(w))break;const adj=x=>ADJQ.test(x)&&!NOUNIN.test(x);
+  if(/ti$/.test(w)||w.length>4&&/(ui|[aeio]ms)$/.test(w)||adj(w)&&AGR.some(([a,b])=>a.test(p)&&b.test(w))||w.length>3&&!adj(p)&&(/[^fu]u$/.test(w)&&!/(u|o|os|es|aus)$/.test(p)||/ienos$/.test(w)&&!/(u|io)$/.test(p)))h=j;else break}
  return h}
-function mkQ(q0){const s=qfix(norm(q0)),A=s.split(/\s+/).filter(Boolean),W=A.map(w=>w.replace(/ł/g,"l").replace(/^[^a-z0-9]+|[^a-z0-9]+$/g,"")),hs=W.findIndex((w,i)=>i&&(w=="su"||w=="be")),h=headW(W,hs>0?hs-1:W.length-1),
+function mkQ(q0){const s=qfix(norm(q0)),A=s.split(/\s+/).filter(Boolean),W0=A.map(w=>w.replace(/ł/g,"l").replace(/^[^a-z0-9]+|[^a-z0-9]+$/g,"")),W=W0.some(w=>w&&!STW.test(w))?W0.map(w=>STW.test(w)?"":w):W0,hs=W.findIndex((w,i)=>i&&(w=="su"||w=="be")),h=headW(W,hs>0?hs-1:W.length-1),
   oth=OTHK.test(s),proc=PROC.test(s),i=oth||proc?-1:CATQ.findIndex((x,n)=>!(x[2]&&W.length>1)&&W.some((w,k)=>x[0].test(w)&&(n?W[k-1]!="su"&&W[k-1]!="be":k==h)));
  return{s,W,t:A.map(term2),h,oth,proc,cat:i<0?null:CATQ[i][1],pet:/kat(e|in|ems)|kac(iu|ei)|suni(ms|ui)|\bsunu\b|gyvun|kraik|edal|papug/.test(s)}}
 // klaidingas kiekis pavadinime (šokoladas „10 kg“ už 12,94 €): didelė pakuotė, o kaina už kg 5 kartus mažesnė nei kitų
@@ -1741,14 +1742,16 @@ function mealAt(d,i){const D=MENU.days[d],base=D&&D.meals[i];if(!base)return nul
  return m}
 const mShort=m=>(m.s||mClean(m.name).split(/ su | ir |,/)[0]).toLowerCase();
 // savaitės pirkiniai iš pasirinktų patiekalų: kiekiai (pakuočių dalys) sudedami ir apvalinami aukštyn
+// mfr3 – nuo kurios dienos skaičiuojami pirkiniai (savaitės viduryje praėjusių dienų produktų nebereikia)
+const mFrom=()=>{const o=ls("mfr3");return o&&o.k==mKey()&&o.d>MENU.week?o.d:""},mFromSet=()=>{const D=MENU.days||[],d=D.some(x=>x.date==today)?today:"";ls("mfr3",{k:mKey(),d})};
 function menuBuy(){if(!isV2())return(MENU.shop||[]).map(x=>({q:x.q,n:+x.n||1,for:x.for||""}));const o=new Map();
- MENU.days.forEach((D,d)=>D.meals.forEach((_,i)=>{const m=mealAt(d,i);if(!m||m._skip||m.fixed)return;
+ const fr0=mFrom();MENU.days.forEach((D,d)=>D.date<fr0||D.meals.forEach((_,i)=>{const m=mealAt(d,i);if(!m||m._skip||m.fixed)return;
   (m.buy||[]).forEach(b=>{const k=norm(b.q),e=o.get(k)||{q:b.q,n:0,f:new Set()};e.n+=+b.n||0;e.f.add(mShort(m));o.set(k,e)})}));
  return[...o.values()].map(e=>({q:e.q,n:Math.max(1,Math.ceil(Math.round((e.n-0.05)*100)/100)),for:[...e.f].slice(0,4).join(", ")}))}
 const mGoneGet=()=>{const o=ls("mrm3");return new Set(o&&o.k==mKey()?o.q:[])};
 function mGone(q){const g=mGoneGet();g.add(norm(q));ls("mrm3",{k:mKey(),q:[...g]})}
 function menuAuto(){if(!MENU||(MENU.to&&MENU.to<today))return;if(!isV2()&&!Array.isArray(MENU.shop))return;const k=mKey();if(ls("menuw")==k)return;
- ls("mrm3",{k,q:[]});menuToShop();ls("menuw",k);const n=shop.filter(x=>x.m).length;toast(`🍽️ Naujas savaitės meniu – ${n} ${plu(n,"prekė įdėta","prekės įdėtos","prekių įdėta")} į pirkinių sąrašą`)}
+ ls("mrm3",{k,q:[]});mFromSet();menuToShop();ls("menuw",k);const n=shop.filter(x=>x.m).length;toast(`🍽️ Naujas savaitės meniu – ${n} ${plu(n,"prekė įdėta","prekės įdėtos","prekių įdėta")} į pirkinių sąrašą`)}
 // meniu prekės pirkinių sąraše perskaičiuojamos; tavo pašalintos nebegrąžinamos, kol nepaspausi „Įdėti iš naujo“
 function menuToShop(t){const gone=mGoneGet(),old=new Map(shop.filter(x=>x.m).map(x=>[sk(x),x])),own=new Set(shop.filter(x=>!x.m).map(sk)),keep=new Set();
  const add=menuBuy().filter(x=>!gone.has(norm(x.q))&&!own.has(norm(x.q))).map(x=>{const k=norm(x.q),n=Math.min(99,x.n),o=old.get(k);if(o&&o.n==n){keep.add(o);return o}return{q:x.q,n,m:1,pk:o&&o.pk,t:Date.now()}}),ak=new Set(add.map(sk));
@@ -1774,7 +1777,7 @@ function drawMenu(){const el=$("#menuv");if(!MENU){el.innerHTML=`<div class="emp
   h+=`<div class="mdh"><h3>${d.date==today?"Šiandien":esc(d.name||"")}</h3><span><b>${K}</b> kcal<b>${P} g</b> baltymų</span></div>${d.note?`<div class="dnote">${esc(d.note)}</div>`:""}<div class="mls">${b}</div>${nsw?`<button class="lnk cmpb" data-mrs="1">${IC("undo-2")}Grąžinti pradinius patiekalus (${nsw})</button>`:""}`}
  // pirkiniai su dabartinėmis kainomis (pigiausia parduotuvė)
  const sh=menuBuy();if(sh.length){const L=sh.map(x=>{const m=CC=="LT"?sMatch({q:x.q}):null,b=m?Object.values(m.by).sort((a,c)=>a.price-c.price)[0]:null;return{x,b}}),f=L.filter(o=>o.b),T=f.reduce((a,o)=>a+o.b.price*(o.x.n||1),0);
-  h+=`<div class="ghd">Savaitės pirkiniai</div><div class="grp"><button class="srw" data-mbt="1" aria-expanded="${mBuyO}"><span class="ri ac">${IC("shopping-basket")}</span><span class="t">${sh.length} ${plu(sh.length,"prekė","prekės","prekių")}${CC=="LT"?`, apie ${Math.round(T)} €`:""}<small>${CC=="LT"?`Akcijoje dabar ${f.length}, kaina – perkant kiekvieną ten, kur pigiausia`:"Kainos rodomos pasirinkus Lietuvą (LT)"}</small></span><span class="v">${IC(mBuyO?"chevron-up":"chevron-down")}</span></button>
+  h+=`<div class="ghd">${mFrom()?`Pirkiniai nuo ${fd(mFrom())} d.`:"Savaitės pirkiniai"}</div><div class="grp"><button class="srw" data-mbt="1" aria-expanded="${mBuyO}"><span class="ri ac">${IC("shopping-basket")}</span><span class="t">${sh.length} ${plu(sh.length,"prekė","prekės","prekių")}${CC=="LT"?`, apie ${Math.round(T)} €`:""}<small>${CC=="LT"?`Akcijoje dabar ${f.length}, kaina – perkant kiekvieną ten, kur pigiausia`:"Kainos rodomos pasirinkus Lietuvą (LT)"}</small></span><span class="v">${IC(mBuyO?"chevron-up":"chevron-down")}</span></button>
    ${mBuyO?`<div class="msl">${L.map(({x,b})=>`<div><span>${x.n>1?x.n+"× ":""}<b>${esc(x.q)}</b>${x.for?`<small>${esc(x.for)}</small>`:""}</span>${b?`<span class="mp">${PZ(b.price*(x.n||1))}${SM(b.s)}</span>`:`<span class="miss">${CC=="LT"?"nėra akcijoje":""}</span>`}</div>`).join("")}</div>`:""}</div>
    <div class="mbtn"><button class="btn" data-mgo="1">${IC("clipboard-list")}Pirkinių sąrašas</button><button class="btn gh" data-mre="1">${IC("rotate-cw")}Įdėti iš naujo</button></div>`}
  const inf=[["Apie šios savaitės meniu","file-text",`${esc(M.note||"")}<br><br>Tikslas vienam – apie ${t.kcal||2000} kcal ir bent ${t.p||130} g baltymų per dieną. Kalorijos ir baltymai rodomi vienai porcijai, ingredientai – dviem.`],
@@ -1814,7 +1817,7 @@ $("#menuv").onclick=e=>{const b=e.target.closest("[data-md],[data-msw],[data-msk
  if(b.dataset.mrs){e.preventDefault();MSW={};mSave();menuToShop("Grąžintas pradinis meniu");drawMenu();return}
  if(b.dataset.mm){const k=b.dataset.mm;mOpen.has(k)?mOpen.delete(k):mOpen.add(k);drawMenu();return}
  if(b.dataset.mgo){CSEG="list";tab(2);return}
- if(b.dataset.mre){ls("mrm3",{k:mKey(),q:[]});menuToShop("Meniu prekės įdėtos į pirkinių sąrašą");return}};
+ if(b.dataset.mre){ls("mrm3",{k:mKey(),q:[]});mFromSet();menuToShop(mFrom()?"Įdėtos prekės likusioms dienoms":"Meniu prekės įdėtos į pirkinių sąrašą");drawMenu();return}};
 function watchNotice(){if(!watch.length||demo)return;const m=DB.rows.filter(isWatched);if(!m.length)return;
  const k=K("wseen3"),seen=new Set(ls(k)||[]),keys=m.map(r=>r.s+"|"+r.name+"|"+r.price),nw=keys.filter(x=>!seen.has(x)).length;ls(k,keys);
  if(nw)setTimeout(()=>toast(`⭐ Stebimos prekės akcijoje: ${m.length}${nw<m.length?` (naujų ${nw})`:""}`),900)}

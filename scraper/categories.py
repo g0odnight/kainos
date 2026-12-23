@@ -33,6 +33,18 @@ META = [
 RULES = [
     # tikslūs išimčių atvejai (prieš bendras taisykles)
     # 2026-12-23: naujų parduotuvių (Aibė, Čia, Kubas, Koops…) pavadinimai ir ilgai likusios klaidos
+    ("namai", r"(kokteilini\w* taur|\btauriu rinkin)"),
+    ("konservai", r"konservuot\w* vysn"),
+    ("gerimai", r"^(?!.*(ledai|sokolad|saldain|puodel)).*(\bnestea\b|\bice tea\b|\bxixo\b|\bfuze ?tea\b|kombuch|\b(saltoji|saltos|salta|salata) arbat|(gaivus|gazuot)\w* .{0,40}arbat|arbat\w* gerim\w*.{0,30}\d ?(ml|l)\b)"),
+    ("saldyta", r"(paplotel\w* .{0,40}\bsaldyt|\bsaldyt\w* .{0,30}paplotel)"),
+    ("kava", r"^(?!.*(ledai|gerim|sausain|puodel|salt|zvak|rinkin)).*\barbata\b.{0,30}(indelyj|dezutej|skardin)"),
+    ("konditerija", r"(^(?!.*(kump|vistien|\bsuri|lasis|saldyt|sumust|saliam|desr)).*\bkruasan|\bsakot(is|ys|i)\b)"),
+    ("saldumynai", r"\bgaminukai\b"),
+    ("konditerija", r"^(?!.*(prieskon|skonio|\bsk\.|misin|vaflin|saldain|sokoladas)).*\bmeduol"),
+    ("alkoholis", r"^(?!.*(act(as|o)|saldain|padaz|traskuc|suris|taur|marinuot|desr|zele\b|nealk|vonios|duso|zvak|kvap|muil)).*\b(pinot (grigio|noir|gris)|chardonnay|sauvignon|prosecco|chianti|primitivo|merlot|shiraz|cabernet|tempranillo|rioja)\b"),
+    ("mesa", r"(foie gras|\banci\w* kepenel|slegt\w* kark|klebonisk\w* vyniotin)"),
+    ("zuvis", r"^(?!.*(saldyt|sunims|katems|sriub|salot)).*(\bsterk(o|u|as|ai)\b|baramund|jurgaidz|\bpalij)"),
+    ("uzkandziai", r"(paprik|alyvuog|pipir)\w* .{0,30}\bsu .{0,12}surio idar"),
     ("kosmetika", r"(^(?!.*(gaivikl|aut\.|skalb|sk\.|minkst|valikl|kvapik|zvak)).*(parfum|perfum)|salinantis tonik|\bcosrx\b|it's skin|lakstin\w* .{0,20}kauk|got2b|\belseve\b)"),
     ("gyvunai", r"(\bkac\.? ?ed|\bsun\.? ?ed|prima dog|prima cat)"),
     ("namai", r"(\btwig\b|dirbtin\w* (sakel|gel|augal)|dvelksm|^sviestine\b(?!.* (bandel|kopustai|\d+ ?g)))"),

@@ -274,6 +274,9 @@ def p_kaufland(t):
     if not m: return None
     mo = re.search(r"(\d{1,5},\d{2})\s*\n?\s*(?:najniższa cena z 30 dni )?(?:cena )?przed obniżką", t)
     deal = "su Kaufland Card" if re.search(r"Card XTRA|z kartą", t, re.I) else ""
+    # „Ser koryciński, 100 g … 64,90“ – kaina už 1 kg (vieneto kaina ta pati), o ne už 100 g
+    mk = re.search(r"\(=[^)]*?(\d{1,5},\d{2})", t)
+    if re.fullmatch(r"100\s*g", size) and (zl(m.group(1)) >= 40 or mk and mk.group(1) == m.group(1)): size = "1 kg"
     wd = TODAY.weekday(); thu = TODAY - datetime.timedelta(days=(wd - 3) % 7)
     return item(f"{name}, {size}" if size else name, zl(m.group(1)), zl(mo.group(1)) if mo else None, thu.isoformat(), (thu + datetime.timedelta(days=6)).isoformat(), deal)
 

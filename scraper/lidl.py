@@ -8,6 +8,7 @@ from statistics import median
 PRICE = re.compile(r"(?<![\d,])(\d{1,3}),(\d{2})(?!\d)")
 EURO_INT = re.compile(r"^(\d{1,4})\s*€$")
 WEIGHT = re.compile(r"(\d+(?:[.,]\d+)?)\s*(?:x\s*(\d+(?:[.,]\d+)?)\s*)?(kg|g|ml|l)\b", re.I)
+MULTI = re.compile(r"(?<!\d)([2-9]|1[0-2]) ?vnt\.? ?= ?(\d{1,3}),(\d{2})")   # „2 vnt. = 1,78 €“ – kaina perkant kelis (antram −80 %)
 UNITP = re.compile(r"1\s*(kg|l)\s*=\s*(\d{1,3}),(\d{2})", re.I)
 NOT_NAME = re.compile(r"^(perkant|antram|antrai|su lidl plus|daugiau|nuo\b|super|kaina|prekių kiekis|www\.|brandinta|naujiena|verta|lidl|ieškoti|įvairių rūšių|kaina nuo|pigiau|\d|[-–*%])", re.I)
 DATE = re.compile(r"(\d{2})\s*(\d{2})\s*,?\s*iki\s*(\d{2})\s*(\d{2})", re.I)
@@ -87,14 +88,20 @@ def parse_page(bl):
         n, p = names[ni], big[pi]
         name = re.sub(r"\s+", " ", " ".join(n["lines"])).strip()
         name = re.sub(r"(?<=[a-ząčęėįšųūž])-\s(?=[a-ząčęėįšųūž])", "", name)
+        name = re.sub(r"\s\d{1,3},\d{2}(?=\s+[^\W\d_])", "", name)      # „Pyragas 3,99 Tinginys“ – į pavadinimą įlindusi sena kaina
         if wtxt and wtxt not in name: name += ", " + wtxt
         old = None
         for s in small:  # perbraukta sena kaina – mažas skaičius šalia didžiosios
             if -5 < s["x0"] - p["x1"] < 30 and -5 < s["y0"] - p["y0"] < 40:
                 v = float(s["t"].strip().replace(",", "."))
                 if price < v < price * 3: old = v
+        mm = MULTI.search(d); deal = ""
+        if mm:      # stambi kaina čia dažnai – tik antro vieneto („0,39 −80 % antram“), todėl skaičiuojama iš bendros
+            k, total = int(mm.group(1)), int(mm.group(2)) + int(mm.group(3)) / 100
+            price, deal = total / k, f"{k} vnt. už {total:.2f} €".replace(".", ",").replace("vnt,", "vnt.")
+            if old and old <= price + 0.004: old = None
         if 0.05 < price < 500:
-            out.append((name[:120], round(price, 2), old))
+            out.append((name[:120], round(price, 2), old) + ((deal,) if deal else ()))
     return out
 
 
@@ -145,9 +152,9 @@ def parse_xml(xml):
     res = []
     for bl in _blocks(xml):
         page = parse_page(bl)
-        names = {n.split(",")[0].lower() for n, _, _ in page}
+        names = {x[0].split(",")[0].lower() for x in page}
         for n, p, o in parse_page_codes(bl):   # ne maisto puslapiai: prekės, kurių maisto maketo skaitytuvas nerado
             if n.lower() not in names: page.append((n, p, o))
-        for name, price, old in page:
-            res.append((name, price, "", "", old))
+        for name, price, old, *deal in page:
+            res.append((name, price, "", "", old, *deal))
     return list(dict.fromkeys(res))

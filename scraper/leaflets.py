@@ -123,21 +123,24 @@ UNIT_TOK = re.compile(r"^(.*?\b\d+(?:[.,]\d+)?\s?(?:g|kg|ml|l|vnt\.?|rit\.?)(?![
 def is_ipaper_text(text):
     return len(IP_PAT.findall(text)) >= 5 and "€ / " in text
 
+IP_ITEM = re.compile(r"(?:(-\d{1,2})\s?%\s+|TIK\s+)?(\d{1,3},\d{2})(?:\s+(\d{1,3},\d{2}))?\s+(?P<name>[A-ZĄČĘĖĮŠŲŪŽ](?:(?!-\d{1,2}\s?%|\bTIK\b|\d,\d{2} )[^€]){3,110}?(?<![\w,.])(?:(?P<k>\d+)\s?[x×]\s?)?(?P<q>\d+(?:[.,]\d+)?)\s?(?P<u>kg|g|ml|l|vnt\.?))(?:\s*\([^()€]{1,30}\))?\s*\((?P<up>\d{1,4},\d{2})\s*€\s*/\s*(?P<uu>kg|l|vnt\.?)\)")
+
 def parse_ipaper(text, year=None):
-    """iPaper SEO tekstas: '-35% 1,29 1,99 Pavadinimas, 500 g (2,58 € / kg)' -> (vardas, akcijos kaina, iki, nuo)."""
+    """iPaper SEO tekstas: '-35% 1,29 1,99 Pavadinimas, 500 g (2,58 € / kg)' -> (vardas, akcijos kaina, iki, nuo).
+    Tekste kainos ir pavadinimai dažnai susimaišo (dvi kainos iš eilės, po jų du pavadinimai), todėl imamos tik poros, kurias patvirtina
+    vieneto kaina: 1,29 = 0,5 kg × 2,58 €. Be patikros „Virtas jautienos liežuvis, 1 kg“ (18,99 €) gaudavo gretimos prekės 2,99 €."""
     import datetime
     year = year or datetime.date.today().year
     frm, until = valid_range(text, year)
     text = re.sub(r"</?[a-zA-Z][^>]*>", " ", text)
-    text = re.sub(r"\s+", " ", text)
-    ms = list(IP_PAT.finditer(text)); out = []
-    for k, m in enumerate(ms):
-        end = ms[k + 1].start() if k + 1 < len(ms) else len(text)
-        name = UNIT_PAREN.split(text[m.end():end])[0].strip()
-        u = UNIT_TOK.match(name)
-        name = (u.group(1) if u else name[:90]).strip(" ,;-")
-        p = float(m.group(2).replace(",", "."))
-        old = float(m.group(3).replace(",", ".")) if m.group(3) else None
+    text = re.sub(r"\s+", " ", text); out = []
+    for m in IP_ITEM.finditer(text):
+        name, f = m.group("name"), lambda x: float(x.replace(",", "."))
+        p, old, u = f(m.group(2)), f(m.group(3)) if m.group(3) else None, m.group("u").rstrip(".")
+        if re.search(r"\d,\d{2}\s*$", text[:m.start()]): continue      # kelios kainos iš eilės – ir pavadinimai greičiausiai susimaišę
+        if (u in ("g", "kg")) != (m.group("uu") == "kg") or (u in ("ml", "l")) != (m.group("uu") == "l"): continue
+        q = f(m.group("q")) * int(m.group("k") or 1) / (1000 if u in ("g", "ml") else 1)
+        if not q or abs(q * f(m.group("up")) - p) > max(0.015, p * 0.015): continue
         if old is not None and old <= p: old = None
         if good_name(name, 1) and 0.05 < p < 500: out.append((clean(name)[:120], round(p, 2), until, frm, old))
     return list(dict.fromkeys(out))

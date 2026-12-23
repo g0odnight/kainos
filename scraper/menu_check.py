@@ -65,21 +65,25 @@ def by_kg(n, s="", c=""):
                 or s == "Promo" and re.search(r"~\s*\d+(\.\d+)?\s*k?g\b", t) and "rinkin" not in t)
 
 
-def unit2(n, p, s="", c=""):
+def unit2(n, p, s="", c="", deal=""):
     """Kaip programėlėje (index.html unit): (kaina už kg/l arba už vienetą, tipas) – „w“ (kg/l) arba „vnt.“/„rit.“/„skalb.“."""
     if p is None: return None
     if by_kg(n, s, c): return p, "w"
     sizes = {re.sub(r"\s", "", x).lower() for x in re.findall(r"\d+(?:[.,]\d+)?\s*(?:kg|g|ml|l)(?![\wąčęėįšųūž])", n, re.I)}
     if len(sizes) >= 3 or re.search(r"rinkinys nr", n, re.I): return None      # keli dydžiai viename pavadinime – kaina už kg neaiški
     # „GRANINI,75 l“ – 0,75 l; „100–150 g, 1 kg“ – gabalėliai, o pakuotė – 1 kg
+    dn = re.search(r"(\d+) vnt\. už|kaina už (\d+) vnt", deal or ""); dn = int(dn.group(1) or dn.group(2)) if dn else 0
+    if re.search(r"kaina už \d+ vnt", deal or ""): p = p / dn
     t = re.sub(r"\d+\s*[-–]\s*\d+ ?g\b(?=.*\b1 ?kg\b)", "", re.sub(r"(^|[^\d\s])\.(\d{2,3}) ?(l|kg)\b", r"\1 0.\2 \3", norm(n), count=1), count=1)
     per = re.search(r"skalb|sauskel|vystykl|\bpran(ia|ie)?\b|pieluch|chusteczk|\d\s*[-–]\s*\d+(?:\.\d+)?\s*kg", t)
     w = re.search(r"(\d+(?:\.\d+)?)\s*(?:eur|€|zl)\s*/\s*(kg|l)\b", t)
     if w: return float(w.group(1)), "w"
     if not per and (re.search(r"(^|[^0-9])\s*kg\.?$", t) and not re.search(r"\d\s*kg\.?$", t) or re.search(r"\bna ?wage\b|[a-z]na wage\b", t)): return p, "w"
-    m = None if per else re.search(r"(\d+(?:\.\d+)?)\s*(?:x\s*(\d+(?:\.\d+)?)\s*)?(kg|g|ml|l)\b", t)
+    # „8 pak. × 100 g“, „25 vnt. x 2 g“ – visas svoris (jei kaina ne už vieną tokį vienetą: „2 vnt. už 0,99 €“); „31/40,400g“ – 400 g
+    t = re.sub(r"(\d/\d+)\.(\d{3} ?(?:g|ml))\b", r"\1 \2", t)
+    m = None if per else re.search(r"(?:(\d+(?:\.\d+)?)\s*(?:(?:vnt|vet|szt|pak|but|skard|rit|kub|maisel\w*)\.?\s*)?(?:[x×]|\bpo\b)\s*(?:\d+(?:\.\d+)?\s*[-–]\s*)?)?(\d+(?:\.\d+)?)\s*(kg|g|ml|l)\b", t)
     if m:
-        q = float(m.group(1)) * (float(m.group(2)) if m.group(2) else 1)
+        q = float(m.group(2)) * (float(m.group(1)) if m.group(1) and not (dn and float(m.group(1)) == dn) else 1)
         return (p / q * (1000 if m.group(3) in ("g", "ml") else 1), "w") if q else None
     c = CNT.search(t)
     if not c: return None
@@ -88,8 +92,8 @@ def unit2(n, p, s="", c=""):
     return p / q, "rit." if c.group(3).startswith("rit") else "skalb." if c.group(3).startswith("skalb") else "vnt."
 
 
-def unit(n, p, s="", c=""):
-    u = unit2(n, p, s, c)
+def unit(n, p, s="", c="", deal=""):
+    u = unit2(n, p, s, c, deal)
     return u[0] if u else None
 
 
@@ -99,7 +103,7 @@ def rows():
     for a in j["items"]:
         if (a[3] or "l") != "l" or (a[4] and a[4] < today) or a[2] is None: continue
         out.append(dict(s=j["stores"][a[0]], name=a[1], price=a[2], c=j["cats"][a[7]]["id"], old=a[6], deal=a[8] or "",
-                        n=norm(a[1] + " " + j["stores"][a[0]]), **dict(zip(("u", "uf"), unit2(a[1], a[2], j["stores"][a[0]], j["cats"][a[7]]["id"]) or (None, "")))))
+                        n=norm(a[1] + " " + j["stores"][a[0]]), **dict(zip(("u", "uf"), unit2(a[1], a[2], j["stores"][a[0]], j["cats"][a[7]]["id"], a[8]) or (None, "")))))
     return out
 
 
@@ -248,13 +252,20 @@ NOUNIN = re.compile(r"^(krutin|sonin|sprandin|nugarin|mentin|kepsnin|lazdin|papl
 AGR = [(re.compile(a), re.compile(b)) for a, b in ((r"(as|is|ys|us)$", r"(as|is|us)$"), (r"(ai|us|ys)$", r"(i|us)$"), (r"(a|e)$", r"(a|e)$"), (r"(os|es|ys)$", r"(os|es)$"))]
 
 
+# parduotuvės vardas frazėje („pienas rimi“) tik atrenka parduotuvę
+STW = re.compile(r"(maxima|rimi|lidl|iki|norfa|promo|silas|vynoteka|aibe|kubas|koops|gulbele|gruste|biedronka|kaufland|dino|polomarket|aldi|rossmann|action)$")
+
+
 def headw(W, h):
     adj = lambda x: bool(ADJQ.search(x)) and not NOUNIN.match(x)
+    while h > 0 and not W[h]: h -= 1
     while h > 0:
-        w, p = W[h], W[h - 1]
+        j = h - 1
+        while j > 0 and not W[j]: j -= 1
+        w, p = W[h], W[j]
         if len(p) < 3 or re.match(r"(kat|kac|sun|gyvun|pauks|papug|ziurken)", w): break
         if (w.endswith("ti") or len(w) > 4 and re.search(r"(ui|[aeio]ms)$", w) or adj(w) and any(a.search(p) and b.search(w) for a, b in AGR)
-                or len(w) > 3 and not adj(p) and (re.search(r"[^fu]u$", w) and not re.search(r"(u|o|os|es|aus)$", p) or w.endswith("ienos") and not re.search(r"(u|io)$", p))): h -= 1
+                or len(w) > 3 and not adj(p) and (re.search(r"[^fu]u$", w) and not re.search(r"(u|o|os|es|aus)$", p) or w.endswith("ienos") and not re.search(r"(u|io)$", p))): h = j
         else: break
     return h
 
@@ -263,6 +274,7 @@ def mkq(q0):
     """Ieškoma frazė, paruošta palyginimui: žodžiai, pagrindinis žodis, skyrius, kuriame tokia prekė turi būti."""
     s = qfix(norm(q0))
     A = s.split(); W = [re.sub(r"^[^a-z0-9]+|[^a-z0-9]+$", "", w.replace("ł", "l")) for w in A]
+    if any(w and not STW.match(w) for w in W): W = ["" if STW.match(w) else w for w in W]
     hs = next((i for i, w in enumerate(W) if i and w in ("su", "be")), 0); h = headw(W, hs - 1 if hs else len(W) - 1)
     oth, proc = bool(OTHK.search(s)), bool(PROC.search(s)); cat = None
     if not oth and not proc:

@@ -102,17 +102,25 @@ class App(unittest.TestCase):
         self.assertEqual(top("bulvės"), ["Bulvės sveriamos", "Fasuotos bulvės", "Bulvių krakmolas"])
         self.assertEqual(top("šokoladas")[-1], "Šokoladas VELICHE")   # „10 kg“ – klaidingas kiekis šaltinyje
         self.assertEqual(len(top("bul")), 3)                          # nebaigtas rašyti žodis
+        # pagrindinis žodis: parduotuvės vardas ir patikslinimai po jo nesiskaito (taip pat ir menu_check.py)
+        Q = {"pienas rimi": 0, "rimi pienas": 1, "sultys apelsinų lidl": 0, "duona juoda ruginė": 0, "vištienos krūtinė": 1, "kremas veidui": 0, "ėdalas katėms": 1, "raudonos saldžios paprikos": 2, "rimi": 0}
+        self.assertEqual(pg.evaluate("Q=>Q.map(q=>mkQ(q).h)", list(Q)), list(Q.values())); self.assertEqual([menu_check.mkq(q)["h"] for q in Q], list(Q.values()))
 
     def test_sveriamos_prekes_kaina_uz_kg(self):
         """„8,5kg luz“, „max. 2kg“, „~2,5 kg“ – dėžės ar gabalo svoris, kaina yra už 1 kg (ir menu_check.py)."""
         L = [("Cukierki Zozole Cola 8,5kg luz", 11.9, "saldumynai", "A", 11.9), ("Ser Królewski max. 5kg", 32.9, "pienas", "A", 32.9), ("Mocarelos sūris HOCHLAND, ~2,5 kg", 6.2, "pienas", "Promo", 6.2),
              ("Avienos kumpis, Apie 1,8-2,5 kg", 16.99, "mesa", "Lidl", 16.99), ("IŠKYLOS užkandžių rinkinys, ~1,2 kg", 12, "uzkandziai", "Grūstė", 10), ("Sultys GRANINI,75 l", 1.5, "gerimai", "A", 2),
-             ("Jūrgaidžio filė, 100–150 g, 1 kg", 7.99, "saldyta", "Promo", 7.99), ("Rowerek max 25 kg", 199, "vaikai", "A", None), ("Miltai, 2 kg", 1.5, "bakaleja", "A", .75), ("Napój Pepsi Max 330ml", 3.3, "gerimai", "A", 10)]
+             ("Jūrgaidžio filė, 100–150 g, 1 kg", 7.99, "saldyta", "Promo", 7.99), ("Rowerek max 25 kg", 199, "vaikai", "A", None), ("Miltai, 2 kg", 1.5, "bakaleja", "A", .75), ("Napój Pepsi Max 330ml", 3.3, "gerimai", "A", 10),
+             ("Grikiai WELL DONE, 1 dėž. (8 pak. × 100 g)", 2.4, "bakaleja", "A", 3), ("Arbata LADY GREY, 25 vnt. x 2 g", 5, "kava", "A", 100), ("Cukrus, pakeliais, 50 vnt. po 5 g", 1.5, "bakaleja", "A", 6),
+             ("Krevetės RIMI, ASC,31/40,400g", 6, "saldyta", "A", 15), ("Planšetė BO LCD 8021ML", 8.75, "vaikai", "A", None)]
+        D = [("Sausainiai GAIDELIS, 2 pak. × 160 g", .48, "saldumynai", "A", 3, "2 vnt. už 0,96 €"), ("Sušių ryžiai, 1 dėž. (4 pak. × 100 g)", 1, "bakaleja", "A", 2.5, "2 vnt. už 2,00 €"),
+             ("Spurgytė, 5 vnt. x 20 g", 1, "konditerija", "A", 10, "kaina už 5 vnt.")]
+        L = [x + ("",) for x in L] + D
         pg = self.open()
-        got = pg.evaluate("""L=>{const C=[...new Set(L.map(x=>x[2]))],S=[...new Set(L.map(x=>x[3]))];return mkRows({stores:S,cats:C.map(id=>({id})),items:L.map(x=>[S.indexOf(x[3]),x[0],x[1],'l','','',null,C.indexOf(x[2]),''])}).map(r=>r.u&&Math.round(r.u.v*100)/100)}""", L)
+        got = pg.evaluate("""L=>{const C=[...new Set(L.map(x=>x[2]))],S=[...new Set(L.map(x=>x[3]))];return mkRows({stores:S,cats:C.map(id=>({id})),items:L.map(x=>[S.indexOf(x[3]),x[0],x[1],'l','','',null,C.indexOf(x[2]),x[5]])}).map(r=>r.u&&Math.round(r.u.v*100)/100)}""", L)
         self.assertEqual(got, [x[4] for x in L])
-        for n, p, c, st, v in L:
-            if v is not None: self.assertAlmostEqual(menu_check.unit(n, p, st, c), v, 2, n)
+        for n, p, c, st, v, d in L:
+            if v is not None: self.assertAlmostEqual(menu_check.unit(n, p, st, c, d), v, 2, n)
 
     def test_rasybos_klaida(self):
         pg = self.open()
@@ -240,6 +248,9 @@ class App(unittest.TestCase):
         pg.wait_for_function("MENU"); pg.evaluate("tab(4)"); pg.wait_for_timeout(300)
         self.assertEqual(pg.locator(".wk button").count(), len(json.loads((ROOT / "menu.json").read_text(encoding="utf-8"))["days"]))
         self.assertLessEqual(pg.evaluate("document.documentElement.scrollWidth"), 390, "meniu netelpa į plotį")
+        # savaitės viduryje – pirkiniai tik likusioms dienoms, savaitės pradžioje – visoms
+        n = pg.evaluate("()=>{const T=today,f=d=>{today=d;mFromSet();return menuBuy().reduce((s,x)=>s+x.n,0)},r=[f(MENU.week),f(MENU.days[MENU.days.length-1].date)];today=T;mFromSet();return r}")
+        self.assertGreater(n[0], n[1]); self.assertGreater(n[1], 0)
         pg.evaluate("mDay=MENU.days[0].date;drawMenu()")
         pg.locator("[data-mm]:not([disabled])").first.click(); pg.wait_for_timeout(200)
         pg.locator("[data-mck]").first.click(); pg.wait_for_timeout(300)

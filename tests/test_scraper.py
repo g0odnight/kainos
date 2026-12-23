@@ -5,12 +5,12 @@ import contextlib, copy, datetime, io, json, os, pathlib, sys, tempfile, unittes
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT / "scraper")); sys.path.insert(0, str(ROOT / "tests"))
 os.environ["DRY"] = "true"      # health.py nesiunčia pranešimų
-import biedronka, categories, history, pl_cat, pl_dict, pl_lt, health, validate_data
+import biedronka, categories, history, leaflets, pl_cat, pl_dict, pl_lt, health, validate_data
 
 try:
-    import scrape_pl          # reikia playwright paketo (importuojamas modulio pradžioje)
+    import scrape, scrape_pl  # reikia playwright paketo (importuojamas modulio pradžioje)
 except ImportError:
-    scrape_pl = None
+    scrape = scrape_pl = None
 
 
 class Kategorijos(unittest.TestCase):
@@ -18,21 +18,21 @@ class Kategorijos(unittest.TestCase):
     def test_lietuviski_pavadinimai(self):
         for cat, names in {
             "mesa": ["Kiaulienos liežuviai, 1 kg", "Amerikietiški BBQ šonkauliai, šonkauliai mėlynių marinate, 900 g", "Atrinktiems SAMSONO gaminiams", "Virtas KARKOS vyniotinis, 400 g", "Virta KREKENAVOS ARBATINĖ dešra, 700 g"],
-            "zuvis": ["Amerikinių polakų filė, 1 kg", "Ryklinio šamo filė VIKING, 800 g", "Tunui CALVO, saulėgrąžų aliejuje, 6 x 65 g", "Lašišų filė VIČI NORWEGIAN, 160 g"],
+            "zuvis": ["Amerikinių polakų filė, 1 kg", "Ryklinio šamo filė VIKING, 800 g", "Tunui CALVO, saulėgrąžų aliejuje, 6 x 65 g", "Paprastojo sterko filė, atšildyta, su oda, 500–800 g", "Lašišų filė VIČI NORWEGIAN, 160 g"],
             "pienas": ["Saldintas sutirštintas ROKIŠKIO pienas, 397 g", "Keptas LUKŠIŲ sūris su prieskoniais, 1 kg", "Šviežios plėšomos sūrio dešrelės PIK-NIK, 140 g", "Jogurto gėrimas ACTIMEL, 4x100 g"],
             "duona": ["Juoda duona su saulėgrąžomis JORĖ, 280 g", "Mini raguoliai 7 DAYS su kakavos skonio įdaru, 185 g"],
             "konservai": ["Pomidorai savo sultyse, 400 g", "Pomidorų kečupas HEINZ, 570 g", "Sojų padažas KIKKOMAN, 150 ml", "Raugintiems kopūstams, 1 kg"],
             "vaisiai": ["Pomidorai cherry, 250 g", "Baltagūžiams kopūstams, 1 kg", "Ličiai, 1 kg"],
             "uzkandziai": ["Džiovintos slyvos be kauliukų, 200 g", "Kukurūzų rutuliukai TAFFEL sūrio skonio, 260 g", "Bulvių lazdelės POMSTICKS, 85 g"],
             "saldumynai": ["ARBATINIAI sausainiai, 600 g", "Saldainiai FLAKSI, kakavos skonio, 1 kg", "Šokoladiniai saldainiai PAUKŠČIŲ PIENAS, 420 g"],
-            "konditerija": ["Eklerai mini su varškės įdaru, 200 g", "Pyragas su varške ir razinomis, 400 g", "Šakočiams, įv. rūšių"],
+            "konditerija": ["Eklerai mini su varškės įdaru, 200 g", "Pyragas su varške ir razinomis, 400 g", "Šakočiams, įv. rūšių", "Sviestinis MOČIUTĖS šakotis, 1 kg", "Meduolių rinkinys glaistytas pieniniu šokoladu, 500 g"],
             "kulinarija": ["Didžkukuliai su mėsos NATALI, 400 g", "BALTOJI mišrainė, 350 g"],
-            "gerimai": ["Nealkoholinis alus, 0,5 l", "Gazuotas gėrimas PEPSI, 2 l"],
+            "gerimai": ["Nealkoholinis alus, 0,5 l", "Gazuotas gėrimas PEPSI, 2 l", "Arbatos gėrimas KOMBUCHA, 0,5 l", "Gaz. juodoji arbata NESTEA, mangų sk. 0,33 l"],
             "alkoholis": ["Degtinė NEMIROFF ORIGINAL, dėž. su 3 stiklinėmis, 0,7 l"],
             "buitine": ["Popieriniai rankšluosčiai GRITE FAMILY XL, 1 vnt"],
             "kosmetika": ["Kvapusis parfumuotas vanduo BELLAVITA LUXURY, 3 x 20 ml", "Vienkartiniai skutuvai BIC FLEX 4, 3 vnt"],
             "vaikai": ["Sauskelnės PANDA, 14 vnt", "Spalv. kn. PRINCESĖ. SPALVINK", "Ekologiška tyrelė PONN, 100 g"],
-            "namai": ["Sąsiuvinis VARNA, linijomis, 12 l.", "Lėkštė ORCHIDĖJA, 19cm", "Elementai GP, 6 vnt"],
+            "namai": ["Sąsiuvinis VARNA, linijomis, 12 l.", "Lėkštė ORCHIDĖJA, 19cm", "Elementai GP, 6 vnt", "MAKU kokteilinių taurių rinkinys: 450 ml"],
             "gyvunai": ["Skanėstas katėms PRIMACAT, pagalvėlės, 60 g", "Kreminiai skanėstai su lašiša SHEBA, 4*12 g"],
         }.items():
             for n in names: self.assertEqual(categories.classify(n), cat, n)
@@ -42,6 +42,8 @@ class Kategorijos(unittest.TestCase):
         self.assertEqual(pl_cat.classify("Koparka na gąsienicach zdalnie sterowa.", v, categories.classify("Nuotolinio valdymo ekskavatorius")), "vaikai")
         self.assertEqual(pl_cat.classify("Kalendarz adwentowy Littlest Pet", v), "vaikai")
         self.assertEqual(pl_cat.classify("Zestaw 2 naczyń do gotowania Tefal", v), "namai")
+        for n, c in [("Kret żel do udrożniania rur 700 g", "buitine"), ("Solidarność Śliwka Nałęczowska, 490 g", "saldumynai"), ("Galaretki Wawel Fresh&Fruity 7kg luz", "saldumynai"), ("Rolada z kaczką, max.1,5kg", "mesa")]:
+            self.assertEqual(pl_cat.classify(n, v), c, n)
 
 
 @unittest.skipIf(scrape_pl is None, "nėra playwright")
@@ -60,6 +62,10 @@ class Patikros(unittest.TestCase):
     def test_nuolaida_ir_sena_kaina(self):
         a, b, c = self.run_sane({"name": "Schab, 100 g", "price": 12.99, "old": 16.99, "deal": "−46 %"}, {"name": "Makowiec", "price": 16.99, "old": 31.65, "deal": "−10 %"}, {"name": "Ser", "price": 5.0, "old": 10.0, "deal": "−50 %"})
         self.assertEqual((a["old"], a["deal"]), (16.99, "antra prekė −46 %")); self.assertEqual((b["old"], b["deal"]), (None, "−10 %")); self.assertEqual(c["old"], 10.0)
+
+    def test_kaufland_kaina_uz_kg(self):
+        self.assertEqual(scrape_pl.p_kaufland("Zarzeccy Sp. z o.o.\nSer koryciński\n100 g\n(= 64,90 / kg)\n64,90")["name"], "Zarzeccy Sp. z o.o. Ser koryciński, 1 kg")
+        self.assertEqual(scrape_pl.p_kaufland("Sokołów\nSzynka jak u dziadka\n100 g\n(= 37,90 / kg)\n-20%\n3,79")["name"], "Sokołów Szynka jak u dziadka, 100 g")
 
     def test_sveriama_preke(self):
         v = pl_cat.Vocab([])
@@ -212,6 +218,93 @@ class Kiekiai(unittest.TestCase):
                 history.apply(out("Masło Ekstra"), "xx", datetime.date(2026, 12, 1))
                 self.assertEqual(history.apply(out("Masło Ekstra, 200 g"), "xx", datetime.date(2026, 12, 2))["fs"], [1])
             finally: history.HERE = here
+
+
+@unittest.skipIf(scrape is None, "nėra playwright")
+class Rinkiniai(unittest.TestCase):
+    def test_rinkinio_dalys_nerodomos(self):
+        """„Rinkinys Nr. 5“ (27,99 €) – gretimame puslapyje šaltinis kaip atskiras prekes įrašo jo dalis su ta pačia kaina."""
+        D = [{"title": "Alyvuogės ILIDA, 150 g", "promoPrice": 27.99, "pageNumber": 10}, {"title": "Rinkinys Nr. 5", "promoPrice": 27.99, "pageNumber": 11, "details": "vynas, alyvuogės"},
+             {"title": "Alus Rinkinys Nr. 1", "promoPrice": 15.99, "pageNumber": 2, "details": "ilgas aprašymas"}, {"title": "Rinkinys Nr. 1", "promoPrice": 15.99, "pageNumber": 3, "details": "su alumi"},
+             {"title": "Džinas, 0,7 l", "promoPrice": 27.99, "pageNumber": 20}, {"title": "Vynas, 0,75 l", "promoPrice": 9.99, "pageNumber": 10}, {"title": "−20 % sūriams", "promoPrice": None, "pageNumber": 10}]
+        self.assertEqual([x["title"] for x in scrape.drop_set_parts(D)], ["Rinkinys Nr. 5", "Alus Rinkinys Nr. 1", "Džinas, 0,7 l", "Vynas, 0,75 l", "−20 % sūriams"])
+        self.assertEqual(scrape.drop_set_parts(D[4:]), D[4:])
+
+
+@unittest.skipIf(scrape is None, "nėra playwright")
+class Pavadinimai(unittest.TestCase):
+    def test_sutvarkomi(self):
+        T = lambda st, n, p=1.0, u=("", "", None, ""): (lambda r: r and (r[0], r[2][3]))(scrape.tidy(st, n, p, u))
+        for st, n, p, w in [("Rimi", "31% Sausainiai ar pyragaičiai MILKA, 132-175 g", 3.99, ("Sausainiai ar pyragaičiai MILKA, 132-175 g", "−31 %")), ("Kubas", "Prieskoniai SALDVA, (Nuolaida taikoma kasoje)", None, ("Prieskoniai SALDVA", "")),
+                            ("Norfa", "Saldainių rinkinys EMOTI CHRISTMAS SELECTION: g, 54,83 Eur/kg", 3.29, ("Saldainių rinkinys EMOTI CHRISTMAS SELECTION: 60 g", "")),
+                            ("Šilas", "Saldumynų rinkinys MAŠINA: 125 g, 1 kg – 34,32 €", 4.29, ("Saldumynų rinkinys MAŠINA: 125 g", "")), ("Promo", "Sūrių rinkinys NOBE: • su gaubtu • 600 g • 34,82 Eur/kg", 20.89, ("Sūrių rinkinys NOBE: su gaubtu, 600 g", "")),
+                            ("Norfa", "Lauštuvų rinkinys PROHELFER: 4 vnt./rink.", 1.79, ("Lauštuvų rinkinys PROHELFER: 4 vnt.", "")), ("Maxima", "Pienas ROKIŠKIO, 2,5 % rieb., 1 l", 1.09, ("Pienas ROKIŠKIO, 2,5 % rieb., 1 l", "")),
+                            ("Lidl", "OCEAN SEA Su Lidl Plus Jūrinių lydekų filė, 500 g", 2.89, ("OCEAN SEA Jūrinių lydekų filė, 500 g", "su Lidl Plus")), ("Lidl", "COCA-COLA Gazuotas gėrimas, 4020, 2961, 2 l Su Lidl Plus 4021", 1.49, ("COCA-COLA Gazuotas gėrimas, 2 l", "su Lidl Plus")), ("Lidl", "JACOBS Malta kava, 500 g 2046", 5.49, ("JACOBS Malta kava, 500 g", "")),
+                            ("Lidl", "3 € kuponas perkant už 30 Eur ar daugiau", 3, None), ("Lidl", "Nuoketvirtadienio,,iki", 8.06, None), ("Lidl", "Nuolaida apsipirkimui", 3, None)]:
+            self.assertEqual(T(st, n, p), w, n)
+
+    def test_iprasta_kaina_salia_akcijos(self):
+        I = lambda n, p, old=None, d="", a="2026-12-21", b="2026-12-27": [0, n, p, "l", b, a, old, 0, d]
+        with contextlib.redirect_stdout(io.StringIO()):
+            r = scrape.drop_same([I("LAMBERTZ Meduoliai, 800 g", 3.69, 5.99), I("LAMBERTZ Meduoliai, 800 g", 5.99, a="2026-11-09"), I("Cukrus OETKER, 20 g", .23, .33, "su AČIŪ kortele"), I("Cukrus OETKER, 20 g", .33), I("Kava NESCAFE, 200 g", 5, 8), I("Kava NESCAFE, 200 g", 8, a="2026-12-28", b="2027-01-04")])
+        self.assertEqual([x[2] for x in r], [3.69, .23, .33, 5, 8])
+
+    def test_nukirsti_vienetai(self):
+        for a, b in [("Gaz.apels.sk.gaiv. gėrimas, FANTA ORANGE, 1,5", "1,5 l"), ("Gaz.natūr. mineralinis vanduo, VYTAUTAS, 500m", "500 ml"), ("Juod. pipirai, citrinos SELECTION BY RIMI, 35", "35 g"), ("Plaukų dažai GARNIER COLOR NATURALS, Nr. 6.34", "6.34"), ("Pienas, 2", "2")]:
+            self.assertTrue(scrape.fix_cut(a).endswith(b), scrape.fix_cut(a))
+
+    def test_ta_pati_preke_is_dvieju_saltiniu(self):
+        I = lambda n, p, old=None, im=None, d="": [0, n, p, "l", "", "", old, 0, d] + ([None, None, im, ""] if im else [])
+        with contextlib.redirect_stdout(io.StringIO()):
+            r = scrape.drop_same([I("Mandarinai CLEMENULES, 1 kg", 2.09, 2.99, "x"), I("Mandarinai Clemenules, 1klasė,1 kg", 2.09), I("DELUXE Makaronai", 2.69), I("DELUXE Makaronai, 500 g", 2.69, None, "y"), I("Kremas 70+ AGE, 50 ml", 9), I("Kremas 45+ AGE, 50 ml", 9),
+                                  I("Sultys VITAMINAS C, 60ml", 1.59), I("Sultys VITAMINAS D, 60ml", 1.59), I("Pirštinės VIGO, L, 100 vnt", 4.89), I("Pirštinės VIGO, M, 100 vnt", 4.89), I("Sūris DŽIUGAS, 200 g", 3), I("Sūris DŽIUGAS, 180 g", 3), I("Ananasas saldus, 1 vnt.", 2.49), I("Ananasas saldus, 1 vnt", 2.49)])
+        self.assertEqual([x[1] for x in r], ["Mandarinai CLEMENULES, 1 kg", "DELUXE Makaronai, 500 g", "Kremas 70+ AGE, 50 ml", "Kremas 45+ AGE, 50 ml", "Sultys VITAMINAS C, 60ml", "Sultys VITAMINAS D, 60ml", "Pirštinės VIGO, L, 100 vnt", "Pirštinės VIGO, M, 100 vnt",
+                                            "Sūris DŽIUGAS, 200 g", "Sūris DŽIUGAS, 180 g", "Ananasas saldus, 1 vnt."])
+
+    def test_leidinio_tekstas_tik_patvirtintos_poros(self):
+        """iPaper tekste kainos ir pavadinimai susimaišo: imamos tik poros, kurias patvirtina vieneto kaina."""
+        t = ("Pasiūlymai galioja 2026 12 15–12 28 -44% 4,99 8,99 Marinuotas ančiukas KITCHEN ME, 1 kg -56% 1,19 2,69 ROKIŠKIO NAMINIS sviestas, 82 % rieb., 180 g (6,61 € / kg) TIK 14,99 Lašišų filė, 1 kg "
+             "-50% 0,79 1,59 Mažieji slyviniai pomidorai, 250 g (3,16 € / kg) -30% 1,39 1,99 -40% 1,19 1,99 Fasuoti sunokę avokadai Mandarinai HASS, 2 vnt. (0,70 € / vnt.) CLEMENTINES, 1 kg "
+             "2,99 Virtas jautienos liežuvis, 1 kg 18,99 Drebučiai, 250 g (11,56 € / kg) -20% 1,00 Kefyras, 0,9 kg (3,33 € / kg)")
+        self.assertEqual([(x[0], x[1], x[4]) for x in leaflets.parse_ipaper(t, 2026)], [("ROKIŠKIO NAMINIS sviestas, 82 % rieb., 180 g", 1.19, 2.69), ("Mažieji slyviniai pomidorai, 250 g", 0.79, 1.59)])
+
+    def test_nesutampancios_kainos(self):
+        A = {("Sausainiai GAIDELIS MINI 380 g", 1.39): ("2026-12-29", "", None, ""), ("Pienas ROKIŠKIO, 1 l", 1.09): ("2026-12-29", "", None, ""), ("Arbata ETNO, 40 g", 2.79): ("2026-12-29", "", None, "")}
+        B = {("NAUJA! Sausainiai GAIDELIS MINI, 380 g", 4.49): ("2026-12-29", "", 4.99, ""), ("Pienas ROKIŠKIO, 1 l", 1.09): ("2026-12-29", "", None, ""), ("Arbata ETNO, 40 g", 2.99): ("2026-12-22", "", None, "")}
+        with contextlib.redirect_stdout(io.StringIO()): scrape.drop_conflicts("Maxima", A, B)
+        self.assertEqual([n for n, _ in A], ["Pienas ROKIŠKIO, 1 l", "Arbata ETNO, 40 g"])      # kitas laikotarpis – ne klaida
+
+    def test_lidl_pdf_ir_paveikslelis(self):
+        U = lambda old=None, d="": ("2026-12-27", "2026-12-21", old, d)
+        A = {("BIRUTĖ Gazuotas mineralinis vanduo, 1.5 l", .49): U(), ("Mango", .39): U(), ("Šviežias viščiukas broileris, 1 kg", 2.89): U(), ("Paštetas katėms, 400 g", 1.19): U(), ("Karpačas, 120 g", 4.99): U(), ("Žaliasis avokadas", .39): U()}
+        B = {("BIRUTĖ Gazuotas mineralinis vanduo, 1,5 l", 2.94): U(None, "su Lidl Plus"), ("Mango", 2.38): U(3.98, "su Lidl Plus"), ("Šviežias viščiukas broileris, 1 kg", 1.99): U(2.89), ("Paštetas katėms, 4 x 85 g", 1.79): U(1.99),
+             ("Karpačas, 120 g", 3.99): U(4.99, "su Lidl Plus"), ("Žaliasis avokadas", 1.78): U(2.78, "su Lidl Plus"), ("Žaliasis avokadas", .39): U()}
+        with contextlib.redirect_stdout(io.StringIO()): scrape.lidl_agree(A, B)
+        self.assertEqual([n for n, _ in A], ["BIRUTĖ Gazuotas mineralinis vanduo, 1.5 l", "Paštetas katėms, 400 g", "Karpačas, 120 g", "Žaliasis avokadas"])
+        self.assertEqual(A[("BIRUTĖ Gazuotas mineralinis vanduo, 1.5 l", .49)][3], "su Lidl Plus, 6 vnt. už 2,94 €"); self.assertEqual(len(B), 6)
+
+    def test_lidl_keli_vienetai(self):
+        """„−80 % antram“: stambi kaina leidinyje – tik antrojo vieneto, tikroji – iš „2 vnt. = 1,78 €“."""
+        import lidl
+        b = lambda x, y, h, t: {"x0": x, "y0": y, "x1": x + 60, "y1": y + h, "h": h, "t": t, "lines": t.split("\n")}
+        self.assertEqual(lidl.parse_page([b(10, 100, 12, "Žaliasis avokadas"), b(10, 114, 9, "1 vnt. = 0,99 € 2 vnt. = 1,78 €"), b(60, 130, 40, "0,39"),
+                                          b(300, 100, 12, "Pyragas 3,99 Tinginys"), b(300, 114, 9, "300 g 1 kg = 6,97 €"), b(350, 130, 40, "2,09")]),
+                         [("Pyragas Tinginys, 300 g", 2.09, None), ("Žaliasis avokadas", 0.89, None, "2 vnt. už 1,78 €")])
+
+    def test_papildymas_is_kito_saltinio(self):
+        """PDF nemato „su Lidl Plus“ ir dalies senų kainų – paimama iš akcijuseklys.lt; kategorijos (5-as laukas) lieka."""
+        A = {("PILOS Sviestas, 82 %, 180 g", .55): ("2026-12-27", "2026-12-21", .94), ("Geltonieji svogūnai, 1 kg", .28): ("2026-12-27", "2026-12-21", None), ("peleku, 1 kg", 9.99): ("2026-12-27", "", None), ("Pienas ROKIŠKIO, 1 l", 1.09): ("", "", None, "", ["x"])}
+        B = {("Sviestas, 82 %, 180 g", .55): ("2026-12-27", "2026-12-21", .94, "su Lidl Plus"), ("Geltonieji svogūnai, 1 kg", .28): ("2026-12-27", "2026-12-21", .59, ""), ("Skrostas otas su peleku, 1 kg", 9.99): ("2026-12-27", "", 12.99, ""),
+             ("Pienas ROKIŠKIO, 1 l", 1.09): ("2026-12-28", "2026-12-15", 1.49, "su Mano Rimi kortele"), ("Ličiai, 1 kg", 5.49): ("2026-12-27", "", 7.99, "")}
+        self.assertEqual(scrape.merge_extra(A, B), 1)
+        self.assertEqual({n: u[2:4] for (n, _), u in A.items()}, {"PILOS Sviestas, 82 %, 180 g": (.94, "su Lidl Plus"), "Geltonieji svogūnai, 1 kg": (.59, ""), "Skrostas otas su peleku, 1 kg": (12.99, ""), "Pienas ROKIŠKIO, 1 l": (1.49, "su Mano Rimi kortele"), "Ličiai, 1 kg": (7.99, "")})
+        self.assertEqual(A[("Pienas ROKIŠKIO, 1 l", 1.09)][4], ["x"])
+
+    def test_vieneto_kaina_ne_prekes_kaina(self):
+        I = lambda n, p, im=None: [0, n, p, "l", "", "", None, 0, ""] + ([None, None, im, ""] if im else [])
+        with contextlib.redirect_stdout(io.StringIO()):
+            r = scrape.drop_unit_dups([I("Tarkuotas mocarelos sūris, 250 g", 1.49), I("MILBONA Tarkuotas mocarelossūris", 5.96), I("Kojinės MYWEAR, 2 vnt.", 2.38, "x"), I("Kojinės MYWEAR rožinės", 1.19, "y"), I("Mango", 0.39)])
+        self.assertEqual([x[1] for x in r], ["Tarkuotas mocarelos sūris, 250 g", "Kojinės MYWEAR, 2 vnt.", "Kojinės MYWEAR rožinės", "Mango"])
 
 
 class Dublikatai(unittest.TestCase):

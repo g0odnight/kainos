@@ -22,6 +22,10 @@ JUNK = re.compile(r"zawiera \d+ ?gram|czystego alkoholu|alkoholu etylowego|jest 
 
 STRONG = [
     # prekės ženklai, pagal kuriuos skyrius aiškus (pats ženklas verčiant ir ieškant pagrindinio žodžio išimamas)
+    ("buitine", r"cillit|żel do (wc|udrożni)|\bkret\b.{0,30}(rur|żel|granul)|udrożniani"),
+    ("saldumynai", r"nałęczowsk|śliwka w czekol|śliwk\w* .{0,20}w czekol|\bconchador\b|bob snail|miodogryzk|\birysy\b|galaretk\w* .{0,25}(wawel|fruity|w cukrze|w czek|crazy|charlie)|"
+                   r"(wawel|charlie|fruktonada) .{0,20}gal(ar|\.)|\bamoretta\b"),
+    ("mesa", r"^rolada z (kacz|indyk|kurcz|boczk|szynk)"),
     ("kosmetika", r"\bcolgate\b"), ("buitine", r"płyn myjący|robotów mopuj|rol(k\w*|ek) do (czyszczenia )?ubrań"), ("zuvis", r"\brybhand\b"),
     ("vaikai", r"toys for boys|piratix|fuggler|znikopis|\bauto\b.{0,12}(jeep|z napędem)"), ("saldumynai", r"\bdelicje\b|raffaello|toffifee|zozole|bombonier"),
     ("vaikai", r"littlest pet|kr[óo]lik .{0,20}(wzor|kolor)|zdalnie sterowa|kopark|wywrotk"),

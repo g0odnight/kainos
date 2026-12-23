@@ -523,12 +523,28 @@ def ak_details(det):
     out = ", ".join(dict.fromkeys(other + q))
     return out if len(out) <= 50 else out[:50].rsplit(" ", 1)[0].rstrip(",;:")
 
+def drop_set_parts(deals):
+    """Dovanų rinkiniai („Rinkinys Nr. 5“, 27,99 €): gretimame puslapyje šaltinis kaip atskiras prekes su ta pačia kaina įrašo ir rinkinio
+    dalis („Alyvuogės su raudonėliu, 150 g – 27,99 €“) – jų nerodom; iš dviejų to paties rinkinio įrašų lieka išsamesnis."""
+    nr = lambda x: re.search(r"rinkinys\s*nr\.?\s*(\d+)", x.get("title") or "", re.I)
+    pr = lambda x: round(float(x["promoPrice"]), 2) if x.get("promoPrice") else None
+    pg = lambda x: int(x["pageNumber"]) if str(x.get("pageNumber") or "").isdigit() else None
+    sets = [x for x in deals if nr(x) and pr(x) is not None and pg(x) is not None]
+    if not sets: return deals
+    near = {(pg(x) + k, pr(x)) for x in sets for k in (-1, 0, 1)}; best = {}
+    for x in sets:
+        k = (nr(x).group(1), pr(x))
+        if k not in best or len(x.get("details") or "") > len(best[k].get("details") or ""): best[k] = x
+    keep = {id(x) for x in best.values()}; ids = {id(x) for x in sets}
+    return [x for x in deals if (id(x) in keep if id(x) in ids else nr(x) or pg(x) is None or (pg(x), pr(x)) not in near)]
+
+
 def ak_leaflet(html, store=""):
     """akcijuseklys.lt leidinio puslapyje įdėtas JSON su visomis leidinio prekėmis -> [(pavadinimas, kaina, nuo, iki, sena, žymė)]."""
     m = next((m for m in re.finditer(r"<script[^>]*>(\{\"pages\".*?)</script>", html, re.S)), None)
     if not m: return None
     d = json.loads(m.group(1)); out = []
-    for x in d.get("deals", []):
+    for x in drop_set_parts(d.get("deals", [])):
         if not x.get("title"): continue
         lab = (x.get("promoLabel") or "").strip(); n = x.get("bundleQuantity") or 1
         if not x.get("promoPrice"):
@@ -624,9 +640,9 @@ def merge_extra(base, extra):
     by_price = {}
     for (n, p), u in base.items():
         if p is None: continue
-        by_price.setdefault(round(p, 2), []).append(_toks(n))
+        by_price.setdefault(round(p, 2), []).append((_toks(n), (n, p)))
         m = re.search(r"(\d+) vnt\. už (\d+),(\d{2})", (u[3] if len(u) > 3 else "") or "")   # „2 vnt. už 1,59 €“ – ir bendra kaina
-        if m: by_price.setdefault(round(int(m.group(2)) + int(m.group(3)) / 100, 2), []).append(_toks(n))
+        if m: by_price.setdefault(round(int(m.group(2)) + int(m.group(3)) / 100, 2), []).append((_toks(n), (n, p)))
     added = 0
     for (n, p), u in extra.items():
         if p is None:   # grupinė nuolaida – oficialūs šaltiniai jų neturi, pridedam visada
@@ -634,10 +650,62 @@ def merge_extra(base, extra):
         t = _toks(n); ps = {round(p, 2)}
         m = re.search(r"vnt\. už (\d+),(\d{2})", (u[3] if len(u) > 3 else "") or "")
         if m: ps.add(round(int(m.group(1)) + int(m.group(2)) / 100, 2))
-        dup = any(len(t & o) >= max(1, 0.5 * min(len(t), len(o))) for q in ps for o in by_price.get(q, []) if o)
-        if not dup:
-            base[(n, p)] = u; by_price.setdefault(round(p, 2), []).append(t); added += 1
+        hit = [(len(t & o) / min(len(t), len(o)), len(t & o), kb) for q in ps for o, kb in by_price.get(q, []) if t and o and len(t & o) >= max(1, 0.5 * min(len(t), len(o)))]
+        if hit:
+            r, c, kb = max((x for x in hit if x[2] in base), key=lambda x: x[:2], default=(0, 0, None))
+            if r >= 0.6 and (c >= 2 or r == 1):
+                enrich(base, kb, u)
+                # pavadinimo pradžia nuskaityta ne visa („peleku, 1 kg“, „grietinė, 30 %“) – imamas kito šaltinio
+                if kb[0][:1].islower() and n[:1].isupper() and (n, kb[1]) not in base: base[(n, kb[1])] = base.pop(kb); by_price[round(kb[1], 2)].append((t, (n, kb[1])))
+        else:
+            base[(n, p)] = u; by_price.setdefault(round(p, 2), []).append((t, (n, p))); added += 1
     return added
+
+def enrich(base, k, u):
+    """Pagrindinio šaltinio (PDF, svetainė) prekė papildoma tuo, ką žino kitas: „su Lidl Plus“ (be kortelės kaina kita), sena kaina, galiojimas."""
+    b = list(base[k]) + [None, ""][max(0, len(base[k]) - 2):] if len(base[k]) < 4 else list(base[k])
+    card = re.match(r"su (?:\S+ kortele|Mano Rimi kortele|Lidl Plus|kortele)", (u[3] if len(u) > 3 else "") or "")
+    if card and not re.search(r"\bsu (?:\S+ kortele|Mano Rimi kortele|Lidl Plus|kortele)", b[3] or ""): b[3] = card.group(0) + (", " + b[3] if b[3] else "")
+    if not b[2] and len(u) > 2 and u[2] and u[2] > k[1] + 0.004: b[2] = u[2]
+    if not b[0] and u[0]: b[0], b[1] = u[0], b[1] or u[1]
+    base[k] = tuple(b)
+
+def drop_conflicts(store, items, ak):
+    """Leidinio tekste pavadinimas kartais susiejamas su gretimos prekės kaina. Jei ta pati prekė tuo pačiu laikotarpiu kitame šaltinyje
+    (skaitoma iš paveikslėlio) kainuoja kitaip – teksto pora išmetama (prekės su nuotrauka iš maxima.lt pasiūlymų – patikimos)."""
+    k = lambda n: (frozenset(_toks(re.sub(r"\d+(?:[.,]\d+)?\s?(?:kg|g|ml|l|vnt\.?)(?!\w)|\bnauja\b!?|\*", " ", n, flags=re.I))), "".join(sorted(re.sub(r"\s", "", x) for x in re.findall(r"\d+(?:[.,]\d+)?\s?(?:kg|g|ml|l)(?!\w)", n.lower()))))
+    by = {}
+    for (n, p), u in ak.items():
+        if p is not None: by.setdefault(k(n), []).append((p, u[0]))
+    for (n, p), u in list(items.items()):
+        if p is None or (store, n, p) in IMG: continue
+        same = [q for q, until in by.get(k(n), []) if until == u[0]]
+        if same and all(abs(q - p) > max(0.02, 0.02 * p) for q in same):
+            print(f"   nesutampa kaina, paliekama iš paveikslėlio: {n[:60]} {p} ≠ {same[0]}"); del items[(n, p)]
+
+
+def lidl_agree(items, ak):
+    """Lidl leidinio PDF (items) ir akcijuseklys.lt (ak) suderinami: „2,94 € su Lidl Plus“ už BIRUTĖ vandenį – tai 6 vnt. po 0,49 €;
+    PDF įprasta kaina, kai kitur matyti akcija („2,89“ ir „1,99 (2,89)“), ar gretimos prekės kaina – išmetama."""
+    k = lambda n: frozenset(w for w in _toks(re.sub(r"\bsu lidl plus\b|įvairių rūšių|\d+(?:[.,]\d+)?\s?(?:kg|g|ml|l|vnt\.?)?(?!\w)", " ", n, flags=re.I)))
+    sz = lambda n: {re.sub(r"\s", "", x).replace(",", ".") for x in re.findall(r"(?:\d+ ?x ?)?\d+(?:[.,]\d+)?\s?(?:kg|g|ml|l)(?!\w)", n.lower())}
+    by, both = {}, {(k(n), p) for n, p in ak}
+    for (n, p), u in items.items():
+        if p is not None and k(n): by.setdefault(k(n), []).append((n, p))
+    for (n, p), u in list(ak.items()):
+        if p is None or not k(n): continue
+        old, deal = (u[2] if len(u) > 2 else None), (u[3] if len(u) > 3 else "") or ""
+        for n2, p2 in by.get(k(n), []):
+            if (n2, p2) not in items or abs(p2 - p) < 0.011 or (k(n), p2) in both or sz(n) and sz(n2) and not (sz(n) <= sz(n2) or sz(n2) <= sz(n)): continue
+            u2 = items[(n2, p2)]
+            if u[0] and u2[0] and u[0] != u2[0]: continue
+            q = round(p / p2)
+            if 2 <= q <= 12 and abs(p - q * p2) < 0.011 and "Lidl Plus" in deal and "vnt" not in deal:
+                items[(n2, p2)] = (u2[0], u2[1], u2[2] or (round(old / q, 2) if old else None), f"su Lidl Plus, {q} vnt. už {_eur(p)}"); del ak[(n, p)]
+                print(f"   {n2[:50]}: {p} – už {q} vnt."); break
+            if p2 > p and old and abs(old - p2) < 0.011 and "Lidl Plus" not in deal or p2 < p and old and not u2[2]:
+                print(f"   nesutampa kaina, paliekama iš paveikslėlio: {n2[:50]} {p2} ≠ {p}"); del items[(n2, p2)]
+
 
 def crawl_leaflets(ctx, page, store, c):
     """Oficialus šaltinis + akcijuseklys.lt. Kai „ak_primary“ – akcijuseklys pagrindinis, o OCR tik atsarginis."""
@@ -650,6 +718,8 @@ def crawl_leaflets(ctx, page, store, c):
     try: items = crawl_official(ctx, page, store, c)
     except Exception as e: print("   oficialus šaltinis klaida:", e); items = {}
     if ak:
+        if store == "Maxima": drop_conflicts(store, items, ak)
+        if store == "Lidl": lidl_agree(items, ak)
         n = merge_extra(items, ak)
         print(f"   + akcijuseklys.lt: {n} papildomų prekių (iš {len(ak)})")
         note(parsed=n)
@@ -726,7 +796,7 @@ def crawl_official(ctx, page, store, c):
             print(f"   {u[-60:]}: {len(res)} prekių ({mode})")
             note(DOM.get(CUR["store"], "") + " leidinių PDF", pubs=1, parsed=len(res))
             d0 = PDF_DATES.get(u, ("", ""))
-            for r in res: items[(r[0], r[1])] = (r[2] or d0[1], r[3] or d0[0], r[4] if len(r) > 4 else None)
+            for r in res: items[(r[0], r[1])] = (r[2] or d0[1], r[3] or d0[0], r[4] if len(r) > 4 else None) + ((r[5],) if len(r) > 5 else ())
         except Exception as e:
             print("   PDF klaida:", u, e)
     today = datetime.date.today().isoformat()
@@ -848,6 +918,108 @@ def load_parts(folder):
     return new, status
 
 
+JUNK_LT = re.compile(r"^(nuolaid\w* (apsipirk|kortel)|nuo ?(pirm|antr|treč|ketv|penkt|šešt|sekm)\w*dien\w*\W*(iki)?\W*$|e-nuolaidos\b|-?\s*\d+ ?% pirkinių krepšel|\d+ ?€ kuponas)", re.I)
+_UP = r"\d+[.,]\d{2}\s*(?:eur|€)"
+
+
+def fix_cut(n):
+    """Rimi e. parduotuvė pavadinimus nukerpa ties 45 ženklais: „… VICHY CLASSIQUE, 1,5“, „… VYTAUTAS, 500m“ – atstatomas matavimo vienetas."""
+    m = re.search(r"(?<=[ ,])(\d+(?:[.,]\d+)?)([mk]?)$", n)
+    if not 43 <= len(n) <= 45 or not m or re.search(r"\bnr\.? ?\S*$|daž", n, re.I): return n
+    q, cut = float(m.group(1).replace(",", ".")), m.group(2); low = n.lower()
+    if cut: u = "ml" if cut == "m" and q >= 20 else "kg" if cut == "k" else ""
+    elif re.search(r"gėrim|vand|sultys|sulč|nektar|sirup|\bgira|limonad|pienas|kefyr|alus|vynas|aliej", low): u = "l" if q <= 10 else "ml" if q >= 100 else ""
+    elif re.search(r"kremas|losjon|šampūn|želė|serum|tonik|purškik|dezodor", low): u = "ml" if q >= 10 else ""
+    elif re.search(r"priesk|mišin|pipir|arbat|kava|kavos|saldain|sausain|miltai|užkand|traškuč|riešut|sūris|dešr|kruop|dribsn", low): u = "g" if q >= 10 else ""
+    else: u = ""
+    return f"{n[:m.start()]}{m.group(1)} {u}" if u else n
+
+
+def tidy(store, n, p, u):
+    """Šaltinio pavadinimas → rodomas: be kasos pastabų, nuolaidos likučių („31% Sausainiai“) ir vieneto kainų. None – ne prekė („3 € kuponas“)."""
+    if JUNK_LT.search(n): return None
+    u = list(u) + [None, ""][len(u) - 2:] if len(u) < 4 else list(u)
+    n = re.sub(r"[,\s]*\(?\s*nuolaida taikoma kasoje\s*\)?", "", n, flags=re.I)
+    m = re.match(r"(\d{1,2})\s?%\s+(?=[A-ZĄČĘĖĮŠŲŪŽ])", n)
+    if m:
+        n = n[m.end():]
+        if p is not None and not u[2] and not u[3]: u[3] = f"−{m.group(1)} %"
+    if store == "Rimi": n = fix_cut(n)
+    if store == "Lidl" and re.search(r"\bsu lidl plus\b", n, re.I):      # „OCEAN SEA Su Lidl Plus Jūrinių lydekų filė“ – tai kainos sąlyga
+        n = re.sub(r"[,\s]*\bsu lidl plus\b", "", n, flags=re.I)
+        if "Lidl Plus" not in (u[3] or ""): u[3] = "su Lidl Plus" + (", " + u[3] if u[3] else "")
+    if store == "Lidl": n = re.sub(r"(?<=\d )(g|kg|ml|l) \d{4}$", r"\1", re.sub(r"(?:, \d{4}){1,3}(?=, \d)", "", re.sub(r"\s+", " ", n)))      # prekių kodai: „…, 4020, 2961, 2 l“, „500 g 2046“
+    if ":" in n and re.search(r"rinkin", n, re.I):
+        w = re.search(r"(\d+[.,]\d{2})\s*(?:eur|€)\s*/\s*(kg|l)\b", n, re.I) or re.search(r"\b1\s*(kg|l)\s*[–-]\s*(\d+[.,]\d{2})\s*€", n)
+        n = re.sub(r"[•,\s]*" + _UP + r"\s*/\s*(?:kg|l)\b\*?\.?|[•,\s]*\b1\s*(?:kg|l|vnt\.?)\s*[–-]\s*" + _UP + r"|\*+\s*prekių kiekis ribotas\.?|\*?\.?\s*pasiūlymas galioja.*$", "", n, flags=re.I)
+        n = re.sub(r"(\d ?(?:g|kg|ml|l|vnt\.))/(?:rink|pak)\b\.?", r"\1", n)
+        head, _, body = n.partition(":"); body = re.sub(r"\s*•\s*", ", ", body).strip(" ,;*")
+        if body.lower().startswith(head.lower() + ":"): body = body[len(head) + 1:].strip(" ,")
+        if w and p and not re.search(r"\d\s*(kg|g|ml|l)\b", body, re.I):      # „g, 54,83 Eur/kg“ – svoris apskaičiuojamas iš kainos
+            v = next(float(x.replace(",", ".")) for x in w.groups() if x[0].isdigit()); lt = "l" in [x.lower() for x in w.groups()]; q = round(p / v * 1000)
+            body = re.sub(r"^(g|ml|pak\.?)(/(pak|rink)\.?)?\b[,. ]*|(?<=[, ])(g|ml)(/(pak|rink)\.?)?$", "", body).strip(" ,"); body = (body + ", " if body else "") + (f"{q} {'ml' if lt else 'g'}" if 5 <= q < 1000 else f"{q / 1000:g} {'l' if lt else 'kg'}".replace(".", ","))
+        body = re.sub(r"^pak\.,\s*", "", body)
+        n = f"{head.strip()}: {body}" if body else head.strip()
+    return re.sub(r"\s+", " ", n).strip(" ,"), p, tuple(u)
+
+
+def drop_unit_dups(items):
+    """Iš PDF kartais perskaitoma vieneto kaina: „Tarkuotas mocarelos sūris – 5,96“, kai šalia yra „…, 250 g – 1,49“ (5,96 €/kg). Tokios nerodom."""
+    import menu_check
+    SZ = re.compile(r"\d\s*(kg|g|ml|l|vnt|pak|rit|cm|mm|dal)\b", re.I); by = {}
+    tk = lambda n: {w[:7] for w in re.findall(r"[a-z0-9]{4,}", categories.norm(n))}
+    for it in items:
+        if it[2] is not None and SZ.search(it[1]):
+            v = menu_check.unit(it[1], it[2], "", "", it[8])
+            if v and abs(v - it[2]) > 0.02: by.setdefault((it[0], round(v, 2)), []).append(tk(it[1]))
+    def bad(it):
+        if it[2] is None or SZ.search(it[1]) or len(it) > 11 and it[11]: return False      # su nuotrauka – iš patikimo šaltinio
+        t = tk(it[1])
+        return len(t) >= 2 and any(len(t & o) >= max(2, 0.6 * len(t)) for d in (-0.01, 0, 0.01) for o in by.get((it[0], round(it[2] + d, 2)), []))
+    out = [it for it in items if not bad(it)]
+    if len(out) < len(items): print(f"   vieneto kainos vietoj prekės kainos: išmesta {len(items) - len(out)}")
+    return out
+
+
+def drop_same(items):
+    """Ta pati prekė iš dviejų šaltinių, parašyta beveik vienodai („Mandarinai CLEMENTINES, 1 kg“ ir „Mandarinai Clementines, 1 kl., kg“;
+    „DELUXE Makaronai“ ir „DELUXE Makaronai, 500 g“): ta pati parduotuvė ir kaina, tie patys žodžiai – lieka viena."""
+    SZ = re.compile(r"(?<![\w.,])(\d+(?:[.,]\d+)?) ?(kg|g|ml|l|vnt)\b\.?", re.I)
+    def parts(n):
+        n = re.sub(r"\b1 ?(kl|klasė|klase)\b\.?|\b\d+\+? ?mm\b", " ", n.lower())
+        sz = {re.sub(r"\s", "", "".join(m.groups())).replace(",", ".") for m in SZ.finditer(n)} | ({"1kg"} if re.search(r"(?<!\d)(?<!\d )\bkg\b\.?\s*$", n) else set())
+        return frozenset(re.findall(r"[a-z0-9]+", categories.norm(SZ.sub(" ", re.sub(r"[, ]+kg\.?\s*$", "", n))))), sz
+    g, h = {}, {}
+    for k, it in enumerate(items):
+        if it[2] is None: continue
+        w, sz = parts(it[1])
+        if len(w) >= 2: g.setdefault((it[0], round(it[2], 2), w), []).append((k, sz)); h.setdefault((it[0], w, frozenset(sz)), []).append(k)
+    drop = set()
+    # ta pati prekė ir už akcijos, ir už įprastą kainą („… 2,09 (2,99)“ ir „… 2,99“) – lieka akcija (jei jai nereikia kortelės)
+    for L in h.values():
+        for b in L:
+            B = items[b]
+            if B[6] or B[8]: continue
+            for a in L:
+                A = items[a]
+                if a != b and A[6] and abs(A[6] - B[2]) < 0.011 and not A[8] and (not A[5] or not B[4] or A[5] <= B[4]) and (not B[5] or not A[4] or B[5] <= A[4]) and (not A[4] or not B[4] or A[4] >= B[4]):
+                    drop.add(b); break
+    for L in g.values():
+        L = [x for x in L if x[0] not in drop]
+        L.sort(key=lambda x: (not x[1], len(items[x[0]]) < 12, not items[x[0]][6], x[0]))      # pirma – su kiekiu, su nuotrauka, su sena kaina
+        for i, (k, sz) in enumerate(L):
+            if k in drop: continue
+            for k2, sz2 in L[i + 1:]:
+                a, b = items[k], items[k2]
+                if k2 in drop or sz2 and sz2 != sz or a[6] and b[6] and abs(a[6] - b[6]) > 0.02: continue
+                if not a[6] and b[6]: a[6] = b[6]
+                if b[8] and not a[8]: a[8] = b[8]
+                a[4] = max(a[4] or "", b[4] or "") if a[4] and b[4] else a[4] or b[4]; a[5] = min(a[5], b[5]) if a[5] and b[5] else a[5] or b[5]
+                drop.add(k2)
+    if drop: print(f"   ta pati prekė iš dviejų šaltinių: išmesta {len(drop)}")
+    return [it for k, it in enumerate(items) if k not in drop]
+
+
 def finalize(cfg, new, status, old, oldmap, oldimg):
     stores = list(cfg)
     out_items = []
@@ -866,11 +1038,14 @@ def finalize(cfg, new, status, old, oldmap, oldimg):
                 if store in OCR:
                     n = re.sub(r"\s[\"'|~^]+[^\W\d_]{0,2}(?=\s)", "", fixnames.restore(n, vocab))
                 if fixnames.is_fragment(n): continue
+                n0 = n; r = tidy(store, n, p, u)
+                if not r: continue
+                n, p, u = r
                 it = [stores.index(store), n, p, kind, u[0], u[1], u[2] if len(u) > 2 else None, categories.IDS.index(cat_of(n, u, store)), u[3] if len(u) > 3 else ""]
-                im = im or oldimg.get((store, n, p))
+                im = im or oldimg.get((store, n, p)) or oldimg.get((store, n0, p))
                 if im and im[0]: it += [None, None, im[0], im[1] or ""]
                 out_items.append(it)
-    out_items = dedupe(out_items, {stores.index(s) for s in OCR if s in stores})
+    out_items = dedupe(drop_same(drop_unit_dups(out_items)), {stores.index(s) for s in OCR if s in stores})
     out_items.sort(key=lambda x: (x[1], x[2] if x[2] is not None else -1))
     now_iso = datetime.datetime.now(datetime.timezone.utc).isoformat(timespec="seconds")
     for _s in cfg:

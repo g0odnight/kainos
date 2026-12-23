@@ -41,9 +41,9 @@ def holidays(y):
     return out
 
 
-def unit(name, price, store="", cat=""):
+def unit(name, price, store="", cat="", deal=""):
     from menu_check import by_kg, norm, unit2
-    u = unit2(name, price, store, cat)
+    u = unit2(name, price, store, cat, deal)
     if not u: return ""
     m = re.search(r"\d ?(kg|g|ml|l)\b", norm(name))
     return f"{u[0]:.2f} €/" + (u[1] if u[1] != "w" else "l" if m and m.group(1) in ("l", "ml") and not by_kg(name, store, cat) else "kg")
@@ -70,7 +70,7 @@ def main():
         off = round((1 - price / old) * 100) if price and old and old > price else 0
         if price is None:
             m = re.search(r"−(\d+) % grupei", deal or ""); off = int(m.group(1)) if m else 0
-        rows.append(dict(s=store, n=name, p=price, u=unit(name, price, store, cat), until=until, off=off, c=cat, d=deal or ""))
+        rows.append(dict(s=store, n=name, p=price, u=unit(name, price, store, cat, deal), until=until, off=off, c=cat, d=deal or ""))
     print("\nFormatas: parduotuvė | prekė | kaina | kaina už kg/l | nuolaida | galioja iki | pastaba")
     for cat, lim in CATS:
         rs = [r for r in rows if r["c"] == cat]

@@ -25,7 +25,7 @@ Grupinės nuolaidos be konkrečios kainos („-30 % visiems šampūnams“) rodo
   įvardžiuotines formas („raudonas vynas“ → „Raudonasis vynas“), leidinių sutrumpinimus („višt.“, „kiaul.“, „sausk.“) ir sinonimus (vištiena ↔ viščiukų broilerių, malta mėsa ↔ faršas / smulkinta).
   Ieškant numatytas rūšiavimas „Tinkamiausi“: pirma – tikrai ta prekė (ta pati taisyklė kaip pirkinių sąraše: „faršas“ – ne
   „Malta kava“, „paprika“ – ne „Malta paprika, 25 g“), pigiausia už kg / l / vnt., po to „Kiti atitikmenys“, kur žodis tik paminėtas.
-  Tinka ir atvirkščiai parašytos frazės: „sultys apelsinų“, „kava malta“, „kremas veidui“.
+  Tinka ir atvirkščiai parašytos frazės: „sultys apelsinų“, „kava malta“, „kremas veidui“. Parduotuvės vardas frazėje („pienas rimi“) – tik parduotuvės filtras.
 - Kaina už kg: „8,5kg luz“, „max. 2kg“, „~2,5 kg“, „Apie 1,8–2,5 kg“ pavadinime – dėžės ar gabalo svoris, o kaina yra už 1 kg (`byKg`).
 - Parduotuvių ir kategorijų filtrai, ieškant – greiti kategorijų mygtukai iš rezultatų.
 - Greitas paleidimas: rodomi telefone išsaugoti duomenys, naujesni parsiunčiami fone („Kainos atnaujintos“). Programėlė veikia ir
@@ -82,6 +82,7 @@ Grupinės nuolaidos be konkrečios kainos („-30 % visiems šampūnams“) rodo
   tikrina, kad sutaptų).
 - Krepšelyje kainos seka akcijas: jei prekė atpigo, pabrango ar jos akcija baigėsi, tai parodoma prie prekės ir sumoje.
   Kiekis skaičiuojamas pakuotėmis pagal reikiamą kiekį (4 × 125 g mocarelos = viena 500 g ar 1 kg pakuotė kitur).
+  Savaitės meniu pridėjus savaitės viduryje, perkama tik likusioms dienoms („Pirkiniai nuo … d.“).
 - 💾 Atsarginė kopija (Nustatymai → Tavo duomenys): krepšelis, sąrašai, stebimos prekės ir nustatymai – į failą ir atgal (GitHub raktas
   į kopiją nededamas).
 - 👩‍🍳 „Gaminti“ (Meniu): receptas dideliu šriftu su ingredientų varnelėmis ir sunumeruotais žingsniais, ekranas tuo metu neužgęsta.
@@ -101,6 +102,11 @@ Grupinės nuolaidos be konkrečios kainos („-30 % visiems šampūnams“) rodo
   `health_pl.json`. Programėlė problemas rodo nustatymuose (parduotuvės būsena „Įspėjimas“ / „Nėra duomenų“ su priežastimi) ir
   geltona juostele pasiūlymų viršuje (galima paslėpti, kol neatsiras nauja problema). Įjungus pranešimus telefone, apie naują
   problemą ar visai nepavykusį rinkimą (darbas `alert`) pranešama per tą pačią ntfy temą.
+- Duomenų tikslumas (`scrape.py`, po kiekvieno rinkimo): Rimi savaitinio leidinio tekste kaina ir pavadinimas poruojami tik tada, kai
+  sutampa su šalia parašyta vieneto kaina (`parse_ipaper`); Lidl PDF kainos sutikrinamos su leidinio paveikslėlio duomenimis
+  (`lidl_agree`: „2 vnt. už …“, svetima ar įprasta kaina), o sąlygos „su Lidl Plus“ ir senos kainos perimamos iš antrojo šaltinio
+  (`enrich`); ta pati prekė iš dviejų šaltinių rodoma viena (`drop_same`); dovanų rinkinio dalys su viso rinkinio kaina (`drop_set_parts`),
+  kuponai ir vieneto kainos vietoj prekės kainos (`drop_unit_dups`) išmetami; pavadinimai sutvarkomi (`tidy`, `fix_cut`).
 - Duomenų kokybė nustatymuose: kiek prekių su nuotrauka, su galiojimo data, su kaina (PL – kiek išversta).
 - Kaina už 1 kg / l / vnt. (kortelėse ir prekės lange po kaina; rūšiavimas „€ už kg / l / vnt.“): iš kiekio pavadinime, sveriamoms
   prekėms („…, kg“, „na wagę“) – pati kaina, jei pavadinime parašyta „65,07 Eur/kg“ – ta; lenkiškos „szt.“, „rolek“, „prań“, „pary“.
