@@ -2,7 +2,7 @@
 Naudojamas: 1) patikrinti automatinį vertimą (ar išverstas pagrindinis žodis – „Napój“ turi virsti „gėrimu“, ne „kanapių sėklomis“);
 2) kai automatinis vertimas netinka – verčiama žodis po žodžio (aiškiau nei klaidingas „sklandus“ vertimas).
 Raktas su „=“ gale – tik tikslus žodis. Ilgesni raktai tikrinami pirmiau.
-Papildymai iš scraper/pl_extra.json (juos kas savaitę peržiūrėjus vertimus įrašo suplanuota užduotis)."""
+Papildymai iš scraper/pl_extra.json (pildoma peržiūrėjus naujų prekių vertimus, žr. scraper/tr_review.py)."""
 import json, pathlib, re
 
 PHRASES = {
@@ -664,6 +664,8 @@ def choose(text, mt):
     miss = sum(not _has(v, m) for v in W)
     if not h: return g if W and miss / len(W) >= 0.5 else mt      # pirmas žodis nežinomas, o iš kitų vertime nėra nė pusės
     if not _has(h, m): return g
+    # „be kaulų kiaulių kumpis supakuotas dulkių siurblys“ – sakinys ne nuo prekės
+    if kn / tot >= 0.6 and re.match(r"(su|be|iš|ant|nuo|arba|ir)\b", m) and not re.match(r"(su|be|iš|ant|nuo|arba|ir)\b", g): return g
     # vertimas daugiausia iš žodžių, kurių originale nėra („cukierki Michaszki“ – „mažas saldainis“)
     T = [w for w in re.findall(r"[^\W\d_]{4,}", m) if w not in text.lower()]; G = g.lower()
     if T and len(W) <= 3 and sum(not _has(w, G) and not any(_has(v, w) for v in W) for w in T) / len(T) >= 0.5: return g

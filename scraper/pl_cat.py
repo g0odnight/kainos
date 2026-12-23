@@ -82,7 +82,7 @@ STRONG = [
     ("alkoholis", r"\bbudweiser\b|\bbudvar\b|\bpilsner urquell\b|\bkozel\b"),
     ("kosmetika", r"frezark\w* do (skórek|paznokci)|do skórek"),
 ]
-STRONG += [tuple(x) for x in pl_dict.EXT.get("strong", [])]   # savaitinės peržiūros taisyklės (pl_extra.json)
+STRONG += [tuple(x) for x in pl_dict.EXT.get("strong", [])]   # peržiūros metu pridėtos taisyklės (pl_extra.json)
 STRONG_RX = [(c, re.compile(r, re.I)) for c, r in STRONG]
 
 # žodžių pradžios -> kategorija (tikrinama pagal žodžio vietą pavadinime)
@@ -222,7 +222,7 @@ def classify(name, vocab=None, lt_cat=None, store=""):
         if not c:
             # sudėtiniai: „krem orzechowy“, „owoce morza“…
             if re.search(r"owoce morza", n): c = "zuvis"
-    if not c: c = lt_cat
+    if not c and lt_cat != "kita": c = lt_cat
     if not c: c = next((x for x, rx in LAST_CAT if re.search(rx, n)), None)
     if not c: c = next((x for x, rx in BRAND_CAT if re.search(rx, n)), None)
     if c == "vaisiai" and re.search(r"kiszon|konserw|marynow|w (puszce|słoiku|zalewie|syropie)|krojone", n): c = "konservai"

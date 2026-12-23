@@ -143,16 +143,25 @@ def translate_all(names, budget=9000, vocab=None):
         v = cache.get("2|" + t, "")
         if v and re.search(r"\bnr\b", n, re.I): v = re.sub(r"\bne\. ?(?=\d)", "nr. ", v)   # automatinis vertimas „nr. 3“ -> „ne. 3“
         v = pl_dict.choose(t, v if _ok(v) and not _invented(n, v) else "") if t else ""
-        if not v: v = word_gloss(n)
-        if v:
-            v = pl_dict.units(v[0].upper() + v[1:]).rstrip(" ,;:")   # „…vamzdelyje,“ + „, 4x50g“ ≠ „,,“
-            if sizes: v += ", " + " ".join(dict.fromkeys(sizes))
-        if not v and sizes: v = " ".join(dict.fromkeys(sizes))   # „Coca-Cola, 500 ml“ -> „500 ml · Coca-Cola“
-        bl = list({b.lower(): b for b in reversed(brands)}.values())[::-1]   # „FUNKO … Funko“ – vienas
-        brands = [b for b in bl if not any(b.lower() != o.lower() and b.lower() in o.lower() for o in bl)]   # „E.WEDEL“, ne „E.WEDEL WEDEL“
-        if brands: v = (v + " · " if v else "") + " ".join(brands[:3])
-        out[n] = v
+        out[n] = compose(v or word_gloss(n), sizes, brands)
     return out
+
+
+_PREP = r"(?:su|iš|be|nuo|ant|prie|už|arba|ir|&)"
+
+
+def compose(v, sizes, brands):
+    """Rodomas vertimas: „vertimas, kiekis · prekės ženklai“. Kai versti nėra ko („Coca-Cola, 2 l“) – tuščia, rodomas pats pavadinimas."""
+    v = re.sub(r"\b([^\W\d_]{4,}|\d{3,})(?:\s+\1\b)+", r"\1", re.sub(r"\.{2,}", "", v or ""), flags=re.I)      # „želė želė“
+    v = re.sub(r"(?:\s+" + _PREP + r")+(?=\s*(?:[,;]|$))", "", v.strip(), flags=re.I).strip(" ,;:")          # „menkės filė iš“ (toliau buvo vietovardis)
+    if not re.search(r"[^\W\d_]{3,}", v): return ""
+    bl = list({b.lower(): b for b in reversed(brands)}.values())[::-1]   # „FUNKO … Funko“ – vienas
+    b = " ".join([b for b in bl if not any(b.lower() != o.lower() and b.lower() in o.lower() for o in bl)][:3])   # „E.WEDEL“, ne „E.WEDEL WEDEL“
+    if b and re.match(r"(?:su|iš|be|nuo|ant)\b", v, re.I): v, b = b + " " + v[0].lower() + v[1:], ""      # „Lupilu Sklep su saldumynais“
+    v = pl_dict.units(v[0].upper() + v[1:])
+    v = re.sub(r"\s*,(?:\s*,)+", ",", v).rstrip(" ,;:")
+    if sizes: v += ", " + " ".join(dict.fromkeys(sizes))
+    return v + (" · " + b if b else "")
 
 
 EN = set("art piece pieces set pack box bag cup fish meat cheese milk sweet red black white green blue pink gold silver dark light soft hard "
@@ -160,7 +169,7 @@ EN = set("art piece pieces set pack box bag cup fish meat cheese milk sweet red 
          "garden kitchen glass bottle fig plum pear apple bean beans rice salt oil butter cream".split())   # angliški likučiai („Fig art“)
 
 
-SUSPECT = ("daržov", "skydliauk", "menas", "tekst", "kalba", "nuorod", "degut", "pelėsi", "moliusk", "keter", "monstr", "išmat", "vadovauj", "austr")
+SUSPECT = ("daržov", "skydliauk", "menas", "tekst", "kalba", "nuorod", "degut", "pelėsi", "moliusk", "keter", "monstr", "išmat", "vadovauj", "austr", "rūkas", "kalėjim", "siurbl", "palmės")
 
 
 def _invented(src, mt):

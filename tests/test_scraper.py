@@ -86,6 +86,12 @@ class PlDict(unittest.TestCase):
         self.assertTrue(pl_lt._invented("Bochen w stylu rustykalnym", "weather forecast"))
         self.assertEqual(pl_lt.prepare("Napój gazowany Coca Cola, Fanta lub Sprite", pl_cat.Vocab(["napój gazowany lub"], pl_lt.WORDS))[0], "napój gazowany")
 
+    def test_rodomas_vertimas(self):
+        for a, lt in [(("sviestas", ["200 g"], ["Lurpak"]), "Sviestas, 200 g · Lurpak"), (("", ["2 l"], ["Coca-Cola"]), ""), (("911", [], ["LaFerrari"]), ""), (("menkės filė iš", ["100 g"], ["Marinero"]), "Menkės filė, 100 g · Marinero"),
+                      (("su saldumynais", [], ["Lupilu", "Sklep"]), "Lupilu Sklep su saldumynais"), (("želė želė", ["6x11g"], ["Vidal"]), "Želė, 6x11g · Vidal")]:
+            self.assertEqual(pl_lt.compose(*a), lt)
+        self.assertNotEqual(pl_cat.classify("Kurkuma 100g", None, "kita"), "kita")
+
     def test_derinimas_ir_linksniai(self):
         """Žodis po žodžio verčiamas pavadinimas turi būti taisyklingas: giminė, skaičius, linksnis ir pažyminio vieta."""
         for pl, lt in {"winogrono jasne bezpestkowe": "vynuogės šviesios be sėklų", "filet z kurczaka": "vištienos filė", "kiełbasa wieprzowa wędzona": "kiaulienos dešra rūkyta",
