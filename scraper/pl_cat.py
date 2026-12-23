@@ -15,7 +15,10 @@ FOOD = {"vaisiai", "mesa", "zuvis", "pienas", "duona", "kulinarija", "konditerij
 
 # --- šiukšlės (įspėjimai, OCR nuolaužos) ---
 JUNK = re.compile(r"zawiera \d+ ?gram|czystego alkoholu|alkoholu etylowego|jest przestępstw|osobom (niepełnolet|nieletn)|"
-                  r"sprzedaż (alkoholu|napojów alk)|szkodzi zdrowiu|cena regularna$|przy zakupie|^\W*polski\W*$|^\W*[\d\s]+(są|sa)\b|^to wychodzi|^tanio!?$|codziennie niskie ceny|\bbiedronka\b.{0,20}$|^\W*(nasz[aą] spiżarnia|codziennie niskie ceny)\W*\w?\W*$|^[<>{}\[\]|\\~^=]|\ufffd", re.I)
+                  r"sprzedaż (alkoholu|napojów alk)|szkodzi zdrowiu|cena regularna$|przy zakupie|^\W*polski\W*$|^\W*[\d\s]+(są|sa)\b|^to wychodzi|^tanio!?$|codziennie niskie ceny|\bbiedronka\b.{0,20}$|^\W*(nasz[aą] spiżarnia|codziennie niskie ceny)\W*\w?\W*$|^[<>{}\[\]|\\~^=]|\ufffd|"
+                  # Biedronkos OCR: vien bendri žodžiai, iš kurių neaišku, kokia tai prekė („RÓŻNE RODZAJE“, „Do wyboru w cenie“, „Kraina Mięs“)
+                  r"^\W*(?:(?:różne|rodzaje|do|wyboru|wyborui|w|cenie|cenę?|cer|codziennie|ceny|produkt|polski|płyn|wszystkie|wszys\w*|wolno|świąteczne|fast|kraina|mięs|wędlin|select|grafika|del|"
+                  r"ultra|comfort|sensitive|długie|kolory|wzory|i|lub|ut|leb|każ|z|prez|ubranko|dla|nasze|smaki|mroźna|\d+)\W+)*(?:rodzaje|do|cenie|cer|ceny|polski|wolno|świąteczne|fast|mięs|wędlin|select|grafika|comfort|sensitive|kolory|wzory|prez|dla|smaki|kraina)?\W*\d*\W*$", re.I)
 
 STRONG = [
     # prekės ženklai, pagal kuriuos skyrius aiškus (pats ženklas verčiant ir ieškant pagrindinio žodžio išimamas)

@@ -168,6 +168,12 @@ class Ocr(unittest.TestCase):
 
 
 @unittest.skipIf(scrape_pl is None, "nėra playwright")
+class Siuksles(unittest.TestCase):
+    def test_vardai_be_prekes_ismetami(self):
+        for n in ("RÓŻNE RODZAJE", "Do wyboru w cenie", "Kraina Mięs", "PŁYN DO", "PRODUKT POLSKI"): self.assertTrue(pl_cat.JUNK.search(n), n)
+        for n in ("Płyn do naczyń Ludwik", "Kraina Mięs Filet z kurczaka", "Do wyboru Lalka Barbie", "Wszystkie sery żółte", "7 Days Croissant", "Fast Food frytki"): self.assertFalse(pl_cat.JUNK.search(n), n)
+
+
 class Kiekiai(unittest.TestCase):
     """Biedronka: pakuotės dydis iš kainos už kg / l, kuri leidinyje visada parašyta po pavadinimu."""
     def test_dydis_is_kainos_uz_kg(self):
