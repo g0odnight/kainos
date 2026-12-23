@@ -12,13 +12,13 @@
 /* Dizainas: ramus popierinis fonas ir viena drąsi detalė – kaina kaip lentynos etiketė (dideli eurai, pakelti centai).
    Žalia – tik sutaupymui, raudona – tik skubai. Ikonos – Lucide (ISC, fonts/LICENSE-lucide.txt), jokių emoji sąsajoje.
    Judesys – tik atsakas į veiksmą (spyruoklė), gerbiamas „sumažinti judesį“. */
-:root{--bg:#F2F4F1;--card:#FFFFFF;--card2:#F4F6F3;--tile:#F5F6F4;--tx:#111915;--mu:#66716A;--bd:#E2E6E3;--chip:#E9ECE9;--ac:#0B7F55;--ac2:#08643F;--acs:#E1F2E8;--red:#C9412F;--reds:#FBE9E5;--warn:#FFF1D6;--warnt:#7A4E00;--blue:#2F4DB8;--blues:#EAEFFF;--ink:#111915;--onink:#FFFFFF;--hot:#B4440E;--hots:#FFEBDD;--gold:#C88A00;--golds:#FFF4D6;
+:root{--bg:#F2F4F1;--card:#FFFFFF;--card2:#F4F6F3;--tile:#F5F6F4;--tx:#111915;--mu:#5F6A63;--bd:#E2E6E3;--chip:#E9ECE9;--ac:#0B7F55;--ac2:#08643F;--acs:#E1F2E8;--red:#BA3626;--reds:#FBE9E5;--warn:#FFF1D6;--warnt:#7A4E00;--blue:#2F4DB8;--blues:#EAEFFF;--ink:#111915;--onink:#FFFFFF;--onac:#FFFFFF;--hot:#B4440E;--hots:#FFEBDD;--gold:#B57A00;--golds:#FFF4D6;
  --sel:#FFFFFF;--sheet:#F2F4F1;--sh:0 1px 2px rgba(17,25,21,.05);--e2:0 14px 34px -12px rgba(10,20,15,.32),0 3px 10px rgba(10,20,15,.06);--r:22px;
  --spring:linear(0,.033,.115,.226,.348,.471,.586,.689,.778,.852,.911,.956,.989,1.012,1.026,1.035,1.038,1.038,1.036,1.032,1.027,1.022,1.018,1.014,1.01,1.007,1.004,1.002,1.001,1,.999,.999,1);
  --soft:linear(0,.018,.065,.129,.204,.283,.363,.44,.513,.58,.641,.696,.745,.787,.824,.855,.882,.905,.924,.94,.953,.964,.972,.979,.985,.989,.993,.995,.997,.999,1,1,1);
  --out:cubic-bezier(.22,1,.36,1);color-scheme:light}
-@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0B100E;--card:#141B18;--card2:#1B2420;--tile:#E2E7E4;--tx:#E7EDE9;--mu:#8D998F;--bd:#232D28;--chip:#1E2723;--ac:#3DC58B;--ac2:#63D6A3;--acs:#12301F;--red:#FF6B5D;--reds:#3A1C18;--warn:#33280F;--warnt:#F0C36A;--blue:#AFC0FF;--blues:#1D2547;--ink:#E7EDE9;--onink:#0B100E;--hot:#FFB48A;--hots:#40261A;--gold:#F2C14E;--golds:#3A2E10;--sel:#33403A;--sheet:#101614;--sh:none;--e2:0 16px 40px -12px rgba(0,0,0,.7),0 0 0 1px rgba(255,255,255,.06);color-scheme:dark}}
-:root[data-theme="dark"]{--bg:#0B100E;--card:#141B18;--card2:#1B2420;--tile:#E2E7E4;--tx:#E7EDE9;--mu:#8D998F;--bd:#232D28;--chip:#1E2723;--ac:#3DC58B;--ac2:#63D6A3;--acs:#12301F;--red:#FF6B5D;--reds:#3A1C18;--warn:#33280F;--warnt:#F0C36A;--blue:#AFC0FF;--blues:#1D2547;--ink:#E7EDE9;--onink:#0B100E;--hot:#FFB48A;--hots:#40261A;--gold:#F2C14E;--golds:#3A2E10;--sel:#33403A;--sheet:#101614;--sh:none;--e2:0 16px 40px -12px rgba(0,0,0,.7),0 0 0 1px rgba(255,255,255,.06);color-scheme:dark}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0B100E;--card:#141B18;--card2:#1B2420;--tile:#E2E7E4;--tx:#E7EDE9;--mu:#8D998F;--bd:#232D28;--chip:#1E2723;--ac:#3DC58B;--ac2:#63D6A3;--acs:#12301F;--red:#FF6B5D;--reds:#3A1C18;--warn:#33280F;--warnt:#F0C36A;--blue:#AFC0FF;--blues:#1D2547;--ink:#E7EDE9;--onink:#0B100E;--onac:#06231A;--hot:#FFB48A;--hots:#40261A;--gold:#F2C14E;--golds:#3A2E10;--sel:#33403A;--sheet:#101614;--sh:none;--e2:0 16px 40px -12px rgba(0,0,0,.7),0 0 0 1px rgba(255,255,255,.06);color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#0B100E;--card:#141B18;--card2:#1B2420;--tile:#E2E7E4;--tx:#E7EDE9;--mu:#8D998F;--bd:#232D28;--chip:#1E2723;--ac:#3DC58B;--ac2:#63D6A3;--acs:#12301F;--red:#FF6B5D;--reds:#3A1C18;--warn:#33280F;--warnt:#F0C36A;--blue:#AFC0FF;--blues:#1D2547;--ink:#E7EDE9;--onink:#0B100E;--onac:#06231A;--hot:#FFB48A;--hots:#40261A;--gold:#F2C14E;--golds:#3A2E10;--sel:#33403A;--sheet:#101614;--sh:none;--e2:0 16px 40px -12px rgba(0,0,0,.7),0 0 0 1px rgba(255,255,255,.06);color-scheme:dark}
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}[hidden]{display:none!important}html,body{margin:0}html{overscroll-behavior-y:none}
 body{background:var(--bg);color:var(--tx);font:16px/1.42 "Instrument Sans",ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;font-weight:420;max-width:760px;margin:0 auto;padding:0 16px 124px;-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;text-rendering:optimizeLegibility;font-synthesis:none}
 button{font:inherit;color:inherit;cursor:pointer}:focus-visible{outline:2px solid var(--ac);outline-offset:2px}
@@ -76,7 +76,7 @@ h1{font-size:28px;margin:0;letter-spacing:-.04em;font-weight:720;font-stretch:78
 .chip{flex:none;border:0;background:var(--card);color:var(--tx);border-radius:999px;padding:7px 13px;font-size:14px;font-weight:580;display:flex;align-items:center;gap:6px;white-space:nowrap;box-shadow:inset 0 0 0 1px var(--bd);transition:background .15s,color .15s,box-shadow .15s,transform .15s var(--out)}
 .chip:active{transform:scale(.95)}
 .chip .i{width:16px;height:16px}.chip .i.e{width:1.05em;height:1.05em}
-.chip small{font-weight:520;color:var(--mu);font-variant-numeric:tabular-nums}.chip.on small,.chip.qf.on small,.chip.qc.on small{color:inherit;opacity:.62}
+.chip small{font-weight:520;color:var(--mu);font-variant-numeric:tabular-nums}.chip.on small,.chip.qf.on small,.chip.qc.on small{color:inherit;opacity:.75}
 .chip.on,.chip.qf.on,.chip.qc.on,.chip.cat.on{background:var(--ink);color:var(--onink);box-shadow:none}
 .chip .dot{width:8px;height:8px;border-radius:50%}
 .chip.more{background:transparent}.chip.more.act{box-shadow:inset 0 0 0 1.5px var(--tx)}
@@ -127,12 +127,12 @@ h1{font-size:28px;margin:0;letter-spacing:-.04em;font-weight:720;font-stretch:78
 .sv{font-size:12.5px;font-weight:700;color:var(--ac2);font-variant-numeric:tabular-nums}
 .pn{font-size:11.5px;font-weight:600;color:var(--mu);letter-spacing:0;font-stretch:100%}
 .gp{color:var(--ac2)}.eq{font-size:11.5px;color:var(--mu);font-weight:600}
-.bt{background:var(--ac);color:#fff;border-radius:999px;font-size:11px;padding:2px 8px;font-weight:720}
-.off{background:var(--ac);color:#fff;border-radius:999px;font-size:12px;font-weight:720;padding:2px 8px;font-variant-numeric:tabular-nums}
+.bt{background:var(--ac);color:var(--onac);border-radius:999px;font-size:11px;padding:2px 8px;font-weight:720}
+.off{background:var(--ac);color:var(--onac);border-radius:999px;font-size:12px;font-weight:720;padding:2px 8px;font-variant-numeric:tabular-nums}
 .spk{display:block;width:58px;height:16px;overflow:visible}
 .add{flex:none;width:36px;height:36px;border-radius:50%;border:0;background:var(--chip);color:var(--tx);display:grid;place-items:center;padding:0;font-size:14px;font-weight:750;transition:background .2s,color .2s,transform .18s var(--out)}
 .add .i{width:18px;height:18px;stroke-width:2.2}
-.add:active{transform:scale(.86)}.add.in{background:var(--ac);color:#fff}.add.pop{animation:pp .5s var(--spring)}
+.add:active{transform:scale(.86)}.add.in{background:var(--ac);color:var(--onac)}.add.pop{animation:pp .5s var(--spring)}
 @keyframes pp{0%{transform:scale(.7)}100%{transform:scale(1)}}
 /* kiekis prekės lange */
 .stp{flex:1;display:flex;align-items:center;justify-content:space-between;background:var(--ink);color:var(--onink);border-radius:16px;padding:4px;min-height:52px}
@@ -148,7 +148,7 @@ h1{font-size:28px;margin:0;letter-spacing:-.04em;font-weight:720;font-stretch:78
 /* braukimas: dešinėn – į krepšelį, kairėn – paslėpti */
 .swbg{position:absolute;inset:0;display:flex;align-items:center;justify-content:space-between;padding:0 22px;font-weight:700;font-size:14px;border-radius:inherit;pointer-events:none;color:#fff;background:var(--mu);transition:background .15s}
 .swbg span{display:flex;align-items:center;gap:6px;opacity:.75;transition:opacity .15s,transform .25s var(--spring)}.swbg.go span{opacity:1;transform:scale(1.08)}
-.swbg.r{background:color-mix(in srgb,var(--ac) 70%,var(--card))}.swbg.r.go{background:var(--ac)}.swbg.l.go{background:var(--tx);color:var(--bg)}
+.swbg.r{background:color-mix(in srgb,var(--ac) 70%,var(--card))}.swbg.r.go{background:var(--ac);color:var(--onac)}.swbg.l.go{background:var(--tx);color:var(--bg)}
 /* tuščia būsena ir skeletas */
 .empty{text-align:center;color:var(--mu);padding:44px 24px;font-size:14.5px;line-height:1.5}
 .empty big{display:grid;place-items:center;width:68px;height:68px;margin:0 auto 14px;border-radius:24px;background:var(--card);box-shadow:inset 0 0 0 1px var(--bd);color:var(--tx);font-size:30px}
@@ -199,7 +199,7 @@ nav .ind.no{transition:none}
 nav button{position:relative;z-index:1;border:0;background:transparent;color:var(--mu);font-size:11.5px;font-weight:640;padding:7px 4px 6px;border-radius:23px;display:flex;flex-direction:column;align-items:center;gap:3px;width:80px;transition:color .3s}
 nav button .i{width:22px;height:22px;transition:transform .3s var(--spring)}nav button:active .i{transform:scale(.86)}
 nav button.on{color:var(--onink)}
-nav .cnt{position:absolute;top:2px;right:17px;background:var(--ac);color:#fff;border-radius:99px;font-size:11px;padding:0 5px;min-width:18px;text-align:center;font-weight:750;line-height:18px;box-shadow:0 0 0 2px var(--card);font-variant-numeric:tabular-nums}nav .cnt:empty{display:none}
+nav .cnt{position:absolute;top:2px;right:17px;background:var(--ac);color:var(--onac);border-radius:99px;font-size:11px;padding:0 5px;min-width:18px;text-align:center;font-weight:750;line-height:18px;box-shadow:0 0 0 2px var(--card);font-variant-numeric:tabular-nums}nav .cnt:empty{display:none}
 nav .cnt.bump{animation:bump .55s var(--spring)}@keyframes bump{0%{transform:scale(1)}25%{transform:scale(1.5)}100%{transform:scale(1)}}
 .fly{position:fixed;left:0;top:0;z-index:40;pointer-events:none}.fly i{display:block;width:40px;height:40px;border-radius:50%;overflow:hidden;isolation:isolate;background:var(--tile);box-shadow:0 8px 20px rgba(0,0,0,.28),0 0 0 2px var(--card)}.fly i.d{background:var(--ac)}.fly img{width:100%;height:100%;object-fit:contain;padding:4px;mix-blend-mode:multiply;display:block}
 /* ---------- šoninis meniu (kompiuteryje) ---------- */
@@ -224,7 +224,7 @@ html.lock{overflow:hidden}@media (hover:hover){html{scrollbar-gutter:stable}}
 .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:8px}
 .gc{display:flex;align-items:center;gap:10px;background:var(--card);border:0;box-shadow:inset 0 0 0 1px var(--bd);border-radius:16px;padding:12px;text-align:left;font-size:14px;font-weight:580;transition:transform .15s var(--out),box-shadow .15s,background .15s}
 .gc:active{transform:scale(.97)}.gc .gn{flex:1;min-width:0;line-height:1.25}.gc>.dot{width:11px;height:11px;border-radius:50%;flex:none;margin:0 2px 0 4px}
-.gc .gk{flex:none;width:24px;height:24px;border-radius:50%;display:grid;place-items:center;box-shadow:inset 0 0 0 1.6px color-mix(in srgb,var(--mu) 40%,transparent);color:transparent}.gc .gk .i{width:14px;height:14px;stroke-width:3}.gc.on .gk{background:var(--ac);box-shadow:none;color:#fff}
+.gc .gk{flex:none;width:24px;height:24px;border-radius:50%;display:grid;place-items:center;box-shadow:inset 0 0 0 1.6px color-mix(in srgb,var(--mu) 40%,transparent);color:transparent}.gc .gk .i{width:14px;height:14px;stroke-width:3}.gc.on .gk{background:var(--ac);box-shadow:none;color:var(--onac)}
 .gc.st1.on{background:var(--card);box-shadow:inset 0 0 0 1.5px color-mix(in srgb,var(--ac) 55%,transparent)}.gc.st1:not(.on){opacity:.72}
 .shh{display:flex;align-items:baseline;justify-content:space-between;gap:10px}.shh .lnk{font-size:14.5px}
 .gc>.gi{flex:none;width:32px;height:32px;border-radius:10px;display:grid;place-items:center;background:var(--chip);font-size:18px}.gc>.gi .i{width:18px;height:18px}
@@ -233,7 +233,7 @@ html.lock{overflow:hidden}@media (hover:hover){html{scrollbar-gutter:stable}}
 .opt{display:flex;align-items:center;justify-content:space-between;width:100%;border:0;background:transparent;padding:15px 16px;font-size:16px;font-weight:540;text-align:left;position:relative;color:var(--tx)}
 .opt+.opt::before{content:"";position:absolute;top:0;left:16px;right:0;height:1px;background:var(--bd)}.opt:active{background:var(--chip)}.opt.on{font-weight:680}.opt .i{color:var(--ac)}
 .btn{border:0;background:var(--ink);color:var(--onink);font-weight:650;border-radius:16px;padding:15px 18px;width:100%;font-size:15.5px;letter-spacing:-.005em;transition:transform .15s var(--out),opacity .15s;display:flex;align-items:center;justify-content:center;gap:8px}
-.btn:active{transform:scale(.97)}.btn.gh{background:var(--card);color:var(--tx);box-shadow:inset 0 0 0 1px var(--bd)}.btn.ac{background:var(--ac);color:#fff}
+.btn:active{transform:scale(.97)}.btn.gh{background:var(--card);color:var(--tx);box-shadow:inset 0 0 0 1px var(--bd)}.btn.ac{background:var(--ac);color:var(--onac)}
 .btn .i{width:18px;height:18px}.btn.sm{width:auto;padding:9px 14px;border-radius:12px;font-size:14px}
 .inp{width:100%;border:0;box-shadow:inset 0 0 0 1px var(--bd);background:var(--card);color:var(--tx);font:inherit;font-size:15px;border-radius:12px;padding:12px;margin:8px 0;transition:box-shadow .15s}.inp:focus{outline:0;box-shadow:inset 0 0 0 1.5px var(--ac),0 0 0 4px color-mix(in srgb,var(--ac) 12%,transparent)}
 .steps{font-size:14px;line-height:1.5;padding-left:20px;margin:8px 0}
@@ -267,7 +267,7 @@ html.lock{overflow:hidden}@media (hover:hover){html{scrollbar-gutter:stable}}
 /* ---------- krepšelis ir pirkinių sąrašas ---------- */
 .seg{display:flex;background:var(--chip);border-radius:14px;padding:3px;margin:12px 0 4px}
 .seg button{flex:1;border:0;background:transparent;color:var(--mu);font-weight:640;font-size:14px;padding:9px 8px;border-radius:11px;display:flex;align-items:center;justify-content:center;gap:7px;transition:background .25s,color .25s,box-shadow .25s}
-.seg button .i{width:17px;height:17px}.seg button.on{background:var(--sel);color:var(--tx);box-shadow:0 1px 3px rgba(0,0,0,.1)}.seg small{font-variant-numeric:tabular-nums;opacity:.6;font-weight:620;font-size:13px}
+.seg button .i{width:17px;height:17px}.seg button.on{background:var(--sel);color:var(--tx);box-shadow:0 1px 3px rgba(0,0,0,.1)}.seg .on small{opacity:.75}.seg small{font-variant-numeric:tabular-nums;font-weight:620;font-size:13px}
 .tot{background:var(--card);border-radius:var(--r);padding:18px 18px 14px;margin:12px 0 6px;box-shadow:inset 0 0 0 1px var(--bd)}
 .tot .hd{display:flex;justify-content:space-between;align-items:flex-end;gap:12px;margin-bottom:10px}.tot .hd small{display:block;color:var(--mu);font-size:13px;margin-bottom:8px}
 .tot .big{display:block;color:var(--tx)}.tot .big .pz{font-size:48px}.tot .hd .r2{text-align:right;font-size:13px;color:var(--mu);line-height:1.5}
@@ -284,7 +284,7 @@ html.lock{overflow:hidden}@media (hover:hover){html{scrollbar-gutter:stable}}
 .ci .nm[data-open]{cursor:pointer}.ci.exp .cim{opacity:.6}
 .prg{height:6px;border-radius:9px;background:var(--chip);overflow:hidden;margin:2px 0 12px}.prg i{display:block;height:100%;border-radius:9px;background:var(--ac);transition:width .5s var(--soft)}
 .xn{display:flex;align-items:center;gap:10px;background:var(--warn);color:var(--warnt);border-radius:16px;padding:10px 8px 10px 13px;margin:10px 0 2px;font-size:13.5px;line-height:1.35;font-weight:560}.xn .i{width:18px;height:18px}.xn span{flex:1}.xn button{border:0;background:transparent;color:inherit;font-weight:720;font-size:13.5px;padding:8px}
-.ck{flex:none;width:26px;height:26px;border-radius:50%;border:1.8px solid color-mix(in srgb,var(--mu) 45%,transparent);background:transparent;display:grid;place-items:center;color:#fff;padding:0;transition:background .2s,border-color .2s,transform .2s var(--spring)}
+.ck{flex:none;width:26px;height:26px;border-radius:50%;border:1.8px solid color-mix(in srgb,var(--mu) 45%,transparent);background:transparent;display:grid;place-items:center;color:var(--onac);padding:0;transition:background .2s,border-color .2s,transform .2s var(--spring)}
 .ck .i{width:15px;height:15px;stroke-width:3}.ck:active{transform:scale(.85)}
 .ci.done .ck{background:var(--ac);border-color:var(--ac)}
 .q{display:flex;align-items:center;background:var(--chip);border-radius:999px;padding:2px}.q button{border:0;background:transparent;width:30px;height:30px;border-radius:50%;font-size:17px;display:grid;place-items:center;padding:0}.q button:active{background:var(--card)}.q button .i{width:16px;height:16px;stroke-width:2.2}.q b{min-width:20px;text-align:center;font-size:14.5px;font-variant-numeric:tabular-nums}
@@ -453,7 +453,7 @@ const $=s=>document.querySelector(s);
 // naujas telefonas: dar prieš pirmą įkėlimą nėra jokių programėlės įrašų
 const FIRST=(()=>{try{return !localStorage.getItem("known3")&&!localStorage.getItem("known3_pl")&&!localStorage.getItem("cart3")}catch(e){return false}})();
 const ls=(k,v)=>{try{if(v===undefined)return JSON.parse(localStorage.getItem(k));localStorage.setItem(k,JSON.stringify(v))}catch(e){return null}};
-const norm=s=>s.toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g,"").replace(/['’`´]/g,"").replace(/,/g,".");
+const norm=s=>s.toLowerCase().replace(/dėž\./g,"dzt.").normalize("NFD").replace(/[̀-ͯ]/g,"").replace(/['’`´]/g,"").replace(/,/g,".");
 const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
 const eur=n=>n==null?"":n.toFixed(2).replace(".",",")+" €";
 // šalis: LT (eurai) arba PL (zlotai + ≈ eurai pagal ECB kursą)
@@ -488,9 +488,10 @@ function valid(r){if(r.from&&r.from>today)return `<span class="tg soon">Nuo ${fd
  return r.until==today?`<span class="tg end">Baigiasi šiandien</span>`:r.until==tomorrow?`<span class="tg end">Baigiasi rytoj</span>`:`<span>iki ${fd(r.until)}</span>`}
 // kaina už kg / l; jei svorio ar tūrio nėra (arba tai skalbiklis, sauskelnės) – už vienetą: kiaušinį, ritinį, skalbimą, tabletę
 const CNT=/(\d+)\s*(?:x\s*(\d+)\s*)?(vnt|szt|sztuk\w*|rit|ritin\w*|rol(?:ek|ki|ka)|skalb\w*|pran|tab|tabl\w*|kaps\w*|par[ay]?)\.?(?![a-z])/;
+const CNTG=new RegExp(CNT.source,"g"),ROLL=/tualet\w*\.?\s*pop|toaletow|\bpop\w*\.?\s*ranksl|recznik\w* papier/,WETP=/dregn\w* (tualet|pop)|tualet\w*\.?\s*pop\w*\.?,? dregn|nawilz/;
 const fam=u=>u?(u.l=="kg"||u.l=="l"?"w":u.l):"";
 // sveriama prekė, kurios pavadinime – dėžės ar gabalo svoris („8,5kg luz“, „max. 2kg“, „~2,5 kg“, „Apie 1,8–2,5 kg“): kaina yra už 1 kg
-const byKg=(n,s,c)=>{if(!FOOD.includes(c))return false;const t=norm(n);return /\bluz(em)?(?![a-z])/.test(t)&&/\d\s*kg/.test(t)||/\bmax\.?\s*\d+(\.\d+)?\s*k?g\b/.test(t)||/~\s*kg\b/.test(t)||/\bapie\s+\d[\d.\s–-]*kg\b/.test(t)||/\d\s*[-–]\s*\d+(\.\d+)?\s*kg\b/.test(t)||s=="Promo"&&/~\s*\d+(\.\d+)?\s*k?g\b/.test(t)&&!/rinkin/.test(t)};
+const byKg=(n,s,c)=>{if(!FOOD.includes(c))return false;const t=norm(n);return /(\b|kg)luz(em)?(?![a-z])/.test(t)&&/\d\s*kg/.test(t)||/\bmax\.?\s*\d+(\.\d+)?\s*k?g\b/.test(t)||/~\s*kg\b/.test(t)||/\bapie\s+\d[\d.\s–-]*kg\b/.test(t)||/\d\s*[-–]\s*\d+(\.\d+)?\s*kg\b/.test(t)||s=="Promo"&&/~\s*\d+(\.\d+)?\s*k?g\b/.test(t)&&!/rinkin/.test(t)};
 function unit(n,p,st,cat,dn){if(byKg(n,st,cat))return{v:p,l:"kg",q:1};
  // „GRANINI,75 l“ – 0,75 l; „100–150 g, 1 kg“ – gabalėliai, pakuotė – 1 kg
  const t=norm(n).replace(/(^|[^\d\s])\.(\d{2,3}) ?(l|kg)\b/,"$1 0.$2 $3").replace(/\d+\s*[-–]\s*\d+ ?g\b(?=.*\b1 ?kg\b)/,"").replace(/(\d\/\d+)\.(\d{3} ?(?:g|ml))\b/,"$1 $2"),per=/skalb|sauskel|vystykl|\bpran(ia|ie)?\b|pieluch|chusteczk|\d\s*[-–]\s*\d+(?:\.\d+)?\s*kg/.test(t);
@@ -501,8 +502,9 @@ function unit(n,p,st,cat,dn){if(byKg(n,st,cat))return{v:p,l:"kg",q:1};
  const m=per?null:t.match(/(?:(\d+(?:\.\d+)?)\s*(?:(?:vnt|vet|szt|pak|but|skard|rit|kub|maisel\w*)\.?\s*)?(?:[x×]|\bpo\b)\s*(?:\d+(?:\.\d+)?\s*[-–]\s*)?)?(\d+(?:\.\d+)?)\s*(kg|g|ml|l)\b/);
  if(m){const q=parseFloat(m[2])*(m[1]&&!(dn&&+m[1]==dn)?parseFloat(m[1]):1);if(!q)return null;const u=m[3];
   return{v:u=="g"||u=="ml"?p/q*1000:p/q,l:u=="g"||u=="kg"?"kg":"l",q}}
- const c=t.match(CNT);if(!c)return null;const q=parseInt(c[1])*(c[2]?parseInt(c[2]):1);if(!(q>=2&&q<=1000))return null;
- return{v:p/q,l:/^(rit|rol)/.test(c[3])?"rit.":/^(skalb|pran)/.test(c[3])?"skalb.":/^par/.test(c[3])?"pora":"vnt.",q}}
+ let c,q=0;const roll=ROLL.test(t);if(roll&&WETP.test(t))return null;CNTG.lastIndex=0;
+ while((c=CNTG.exec(t))){q=parseInt(c[1])*(c[2]?parseInt(c[2]):1);if(q>=2&&q<=1000)break}if(!c)return null;
+ return{v:p/q,l:/^(rit|rol)/.test(c[3])||roll&&/^(vnt|szt)/.test(c[3])?"rit.":/^(skalb|pran)/.test(c[3])?"skalb.":/^par/.test(c[3])?"pora":"vnt.",q}}
 // ne puodams, sąsiuviniams („12 l.“), šiukšlių maišams, žaislams ar kvepalams – ten €/l nieko nesako
 const NOU=/puod|stiklin|stiklain|taure|gertuv|termos|dubuo|duben|konteiner|kibir|asot|kavinuk|arbatinuk|virdul|gruzdin|kuprin|lentyn|stelaz|sasiuvin|\bsas\.|kastuv|zvak|ranksluost|popier|maise|maisai|plastilin|klij|slime|zaisl|garnek|garnk|kielisz|\bmisk|brytfan|pojemnik|\bkosz|dzban|czajnik|kubek|kubecz|szklank|\bworki|lampk|papier|swiec|wiadr|\bklej|masa plast|piasek|obciaz|nosnosc|gasnic|grindu|\bmaks?\.? ?\d+ ?kg|\bmax\.? ?\d+ ?kg/;
 const uOk=(u,c,n,p)=>!u||u.l!="kg"&&u.l!="l"||!(c=="namai"||c=="augalai"||c=="kosmetika"&&p/u.v<.1||c=="vaikai"&&p/u.v>5||/^(vaikai|kita|buitine|gerimai|kava)$/.test(c)&&NOU.test(n));
@@ -633,8 +635,10 @@ const PL="iuose|uose|iais|iams|ais|ams|omis|emis|oms|ems|iai|ai|ius|us|iu|u|os|e
 const INFL="iosiomis|osiomis|iesiems|iaisiais|aisiais|iuosius|uosius|iosios|osios|iajame|ajame|iajam|ajam|iojoje|ojoje|iojo|ojo|iuju|uju|ioji|oji|iaja|aja|ieji|asis|ysis|usis|iuose|iomis|uose|iams|iais|imis|omis|emis|umis|ioms|iose|iems|ams|ais|iai|iui|ius|ims|ies|ios|oje|oms|ose|eje|ems|ese|yje|yse|aus|umi|uje|ums|imi|as|ai|ui|us|is|io|iu|ys|os|es|ei|am|ia|ie|o|a|u|e|i|y";
 // sutrumpinimai pavadinimuose („višt.“, „kiaul.“, „sausk.“): bent 4 raidės, be dviprasmiškų („saus.“ – sausainiai ar sausas?)
 const AMB=new Set(["saus","sald","kons","salt","virt","make","mine","kald","liet"]);
+// trumpesni, bet vienareikšmiai: „Kačių ėd.“, „Pom. padažas“, „Dantų šep.“, „Lyd. sūris“, „Mot. kelnaitės“
+const AB3=[["ed","edal"],["ger","gerim"],["pom","pomidor"],["kap","kapsul"],["mis","misin"],["ruk","rukyt"],["vyt","vytint"],["lyd","lydyt"],["kuk","kukuruz"],["put","putoj"],["mot","moter"],["vyr","vyru"],["vyr","vyram"],["vyr","vyrisk"],["kn","knyg"],["gaz","gazuot"],["dz","dziovint"],["tep","tepam"],["svz","sviez"],["sep","sepet"],["pad","padaz"],["pop","popier"],["zal","zali"],["rut","rutul"],["gel","geli"]];
 const term=w=>{const m=w.length>=4&&w.match(new RegExp("^([a-z0-9]{3,}?)("+END+")$"));
- const ab=w.length>=5&&/^[a-z]+$/.test(w)?Array.from({length:w.length-4},(_,i)=>w.slice(0,4+i)).filter(x=>!AMB.has(x)):[];
+ const ab=w.length>=5&&/^[a-z]+$/.test(w)?Array.from({length:w.length-4},(_,i)=>w.slice(0,4+i)).filter(x=>!AMB.has(x)):[];for(const[a,b]of AB3)if(w.startsWith(b))ab.push(a);
  const abr=ab.length?"|(?:"+ab.map(esc_re).join("|")+")\\.":"";
  if(!m)return new RegExp("(^|[^a-z0-9])("+esc_re(w)+abr+")");
  const tail=/^(iai|ai|ys)$/.test(m[2])?"(?:"+PL+")":"(?:"+INFL+")";
@@ -645,7 +649,7 @@ const SYN=[[/^led(ai|u|ams|us|ais)?$/,/(^|[^a-z])(plomb|eskimo|sorbet|gelat|ledi
  [/^(malt(a|os|ai|oji|osios)?|fars(as|o|ai|u)?|smulkint(a|os|ai|as|i)?)$/,/(^|[^a-z])(malt|smulkint|fars)/],
  [/^mes(a|os|ai|oje)$/,/(^|[^a-z])(kiaulien|jautien|vistien|kalakutien|avien|erien|triusien|antien|zasien|versien|fars|visciuk|broiler|kiaul\.|jaut\.|vist\.|kalak\.)/],
  [/^sauskeln/,/(^|[^a-z])(sausk\.|sauskel)/],[/^(cipsai|cipsu|cips)$/,/(^|[^a-z])(traskuc|chips)/],[/^traskuc/,/(^|[^a-z])(cips|chips)/],
- [/^vand(uo|ens|eni|eniu)$/,/(^|[^a-z])vanden/],[/^sult(ys|ims|is)$/,/(^|[^a-z])sulc(iu|ia)/],[/^dezodorant/,/(^|[^a-z])(dez\.|dezodor)/],
+ [/^vand(uo|ens|eni|eniu)$/,/(^|[^a-z])vanden/],[/^sult(ys|ims|is)$/,/(^|[^a-z])sulc(iu|ia)/],[/^dezodorant/,/(^|[^a-z])(dez\.|dezodor)/],[/^gelzele$/,/(^|[^a-z])(gel(is|io|iai|\.)|zel(e|es|ei|\.))(?![a-z])/],[/^energin(is|iai|io|iu)$/,/(^|[^a-z])(energijos ger|superenergin)/],
  [/^(kaciu|kat(es?|ems|ei|inui|inams))$/,/(^|[^a-z])(kat(em|ei|in)|kaci(u|uk))/],[/^(sunu|suo|sun(ims|iui|iukams))$/,/(^|[^a-z])(sun(ims|iui|iuk)|sunu\b)/],
  [/^maist(as|o)$/,/(^|[^a-z])(edal|ed\.|pasar)/],[/^(edal|pasar)(as|o)$/,/(^|[^a-z])(edal|ed\.|pasar|maist)/]];
 // pos – kelintas pavadinimo žodis atitinka (0 – pirmas), ex – parašyta forma tiksliai
@@ -664,7 +668,7 @@ function relTier(r,T){const S=segs(r),H=heads(r),lim=1+T.length;let sc=0;
  for(const t of T){let p=99,e=99;for(const x of S)p=Math.min(p,t.pos(x));for(const x of H)e=Math.min(e,epos(t.ex,x));
   sc+=e<=7?3:p<=1?2:p<=lim+1?1:0}
  sc/=T.length||1;return sc>=2.5?3:sc>=1.5?2:1}
-const IVD={asis:"as",ysis:"ys",usis:"us",ioji:"ia",oji:"a",ieji:"i",iosios:"ios",osios:"os"},QFIX=[[/\b([a-z]{3,}?)(asis|ysis|usis|ioji|oji|ieji|iosios|osios)\b/g,(m,a,b)=>a+IVD[b]],[/([a-ząčęėįšųūžł]{2,})-(?=[a-ząčęėįšųūžł]{2,})/g,"$1 "],[/\briesutu sviest\w*/g,"riesutu kremas"],[/\bavizini\w* dribsn\w*|\bdribsn\w* avizini\w*/g,"aviz dribsniai"],[/\b(riesut\w* )?kesju( riesut\w*)?\b/g,"anakardziai"],[/^kola$|\bkoka kola\b/g,"cola"],[/\bparmezan\w*/g,"parmigiano"]];
+const IVD={asis:"as",ysis:"ys",usis:"us",ioji:"ia",oji:"a",ieji:"i",iosios:"ios",osios:"os"},QFIX=[[/\b([a-z]{3,}?)(asis|ysis|usis|ioji|oji|ieji|iosios|osios)\b/g,(m,a,b)=>a+IVD[b]],[/([a-ząčęėįšųūžł]{2,})-(?=[a-ząčęėįšųūžł]{2,})/g,"$1 "],[/\briesutu sviest\w*/g,"riesutu kremas"],[/\bavizini\w* dribsn\w*|\bdribsn\w* avizini\w*/g,"aviz dribsniai"],[/\b(riesut\w* )?kesju( riesut\w*)?\b/g,"anakardziai"],[/^kola$|\bkoka kola\b/g,"cola"],[/\bdus(o|ui) (gel(is|io|iai|i)|zel(e|es))\b/g,"duso gelzele"],[/\benergetin/g,"energin"],[/\bparmezan\w*/g,"parmigiano"]];
 const qfix=q=>{for(const[a,b]of QFIX)q=q.replace(a,b);return q};
 const terms=()=>qfix(norm(Q)).split(/\s+/).filter(Boolean).map(term2);
 const matchQ=(r,t)=>t.every(x=>x.test(r.n));
@@ -748,10 +752,12 @@ $("#cats").onclick=e=>{const b=e.target.closest("button");if(!b||b.disabled)retu
  else{cats.clear();qf="";tmpSort=""}   // „Visos“ ir „Išvalyti“ – nuima visus filtrus
  ls("cats3",[...cats]);lim=60;scrollTo(0,0);draw()};
 function catSheet(){BC=null;const cnt=catCounts(),tot=Object.values(cnt).reduce((a,b)=>a+b,0);let pick=new Set(cats);
+ // eilė nustatoma atidarant, kad žymint niekas nešokinėtų: pirma – kur yra prekių, tuščios – gale (ieškant nerodomos)
+ const has=c=>cnt[c.id]||cats.has(c.id),ord=[...DB.cats.filter(has),...(Q.trim()?[]:DB.cats.filter(c=>!has(c)))],gn=g=>g[4].reduce((a,c)=>a+(cnt[c]||0),0),gs=GRP.filter(g=>gn(g)||!Q.trim());
  const render=()=>{$("#sheetc").innerHTML=`<h2>Kategorijos</h2><div class="grid"><button class="gc ${!pick.size?"on":""}" data-c=""><span class="gi">✨</span><span class="gn">Visos<small>${nf(tot)}</small></span></button>`+
-  GRP.map(g=>`<button class="gc ${grpOf(pick)==g?"on":""}" data-g="${g[0]}"><span class="gi">${g[1]}</span><span class="gn">${g[2]}<small>${nf(g[4].reduce((a,c)=>a+(cnt[c]||0),0))}</small></span></button>`).join("")+
-  DB.cats.map(c=>`<button class="gc ${pick.has(c.id)?"on":""}" data-c="${c.id}" ${cnt[c.id]?"":"style='opacity:.45'"}><span class="gi">${c.icon}</span><span class="gn">${esc(c.name)}<small>${nf(cnt[c.id]||0)}</small></span></button>`).join("")+
-  `</div><div class="sticky-b"><button class="btn gh" id="cl0">${pick.size?"Išvalyti":"Atšaukti"}</button><button class="btn" id="ap">Taikyti${pick.size?" ("+pick.size+")":""}</button></div>`;
+  gs.map(g=>`<button class="gc ${grpOf(pick)==g?"on":""}" data-g="${g[0]}"><span class="gi">${g[1]}</span><span class="gn">${g[2]}<small>${nf(gn(g))}</small></span></button>`).join("")+
+  ord.map(c=>`<button class="gc ${pick.has(c.id)?"on":""}" data-c="${c.id}" ${cnt[c.id]?"":"style='opacity:.45'"}><span class="gi">${c.icon}</span><span class="gn">${esc(c.name)}<small>${nf(cnt[c.id]||0)}</small></span></button>`).join("")+
+  `</div><div class="sticky-b"><button class="btn gh" id="cl0">${pick.size?"Išvalyti":"Atšaukti"}</button><button class="btn" id="ap">Rodyti ${nf(pick.size?[...pick].reduce((a,c)=>a+(cnt[c]||0),0):tot)}</button></div>`;
   $("#sheetc .grid").onclick=e=>{const gb=e.target.closest("[data-g]");if(gb){const g=GRP.find(x=>x[0]==gb.dataset.g);pick=grpOf(pick)==g?new Set():new Set(g[4].filter(c=>DB.cats.some(x=>x.id==c)));return render()}
    const b=e.target.closest("[data-c]");if(!b)return;const c=b.dataset.c;if(!c)pick.clear();else pick.has(c)?pick.delete(c):pick.add(c);const y=$("#sheetc").scrollTop;render();$("#sheetc").scrollTop=y};
   $("#cl0").onclick=()=>{if(pick.size){pick.clear();render()}else closeSheet()};$("#sheetc").querySelectorAll(".gc").forEach(b=>b.setAttribute("aria-pressed",b.classList.contains("on")));$("#ap").onclick=()=>{cats=pick;ls("cats3",[...cats]);lim=60;closeSheet();draw()}};
@@ -880,7 +886,7 @@ const RCW={alkoholis:0,buitine:6,kosmetika:6,gyvunai:6,vaikai:2,namai:-10,augala
 function tasteRe(){const S=new Set(),add=t=>{const w=norm(t||"").split(/[^a-z]+/).find(x=>x.length>=4);if(w)S.add(stem(w))};BUYS.slice(-60).forEach(b=>add(b.q));cart.forEach(c=>add(c.tr||c.name));shop.forEach(x=>add(x.q));return S.size?new RegExp("(^|[^a-z0-9])(?:"+[...S].slice(0,60).join("|")+")"):null}
 function recScore(r,T){let v=r.grp?Math.min(r.off,60)*.6:Math.min(r.off,70);v+=r.c in RCW?RCW[r.c]:22;if(isLow(r))v+=14;if(isNew(r))v+=4;if(isWatched(r))v+=12;else if(T&&T.test(r.n))v+=10;if(!live(r))v-=15;if(!r.img)v-=4;return v}
 // rūšiavimas – apatinis lapas su varnele (vietoj sistemos sąrašo)
-function sortLbl(){$("#sort").innerHTML=`<span>${(SORTS.find(x=>x[0]==sortBy)||SORTS[1])[1]}</span>${IC("chevron-down")}`}
+function sortLbl(){const b=$("#sort"),t=(SORTS.find(x=>x[0]==sortBy)||SORTS[1])[1];b.innerHTML=`<span>${t}</span>${IC("chevron-down")}`;b.setAttribute("aria-label","Rūšiuoti: "+t)}
 function sortSheet(){const q=!!Q.trim();$("#sheetc").innerHTML=`<h2>Rūšiuoti</h2><div class="opts">${SORTS.filter(x=>x[0]!=(q?"rec":"rel")).map(([k,l])=>`<button class="opt ${k==sortBy?"on":""}" data-so="${k}">${l}${k==sortBy?IC("check"):""}</button>`).join("")}</div>`;
  openSheet("Rūšiuoti");$("#sheetc").scrollTop=0;$("#sheetc").querySelectorAll("[data-so]").forEach(b=>b.onclick=()=>{sortBy=b.dataset.so;tmpSort="";ls(Q.trim()?"sortq":"sort3",sortBy);lim=60;closeSheet();drawList();navigator.vibrate&&navigator.vibrate(6)})}
 const goHome=()=>{$("#q").value="";Q="";cats.clear();ls("cats3",[]);qf="";tmpSort="";lim=60;scrollTo(0,0);drawList()};
@@ -1217,7 +1223,7 @@ const CATQ=[[/^(obuol|kriaus|banan|apelsin|mandarin|citrin|laim|greipfrut|vynuog
  [/^(\w{4,}ien(a|os)|mes(a|os)|visciuk\w*|broiler\w*|fars\w*)$/,["mesa","saldyta","kulinarija"]],[/^(zuv(is|ies|ys)|lasis\w*|menk\w*|silk\w*|upetak\w*|skumbr\w*|tun(as|o|ai)|karp\w*|krevet\w*)$/,["zuvis","saldyta","konservai","kulinarija"]],
  [/^(kiausin(is|iai)|pienas|sviestas|varske|grietine|kefyras|jogurta(s|i))$/,["pienas","saldyta"],1]];
 // žodis reiškia kitą prekę: [ieškomas žodis, ko pavadinime neturi būti]
-const NOTQ=[[/^pupel/,/kav(os|a)\b/],[/^kukuruz/,/spragin|traskuc|lazdel|rutuliuk/],[/^arbat/,/\bsalt|\bsalat|ice tea|nestea|xixo|fuze|\bgaz|gaiv|\d ?(ml|l)\b/],[/^kava$/,/\bsalt|gerim|\d ?(ml|l)\b/],[/^drusk/,/voni|technin|indaplov|kelia|barstom/],[/^(jaut|kalakut|vist)ien/,/kiaulien/],[/^cukr/,/pudra|vanilin/],
+const NOTQ=[[/^popier(ius|iai)$/,/dregn\w* (tualet|pop)|pop\w*\.?,? dregn/],[/^pupel/,/kav(os|a)\b/],[/^kukuruz/,/spragin|traskuc|lazdel|rutuliuk/],[/^arbat/,/\bsalt|\bsalat|ice tea|nestea|xixo|fuze|\bgaz|gaiv|\d ?(ml|l)\b/],[/^kava$/,/\bsalt|gerim|\d ?(ml|l)\b/],[/^drusk/,/voni|technin|indaplov|kelia|barstom/],[/^(jaut|kalakut|vist)ien/,/kiaulien/],[/^cukr/,/pudra|vanilin/],
  [/^pien(as|o)$/,/sokolad|kunui|veid|plauk/],[/^zel(e|es)$/,/plauk|skalb|duso/],[/^sviest/,/kunui|kakav\w* sviest/],[/^aliej/,/varikl|plauk|kunui/],[/^tofu$/,/kraik/],[/^makaron/,/greit|momentin|mivina|instant/]],PETN=/\bkraikas\b|edal|\bed\.|\bdog\b|\bcat\b|(sun|kat|kac)(ims|ems|iukams|iukui)\b|\bsunu\b|\bkaciu\b/;
 const VAR={as:"as|ai",ai:"as|ai|us|ys",is:"is|iai|ys",iai:"is|iai|ys|ius|us",ys:"ys|iai|is",us:"us|ai|iai",a:"a|os",os:"a|os",e:"e|es",es:"e|es",uo:"uo|enys",enys:"uo|enys"};
 // kaip pavadinime parašytas žodis w: 0 – pagrindinis žodis (vienaskaita ar daugiskaita), 1 – sutrumpintas, 2 – kitas linksnis (pažyminys),
@@ -1233,7 +1239,7 @@ function wordIn(T,w,t,last){const C=wordIn.c||(wordIn.c={}),ck=w+(last?"":"~");l
    if(/[aes]$/.test(x)&&!/(as|is|us|ys)$/.test(x)&&(T.su(i)&&(T.caps||!T.up[i])||T.sk(i)))v=5;
    // „Koldūnai PASAULIO PUODAI“ – prekės ženklas (parašytą tiksliai taip, kaip ieškoma, paliekam)
    if(x!==w&&T.up[i]&&!T.caps&&T.up.slice(0,i).some(u=>!u)&&!MEATQ.test(w))v=50}}
-  else if(t.test(" "+x+(T.dot[i]?".":""))){const ab=T.dot[i]&&w.startsWith(x),sy=t.src[1]&&!(t.r0||(t.r0=new RegExp(t.src[0]))).test(" "+x);v=T.su(i)?5:ab?1:sy&&!/^(sult|vand)/.test(w)?0:2}
+  else if(t.test(" "+x+(T.dot[i]?".":""))){const ab=T.dot[i]&&w.startsWith(x),sy=t.src[1]&&!(t.r0||(t.r0=new RegExp(t.src[0]))).test(" "+x);v=T.su(i)?5:ab?.15:sy&&!/^(sult|vand)/.test(w)?0:2}
   if(v<b.v)b={v,i};if(!v)break}
  return b}
 // būdvardis ar dalyvis po daiktavardžio: „Bulvės sveriamos“, „Vynuogės šviesios“, „Morkos plautos“ – ta pati prekė
@@ -1248,7 +1254,7 @@ function toks(r,nm){const K=nm?"_tn":"_tk";if(r[K])return r[K];const h=r.tr&&!nm
 function misfit(r,q){const a=misOne(r,q,toks(r));return r.tr&&a>=20?Math.min(a,misOne(r,q,toks(r,1))):a}
 function misOne(r,q,T){const W=q.W,t=q.t,n=W.length,raw=T.raw;let sc=0,at=99,up=false;
  for(let k=0;k<n;k++){if(k>q.h)break;if(!W[k])continue;const last=k==q.h,w=W[k],b=wordIn(T,w,t[k],last);if(b.v==9){sc+=last?20:6;continue}if(b.v==2&&last&&r.grp&&/([aeio]ms|ui|ai|ei)$/.test(T.w[b.i]))b.v=0;at=Math.min(at,b.i);if(T.up[b.i]&&T.w[b.i]==w&&!(b.i&&T.up[b.i-1]&&!W.includes(T.w[b.i-1])))up=true;
-  if(b.v>=5)sc+=last?b.v*4:4;else if(b.v==2)sc+=!last?1:(MEATQ.test(w)||GENOK.test(w))&&/(os|es|ies|u)$/.test(T.w[b.i])?.4:20;else{sc+=b.v;if(b.v==1&&last&&!q.oth&&OTHK.test(raw))sc+=20}
+  if(b.v>=5)sc+=last?b.v*4:4;else if(b.v==2)sc+=!last?1:(MEATQ.test(w)||GENOK.test(w))&&/(os|es|ies|u)$/.test(T.w[b.i])?.4:20;else{sc+=b.v;if(b.v==.15&&last&&!q.oth&&OTHK.test(raw))sc+=20}
   if(b.i>7)sc+=2}
  if(!q.oth&&!up&&at<99&&OTHK.test(T.w.slice(0,at).map((x,i)=>x+(T.dot[i]?".":"")).join(" ")))sc+=20;
  for(const w of W)for(const[a,b]of NOTQ)if(a.test(w)&&!b.test(q.s)&&b.test(raw))sc+=20;
@@ -1319,7 +1325,7 @@ function shopHtml(){const res=shop.map((it,i)=>({it,i,m:sMatch(it)})),N=shop.len
  const one=P.one.find(p=>p.st==PST)||P.one[0],b1=P.one[0],two=P.two&&P.two.L.length>1&&(P.two.f>b1.f||b1.t-P.two.t>=.5)?P.two:null,all=P.all&&P.all.L.length>2?P.all:null;
  const cand={one,two,all},auto=two&&(two.f>b1.f||b1.t-two.t>=2)?"two":"one",id=cand[PLAN]?PLAN:auto,p=cand[id];
  const opt=(k,t,x,sub)=>x?`<button class="pln ${k==id?"on":""}" role="radio" aria-checked="${k==id}" data-pl="${k}"><span class="rd"></span><span class="mid"><b>${t}</b><small>${sub}</small></span><span class="pv">${PZ(x.t)}<small>${x.f<N?`${x.f} iš ${N} prek.`:`visos ${N} prek.`}</small></span></button>`:"";
- h+=`<h3>Kur pirkti</h3><div class="opts plns" role="radiogroup" aria-label="Kur pirkti">${opt("one","Vienoje parduotuvėje",one,dots(one.L))}${opt("two","Dviejose",two,two?dots(two.L):"")}${opt("all","Kiekvieną ten, kur pigiausia",all,all?`${all.L.length} ${plu(all.L.length,"parduotuvė","parduotuvės","parduotuvių")}`:"")}</div>`;
+ h+=`<h3 aria-level="2">Kur pirkti</h3><div class="opts plns" role="radiogroup" aria-label="Kur pirkti">${opt("one","Vienoje parduotuvėje",one,dots(one.L))}${opt("two","Dviejose",two,two?dots(two.L):"")}${opt("all","Kiekvieną ten, kur pigiausia",all,all?`${all.L.length} ${plu(all.L.length,"parduotuvė","parduotuvės","parduotuvių")}`:"")}</div>`;
  if(P.one.length>1){h+=`<button class="lnk cmpb" data-cmp="1" aria-expanded="${shCmp}">Palyginti visas parduotuves (${P.one.length})${IC(shCmp?"chevron-up":"chevron-down")}</button>`;
   if(shCmp)h+=`<div class="opts cmp">${P.one.map(x=>`<button class="cm ${id=="one"&&x.st==one.st?"on":""}" data-pst="${esc(x.st)}">${SM(x.st)}<span class="bar3"><i style="width:${Math.round(x.f/N*100)}%"></i></span><small>${x.f} iš ${N}</small>${PZ(x.t)}</button>`).join("")}</div>`}
  // pasirinkto plano prekės pagal parduotuves
@@ -1588,10 +1594,11 @@ let stO=false;
 function drawInfo(){const st=DB.status||{},el=$("#info");
  const all=(DB.items_total||0),shown=DB.rows.length,u=DB.updated?new Date(DB.updated):null;
  const how=(()=>{if(!DB.run||!DB.run.event||!u)return"";const vm=+u.toLocaleString("en-GB",{timeZone:"Europe/Vilnius",hour:"2-digit",hourCycle:"h23"})*60+u.getMinutes();
-  return DB.run.event=="schedule"||vm>=8*60+15&&vm<=9*60+30?" (automatinis)":" (paleista ranka)"})(),nx=(()=>{const vh=+new Date().toLocaleString("en-GB",{timeZone:"Europe/Vilnius",hour:"2-digit",hourCycle:"h23"});
-  return vh<9&&!(u&&new Date(u).toLocaleDateString("lt-LT",{timeZone:"Europe/Vilnius"})==new Date().toLocaleDateString("lt-LT",{timeZone:"Europe/Vilnius"}))?"šiandien":"rytoj"})();
+  return DB.run.event=="schedule"||vm>=8*60+15&&vm<=9*60+30?" (automatinis)":" (paleista ranka)"})(),nx=(()=>{
+  const vt=d=>{const a=d.toLocaleString("sv-SE",{timeZone:"Europe/Vilnius"}).split(" ");return[a[0],a[1].slice(0,5)]},[nd,nh]=vt(new Date()),done=u&&vt(u)[0]==nd&&vt(u)[1]>="08:15";
+  return done||nh>="16:00"?"rytoj apie 08:30":nh<"09:00"?"šiandien apie 08:30":"šiandien (vėluoja)"})();
  const day=d=>{const k=isoD(d);return k==today?"šiandien":k==isoD(new Date(Date.now()-864e5))?"vakar":fd(k)};
- let h=`<h2 class="ptl">Nustatymai</h2>${setHtml()}<div class="ghd">Kainų duomenys (${CC})</div><div class="grp ni"><div class="pad"><div class="sum" style="line-height:1.5">${u?`Atnaujinta <b>${day(u)} ${hm(u)}</b>${how}`:"Duomenų dar nėra"}. Kitas automatinis rinkimas – ${nx} apie 08:30.</div>
+ let h=`<h2 class="ptl">Nustatymai</h2>${setHtml()}<div class="ghd">Kainų duomenys (${CC})</div><div class="grp ni"><div class="pad"><div class="sum" style="line-height:1.5">${u?`Atnaujinta <b>${day(u)} ${hm(u)}</b>${how}`:"Duomenų dar nėra"}. Kitas automatinis rinkimas – ${nx}.</div>
   <div class="nums" style="margin-top:12px"><div><small>Galioja dabar</small><b>${nf(shown)}</b></div><div><small>Parduotuvių</small><b>${new Set(DB.rows.map(r=>r.s)).size} iš ${DB.stores.length}</b></div><div><small>Jau pasibaigę</small><b>${nf(Math.max(0,all-shown))}</b></div></div>
   ${(()=>{const R=DB.rows,n=R.length||1,pc=f=>Math.round(R.filter(f).length/n*100)+"\u00a0%";return `<div class="nums" style="margin-top:8px"><div><small>Su nuotrauka</small><b>${pc(r=>r.img)}</b></div><div><small>Su galiojimu</small><b>${pc(r=>r.until)}</b></div><div><small>${CC=="PL"?"Išversta":"Su kaina"}</small><b>${CC=="PL"?pc(r=>r.tr):pc(r=>r.price!=null)}</b></div></div>`})()}</div>`;
  const SR=DB.stores.map(s=>{const x=st[s]||{},rows=DB.rows.filter(r=>r.s==s),n=rows.length,disc=rows.filter(r=>r.old||r.off).length,last=[...new Set(rows.map(r=>r.until).filter(Boolean))].sort().pop();

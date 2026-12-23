@@ -22,10 +22,11 @@ Grupinės nuolaidos be konkrečios kainos („-30 % visiems šampūnams“) rodo
 ## Programėlės funkcijos
 
 - Paieška lietuviškai: žodis randa savo linksnius („pienas“ → pieno, pienu), bet ne vedinius („pieninis“, „sūrelis“),
-  įvardžiuotines formas („raudonas vynas“ → „Raudonasis vynas“), leidinių sutrumpinimus („višt.“, „kiaul.“, „sausk.“) ir sinonimus (vištiena ↔ viščiukų broilerių, malta mėsa ↔ faršas / smulkinta).
+  įvardžiuotines formas („raudonas vynas“ → „Raudonasis vynas“), leidinių sutrumpinimus („višt.“, „kiaul.“, „sausk.“, „Kačių ėd.“, „Pom. padažas“, „Tual. pop.“) ir sinonimus (vištiena ↔ viščiukų broilerių, malta mėsa ↔ faršas / smulkinta).
   Ieškant numatytas rūšiavimas „Tinkamiausi“: pirma – tikrai ta prekė (ta pati taisyklė kaip pirkinių sąraše: „faršas“ – ne
   „Malta kava“, „paprika“ – ne „Malta paprika, 25 g“), pigiausia už kg / l / vnt., po to „Kiti atitikmenys“, kur žodis tik paminėtas.
   Tinka ir atvirkščiai parašytos frazės: „sultys apelsinų“, „kava malta“, „kremas veidui“. Parduotuvės vardas frazėje („pienas rimi“) – tik parduotuvės filtras.
+- Tualetinis popierius ir popieriniai rankšluosčiai lyginami už ritinį („16 vnt“ = „16 rit.“); drėgnas popierius – atskirai.
 - Kaina už kg: „8,5kg luz“, „max. 2kg“, „~2,5 kg“, „Apie 1,8–2,5 kg“ pavadinime – dėžės ar gabalo svoris, o kaina yra už 1 kg (`byKg`).
 - Parduotuvių ir kategorijų filtrai, ieškant – greiti kategorijų mygtukai iš rezultatų.
 - Greitas paleidimas: rodomi telefone išsaugoti duomenys, naujesni parsiunčiami fone („Kainos atnaujintos“). Programėlė veikia ir
@@ -127,7 +128,7 @@ Leidinių santrumpos išskleidžiamos prieš verčiant (śmiet. → śmietana, w
 (szt. → vnt., opak. → pak.). Todėl ieškoti galima lietuviškai. Kategorijos – `scraper/pl_cat.py` (pagal pagrindinį pavadinimo žodį;
 žodyno daiktavardžiai nelaikomi prekės ženklais). Biedronkos OCR klaidos taisomos pagal kitų parduotuvių žodžius, kai skiriasi tik
 raidė su diakritiku („Nestlć“ → „Nestlé“, „Napóć“ → „Napój“), atsitiktiniai dviejų raidžių likučiai išmetami. Ta pati prekė su ta
-pačia kaina ir pradžios data parduotuvėje paliekama viena (jei vienoje kopijoje yra pabaigos data – ta).
+pačia kaina persidengiančiuose ar iš eilės einančiuose leidiniuose rodoma viena, su visu galiojimo laikotarpiu (`join_periods`).
 Žodynui papildyti: `scraper/tr_review.py list` parodo naujas prekes ir galimas klaidas
 (lenkiškos raidės ar neišversti žodžiai vertime, kategorija „Kita“), pataisymai įrašomi į `scraper/pl_extra.json` (žodžiai, frazės,
 prekių ženklai, kategorijų taisyklės), `tr_review.py check` parodo, kaip pasikeis vertimai ir kategorijos, `done` – pažymi peržiūrėtas.

@@ -378,7 +378,8 @@ _DIM = re.compile(r"(?<![^\W\d_])(" + "|".join(DIM) + r")\.\s*(?=\d)", re.I)
 
 def expand_abbr(text):
     """„lody śmiet.trusk.1L“ -> „lody śmietankowe truskawkowe 1L“. Be taško išskleidžiamos tik „półtł“, „konserw“, „zło“ (aiškios)."""
-    t = _ABBR_DOT.sub(lambda m: " " + ABBR[m.group(1).lower()] + " ", text)
+    t = re.sub(r"(?<![^\W\d_])w\s*czek(?:ol)?(?:\.|(?=\s|$))", "w czekoladzie ", text, flags=re.I)      # „w czek. mlecznej“
+    t = _ABBR_DOT.sub(lambda m: " " + ABBR[m.group(1).lower()] + " ", t)
     t = re.sub(r"(?<![^\W\d_])(półtł|konserw|zło|trus|galar|nadz|rozpuszczal)(?=\s|$)", lambda m: ABBR[m.group(1).lower()], t, flags=re.I)
     t = _DIM.sub(lambda m: DIM[m.group(1).lower()] + " ", t)   # „śr. 14 cm“ -> „średnica 14 cm“ (ne „vytos“)
     return re.sub(r"\s+", " ", t).strip()
@@ -533,7 +534,7 @@ def agree(items):
 def _kind(v):
     w = re.sub(r"\s*\(.*", "", v).split() or v.split(); w = w[-1].lower() if w else ""
     if v.startswith(("su ", "be ", "iš ", "nuo ", "ant ")): return "oth"
-    return "adj" if w in ADJ else "noun" if _gn(w) and v.lower() not in ("arba", "du", "trys") and len(w) > 3 else "oth"
+    return "adj" if w in ADJ or w.endswith("iškas") else "noun" if _gn(w) and v.lower() not in ("arba", "du", "trys") and len(w) > 3 else "oth"
 
 
 _INSTR = re.compile(r"(em|ą|ami|imi|ymi|ym|im)$")     # lenkiškas įnagininkas: „z serem“ – su sūriu, bet „z bawełny“ – iš medvilnės

@@ -88,8 +88,9 @@ def prepare(name, vocab):
     weigh = re.search(r"na\s?wag[ęe]\b", t, re.I)
     if weigh: t = re.sub(r"\W*(?:\bna\s?|(?<=[a-ząćęłńóśźż])na\s?)wag[ęe]\b", " ", t, flags=re.I)
     # „8,5kg luz“, „max. 2kg“ – dėžės ar gabalo svoris, o kaina yra už 1 kg (programėlėje byKg)
+    t = re.sub(r"(?<=\dkg)(?=luz)", " ", t, flags=re.I)      # „3kgluz“
     if re.search(r"\bluz(em)?(?![a-z])", t, re.I) and re.search(r"\d\s*kg", t, re.I):
-        weigh = True; t = re.sub(r"[\s,]*\d+(?:[.,]\d+)?\s*kg\b", " ", t, flags=re.I)
+        weigh = True; t = re.sub(r"[\s,]*\d+(?:[.,]\d+)?\s*kg\b|\bluz(em)?(?![a-z])", " ", t, flags=re.I)
     elif re.search(r"\bmax\.?\s*\d+(?:[.,]\d+)?\s*k?g\b", t, re.I):
         weigh = True; t = re.sub(r"[\s,]*\bmax\.?\s*\d+(?:[.,]\d+)?\s*k?g\b", " ", t, flags=re.I)
     t = pl_dict.expand_abbr(t)   # „śmiet.trusk.“ -> „śmietankowe truskawkowe“
@@ -114,6 +115,11 @@ def _versions():
         try: out.append(f"{p} {md.version(p)}")
         except Exception: pass
     return ", ".join(out)
+
+
+# pasikartojančios automatinio vertimo klaidos („woda perfumowana“ – „kvepiantis vanduo“, „niegazowany“ – „negasy“)
+MTFIX = [(re.compile(a, re.I), b) for a, b in ((r"\bkvepiantis vanduo\b|\bkvepiamas vanduo\b|\bvanduo kvepia(mas)?\b", "parfumuotas vanduo"), (r"\benergijos gėrimas\b", "energinis gėrimas"),
+         (r"\benergijos gėrimai\b", "energiniai gėrimai"), (r"\bnegasy\b", "negazuotas"), (r"\bpusiau nuolatiniai\b", "pusiau ilgalaikiai"), (r"\bhigieniniai rankšluosčiai\b", "higieniniai paketai"))]
 
 
 def translate_all(names, budget=9000, vocab=None):
@@ -148,6 +154,7 @@ def translate_all(names, budget=9000, vocab=None):
         v = cache.get("2|" + t, "")
         if v and re.search(r"\bnr\b", n, re.I): v = re.sub(r"\bne\. ?(?=\d)", "nr. ", v)   # automatinis vertimas „nr. 3“ -> „ne. 3“
         v = pl_dict.choose(t, v if _ok(v) and not _invented(n, v) else "") if t else ""
+        for a, b in MTFIX: v = a.sub(b, v)
         out[n] = compose(v or word_gloss(n), sizes, brands)
     return out
 

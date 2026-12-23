@@ -497,8 +497,28 @@ def drop_dups(results):
             if not f0.get("until") and r.get("until"): r["deal"] = r.get("deal") or f0.get("deal"); seen[key] = r
             elif f0.get("until") == r.get("until") or not r.get("until"): f0["deal"] = f0.get("deal") or r.get("deal")
             else: seen[key + (r.get("until"),)] = r
-        n1 = len(results[k]); results[k] = list(seen.values())
+        n1 = len(results[k]); results[k] = join_periods(list(seen.values()))
         if n1 - len(results[k]): print(f"   {k}: pašalinta dublikatų {n1 - len(results[k])}")
+
+
+def join_periods(rs):
+    """Ta pati prekė ta pačia kaina persidengiančiuose ar iš eilės einančiuose leidiniuose (savaitės ir „nuo pirmadienio“) – viena, su visu
+    galiojimo laikotarpiu. Skirtingos nuolaidos („2+1 gratis“ ir „−50 %“) lieka atskirai; „−44 %“ ir „antra prekė −44 %“ – ta pati, tikslesnė."""
+    nxt = lambda d: (datetime.date.fromisoformat(d) + datetime.timedelta(days=1)).isoformat() if d else "9999"
+    out, by = [], {}
+    for r in sorted(rs, key=lambda r: r.get("from") or ""):
+        key = (re.sub(r"\W+", " ", r["name"].lower()).strip(), r["price"])
+        for a in by.get(key, []):
+            da, db = a.get("deal") or "", r.get("deal") or ""
+            if da and db and da not in db and db not in da: continue
+            if (r.get("from") or "") > nxt(a.get("until")): continue            # tarp jų – tarpas
+            ends = [x["until"] for x in (a, r) if x.get("until")]
+            open_ = any(not x.get("until") and (x.get("from") or "") > max(ends, default="9999") for x in (a, r))
+            a.update({**{f: r[f] for f in ("img", "link") if r.get(f)}, "deal": max(da, db, key=len), "old": a.get("old") or r.get("old"), "until": "" if open_ else max(ends, default="")})
+            break
+        else:
+            r = dict(r); by.setdefault(key, []).append(r); out.append(r)
+    return out
 
 
 def sane(results):

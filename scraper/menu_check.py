@@ -12,7 +12,7 @@ PLT = "iuose|uose|iais|iams|ais|ams|omis|emis|oms|ems|iai|ai|ius|us|iu|u|os|es|y
 
 
 def norm(s):
-    s = unicodedata.normalize("NFD", s.lower())
+    s = unicodedata.normalize("NFD", s.lower().replace("dėž.", "dzt."))      # „1 dėž.“ – ne „dez.“ (dezodorantas)
     s = "".join(c for c in s if not ("\u0300" <= c <= "\u036f"))
     return re.sub(r"['’`´]", "", s).replace(",", ".")
 
@@ -22,13 +22,16 @@ INFL = ("iosiomis|osiomis|iesiems|iaisiais|aisiais|iuosius|uosius|iosios|osios|i
         "ieji|asis|ysis|usis|iuose|iomis|uose|iams|iais|imis|omis|emis|umis|ioms|iose|iems|ams|ais|iai|iui|ius|ims|ies|ios|oje|oms|ose|eje|ems|ese|"
         "yje|yse|aus|umi|uje|ums|imi|as|ai|ui|us|is|io|iu|ys|os|es|ei|am|ia|ie|o|a|u|e|i|y")
 AMB = {"saus", "sald", "kons", "salt", "virt", "make", "mine", "kald", "liet"}
+AB3 = [("ed", "edal"), ("ger", "gerim"), ("pom", "pomidor"), ("kap", "kapsul"), ("mis", "misin"), ("ruk", "rukyt"), ("vyt", "vytint"), ("lyd", "lydyt"), ("kuk", "kukuruz"), ("put", "putoj"), ("mot", "moter"),
+       ("vyr", "vyru"), ("vyr", "vyram"), ("vyr", "vyrisk"), ("kn", "knyg"), ("gaz", "gazuot"), ("dz", "dziovint"), ("tep", "tepam"), ("svz", "sviez"), ("sep", "sepet"), ("pad", "padaz"), ("pop", "popier"), ("zal", "zali"), ("rut", "rutul"), ("gel", "geli")]
 SYN = [(r"^led(ai|u|ams|us|ais)?$", r"(^|[^a-z])(plomb|eskimo|sorbet|gelat|ledin(iai|is) desert)"),
        (r"^vistien", r"(^|[^a-z])(visciuk|broiler)"), (r"^visciuk", r"(^|[^a-z])(vistien|broiler)"),
        (r"^(malt(a|os|ai|oji|osios)?|fars(as|o|ai|u)?|smulkint(a|os|ai|as|i)?)$", r"(^|[^a-z])(malt|smulkint|fars)"),
        (r"^mes(a|os|ai|oje)$", r"(^|[^a-z])(kiaulien|jautien|vistien|kalakutien|avien|erien|triusien|antien|zasien|versien|fars|visciuk|broiler|kiaul\.|jaut\.|vist\.|kalak\.)"),
        (r"^sauskeln", r"(^|[^a-z])(sausk\.|sauskel)"), (r"^(cipsai|cipsu|cips)$", r"(^|[^a-z])(traskuc|chips)"),
        (r"^traskuc", r"(^|[^a-z])(cips|chips)"), (r"^vand(uo|ens|eni|eniu)$", r"(^|[^a-z])vanden"),
-       (r"^sult(ys|ims|is)$", r"(^|[^a-z])sulc(iu|ia)"), (r"^dezodorant", r"(^|[^a-z])(dez\.|dezodor)"),
+       (r"^sult(ys|ims|is)$", r"(^|[^a-z])sulc(iu|ia)"), (r"^dezodorant", r"(^|[^a-z])(dez\.|dezodor)"), (r"^gelzele$", r"(^|[^a-z])(gel(is|io|iai|\.)|zel(e|es|ei|\.))(?![a-z])"),
+       (r"^energin(is|iai|io|iu)$", r"(^|[^a-z])(energijos ger|superenergin)"),
        (r"^(kaciu|kat(es?|ems|ei|inui|inams))$", r"(^|[^a-z])(kat(em|ei|in)|kaci(u|uk))"), (r"^(sunu|suo|sun(ims|iui|iukams))$", r"(^|[^a-z])(sun(ims|iui|iuk)|sunu\b)"),
        (r"^maist(as|o)$", r"(^|[^a-z])(edal|ed\.|pasar)"), (r"^(edal|pasar)(as|o)$", r"(^|[^a-z])(edal|ed\.|pasar|maist)")]
 
@@ -41,7 +44,7 @@ class _Or:
 def term(w):
     m = len(w) >= 4 and re.match(r"^([a-z0-9]{3,}?)(" + END + r")$", w)
     ab = [w[:k] for k in range(4, len(w))] if len(w) >= 5 and re.fullmatch(r"[a-z]+", w) else []
-    ab = [x for x in ab if x not in AMB]
+    ab = [x for x in ab if x not in AMB] + [a for a, b in AB3 if w.startswith(b)]
     abr = ("|(?:" + "|".join(map(re.escape, ab)) + r")\.") if ab else ""
     if not m: r = re.compile(r"(^|[^a-z0-9])(" + re.escape(w) + abr + ")")
     else:
@@ -54,6 +57,10 @@ def term(w):
 CNT = re.compile(r"(\d+)\s*(?:x\s*(\d+)\s*)?(vnt|rit|ritin\w*|skalb\w*|tab|tabl\w*|kaps\w*)\.?(?![a-z])")
 
 
+ROLL = re.compile(r"tualet\w*\.?\s*pop|\bpop\w*\.?\s*ranksl")
+WETP = re.compile(r"dregn\w* (tualet|pop)|tualet\w*\.?\s*pop\w*\.?,? dregn")
+
+
 NONFOOD = {"namai", "vaikai", "kosmetika", "buitine", "augalai", "gyvunai"}
 
 
@@ -61,7 +68,7 @@ def by_kg(n, s="", c=""):
     """Sveriama prekė, kurios pavadinime – dėžės ar gabalo svoris („8,5kg luz“, „max. 2kg“, „~2,5 kg“, „Apie 1,8–2,5 kg“): kaina yra už 1 kg."""
     if c in NONFOOD: return False
     t = norm(n)
-    return bool(re.search(r"\bluz(em)?(?![a-z])", t) and re.search(r"\d\s*kg", t) or re.search(r"\bmax\.?\s*\d+(\.\d+)?\s*k?g\b|~\s*kg\b|\bapie\s+\d[\d.\s–-]*kg\b|\d\s*[-–]\s*\d+(\.\d+)?\s*kg\b", t)
+    return bool(re.search(r"(?:\b|kg)luz(em)?(?![a-z])", t) and re.search(r"\d\s*kg", t) or re.search(r"\bmax\.?\s*\d+(\.\d+)?\s*k?g\b|~\s*kg\b|\bapie\s+\d[\d.\s–-]*kg\b|\d\s*[-–]\s*\d+(\.\d+)?\s*kg\b", t)
                 or s == "Promo" and re.search(r"~\s*\d+(\.\d+)?\s*k?g\b", t) and "rinkin" not in t)
 
 
@@ -85,11 +92,14 @@ def unit2(n, p, s="", c="", deal=""):
     if m:
         q = float(m.group(2)) * (float(m.group(1)) if m.group(1) and not (dn and float(m.group(1)) == dn) else 1)
         return (p / q * (1000 if m.group(3) in ("g", "ml") else 1), "w") if q else None
-    c = CNT.search(t)
-    if not c: return None
-    q = int(c.group(1)) * (int(c.group(2)) if c.group(2) else 1)
-    if not 2 <= q <= 1000: return None
-    return p / q, "rit." if c.group(3).startswith("rit") else "skalb." if c.group(3).startswith("skalb") else "vnt."
+    roll = ROLL.search(t)      # tualetinis popierius: „16 vnt“ – 16 ritinių; drėgnas – lapeliai; „1 rit. (24 vnt.)“ – 24
+    if roll and WETP.search(t): return None
+    q = 0
+    for c in CNT.finditer(t):
+        q = int(c.group(1)) * (int(c.group(2)) if c.group(2) else 1)
+        if 2 <= q <= 1000: break
+    else: return None
+    return p / q, "rit." if c.group(3).startswith("rit") or roll and c.group(3) == "vnt" else "skalb." if c.group(3).startswith("skalb") else "vnt."
 
 
 def unit(n, p, s="", c="", deal=""):
@@ -119,7 +129,7 @@ CATQ = [(re.compile(r"^(obuol|kriaus|banan|apelsin|mandarin|citrin|laim|greipfru
         (re.compile(r"^(\w{4,}ien(a|os)|mes(a|os)|visciuk\w*|broiler\w*|fars\w*)$"), {"mesa", "saldyta", "kulinarija"}),
         (re.compile(r"^(zuv(is|ies|ys)|lasis\w*|menk\w*|silk\w*|upetak\w*|skumbr\w*|tun(as|o|ai)|karp\w*|krevet\w*)$"), {"zuvis", "saldyta", "konservai", "kulinarija"}),
         (re.compile(r"^(kiausin(is|iai)|pienas|sviestas|varske|grietine|kefyras|jogurta(s|i))$"), {"pienas", "saldyta"}, 1)]
-NOTQ = [(re.compile(r"^pupel"), re.compile(r"kav(os|a)\b")),
+NOTQ = [(re.compile(r"^popier(ius|iai)$"), re.compile(r"dregn\w* (tualet|pop)|pop\w*\.?,? dregn")), (re.compile(r"^pupel"), re.compile(r"kav(os|a)\b")),
         (re.compile(r"^kukuruz"), re.compile(r"spragin|traskuc|lazdel|rutuliuk")),
         (re.compile(r"^arbat"), re.compile(r"\bsalt|\bsalat|ice tea|nestea|xixo|fuze|\bgaz|gaiv|\d ?(ml|l)\b")),
         (re.compile(r"^kava$"), re.compile(r"\bsalt|gerim|\d ?(ml|l)\b")),
@@ -134,7 +144,7 @@ NOTQ = [(re.compile(r"^pupel"), re.compile(r"kav(os|a)\b")),
         (re.compile(r"^makaron"), re.compile(r"greit|momentin|mivina|instant"))]
 IVD = {"asis": "as", "ysis": "ys", "usis": "us", "ioji": "ia", "oji": "a", "ieji": "i", "iosios": "ios", "osios": "os"}
 QFIX = [(r"\b([a-z]{3,}?)(asis|ysis|usis|ioji|oji|ieji|iosios|osios)\b", lambda m: m.group(1) + IVD[m.group(2)]), (r"([a-ząčęėįšųūžł]{2,})-(?=[a-ząčęėįšųūžł]{2,})", r"\1 "), (r"\briesutu sviest\w*", "riesutu kremas"), (r"\bavizini\w* dribsn\w*|\bdribsn\w* avizini\w*", "aviz dribsniai"), (r"\b(riesut\w* )?kesju( riesut\w*)?\b", "anakardziai"),
-        (r"^kola$|\bkoka kola\b", "cola"), (r"\bparmezan\w*", "parmigiano")]
+        (r"^kola$|\bkoka kola\b", "cola"), (r"\bdus(o|ui) (gel(is|io|iai|i)|zel(e|es))\b", "duso gelzele"), (r"\benergetin", "energin"), (r"\bparmezan\w*", "parmigiano")]
 def qfix(s):
     for a, b in QFIX: s = re.sub(a, b, s)
     return s
@@ -202,7 +212,7 @@ def word_in(T, w, t, last):
                 if x != w and T.up[i] and not T.caps and any(not u for u in T.up[:i]) and not MEATQ.search(w): v = 50
         elif t.search(" " + x + ("." if T.dot[i] else "")):
             sy = isinstance(t, _Or) and not t.rx[0].search(" " + x)
-            v = 5 if T.su(i) else 1 if T.dot[i] and w.startswith(x) else 0 if sy and not re.match(r"(sult|vand)", w) else 2
+            v = 5 if T.su(i) else .15 if T.dot[i] and w.startswith(x) else 0 if sy and not re.match(r"(sult|vand)", w) else 2
         if v < best[0]: best = (v, i)
         if not v: break
     return best
@@ -229,7 +239,7 @@ def _misfit(r, q, name):
         elif v == 2: sc += 1 if not last else .4 if (MEATQ.search(w) or GENOK.search(w)) and re.search(r"(os|es|ies|u)$", T.w[i]) else 20
         else:
             sc += v
-            if v == 1 and last and not q["oth"] and OTHK.search(raw): sc += 20
+            if v == .15 and last and not q["oth"] and OTHK.search(raw): sc += 20
         if i > 7: sc += 2
     if not q["oth"] and not up and at < 99 and OTHK.search(" ".join(x + ("." if T.dot[i] else "") for i, x in enumerate(T.w[:at]))): sc += 20
     for w in W:

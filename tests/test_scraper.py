@@ -308,6 +308,16 @@ class Pavadinimai(unittest.TestCase):
 
 
 class Dublikatai(unittest.TestCase):
+    def test_persidengiantys_leidiniai(self):
+        R = lambda f, u, d="", p=1.79, n="Karp 100 g": {"name": n, "price": p, "from": f, "until": u, "deal": d}
+        J = lambda *rs: [(x["from"][8:], x["until"][8:], x["deal"]) for x in scrape_pl.join_periods(list(rs))]
+        self.assertEqual(J(R("2026-12-22", "2026-12-23", "−44 %"), R("2026-12-20", "2026-12-23", "antra prekė −44 %")), [("20", "23", "antra prekė −44 %")])
+        self.assertEqual(J(R("2026-12-20", "2026-12-21", "−72 %"), R("2026-12-22", "", "−72 %")), [("20", "", "−72 %")])      # iš eilės; naujesnio pabaiga nežinoma
+        self.assertEqual(J(R("2026-12-20", ""), R("2026-12-22", "2026-12-23")), [("20", "23", "")])
+        self.assertEqual(J(R("2026-12-20", "2026-12-20"), R("2026-12-22", "2026-12-23")), [("20", "20", ""), ("22", "23", "")])      # tarp jų – tarpas
+        self.assertEqual(len(J(R("2026-12-20", "2026-12-23", "2+1 gratis"), R("2026-12-22", "2026-12-23", "−50 %"))), 2)
+        self.assertEqual(len(J(R("2026-12-20", "2026-12-23"), R("2026-12-20", "2026-12-23", p=1.99))), 2)
+
     def test_lieka_viena_su_data(self):
         r = {"Dino": [{"name": "Masło Extra 200 g", "price": 5.99, "from": "2026-12-21", "until": "", "deal": ""},
                       {"name": "MASŁO extra, 200 g", "price": 5.99, "from": "2026-12-21", "until": "2026-12-23", "deal": "2+1"},
@@ -317,11 +327,11 @@ class Dublikatai(unittest.TestCase):
         a = [x for x in r["Dino"] if x["price"] == 5.99][0]
         self.assertEqual((a["until"], a["deal"]), ("2026-12-23", "2+1"))
 
-    def test_skirtingi_laikotarpiai_nesujungiami(self):
+    def test_ta_pati_kaina_ilgiau(self):
         r = {"Aldi": [{"name": "Jogurt", "price": 1.99, "from": "2026-12-21", "until": "2026-12-23"},
                       {"name": "Jogurt", "price": 1.99, "from": "2026-12-21", "until": "2026-12-28"}]}
         scrape_pl.drop_dups(r)
-        self.assertEqual(len(r["Aldi"]), 2)
+        self.assertEqual([(x["from"], x["until"]) for x in r["Aldi"]], [("2026-12-21", "2026-12-28")])
 
 
 def prices(stores, counts, t=None):

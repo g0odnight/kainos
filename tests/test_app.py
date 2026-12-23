@@ -86,6 +86,13 @@ class App(unittest.TestCase):
             pg.evaluate(f"tab({t})"); pg.wait_for_timeout(200)
         pg.evaluate("tab(3)"); self.assertIn("Kainų duomenys", pg.inner_text("#info"))
 
+    def put(self, pg, N):
+        """Duomenys pakeičiami savais: [(pavadinimas, kaina, kategorija)] vienoje parduotuvėje."""
+        pg.evaluate("""N=>{const C=[...new Set(N.map(x=>x[2]))];sel=new Set(['A']);NOCARD=new Set();HID=new Set();DB={...DB,stores:['A'],cats:C.map(id=>({id,name:id,icon:''})),_voc:null,_nm:null,_df:null};DBV++;
+          DB.rows=mkRows({stores:['A'],cats:DB.cats,items:N.map(x=>[0,x[0],x[1],'l','','',null,C.indexOf(x[2]),''])})}""", N)
+
+    def top(self, pg, q): return pg.evaluate("q=>{$('#q').value=Q=q;drawList();return cur.map(r=>r.name.split(',')[0])}", q)
+
     def test_paieskos_tvarka(self):
         """Pirmiausia – tikrai ta prekė, pigiausia už kg (kaip pirkinių sąraše); kitos, kur žodis tik paminėtas, – po „Kiti atitikmenys“."""
         N = [("Malta kava JACOBS, 100 g", 2.4, "kava"), ("EKSTRA kiaulienos faršas, 1 kg", 3.99, "mesa"), ("Šviežia smulkinta jautiena, 400 g", 3.5, "mesa"),
@@ -93,9 +100,7 @@ class App(unittest.TestCase):
              ("Bulvės sveriamos, 1 kg", .99, "vaisiai"), ("Fasuotos bulvės, 2 kg", 2.19, "vaisiai"), ("Bulvių krakmolas, 500 g", .8, "bakaleja"),
              ("Šokoladas VELICHE, 10 kg", 12.94, "saldumynai")] + [(f"Šokoladas {b}, 100 g", 1 + i / 10, "saldumynai") for i, b in enumerate(("MILKA", "RITTER", "KARŪNA", "MIO", "MANGO"))]
         pg = self.open()
-        pg.evaluate("""N=>{const C=[...new Set(N.map(x=>x[2]))];sel=new Set(['A']);NOCARD=new Set();HID=new Set();DB={...DB,stores:['A'],cats:C.map(id=>({id,name:id,icon:''})),_voc:null,_nm:null,_df:null};DBV++;
-          DB.rows=mkRows({stores:['A'],cats:DB.cats,items:N.map(x=>[0,x[0],x[1],'l','','',null,C.indexOf(x[2]),''])})}""", N)
-        def top(q): return pg.evaluate("q=>{$('#q').value=Q=q;drawList();return cur.map(r=>r.name.split(',')[0])}", q)
+        self.put(pg, N); top = lambda q: self.top(pg, q)
         self.assertEqual(top("faršas"), ["EKSTRA kiaulienos faršas", "Šviežia smulkinta jautiena", "Malta kava JACOBS"])
         self.assertIn("Kiti atitikmenys", pg.inner_text("#res")); self.assertIn("Pigiausia už kg", pg.inner_text("#res"))
         self.assertEqual(top("cukrus"), ["Cukrus NS", "Cinamoninis cukrus DR. OETKER", "Vanilinis cukrus"])
@@ -105,6 +110,20 @@ class App(unittest.TestCase):
         # pagrindinis žodis: parduotuvės vardas ir patikslinimai po jo nesiskaito (taip pat ir menu_check.py)
         Q = {"pienas rimi": 0, "rimi pienas": 1, "sultys apelsinų lidl": 0, "duona juoda ruginė": 0, "vištienos krūtinė": 1, "kremas veidui": 0, "ėdalas katėms": 1, "raudonos saldžios paprikos": 2, "rimi": 0}
         self.assertEqual(pg.evaluate("Q=>Q.map(q=>mkQ(q).h)", list(Q)), list(Q.values())); self.assertEqual([menu_check.mkq(q)["h"] for q in Q], list(Q.values()))
+
+    def test_sutrumpinimai_ir_ritiniai(self):
+        """„Kačių ėd.“, „Pom. padažas“, „Tual. pop.“ randami pagal visą žodį; „40 rit.“ lyginama su „16 vnt“; drėgnas popierius – atskirai (ir menu_check.py)."""
+        N = [("Kačių ėd. BRIT CARE, 75 g", .9, "gyvunai"), ("Pom. padažas KĖDAINIŲ, 500g", 1.2, "bakaleja"), ("Dantų šep. COLGATE, 1 vnt", 2, "kosmetika"), ("Lyd. sūris VILVI, 140 g", 1.4, "pienas"),
+             ("Dušo želė NIVEA, 500 ml", 4, "kosmetika"), ("Dušo gelis OLD SPICE, 500 ml", 5, "kosmetika"), ("Energ. gėrimas CULT, 0,5 l", .9, "gerimai"), ("Energinis gėrimas MONSTER, 0,5 l", 1.5, "gerimai")]
+        P = [("Tualetinis popierius RIMI, 40 rit., 3 sl.", 6, .15), ("Tualetinis popierius BLOSSOM, 1 rit. (24 vnt.)", 4.8, .2), ("Tual. pop. GRITE, 8rit.,3sl.", 2.4, .3), ("Tualetinis popierius ZEWA, 16 vnt", 5.6, .35), ("Drėgnas tualetinis popierius, 48 vnt.", 1, None)]
+        pg = self.open(); self.put(pg, N + [(n, p, "buitine") for n, p, _ in P])
+        for q, w in {"ėdalas katėms": 1, "pomidorų padažas": 1, "dantų šepetėlis": 1, "lydytas sūris": 1, "dušo želė": 2, "dušo gelis": 2, "energetinis gėrimas": 2}.items(): self.assertEqual(len(self.top(pg, q)), w, q)
+        self.assertEqual(self.top(pg, "tualetinis popierius"), [n.split(",")[0] for n, _, _ in P])
+        self.assertEqual(pg.evaluate("N=>N.map(n=>{const r=DB.rows.find(r=>r.name==n);return r.u?[r.u.l,Math.round(r.u.v*1000)/1000]:null})", [n for n, _, _ in P]), [["rit.", u] if u else None for _, _, u in P])
+        self.assertEqual([u and (round(u[0], 3), u[1]) for u in (menu_check.unit2(n, p) for n, p, _ in P)], [(u, "rit.") if u else None for _, _, u in P])
+        # kategorijų lapas ieškant: tik tos, kuriose yra radinių, o mygtuke – kiek jų bus
+        pg.evaluate("q=>{$('#q').value=Q=q;drawList();catSheet()}", "gėrimas"); pg.wait_for_selector("#ap")
+        self.assertEqual(pg.eval_on_selector_all("#sheetc [data-c]", "e=>e.map(x=>x.dataset.c)"), ["", "gerimai"]); self.assertEqual(pg.inner_text("#ap"), "Rodyti 2")
 
     def test_sveriamos_prekes_kaina_uz_kg(self):
         """„8,5kg luz“, „max. 2kg“, „~2,5 kg“ – dėžės ar gabalo svoris, kaina yra už 1 kg (ir menu_check.py)."""
