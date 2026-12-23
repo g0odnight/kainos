@@ -107,7 +107,8 @@ NOTQ = [(re.compile(r"^pupel"), re.compile(r"kav(os|a)\b")),
         (re.compile(r"^zel(e|es)$"), re.compile(r"plauk|skalb|duso")),
         (re.compile(r"^sviest"), re.compile(r"kunui|kakav\w* sviest")),
         (re.compile(r"^aliej"), re.compile(r"varikl|plauk|kunui")),
-        (re.compile(r"^tofu$"), re.compile(r"kraik"))]
+        (re.compile(r"^tofu$"), re.compile(r"kraik")),
+        (re.compile(r"^makaron"), re.compile(r"greit|momentin|mivina|instant"))]
 IVD = {"asis": "as", "ysis": "ys", "usis": "us", "ioji": "ia", "oji": "a", "ieji": "i", "iosios": "ios", "osios": "os"}
 QFIX = [(r"\b([a-z]{3,}?)(asis|ysis|usis|ioji|oji|ieji|iosios|osios)\b", lambda m: m.group(1) + IVD[m.group(2)]), (r"([a-ząčęėįšųūžł]{2,})-(?=[a-ząčęėįšųūžł]{2,})", r"\1 "), (r"\briesutu sviest\w*", "riesutu kremas"), (r"\bavizini\w* dribsn\w*", "aviz dribsniai"), (r"\b(riesut\w* )?kesju( riesut\w*)?\b", "anakardziai"),
         (r"^kola$|\bkoka kola\b", "cola"), (r"\bparmezan\w*", "parmigiano")]
