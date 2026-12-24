@@ -1,18 +1,9 @@
 {
- "updated": "2026-12-23T06:31:08.632917+00:00",
+ "updated": "2026-12-24T13:51:00.623759+00:00",
  "cc": "LT",
  "watch_count": 0,
  "watch": [],
  "top": [
-  {
-   "s": "Maxima",
-   "name": "Mandarinai, 1 kg",
-   "price": 1.15,
-   "eur": 1.15,
-   "old": 1.99,
-   "off": 42,
-   "until": "2026-12-28"
-  },
   {
    "s": "Maxima",
    "name": "Gėrimas COCA-COLA; FANTA; SPRITE, 11 rūšių, 3 skard. × 330 ml",
@@ -48,7 +39,16 @@
    "old": 4.98,
    "off": 67,
    "until": "2026-12-24"
+  },
+  {
+   "s": "Maxima",
+   "name": "Šokoladinis batonėlis BOUNTY; TWIX XTRA, 2 rūšių, 2 vnt. × 57–75 g",
+   "price": 0.94,
+   "eur": 0.94,
+   "old": 2.7,
+   "off": 65,
+   "until": "2026-12-28"
   }
  ],
- "say": "Stebimų prekių akcijose nėra. Geriausia šiandien: Mandarinai – Maxima, 1,15 €; Gėrimas COCA-COLA; FANTA; SPRITE – Maxima, 0,66 €."
+ "say": "Stebimų prekių akcijose nėra. Geriausia šiandien: Gėrimas COCA-COLA; FANTA; SPRITE – Maxima, 0,66 €; Glaistytas varškės sūrelis MAGIJA – Maxima, 0,40 €."
 }
