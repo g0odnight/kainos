@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-24T13:57:08.091105+00:00",
+ "updated": "2026-12-25T13:49:25.715466+00:00",
  "cc": "PL",
  "watch_count": 0,
  "watch": [],
@@ -14,19 +14,10 @@
    "until": ""
   },
   {
-   "s": "Dino",
-   "name": "Mandarinai siatka vnt., 1kg",
-   "price": 1.99,
-   "eur": 0.45,
-   "old": 4.99,
-   "off": 60,
-   "until": ""
-  },
-  {
    "s": "Kaufland",
    "name": "Gold malta kava, 500 g · Jacobs",
    "price": 17.99,
-   "eur": 4.06,
+   "eur": 4.07,
    "old": 42.99,
    "off": 58,
    "until": "2026-12-30"
@@ -42,13 +33,22 @@
   },
   {
    "s": "Dino",
-   "name": "Pienas 3,2%, 1l · Łaciate UHT",
-   "price": 2.19,
-   "eur": 0.49,
-   "old": 4.49,
+   "name": "Ledinukai laska, 12 g",
+   "price": 0.49,
+   "eur": 0.11,
+   "old": 0.99,
    "off": 51,
+   "until": ""
+  },
+  {
+   "s": "Dino",
+   "name": "Skonio ledinukai pieno-kakavos, 15 g · Adikam",
+   "price": 0.59,
+   "eur": 0.13,
+   "old": 1.19,
+   "off": 50,
    "until": ""
   }
  ],
- "say": "Stebimų prekių akcijose nėra. Geriausia šiandien: Desertiniai apelsinai – Biedronka, 1,99 zlotų; Mandarinai siatka vnt. – Dino, 1,99 zlotų."
+ "say": "Stebimų prekių akcijose nėra. Geriausia šiandien: Desertiniai apelsinai – Biedronka, 1,99 zlotų; Gold malta kava – Kaufland, 17,99 zlotų."
 }
