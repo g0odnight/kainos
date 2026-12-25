@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-24T13:51:00.623759+00:00",
+ "updated": "2026-12-25T13:43:25.209313+00:00",
  "cc": "LT",
  "watch_count": 0,
  "watch": [],
@@ -33,20 +33,20 @@
   },
   {
    "s": "Maxima",
-   "name": "Bulvių traškučiai ESTRELLA, 5 rūšių, 2 pak. × 180 g",
-   "price": 1.65,
-   "eur": 1.65,
-   "old": 4.98,
-   "off": 67,
-   "until": "2026-12-24"
-  },
-  {
-   "s": "Maxima",
    "name": "Šokoladinis batonėlis BOUNTY; TWIX XTRA, 2 rūšių, 2 vnt. × 57–75 g",
    "price": 0.94,
    "eur": 0.94,
    "old": 2.7,
    "off": 65,
+   "until": "2026-12-28"
+  },
+  {
+   "s": "Maxima",
+   "name": "Šaldyti koldūnai VIČI TRADITIONAL, 2 rūšių, 2 pak. × 400 g",
+   "price": 2.5,
+   "eur": 2.5,
+   "old": 6.98,
+   "off": 64,
    "until": "2026-12-28"
   }
  ],
