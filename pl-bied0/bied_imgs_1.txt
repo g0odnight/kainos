@@ -1,0 +1,12 @@
+1146x1800	2081824	https://images.biedronka.cloud/api/v1/cdn-cgi/r2/leaflet-prod/images/2026_ROK/2026_FOOD/2026_FOOD_T52_/2026_FOOD_T52B/T52B_Folder_INS_169x275_00-01_COVER_NEW_POMARANCZE_P.png
+1146x1800	1976780	https://images.biedronka.cloud/api/v1/cdn-cgi/r2/leaflet-prod/images/2026_ROK/2026_FOOD/2026_FOOD_T52_/2026_FOOD_T52B/KV_VOUCHER_23_12_v4.png
+998x1624	298924	https://images.biedronka.cloud/api/v1/cdn-cgi/r2/leaflet-prod/images/2026_ROK/2026_FOOD/2026_FOOD_T52_/2026_FOOD_T52B/T52B_Folder_INS_169x275_ONLINE_BAKADOR.jpg
+1146x1800	2406716	https://images.biedronka.cloud/api/v1/cdn-cgi/r2/leaflet-prod/images/2026_ROK/2026_FOOD/2026_FOOD_T52_/2026_FOOD_T52B/T52B_Folder_INS_169x275_ONLINE_POMARANCZE-1.png
+1146x1800	2145678	https://images.biedronka.cloud/api/v1/cdn-cgi/r2/leaflet-prod/images/2026_ROK/2026_FOOD/2026_FOOD_T52_/2026_FOOD_T52B/T52B_Folder_INS_169x275_ONLINE_MANDARYNKI.png
+1146x1800	2325243	https://images.biedronka.cloud/api/v1/cdn-cgi/r2/leaflet-prod/images/2026_ROK/2026_FOOD/2026_FOOD_T52_/2026_FOOD_T52B/2026_FOOD_T52B_PODSTAWA/2026_FOOD_T52_B_PODSTAWA_P02_icooxpdogg.png
+1146x1800	2393298	https://images.biedronka.cloud/api/v1/cdn-cgi/r2/leaflet-prod/images/2026_ROK/2026_FOOD/2026_FOOD_T52_/2026_FOOD_T52B/2026_FOOD_T52B_PODSTAWA/2026_FOOD_T52_B_PODSTAWA_P03_icooxpdogg.png
+1146x1800	2074864	https://images.biedronka.cloud/api/v1/cdn-cgi/r2/leaflet-prod/images/2026_ROK/2026_FOOD/2026_FOOD_T52_/2026_FOOD_T52B/2026_FOOD_T52B_PODSTAWA/2026_FOOD_T52_B_PODSTAWA_P04_icooxpdogg.png
+1146x1800	1618023	https://images.biedronka.cloud/api/v1/cdn-cgi/r2/leaflet-prod/images/2026_ROK/2026_FOOD/2026_FOOD_T52_/2026_FOOD_T52B/2026_FOOD_T52B_PODSTAWA/2026_FOOD_T52_B_PODSTAWA_P05_icooxpdogg.png
+1146x1800	2394234	https://images.biedronka.cloud/api/v1/cdn-cgi/r2/leaflet-prod/images/2026_ROK/2026_FOOD/2026_FOOD_T52_/2026_FOOD_T52B/2026_FOOD_T52B_PODSTAWA/2026_FOOD_T52_B_PODSTAWA_P06_icooxpdogg.png
+1146x1800	2468708	https://images.biedronka.cloud/api/v1/cdn-cgi/r2/leaflet-prod/images/2026_ROK/2026_FOOD/2026_FOOD_T52_/2026_FOOD_T52B/2026_FOOD_T52B_PODSTAWA/2026_FOOD_T52_B_PODSTAWA_P07_icooxpdogg.png
+1146x1800	2470666	https://images.biedronka.cloud/api/v1/cdn-cgi/r2/leaflet-prod/images/2026_ROK/2026_FOOD/2026_FOOD_T52_/2026_FOOD_T52B/2026_FOOD_T52B_PODSTAWA/2026_FOOD_T52_B_PODSTAWA_P08_icooxpdogg.png
