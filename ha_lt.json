@@ -1,54 +1,54 @@
 {
- "updated": "2026-12-26T13:01:05.534206+00:00",
+ "updated": "2026-12-27T13:11:05.323055+00:00",
  "cc": "LT",
  "watch_count": 0,
  "watch": [],
  "top": [
   {
-   "s": "Maxima",
-   "name": "Gėrimas COCA-COLA; FANTA; SPRITE, 11 rūšių, 3 skard. × 330 ml",
-   "price": 0.66,
-   "eur": 0.66,
-   "old": 3.27,
-   "off": 80,
-   "until": "2027-01-04"
+   "s": "IKI",
+   "name": "Švieži RUMŠIŠKIŲ PAUKŠTYNO broilerių sparneliai, 500 g",
+   "price": 1.29,
+   "eur": 1.29,
+   "old": 2.89,
+   "off": 55,
+   "until": "2027-01-03"
   },
   {
-   "s": "Maxima",
-   "name": "Glaistytas varškės sūrelis MAGIJA, 14 rūšių, 3,4–24 % rieb., 3 vnt. × 40–45 g",
-   "price": 0.4,
-   "eur": 0.4,
-   "old": 1.95,
-   "off": 80,
+   "s": "IKI",
+   "name": "Raguolis 7 DAYS, 6 rūšių, 60 g",
+   "price": 0.45,
+   "eur": 0.45,
+   "old": 0.95,
+   "off": 53,
    "until": "2026-12-28"
   },
   {
-   "s": "Maxima",
-   "name": "Atšaldytos surimio lazdelės VIČI CLASSIC, 2 pak. × 300 g",
-   "price": 1.75,
-   "eur": 1.75,
-   "old": 5.58,
-   "off": 69,
-   "until": "2026-12-28"
+   "s": "IKI",
+   "name": "BILLA PREMIUM makaronai TAGLIATELLE su trumais, 250 g",
+   "price": 2.29,
+   "eur": 2.29,
+   "old": 3.99,
+   "off": 43,
+   "until": "2027-01-03"
   },
   {
-   "s": "Maxima",
-   "name": "Šokoladinis batonėlis BOUNTY; TWIX XTRA, 2 rūšių, 2 vnt. × 57–75 g",
-   "price": 0.94,
-   "eur": 0.94,
-   "old": 2.7,
-   "off": 65,
-   "until": "2026-12-28"
+   "s": "IKI",
+   "name": "Riešutai TAFFEL, 140 g",
+   "price": 1.59,
+   "eur": 1.59,
+   "old": 2.29,
+   "off": 31,
+   "until": "2027-01-03"
   },
   {
-   "s": "Maxima",
-   "name": "Šaldyti koldūnai VIČI TRADITIONAL, 2 rūšių, 2 pak. × 400 g",
-   "price": 2.5,
-   "eur": 2.5,
-   "old": 6.98,
-   "off": 64,
-   "until": "2026-12-28"
+   "s": "IKI",
+   "name": "UAT grietinėlė LOWICZ, 30 % rieb, 500 ml",
+   "price": 2.49,
+   "eur": 2.49,
+   "old": 3.19,
+   "off": 22,
+   "until": "2027-01-03"
   }
  ],
- "say": "Stebimų prekių akcijose nėra. Geriausia šiandien: Gėrimas COCA-COLA; FANTA; SPRITE – Maxima, 0,66 €; Glaistytas varškės sūrelis MAGIJA – Maxima, 0,40 €."
+ "say": "Stebimų prekių akcijose nėra. Geriausia šiandien: Švieži RUMŠIŠKIŲ PAUKŠTYNO broilerių sparneliai – IKI, 1,29 €; Raguolis 7 DAYS – IKI, 0,45 €."
 }
