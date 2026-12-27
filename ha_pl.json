@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-26T13:06:37.826807+00:00",
+ "updated": "2026-12-27T13:16:42.335388+00:00",
  "cc": "PL",
  "watch_count": 0,
  "watch": [],
@@ -32,21 +32,21 @@
    "until": "2026-12-30"
   },
   {
+   "s": "Aldi",
+   "name": "Bananai, 1 kg",
+   "price": 2.99,
+   "eur": 0.68,
+   "old": 6.99,
+   "off": 57,
+   "until": "2027-02-12"
+  },
+  {
    "s": "Biedronka",
    "name": "Mandarinų apelsinai, mėsa · Christmax",
    "price": 11.99,
    "eur": 2.71,
    "old": 24.99,
    "off": 52,
-   "until": ""
-  },
-  {
-   "s": "Dino",
-   "name": "Pienas 3,2%, 1l · Łaciate UHT",
-   "price": 2.19,
-   "eur": 0.49,
-   "old": 4.49,
-   "off": 51,
    "until": ""
   }
  ],
