@@ -5,7 +5,8 @@
   python3 scraper/tr_review.py done       pažymėti dabartines prekes kaip peržiūrėtas (kitą kartą bus rodomos tik naujos)
 
 Pataisymai rašomi tik į scraper/pl_extra.json: words (žodžio pradžia arba tikslus žodis su „=“ → vertimas), phrases (frazė → vertimas),
-brands (prekių ženklai – neverčiami), head (kategorija → pagrindinių žodžių pradžios), strong ([kategorija, reguliarioji išraiška]).
+brands (prekių ženklai – neverčiami), head (kategorija → pagrindinių žodžių pradžios), strong ([kategorija, reguliarioji išraiška]),
+adj (naujų lietuviškų būdvardžių vyriškoji giminė – kad būtų derinami su preke).
 Programėlėje pakeitimai matomi po artimiausio rinkimo (kasdien ~08:23): žodynas taikomas kiekvieno rinkimo metu.
 „check“ veikia be automatinio vertimo modelio: jei pasikeitė verčiamas tekstas (pvz. naujas prekės ženklas), naujo automatinio vertimo
 dar nėra ir rodomas žodyninis – tokios eilutės pažymėtos „(CI išvers iš naujo)“."""

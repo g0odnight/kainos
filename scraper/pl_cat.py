@@ -239,5 +239,5 @@ def classify(name, vocab=None, lt_cat=None, store=""):
     return c
 
 
-SIZE = re.compile(r"(?<![\w,])(?:\d+(?:[.,]\d+)?\s*[x×]\s*)?\d+(?:[.,]\d+)?\s*(?:kg|g|mg|ml|cl|l|szt\.?|sztuk[ia]?|cm|mm|m|el\.?|elementów|"
+SIZE = re.compile(r"(?<![\w,])(?:\d+(?:[.,]\d+)?\s*[x×]\s*)?\d+(?:[.,]\d+)?\s*(?:kg|g|mg|ml|cl|l|szt\.?|sztuk[ia]?|cm|mm|m|elementów|elementy|elem\.?|el\.?|"
                   r"pak|tabl\.?|kaps\.?|W|V|mAh|plast(?:ry|rów)?|porcj[ie]|rolk[ia]?|listk[ió]w|par[ay]?)(?![\w])\.?", re.I)

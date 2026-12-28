@@ -93,6 +93,20 @@ class App(unittest.TestCase):
 
     def top(self, pg, q): return pg.evaluate("q=>{$('#q').value=Q=q;drawList();return cur.map(r=>r.name.split(',')[0])}", q)
 
+    def test_kaina_su_kortele_ir_be_jos(self):
+        """„Kaufland“ prekė su kortele ir be jos – viena eilutė; kas kortelės neturi, mato įprastą kainą."""
+        pg = self.open()
+        rows = pg.evaluate("""()=>{CC="PL";const I=(n,p,o,d,t="")=>[0,n,p,"l",t,"",o,0,d];
+          const R=mkRows({stores:["Kaufland"],cats:[{id:"kita"}],items:[I("Puodai",349,null,"su Kaufland Card"),I("Puodai",499,null,""),I("Sūris",5,9,"su Kaufland Card"),I("Sūris",8,null,""),
+            I("Kava",20,null,"su Kaufland Card","2099-01-01"),I("Kava",25,null,"","2099-02-02"),I("Arbata",3,null,"")]});
+          const see=()=>R.filter(r=>!needCard(r)).map(r=>[r.name,r.price,r.old,r.off]);
+          NOCARD=new Set();const on=see();NOCARD=new Set(["kaufland"]);const off=see();NOCARD=new Set(["polo"]);return {on,off,other:see(),reg:R[0].reg}}""")
+        on = [["Puodai", 349, 499, 30], ["Sūris", 5, 9, 44], ["Kava", 20, None, 0], ["Kava", 25, None, 0], ["Arbata", 3, None, 0]]
+        self.assertEqual(rows["on"], on)
+        self.assertEqual(rows["other"], on, "kitos kortelės nustatymas neturi keisti „Kaufland“ kainų")
+        self.assertEqual([r[:2] for r in rows["off"]], [["Puodai", 499], ["Sūris", 8], ["Kava", 25], ["Arbata", 3]])
+        self.assertEqual(rows["reg"], 499)
+
     def test_paieskos_tvarka(self):
         """Pirmiausia – tikrai ta prekė, pigiausia už kg (kaip pirkinių sąraše); kitos, kur žodis tik paminėtas, – po „Kiti atitikmenys“."""
         N = [("Malta kava JACOBS, 100 g", 2.4, "kava"), ("EKSTRA kiaulienos faršas, 1 kg", 3.99, "mesa"), ("Šviežia smulkinta jautiena, 400 g", 3.5, "mesa"),
@@ -102,7 +116,7 @@ class App(unittest.TestCase):
         pg = self.open()
         self.put(pg, N); top = lambda q: self.top(pg, q)
         self.assertEqual(top("faršas"), ["EKSTRA kiaulienos faršas", "Šviežia smulkinta jautiena", "Malta kava JACOBS"])
-        self.assertIn("Kiti atitikmenys", pg.inner_text("#res")); self.assertIn("Pigiausia už kg", pg.inner_text("#res"))
+        pg.wait_for_function("/Kiti atitikmenys/.test($('#res').innerText)&&/Pigiausia už kg/.test($('#res').innerText)", timeout=10000)   # content-visibility: eilutės nupiešiamos ne iškart
         self.assertEqual(top("cukrus"), ["Cukrus NS", "Cinamoninis cukrus DR. OETKER", "Vanilinis cukrus"])
         self.assertEqual(top("bulvės"), ["Bulvės sveriamos", "Fasuotos bulvės", "Bulvių krakmolas"])
         self.assertEqual(top("šokoladas")[-1], "Šokoladas VELICHE")   # „10 kg“ – klaidingas kiekis šaltinyje

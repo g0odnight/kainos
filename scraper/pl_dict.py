@@ -388,7 +388,7 @@ def expand_abbr(text):
 # vienetai (lenkiškai liekantys kiekiai) -> lietuviškai
 _UNITS = [(re.compile(r"(?i)(?<![^\W\d_])szt\.?(?![^\W\d_])|(?<![^\W\d_])sztuk[ia]?(?![^\W\d_])"), "vnt."), (re.compile(r"(?i)(?<![^\W\d_])opak\.?(?![^\W\d_])"), "pak."),
           (re.compile(r"(?i)(?<![^\W\d_])rolek(?![^\W\d_])"), "ritin."), (re.compile(r"(?i)(?<![^\W\d_])(?:par[ay]?)(?![^\W\d_])(?=\s*$|\s*[,)])"), "poros"),
-          (re.compile(r"(?i)(?<![^\W\d_])(?:el\.|elementów|elementy)(?![^\W\d_])"), "dal."), (re.compile(r"(?i)(?<![^\W\d_])tabl\.?(?![^\W\d_])"), "tabl.")]
+          (re.compile(r"(?i)(?<![^\W\d_])(?:el\.|elem\.?|elementów|elementy)(?![^\W\d_])"), "dal."), (re.compile(r"(?i)(?<![^\W\d_])tabl\.?(?![^\W\d_])"), "tabl.")]
 
 
 def units(s):
@@ -431,6 +431,7 @@ tirpus drėgnas išvalytas skustas sveriamas birus pakuotas egzotinis nešukuota
 norvegiškas argentinietiškas tropinis aromatingas smulkintas spaustas plonas slaviškas daugiagrūdis senoviškas granuliuotas sodrus kilpinis termoaktyvus pažeistas intensyvus gaivinantis daugkartinis apvalus
 neslystantis sieninis teminis plaukiojantis hipoalerginis plaunamasis prabangus užpakalinis neutralizuojantis stiprinantis maitinantis raminantis atkuriantis valantis glotninantis dvifazis specializuotas
 turistinis kelioninis čigoniškas ilgagrūdis lubinis viskoelastinis dažantis įspūdingas maskuojantis delikatesinis rinktinis""".split())
+ADJ |= set(EXT.get("adj") or [])
 _FPL = {"žuvys", "sultys", "krosnys", "ausys", "durys", "akys"}
 # kilmininkas (pažyminys: „kakavos milteliai“), ne daugiskaitos vardininkas
 _GEN = set("""mėsos duonos kavos arbatos vonios žuvies kakavos jūros baltijos grietinėlės grietinės varškės šeimos žemės sprandinės laktozės speltos menkės lašišos odos druskos rūkyklos
@@ -653,11 +654,19 @@ def content(text):
     return out
 
 
+def _by_phrases(text):
+    """Ar visas pavadinimas sudarytas iš žodyno frazių (žodis po žodžio nieko neliko)."""
+    t = " " + text.lower() + " "
+    for k, _ in _PH: t = re.sub(r"(?<![\w])" + re.escape(k) + r"(?![\w])", " ", t)
+    return not re.search(r"[^\W\d_]", t)
+
+
 def choose(text, mt):
     """Automatinis vertimas, jei jame yra pagrindinis žodis (ar sinonimas) ir dauguma kitų atpažintų žodžių;
     kitaip, jei žodynas atpažįsta beveik viską – žodis po žodžio (aiškiau nei sklandus, bet klaidingas vertimas)."""
     g, kn, tot = gloss(text)
     if not mt: return g if kn else ""
+    if _by_phrases(text): return g      # visas pavadinimas – peržiūrėtos frazės
     h = head_lt(text)
     if kn == tot == 1: return g      # „cukierki“ – „saldainiai“ (automatinis vertimas: „mažas saldainis“)
     if not tot or kn / tot < 0.5: return mt

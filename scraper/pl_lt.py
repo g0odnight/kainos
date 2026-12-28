@@ -101,7 +101,7 @@ def prepare(name, vocab):
     t = pl_cat.SIZE.sub(" ", t)
     t = re.sub(r"[®™*]", " ", t)
     t = re.sub(r"\s+([,.;:])", r"\1", re.sub(r"\s+", " ", t))
-    t = re.sub(r"([,;:])(?:\s*[,;:])+", r"\1", t).strip(" ,.;:-–|/+")
+    t = re.sub(r"([,;:])(?:\s*[,;:])+", r"\1", t).strip(" ,.;:-–|/+!&")      # „! pomadka“ automatinis vertimas verstų „O, Dieve!“
     # išėmus prekės ženklus lieka kabantys jungtukai: „napój gazowany , lub“
     t = re.sub(r"^(?:(?:lub|albo|i|oraz)\b[\s,]*)+|(?:[\s,]*\b(?:lub|albo|i|oraz))+$", "", re.sub(r"\b(lub|albo|i|oraz)(?:[\s,]+(?:lub|albo|i|oraz))+\b", r"\1", t, flags=re.I), flags=re.I).strip(" ,.;:-–|/+")
     t = t.lower()
@@ -203,7 +203,8 @@ def _invented(src, mt):
     return False
 
 
-BAD = re.compile(r"#|\b(the|of|my|and|with|for|from|all|in|to|is|it|cock|ass|sex)\b", re.I)
+# „No 160“ – angliškas likutis; „O, Dieve!“ – prisigalvota iš šauktuko
+BAD = re.compile(r"#|\bNo\.? ?\d|Dieve|\b(the|of|my|and|with|for|from|all|in|to|is|it|cock|ass|sex)\b", re.I)
 def _ok(v):
     """Nepavykęs vertimas (liko angliški žodžiai ar „# … #“) – nerodom, geriau žodyninis paaiškinimas."""
     return bool(v) and not BAD.search(v)

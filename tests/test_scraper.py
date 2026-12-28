@@ -77,6 +77,7 @@ class PlDict(unittest.TestCase):
 
     def test_vienetai(self):
         self.assertEqual(pl_dict.units("10 szt."), "10 vnt.")
+        for x in ("6 elem.", "6 el.", "6 elementów", "6 elementy"): self.assertEqual(pl_dict.units(pl_cat.SIZE.search("Zestaw " + x).group(0)), "6 dal.", x)
         self.assertEqual(pl_dict.units("2 opak."), "2 pak.")
 
     def test_zodynas(self):
@@ -113,6 +114,19 @@ class PlDict(unittest.TestCase):
             self.assertEqual(pl_dict.gloss(pl)[0], lt, pl)
         self.assertEqual([pl_dict.inflect("saldus", g) for g in ("f", "mp", "fp")], ["saldi", "saldūs", "saldžios"])
         self.assertEqual([pl_dict.decline("ekranas", "m", c) for c in "ig"], ["ekranu", "ekrano"])
+
+    def test_sauktukas_nevirsta_o_dieve(self):
+        """„! pomadka“ automatinis vertimas versdavo „O, Dieve!“, „nr 160“ – „No 160“."""
+        names = ["! pomadka do ust, nr 100"]
+        t = pl_lt.prepare(names[0], pl_cat.Vocab(names, pl_lt.WORDS))[0]
+        self.assertRegex(t, r"^\w")
+        for bad in ("O, Dieve!", "face base, 20, No 160 vanilė"): self.assertFalse(pl_lt._ok(bad), bad)
+        self.assertTrue(pl_lt._ok("lūpdažis, nr. 100"))
+
+    def test_perziuretos_frazes_pirmiau_automatinio(self):
+        for pl, mt, lt in (("odmrażacz do szyb", "atšildymo į stiklą", "stiklų atitirpiklis"), ("szponder wołowy", "jautienos kemperis", "jautienos krūtininė"),
+                           ("migdały chrupiące prażone", "braškės ir žemuogės", "migdolai traškūs skrudinti"), ("poduszka pikowana", "", "pagalvė dygsniuota")):
+            self.assertEqual(pl_dict.choose(pl, mt), lt, pl)
 
     def test_geras_automatinis_vertimas_paliekamas(self):
         self.assertEqual(pl_dict.choose("masło extra", "Sviestas ekstra"), "Sviestas ekstra")
