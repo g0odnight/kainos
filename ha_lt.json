@@ -1,45 +1,9 @@
 {
- "updated": "2026-12-28T21:42:57.673524+00:00",
+ "updated": "2026-12-28T22:18:28.110819+00:00",
  "cc": "LT",
  "watch_count": 0,
  "watch": [],
  "top": [
-  {
-   "s": "Lidl",
-   "name": "PILOS Grietinė, 200 g",
-   "price": 0.59,
-   "eur": 0.59,
-   "old": 0.99,
-   "off": 40,
-   "until": "2027-01-03"
-  },
-  {
-   "s": "Lidl",
-   "name": "PIKOK Virtos vištienos dešrelės, 700 g",
-   "price": 1.99,
-   "eur": 1.99,
-   "old": 2.99,
-   "off": 33,
-   "until": "2027-01-03"
-  },
-  {
-   "s": "Maxima",
-   "name": "Šokoladiniai saldainiai MILKA BONBONS OREO**, 86 g",
-   "price": 2.69,
-   "eur": 2.69,
-   "old": 3.19,
-   "off": 16,
-   "until": "2027-01-04"
-  },
-  {
-   "s": "Maxima",
-   "name": "Fermentinis ROKIŠKIO NAMINIS sūris, 45 % rieb. s. m, 240 g",
-   "price": 1.99,
-   "eur": 1.99,
-   "old": 2.29,
-   "off": 13,
-   "until": "2027-01-04"
-  },
   {
    "s": "IKI",
    "name": "Įrankiai desertams, aukso spalvos, 6 vnt./rink",
@@ -48,7 +12,43 @@
    "old": 19.99,
    "off": 65,
    "until": "2027-01-03"
+  },
+  {
+   "s": "IKI",
+   "name": "IKI šviežias viščiukas broileris, 1 kg",
+   "price": 2.49,
+   "eur": 2.49,
+   "old": 5.99,
+   "off": 58,
+   "until": "2026-12-31"
+  },
+  {
+   "s": "Lidl",
+   "name": "Spurga su baltu glaistu, 83 g",
+   "price": 0.99,
+   "eur": 0.99,
+   "old": 2.38,
+   "off": 58,
+   "until": "2027-01-03"
+  },
+  {
+   "s": "Rimi",
+   "name": "Kavos pupelės MERRILD BARISTA CREMOSO, 1 kg",
+   "price": 14.29,
+   "eur": 14.29,
+   "old": 33.99,
+   "off": 58,
+   "until": "2027-01-04"
+  },
+  {
+   "s": "Rimi",
+   "name": "Kavos pupelės MERRILD BARISTA ESPRESSO, 1 kg",
+   "price": 14.29,
+   "eur": 14.29,
+   "old": 33.99,
+   "off": 58,
+   "until": "2027-01-04"
   }
  ],
- "say": "Stebimų prekių akcijose nėra. Geriausia šiandien: PILOS Grietinė – Lidl, 0,59 €; PIKOK Virtos vištienos dešrelės – Lidl, 1,99 €."
+ "say": "Stebimų prekių akcijose nėra. Geriausia šiandien: Įrankiai desertams – IKI, 6,99 €; IKI šviežias viščiukas broileris – IKI, 2,49 €."
 }
