@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-28T06:32:24.324401+00:00",
+ "updated": "2026-12-28T21:42:57.673524+00:00",
  "cc": "LT",
  "watch_count": 0,
  "watch": [],
@@ -24,30 +24,30 @@
   },
   {
    "s": "Maxima",
-   "name": "Gėrimas COCA-COLA; FANTA; SPRITE, 11 rūšių, 3 skard. × 330 ml",
-   "price": 0.66,
-   "eur": 0.66,
-   "old": 3.27,
-   "off": 80,
+   "name": "Šokoladiniai saldainiai MILKA BONBONS OREO**, 86 g",
+   "price": 2.69,
+   "eur": 2.69,
+   "old": 3.19,
+   "off": 16,
    "until": "2027-01-04"
   },
   {
    "s": "Maxima",
-   "name": "Glaistytas varškės sūrelis MAGIJA, 14 rūšių, 3,4–24 % rieb., 3 vnt. × 40–45 g",
-   "price": 0.4,
-   "eur": 0.4,
-   "old": 1.95,
-   "off": 80,
-   "until": "2026-12-28"
+   "name": "Fermentinis ROKIŠKIO NAMINIS sūris, 45 % rieb. s. m, 240 g",
+   "price": 1.99,
+   "eur": 1.99,
+   "old": 2.29,
+   "off": 13,
+   "until": "2027-01-04"
   },
   {
-   "s": "Maxima",
-   "name": "Atšaldytos surimio lazdelės VIČI CLASSIC, 2 pak. × 300 g",
-   "price": 1.75,
-   "eur": 1.75,
-   "old": 5.58,
-   "off": 69,
-   "until": "2026-12-28"
+   "s": "IKI",
+   "name": "Įrankiai desertams, aukso spalvos, 6 vnt./rink",
+   "price": 6.99,
+   "eur": 6.99,
+   "old": 19.99,
+   "off": 65,
+   "until": "2027-01-03"
   }
  ],
  "say": "Stebimų prekių akcijose nėra. Geriausia šiandien: PILOS Grietinė – Lidl, 0,59 €; PIKOK Virtos vištienos dešrelės – Lidl, 1,99 €."
