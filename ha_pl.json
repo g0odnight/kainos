@@ -1,54 +1,54 @@
 {
- "updated": "2026-12-28T21:48:34.048073+00:00",
+ "updated": "2026-12-28T22:22:49.854810+00:00",
  "cc": "PL",
  "watch_count": 0,
  "watch": [],
  "top": [
   {
-   "s": "Biedronka",
-   "name": "Suši premium, 430 g · Shiro",
-   "price": 13.99,
-   "eur": 3.15,
-   "old": 24.99,
-   "off": 44,
-   "until": "2027-01-02"
-  },
-  {
    "s": "Dino",
-   "name": "Koncentratas gėrimas braškės be cukraus, 0,5l · Łowicz",
-   "price": 4.99,
-   "eur": 1.12,
-   "old": 19.99,
-   "off": 75,
+   "name": "Kečupo traškučiai, 150g · Cheetos",
+   "price": 4.69,
+   "eur": 1.06,
+   "old": 7.49,
+   "off": 37,
    "until": ""
   },
   {
    "s": "Dino",
-   "name": "Koncentratas gėrimas avietės be cukraus, 0,5l · Łowicz",
-   "price": 4.99,
-   "eur": 1.12,
-   "old": 19.99,
-   "off": 75,
+   "name": "Traškučiai pica, 160g · Cheetos",
+   "price": 4.69,
+   "eur": 1.06,
+   "old": 7.49,
+   "off": 37,
+   "until": ""
+  },
+  {
+   "s": "Dino",
+   "name": "Traškučiai, 130g · Cheetos",
+   "price": 4.69,
+   "eur": 1.06,
+   "old": 7.49,
+   "off": 37,
+   "until": ""
+  },
+  {
+   "s": "Dino",
+   "name": "Braškės ir žemuogės sirupe 400, 160g · MK",
+   "price": 3.99,
+   "eur": 0.9,
+   "old": 5.49,
+   "off": 27,
    "until": ""
   },
   {
    "s": "Biedronka",
-   "name": "Dryžiai, sultinyje, zamojsku 2, 200 g · Nasze Smaki",
+   "name": "Žarnokai (flaki), sultinyje, Zamoscio 2, 200 g · Nasze Smaki",
    "price": 3.99,
    "eur": 0.9,
    "old": 13.32,
    "off": 70,
    "until": "2027-01-02"
-  },
-  {
-   "s": "Dino",
-   "name": "Margarinas, 250g · Kasia",
-   "price": 1.98,
-   "eur": 0.45,
-   "old": 4.99,
-   "off": 60,
-   "until": ""
   }
  ],
- "say": "Stebimų prekių akcijose nėra. Geriausia šiandien: Suši premium – Biedronka, 13,99 zlotų; Koncentratas gėrimas braškės be cukraus – Dino, 4,99 zlotų."
+ "say": "Stebimų prekių akcijose nėra. Geriausia šiandien: Kečupo traškučiai – Dino, 4,69 zlotų; Traškučiai pica – Dino, 4,69 zlotų."
 }
