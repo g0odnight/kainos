@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-28T06:37:58.812173+00:00",
+ "updated": "2026-12-28T21:48:34.048073+00:00",
  "cc": "PL",
  "watch_count": 0,
  "watch": [],
@@ -8,10 +8,28 @@
    "s": "Biedronka",
    "name": "Suši premium, 430 g · Shiro",
    "price": 13.99,
-   "eur": 3.16,
+   "eur": 3.15,
    "old": 24.99,
    "off": 44,
    "until": "2027-01-02"
+  },
+  {
+   "s": "Dino",
+   "name": "Koncentratas gėrimas braškės be cukraus, 0,5l · Łowicz",
+   "price": 4.99,
+   "eur": 1.12,
+   "old": 19.99,
+   "off": 75,
+   "until": ""
+  },
+  {
+   "s": "Dino",
+   "name": "Koncentratas gėrimas avietės be cukraus, 0,5l · Łowicz",
+   "price": 4.99,
+   "eur": 1.12,
+   "old": 19.99,
+   "off": 75,
+   "until": ""
   },
   {
    "s": "Biedronka",
@@ -24,31 +42,13 @@
   },
   {
    "s": "Dino",
-   "name": "Mandarinai siatka vnt., 1kg",
-   "price": 1.99,
+   "name": "Margarinas, 250g · Kasia",
+   "price": 1.98,
    "eur": 0.45,
    "old": 4.99,
    "off": 60,
    "until": ""
-  },
-  {
-   "s": "Kaufland",
-   "name": "Gold malta kava, 500 g · Jacobs",
-   "price": 17.99,
-   "eur": 4.07,
-   "old": 42.99,
-   "off": 58,
-   "until": "2026-12-30"
-  },
-  {
-   "s": "Aldi",
-   "name": "Bananai, 1 kg",
-   "price": 2.99,
-   "eur": 0.68,
-   "old": 6.99,
-   "off": 57,
-   "until": "2027-02-12"
   }
  ],
- "say": "Stebimų prekių akcijose nėra. Geriausia šiandien: Suši premium – Biedronka, 13,99 zlotų; Dryžiai – Biedronka, 3,99 zlotų."
+ "say": "Stebimų prekių akcijose nėra. Geriausia šiandien: Suši premium – Biedronka, 13,99 zlotų; Koncentratas gėrimas braškės be cukraus – Dino, 4,99 zlotų."
 }
