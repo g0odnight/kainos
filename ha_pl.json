@@ -1,17 +1,26 @@
 {
- "updated": "2026-12-27T13:16:42.335388+00:00",
+ "updated": "2026-12-28T06:37:58.812173+00:00",
  "cc": "PL",
  "watch_count": 0,
  "watch": [],
  "top": [
   {
    "s": "Biedronka",
-   "name": "Desertiniai apelsinai, 1 kg",
-   "price": 1.99,
-   "eur": 0.45,
-   "old": 6.99,
-   "off": 72,
-   "until": ""
+   "name": "Suši premium, 430 g · Shiro",
+   "price": 13.99,
+   "eur": 3.16,
+   "old": 24.99,
+   "off": 44,
+   "until": "2027-01-02"
+  },
+  {
+   "s": "Biedronka",
+   "name": "Dryžiai, sultinyje, zamojsku 2, 200 g · Nasze Smaki",
+   "price": 3.99,
+   "eur": 0.9,
+   "old": 13.32,
+   "off": 70,
+   "until": "2027-01-02"
   },
   {
    "s": "Dino",
@@ -39,16 +48,7 @@
    "old": 6.99,
    "off": 57,
    "until": "2027-02-12"
-  },
-  {
-   "s": "Biedronka",
-   "name": "Mandarinų apelsinai, mėsa · Christmax",
-   "price": 11.99,
-   "eur": 2.71,
-   "old": 24.99,
-   "off": 52,
-   "until": ""
   }
  ],
- "say": "Stebimų prekių akcijose nėra. Geriausia šiandien: Desertiniai apelsinai – Biedronka, 1,99 zlotų; Mandarinai siatka vnt. – Dino, 1,99 zlotų."
+ "say": "Stebimų prekių akcijose nėra. Geriausia šiandien: Suši premium – Biedronka, 13,99 zlotų; Dryžiai – Biedronka, 3,99 zlotų."
 }
