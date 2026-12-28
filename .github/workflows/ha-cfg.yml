@@ -1,0 +1,31 @@
+name: ha-cfg
+# Home Assistant jutiklio stebimi žodžiai iš programėlės: telefono raktas turi tik Actions teisę, todėl watch.json įrašo šis darbas.
+# cfg – JSON {"w": [stebimi žodžiai]}
+on:
+  workflow_dispatch:
+    inputs:
+      cfg:
+        description: "Stebimi žodžiai (JSON)"
+        required: true
+permissions:
+  contents: write
+concurrency: ha-cfg
+jobs:
+  save:
+    name: Stebimi žodžiai
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - run: git fetch -q origin main && git reset -q --hard origin/main
+      - name: watch.json
+        env:
+          CFG: ${{ github.event.inputs.cfg }}
+        run: python3 scraper/ha.py --save
+      - name: Įrašymas
+        run: |
+          git config user.name "price-bot" && git config user.email "price-bot@users.noreply.github.com"
+          git add watch.json
+          git diff --staged --quiet && { echo "be pakeitimų"; exit 0; }
+          git commit -qm "stebimi žodžiai"
+          for i in 1 2 3 4 5; do git push -q && exit 0; sleep 3; git pull -q --rebase origin main; done; exit 1

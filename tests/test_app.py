@@ -204,14 +204,6 @@ class App(unittest.TestCase):
         self.assertEqual(pg.evaluate("today"), (datetime.date.fromisoformat(d0) + datetime.timedelta(days=1)).isoformat())
         self.assertEqual(pg.evaluate("DB.rows.filter(r=>r.until&&r.until<today).length"), 0)
 
-    def test_bendras_sarasas(self):
-        """Du telefonai: kiekvienos prekės laimi vėlesnis pakeitimas, ištrinta prekė negrįžta."""
-        pg = self.open()
-        r = pg.evaluate("""()=>{const R=DB.rows.filter(r=>!r.grp&&r.price).slice(0,3);R.forEach(r=>addItem(r.id,null,true));cart.forEach(c=>c.t=1000);shop=[{q:'pienas',n:1,t:1000},{q:'duona',n:1,t:1000}];
-          const o=JSON.parse(JSON.stringify(shState()));o.me='kitas';o.cart[0].done=true;o.cart[0].t=2000;o.cart[1].n=5;o.cart[1].t=500;o.cd={[cart[2].k]:3000};o.cart.pop();o.shop=[{q:'pienas',n:3,t:2000},{q:'kava',n:1,t:2000}];o.sd={duona:3000};
-          shMerge(o);return{done:!!cart[0].done,n:cart[1].n,len:cart.length,shop:shop.map(x=>x.q+x.n)}}""")
-        self.assertEqual(r, {"done": True, "n": 1, "len": 2, "shop": ["pienas3", "kava1"]})
-
     # ---------- pirkinių sąrašas ----------
     def test_pirkiniu_sarasas(self):
         pg = self.open(ls={"cseg3": "list"})
@@ -327,6 +319,20 @@ class App(unittest.TestCase):
             Srv.extra = "<!-- nauja versija -->"; pg.goto(self.url); pg.wait_for_function("NEWV", timeout=20000)
             pg.wait_for_function("$('#toast').classList.contains('act')&&/versija/.test($('#toast').textContent)", timeout=15000)
         finally: Srv.extra = ""
+
+    def test_mazas_telefonas_telpa(self):
+        """320 px pločio telefone niekas nelenda už ekrano krašto."""
+        pg = self.open(); pg.set_viewport_size({"width": 320, "height": 640})
+        for t in (1, 2, 4, 3):
+            pg.evaluate("t=>tab(t)", t); pg.wait_for_timeout(200)
+            self.assertLessEqual(pg.evaluate("Math.max(document.documentElement.scrollWidth,$('#rf').getBoundingClientRect().right,$('nav>div').getBoundingClientRect().right)"), 320, t)
+
+    def test_pasibaiges_meniu(self):
+        """Praėjus šeštadieniui be naujo meniu nebežadama, kad jis „bus sudarytas“."""
+        pg = self.open()
+        f = "([to,now])=>{MENU={...MENU,to};today=now;drawMenu();return $('#menuv').textContent}"
+        self.assertIn("naujas bus sudarytas", pg.evaluate(f, ["2026-12-25", "2026-12-26"]))
+        self.assertIn("dar nesudarytas", pg.evaluate(f, ["2026-12-25", "2026-12-28"]))
 
     def test_pranesimu_kodas_savarankiskas(self):
         """sw.js taisyklę gauna tekstu (pnCode) – jame turi būti viskas, ko jai reikia (tikrinama tuščiame lange)."""

@@ -123,10 +123,9 @@ jobs:
         run: |
           ls out/parts 2>/dev/null || true
           ls out/parts/lt-*.json >/dev/null 2>&1 || { echo "nė viena LT dalis nesurinkta"; exit 1; }
-          cp prices.json /tmp/old_prices.json 2>/dev/null || true
           python -u scraper/scrape.py --merge out/parts
           python3 tests/validate_data.py --fix prices.json   # sugadintas failas neįrašomas – lieka ankstesni duomenys
-          python3 scraper/notify.py --ha LT prices.json || true
+          python3 scraper/ha.py LT prices.json || true
           python3 scraper/health.py LT prices.json || true
         env:
           EVENT: ${{ github.event_name }}
@@ -139,10 +138,6 @@ jobs:
           git commit -qm "update prices (LT)"
           if [ "$DRY" = "true" ]; then git push -qf origin HEAD:partest-lt; echo "bandomasis: šaka partest-lt"; exit 0; fi
           for i in 1 2 3 4 5; do git push -q && exit 0; sleep 3; git pull -q --rebase -X theirs origin main; done; exit 1
-      - name: Pranešimai apie stebimas prekes (ntfy)
-        if: env.DRY != 'true'
-        continue-on-error: true
-        run: python3 scraper/notify.py --send LT /tmp/old_prices.json prices.json
       - name: Istorija ir Rimi datos (šaka hist)
         if: always()
         env:
@@ -228,10 +223,9 @@ jobs:
         run: |
           ls out/parts 2>/dev/null || true
           ls out/parts/pl-*.json >/dev/null 2>&1 || { echo "nė viena PL dalis nesurinkta"; exit 1; }
-          cp prices_pl.json /tmp/old_prices_pl.json 2>/dev/null || true
           python -u scraper/scrape_pl.py --merge out/parts
           python3 tests/validate_data.py --fix prices_pl.json   # sugadintas failas neįrašomas – lieka ankstesni duomenys
-          python3 scraper/notify.py --ha PL prices_pl.json || true
+          python3 scraper/ha.py PL prices_pl.json || true
           python3 scraper/health.py PL prices_pl.json || true
         env:
           RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
@@ -243,10 +237,6 @@ jobs:
           git commit -qm "update prices (PL)"
           if [ "$DRY" = "true" ]; then git push -qf origin HEAD:partest-pl; echo "bandomasis: šaka partest-pl"; exit 0; fi
           for i in 1 2 3 4 5; do git push -q && exit 0; sleep 3; git pull -q --rebase -X theirs origin main; done; exit 1
-      - name: Pranešimai apie stebimas prekes (ntfy)
-        if: env.DRY != 'true'
-        continue-on-error: true
-        run: python3 scraper/notify.py --send PL /tmp/old_prices_pl.json prices_pl.json
       - name: Istorija (šaka hist)
         if: always()
         env:
@@ -262,16 +252,6 @@ jobs:
             cd out/pl_img && git init -q -b "$BR" && git config user.name "price-bot" && git config user.email "price-bot@users.noreply.github.com"
             git add -A && git commit -qm "leidinių iškarpos" && git push -fq "https://x-access-token:${GH_TOKEN}@github.com/${GITHUB_REPOSITORY}.git" "$BR" || true
           fi
-
-  alert:
-    name: Pranešimas, jei rinkimas nepavyko
-    needs: [plan, lt-merge, pl-merge]
-    if: always() && github.event.inputs.dry != 'true' && (needs.plan.result == 'failure' || needs.lt-merge.result == 'failure' || needs.pl-merge.result == 'failure')
-    runs-on: ubuntu-latest
-    timeout-minutes: 5
-    steps:
-      - uses: actions/checkout@v4
-      - run: python3 scraper/health.py --alert "Planas ${{ needs.plan.result }}, LT ${{ needs.lt-merge.result }}, PL ${{ needs.pl-merge.result }}" "${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}"
 
   debug:
     name: Derinimo failai (šaka debug-out)

@@ -1,6 +1,6 @@
 """Kainų leidinių PDF -> prekės. Pirma bandoma teksto ištraukimas (pdftotext), jei PDF yra paveikslėlių – OCR (tesseract)."""
 import glob, pathlib, re, subprocess, tempfile
-from common import PRICE_RE
+from common import PRICE_RE, near_date
 
 LET = re.compile(r"[^\W\d_]")
 DATE_RES = [re.compile(r"(20\d{2})[-./](\d{1,2})[-./](\d{1,2})"), re.compile(r"iki\s+(\d{1,2})[-./](\d{1,2})", re.I)]
@@ -52,7 +52,8 @@ def valid_range(text, year):
         for m in DATE_RES[1].finditer(head):
             mo, d = int(m.group(1)), int(m.group(2))
             if 1 <= mo <= 12 and 1 <= d <= 31:
-                best = max(best, "%04d-%02d-%02d" % (year, mo, d))
+                try: best = max(best, near_date(mo, d).isoformat() if year == datetime.date.today().year else "%04d-%02d-%02d" % (year, mo, d))
+                except ValueError: pass
     return "", best
 
 def valid_until(text, year):

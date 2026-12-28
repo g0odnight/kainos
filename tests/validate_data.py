@@ -7,7 +7,7 @@ Išėjimo kodas 1 – kai failas sugadintas iš esmės (nėra prekių, blogi lau
 tada workflow neįrašo naujų duomenų ir programėlė toliau rodo ankstesnius.
 Pastabos (pradžia po pabaigos, sena kaina ne didesnė už naują) tik išspausdinamos.
 """
-import json, re, sys
+import json, pathlib, re, sys
 
 DATE = re.compile(r"\d{4}-\d{2}-\d{2}$")
 MAX_BAD = 0.02
@@ -68,7 +68,7 @@ def main(argv):
     fix = "--fix" in argv
     rc = 0
     for path in [a for a in argv if not a.startswith("--")]:
-        try: j = json.loads(open(path, encoding="utf-8").read())
+        try: j = json.loads(pathlib.Path(path).read_text(encoding="utf-8"))
         except Exception as e:
             print(f"{path}: neįskaitomas JSON – {e}"); rc = 1; continue
         errs, bad, notes = check(j)
@@ -83,7 +83,7 @@ def main(argv):
                 j["items"] = [j["items"][i] for i in keep]
                 for k in PARALLEL:
                     if k in j: j[k] = [j[k][i] for i in keep]
-                open(path, "w", encoding="utf-8").write(json.dumps(j, ensure_ascii=False, separators=(",", ":")))
+                pathlib.Path(path).write_text(json.dumps(j, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
                 print(f"   įrašyta be {len(bad)} netinkamų")
     return rc
 

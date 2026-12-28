@@ -254,6 +254,7 @@ def parse_maxima_card(c, year):
     om = re.search(r"(\d{1,3}),(\d{2})", c.get("old") or "")
     if om:
         v = float(om.group(1) + "." + om.group(2))
+        if k and v > price * int(k.group(1)) - 0.004: v = round(v / int(k.group(1)), 2)     # sena kaina – už visus N vnt., o rodoma vieno kaina
         if v > price + 0.004: old = v
     until = ""
     u = re.search(r"Iki\s*(\d{1,2})\.(\d{2})", flat)
@@ -666,7 +667,10 @@ def enrich(base, k, u):
     b = list(base[k]) + [None, ""][max(0, len(base[k]) - 2):] if len(base[k]) < 4 else list(base[k])
     card = re.match(r"su (?:\S+ kortele|Mano Rimi kortele|Lidl Plus|kortele)", (u[3] if len(u) > 3 else "") or "")
     if card and not re.search(r"\bsu (?:\S+ kortele|Mano Rimi kortele|Lidl Plus|kortele)", b[3] or ""): b[3] = card.group(0) + (", " + b[3] if b[3] else "")
-    if not b[2] and len(u) > 2 and u[2] and u[2] > k[1] + 0.004: b[2] = u[2]
+    old = u[2] if len(u) > 2 else None
+    m = re.search(r"(\d+) vnt\. už (\d+),(\d{2})", b[3] or "")
+    if old and m and old >= int(m.group(2)) + int(m.group(3)) / 100: old = round(old / int(m.group(1)), 2)     # kito šaltinio sena kaina – už visus N vnt.
+    if not b[2] and old and old > k[1] + 0.004: b[2] = old
     if not b[0] and u[0]: b[0], b[1] = u[0], b[1] or u[1]
     base[k] = tuple(b)
 
@@ -879,7 +883,8 @@ def scrape_stores(ctx, page, cfg, only, oldmap):
             if not c.get(key, {}).get("enabled"): continue
             try: got = fn()
             except Exception as e: got = {}; print(store, key, "klaida:", e)
-            prev = oldmap.get((store, kind), {})
+            # lyginama tik su dar galiojančiomis: leidiniui pasibaigus prekių natūraliai sumažėja, ir seni duomenys nieko neduotų
+            today = datetime.date.today().isoformat(); prev = {k: u for k, u in oldmap.get((store, kind), {}).items() if not u[0] or u[0] >= today}
             if prev and len(got) < 0.3 * len(prev):
                 st["warn"] = f"rasta tik {len(got)} (anksčiau {len(prev)}) – palikti ankstesni duomenys"; st[key] = len(prev); got = prev
             else:
@@ -935,11 +940,24 @@ def fix_cut(n):
     return f"{n[:m.start()]}{m.group(1)} {u}" if u else n
 
 
+# leidinių teksto (OCR) klaidos, pasikartojančios kas savaitę
+TYPOS = [(re.compile(a), b) for a, b in ((r"\bdže mu\b", "džemu"), (r"\b([Pp])adėžas", r"\1adažas"), (r"\bGalvusus\b", "Gaivusis"), (r"\bMala kava\b", "Malta kava"), (r"\bMarinnoti\b", "Marinuoti"), (r"\bSušiak rinkinys", "Sušių rinkinys"))]
+
+
 def tidy(store, n, p, u):
     """Šaltinio pavadinimas → rodomas: be kasos pastabų, nuolaidos likučių („31% Sausainiai“) ir vieneto kainų. None – ne prekė („3 € kuponas“)."""
     if JUNK_LT.search(n): return None
     u = list(u) + [None, ""][len(u) - 2:] if len(u) < 4 else list(u)
     n = re.sub(r"[,\s]*\(?\s*nuolaida taikoma kasoje\s*\)?", "", n, flags=re.I)
+    # kiekio ir vieneto kainos paaiškinimai, tyrimų išnašos: „… 580 ml / gryn. kiekio 300 g 1 vnt. = 2,19 €“, „… 40 vnt. Remiantis tyrimu …“
+    n = re.sub(r"\s*/\s*gryn\. kiekio.*$|[,\s]+1\s*(?:vnt\.?|kg|l)\s*=\s*\d.*$|\s+Remiantis\b.*$", "", n)
+    m = re.search(r"\s(\d{1,3}),(\d{2})(?= \d+ ?(?:vnt|g|kg|ml|l)\b)", n) if store == "Lidl" else None
+    if m:      # įprasta kaina pavadinimo viduryje: „All in 1 6,99 40 vnt.“
+        v = float(f"{m.group(1)}.{m.group(2)}"); n = n[:m.start()] + "," + n[m.end():]
+        if p is not None and v > p and not u[2]: u[2] = v
+    for a, b in TYPOS: n = a.sub(b, n)
+    # vien savybė be prekės („Aksominis“, „Apie 50 x 70 cm“, „Griežinėliais, 250 g“) – neaišku, kas tai
+    if re.match(r"Apie \d|Griežinėliais\b", n) or re.fullmatch(r"\w+in(is|ė)", n) and categories.classify(n) == "kita": return None
     m = re.match(r"(\d{1,2})\s?%\s+(?=[A-ZĄČĘĖĮŠŲŪŽ])", n)
     if m:
         n = n[m.end():]
@@ -1021,7 +1039,7 @@ def drop_same(items):
 
 
 def finalize(cfg, new, status, old, oldmap, oldimg):
-    stores = list(cfg)
+    stores = list(cfg); today = datetime.date.today().isoformat()
     out_items = []
     # OCR taisymai (raidės, nuotrupos, dublikatai) – tik parduotuvėms, kurių duomenys šįkart gauti per OCR
     OCR = {st for st in stores if any("OCR" in x for x in status.get(st, {}).get("sources", []))}
@@ -1030,6 +1048,7 @@ def finalize(cfg, new, status, old, oldmap, oldimg):
         for kind in ("l",):
             d = new.get((store, kind), oldmap.get((store, kind), {}))
             for (n, p), u in d.items():
+                if u[0] and u[0] < today: continue      # pasibaigusios (parduotuvės, kurios šįkart nerinktos ar nepavyko)
                 im = IMG.get((store, n, p)) or ak_img(store, n, p, u)
                 n = re.sub(r"\s*\|\s*", ", ", n.replace("\u00a0", " "))
                 n = re.sub(r"\s+", " ", n).strip()                                    # ir eilučių lūžiai

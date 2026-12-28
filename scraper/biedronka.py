@@ -6,6 +6,7 @@ Lentelė priskiriama artimiausiam pavadinimui dešinėje/viršuje, galiojimas �
 import io, re, subprocess, datetime
 import numpy as np
 from PIL import Image
+from common import near_date
 
 DAYS = r"PONIEDZIA[ŁL]|WTOR[EK]|[ŚS]ROD|CZWART|PI[ĄA]T[EK]|SOBOT|NIEDZIEL"
 DATE_RX = re.compile(r"(\d{1,2})\.(\d{1,2})(?:[^\d]{1,14}?(\d{1,2})\.(\d{1,2}))?")
@@ -40,7 +41,8 @@ def _date(s, year):
     if not m: return "", ""
     d1, m1 = int(m.group(1)), int(m.group(2)); d2, m2 = (int(m.group(3)), int(m.group(4))) if m.group(3) else (d1, m1)
     try:
-        a = datetime.date(year, m1, d1); b = datetime.date(year + (m2 < m1), m2, d2)
+        a = near_date(m1, d1) if year == datetime.date.today().year else datetime.date(year, m1, d1)
+        b = datetime.date(a.year + (m2 < m1), m2, d2)
         return a.isoformat(), b.isoformat()
     except ValueError:
         return "", ""
@@ -330,8 +332,7 @@ def parse_price_tags(a, heads, year):
         if mb:
             g = [int(v) for v in mb.groups()]
             try:
-                frm = datetime.date(year, g[1], g[0]).isoformat()
-                until = datetime.date(year, g[3], g[2]).isoformat() if len(g) == 4 else frm
+                frm, until = _date("%d.%d - %d.%d" % tuple(g if len(g) == 4 else g * 2), year)
             except ValueError: pass
         out.append(dict(name=name[:140], price=price, old=old if old and old > price else None, deal=deal, frm=frm, until=until, box=(x0, y0, x1, y1),
                         crop=_clip((x0 - 1.4 * w, hy0 - 1.0 * h, x1 + 2.4 * w, y1 + 3.2 * h), W, H), anchor=(x0, hy0, x1, min(H, y1 + 0.6 * h)), tag=(x0, y0, x1, y1, hy0)))
@@ -381,8 +382,7 @@ def parse_page(png_bytes, year=None):
         if mb:
             g = [int(v) for v in mb.groups()]
             try:
-                frm = datetime.date(year, g[1], g[0]).isoformat()
-                until = datetime.date(year, g[3], g[2]).isoformat() if len(g) == 4 else frm
+                frm, until = _date("%d.%d - %d.%d" % tuple(g if len(g) == 4 else g * 2), year)
             except ValueError: pass
         name = re.sub(r"\s+", " ", b["t"]).strip(" ,.:;-")
         name = re.sub(r"\s*[|©®]+.*$", "", name)
@@ -495,7 +495,7 @@ def crawl(ctx, max_pages=700, log=print, img_dir=None, shard=None):
         n0 = len(found)
         md = re.search(r"od-(\d{1,2})-(\d{1,2})", u); lf = ""
         if md:
-            try: lf = datetime.date(datetime.date.today().year, int(md.group(2)), int(md.group(1))).isoformat()
+            try: lf = near_date(int(md.group(2)), int(md.group(1))).isoformat()
             except ValueError: pass
         with ThreadPoolExecutor(os.cpu_count() or 4) as ex:
             for body, iu, res in zip(bodies, burls, ex.map(work, bodies)):

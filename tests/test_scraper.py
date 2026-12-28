@@ -4,7 +4,6 @@ import contextlib, copy, datetime, io, json, os, pathlib, sys, tempfile, unittes
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT / "scraper")); sys.path.insert(0, str(ROOT / "tests"))
-os.environ["DRY"] = "true"      # health.py nesiunčia pranešimų
 import biedronka, categories, history, leaflets, pl_cat, pl_dict, pl_lt, health, validate_data
 
 try:
@@ -363,6 +362,10 @@ class Sveikata(unittest.TestCase):
         self.assertEqual((st["A"]["state"], st["B"]["state"], st["C"]["state"]), ("warn", "warn", "bad"))
         self.assertEqual(sorted(out["keys"]), ["A:stale", "B:drop", "C:zero"])
 
+    def test_plonesnis_leidinys_be_juostos(self):
+        out = self.run_check(prices(["B"], {"B": 45}), hist={"B": [["2026-12-01", 100], ["2026-12-02", 110], ["2026-12-03", 105]]})
+        self.assertEqual((out["stores"]["B"]["state"], out["keys"]), ("warn", []))
+
     def test_vertimas_neveikia(self):
         out = self.run_check(prices(["A"], {"A": 5}), tr={"new": 0, "failed": 30, "errors": 5, "err": "RuntimeError"}, cc="PL")
         self.assertIn("PL:tr", out["keys"])
@@ -389,6 +392,84 @@ class Duomenys(unittest.TestCase):
             self.assertEqual(validate_data.main(["--fix", str(p)]), 0)
             k = json.loads(p.read_text(encoding="utf-8"))
             self.assertEqual((len(k["items"]), len(k["fs"])), (200, 200))
+
+
+class AldiDatos(unittest.TestCase):
+    def test_per_menesio_riba(self):
+        import scrape_pl
+        old, scrape_pl.TODAY = scrape_pl.TODAY, datetime.date(2026, 12, 28)
+        self.addCleanup(setattr, scrape_pl, "TODAY", old)
+        r = scrape_pl.p_aldi("Pomidory\n5,99\nkg\nPomidory", "pon--sob--28-12-2-01")
+        self.assertEqual((r["from"], r["until"]), ("2026-12-28", "2027-01-02"))
+
+
+class Metai(unittest.TestCase):
+    def test_data_be_metu_per_naujuosius(self):
+        from common import near_date
+        D = datetime.date
+        self.assertEqual(near_date(1, 2, D(2026, 12, 28)), D(2027, 1, 2)); self.assertEqual(near_date(12, 28, D(2027, 1, 2)), D(2026, 12, 28))
+        self.assertEqual(near_date(6, 15, D(2026, 6, 1)), D(2026, 6, 15)); self.assertRaises(ValueError, near_date, 13, 1)
+
+    def test_biedronka_pabaiga_ne_ankstesne_uz_pradzia(self):
+        frm, until = biedronka._date("OD 28.12 DO 2.01", datetime.date.today().year)
+        self.assertLess(frm, until); self.assertEqual((frm[5:], until[5:]), ("12-28", "01-02"))
+
+
+class MaximaKorteles(unittest.TestCase):
+    def card(self, **k): return scrape.parse_maxima_card({"name": "Gėrimas COCA COLA", "int": "1", "frac": "99", "all": "", **k}, 2026)
+
+    def test_keli_vienetai_sena_kaina_uz_viena(self):
+        r = self.card(all="3 vnt. už", old="3,27 €")                       # abi kainos – už 3 vnt.
+        self.assertEqual((r[1], r[4]), (0.663, 1.09))
+        r = self.card(all="3 vnt. už", old="1,09 €")                       # sena kaina jau už vieną
+        self.assertEqual((r[1], r[4]), (0.663, 1.09))
+
+    def test_sena_kaina_is_kito_saltinio(self):
+        """Maximos svetainėje senos kainos nėra, o kitame šaltinyje ji už visus 3 vnt.: 0,66 € ir 3,27 € duotų −80 % vietoj −39 %."""
+        k = ("Gėrimas COCA COLA, 3 skard.", 0.663); u = ("2027-01-04", "", None, "3 vnt. už 1,99 €")
+        for old, want in ((3.27, 1.09), (1.09, 1.09), (None, None)):
+            base = {k: u}; scrape.enrich(base, k, ("2027-01-04", "", old, "")); self.assertEqual(base[k][2], want, old)
+        base = {("Sūris", 1.99): ("", "", None, "")}; scrape.enrich(base, ("Sūris", 1.99), ("", "", 2.99, "")); self.assertEqual(base[("Sūris", 1.99)][2], 2.99)
+
+    def test_vienas_vienetas(self):
+        self.assertEqual(self.card(old="3,27 €")[4], 3.27)
+
+
+class RinkimoIsvalymas(unittest.TestCase):
+    def test_vien_savybe_ir_isnasos(self):
+        T = lambda n, p=5.39, st="Lidl": scrape.tidy(st, n, p, ("", "", None, ""))
+        for n in ("Aksominis", "Apie 50 x 70 cm, 140 x 200 cm", "Griežinėliais, 250 g"): self.assertIsNone(T(n), n)
+        self.assertEqual(T("Šoninė")[0], "Šoninė"); self.assertEqual(T("Kuprinė")[0], "Kuprinė")
+        r = T("Platinum Power All in 1 6,99 40 vnt. Remiantis „SeeNext“ tyrimu LIDL 1 vnt. = 0,14 €")
+        self.assertEqual((r[0], r[2][2]), ("Platinum Power All in 1, 40 vnt.", 6.99))
+        self.assertEqual(T("Pienas ROKIŠKIO, 2,5 % rieb., 1 l")[0], "Pienas ROKIŠKIO, 2,5 % rieb., 1 l")
+
+    def test_lyginama_tik_su_galiojanciomis(self):
+        """Pasibaigus dideliam leidiniui nauji 5 pasiūlymai neatmetami dėl 100 jau nebegaliojančių."""
+        day = lambda d: (datetime.date.today() + datetime.timedelta(days=d)).isoformat()
+        fn, scrape.crawl_leaflets = scrape.crawl_leaflets, lambda *a: {(f"N{i}", 1.0): (day(5), "", None, "") for i in range(5)}
+        self.addCleanup(setattr, scrape, "crawl_leaflets", fn); cfg = {"A": {"leaflets": {"enabled": True}}}
+        old = lambda d: {("A", "l"): {(f"S{i}", 1.0): (day(d), "", None, "") for i in range(100)}}
+        new, st = scrape.scrape_stores(None, None, cfg, None, old(-1)); self.assertEqual(len(new[("A", "l")]), 5); self.assertNotIn("warn", st["A"])
+        new, st = scrape.scrape_stores(None, None, cfg, None, old(3)); self.assertEqual(len(new[("A", "l")]), 100); self.assertIn("warn", st["A"])
+
+
+class SarasoParinkimas(unittest.TestCase):
+    def test_ne_ta_preke(self):
+        import menu_check as mc
+        cat = lambda n: categories.classify(n)
+        fit = lambda q, n: mc.misfit({"name": n, "tr": "", "c": cat(n), "s": "X", "price": 1, "grp": False}, mc.mkq(q))
+        for q, bad, ok in (("bananai", "Šaldyti bananai pieniškame šokolade, 130 g", "Bananai, 1 kg"), ("vanduo", "Tualetinis vanduo, 100 ml", "Gazuotas vanduo, 1,5 l"), ("medus", "Dirbtinis BAJORIŠKIŲ medus, 650 g", "LIETUVOS BITININKO medus, 700 g"),
+                           ("aliejus", "Ricinos aliejus, 100 ml", "Rapsų aliejus, 1 l"), ("krevetės", "Surimio krevetės sūryme", "Virtos krevetės, 300 g"), ("baterijos", "Fejerverkų baterijos", "Šarminės baterijos, 4 vnt.")):
+            self.assertGreaterEqual(fit(q, bad), 20, bad); self.assertLess(fit(q, ok), 20, ok)
+        self.assertLess(fit("tualetinis vanduo", "Tualetinis vanduo, 100 ml"), 20)
+
+
+class HomeAssistant(unittest.TestCase):
+    def test_stebimi_zodziai_patikrinami(self):
+        import ha
+        w = ha.clean_cfg(json.dumps({"w": ["kava", "x" * 200, 5, "<b>"] + ["z%d" % i for i in range(100)]}))["w"]
+        self.assertIn("kava", w); self.assertLessEqual(len(w), 60); self.assertTrue(all(isinstance(x, str) and len(x) <= 60 for x in w))
 
 
 if __name__ == "__main__":
