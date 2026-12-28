@@ -135,6 +135,7 @@ def ddmm(s, end=False):
     if not m: return ""
     y = int(m.group(3) or TODAY.year); mo, d = int(m.group(2)), int(m.group(1))
     if not m.group(3) and mo < TODAY.month - 6: y += 1
+    elif not m.group(3) and mo > TODAY.month + 6: y -= 1   # sausį – dar gruodžio data
     try: return datetime.date(y, mo, d).isoformat()
     except ValueError: return ""
 
@@ -231,9 +232,12 @@ def p_aldi(t, ids=""):
         if old and price and old > price: price = round((old + price) / 2, 2)
         deal.append(f"perkant 2 vnt. (antrai −{mcd.group(1)} %)" if mcd else "perkant 2 vnt. (antrai nuolaida)")
     nm = (brand + " " if brand else "") + name
-    m = re.search(r"(\d{1,2})-(\d{1,2})-(\d{1,2})\b", ids)   # sekcijos id „pon--niedz--14-20-12-…“
+    # sekcijos id: „pon--niedz--14-20-12-…“ (viename mėnesyje) arba „pon--sob--28-12-2-01-…“ (per mėnesio ribą)
+    m4 = re.search(r"(\d{1,2})-(\d{1,2})-(\d{1,2})-(\d{1,2})\b", ids)
+    m = re.search(r"(\d{1,2})-(\d{1,2})-(\d{1,2})\b", ids)
     frm = until = ""
-    if m: frm = ddmm(f"{m.group(1)}.{m.group(3)}"); until = ddmm(f"{m.group(2)}.{m.group(3)}")
+    if m4: frm = ddmm(f"{m4.group(1)}.{m4.group(2)}"); until = ddmm(f"{m4.group(3)}.{m4.group(4)}")
+    elif m: frm = ddmm(f"{m.group(1)}.{m.group(3)}"); until = ddmm(f"{m.group(2)}.{m.group(3)}")
     else:
         m = re.search(r"(\d{1,2})-(\d{1,2})-", ids)
         if m: frm = ddmm(f"{m.group(1)}.{m.group(2)}")

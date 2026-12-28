@@ -31,6 +31,23 @@ META = [
 
 # (kategorija, regex) – tikrinimo tvarka
 RULES = [
+    # 2026-12-28 peržiūra: „Kita“ likusios ir ne ten patekusios prekės
+    ("namai", r"(\btronic\b|laminav|\bgrazt\w* antgal|lauztuv|ilgintuv|\badidas\b|candle family|teleskopin\w* .{0,20}lentyn|meteorolog)"),
+    ("kosmetika", r"(ausu krapst)"),
+    ("buitine", r"(platinum power)"),
+    ("alkoholis", r"(\b(raudonos|trejos) devynerios\b)"),
+    ("augalai", r"(\bskint\w* .{0,25}gvazdik)"),
+    ("konditerija", r"(baklav|biskvitin\w* pirst|\bmakarun|\bciuros\b|sefai tortams)"),
+    ("vaisiai", r"(krapu rysul|zoleliu rinkin|^pjaustytiems vaisiams)"),
+    ("zuvis", r"(skrost\w* samas)"),
+    ("pienas", r"(\bputesiai\b)"),
+    ("gerimai", r"(^sultims\b)"),
+    ("saldyta", r"(^picoms\b)"),
+    ("bakaleja", r"(\bryziams\b|maisto medziagoms|^(?!.*(batonel|jogurt|sokolad)).*\bgranola\b)"),
+    ("kava", r"^(?!.*(gerim|ledai|sokolad|\bsalt)).*\barbata\b.{0,40}maiseli"),
+    ("saldumynai", r"^(?!.*(ledai|gerim|glaist|puodel|tort|pyrag|kepim|kremas|\bsu .{0,10}rutul)).*\b(juodasis|pieninis|baltasis|akytasis) sokoladas\b"),
+    ("mesa", r"^(?!.*(saldyt|salot|sumust|katems|sunims|\bed|sriub|pyrag|\bpic|traskuc|kepsnel)).*\b(kalakut|vistien|visciuk|antien)\w* .{0,20}krutinel\w* file"),
+    ("uzkandziai", r"(\blazdeles\b.{0,30}surio skonio)"),
     # tikslūs išimčių atvejai (prieš bendras taisykles)
     # 2026-12-23: naujų parduotuvių (Aibė, Čia, Kubas, Koops…) pavadinimai ir ilgai likusios klaidos
     ("namai", r"(kokteilini\w* taur|\btauriu rinkin)"),

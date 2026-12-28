@@ -133,15 +133,22 @@ NOTQ = [(re.compile(r"^popier(ius|iai)$"), re.compile(r"dregn\w* (tualet|pop)|po
         (re.compile(r"^kukuruz"), re.compile(r"spragin|traskuc|lazdel|rutuliuk")),
         (re.compile(r"^arbat"), re.compile(r"\bsalt|\bsalat|ice tea|nestea|xixo|fuze|\bgaz|gaiv|\d ?(ml|l)\b")),
         (re.compile(r"^kava$"), re.compile(r"\bsalt|gerim|\d ?(ml|l)\b")),
-        (re.compile(r"^drusk"), re.compile(r"voni|technin|indaplov|kelia|barstom")),
+        (re.compile(r"^drusk"), re.compile(r"voni|technin|indaplov|kelia|barstom|traskuc|kreker|pretzel")),
         (re.compile(r"^(jaut|kalakut|vist)ien"), re.compile(r"kiaulien")),
-        (re.compile(r"^cukr"), re.compile(r"pudra|vanilin")),
+        (re.compile(r"^cukr"), re.compile(r"pudra|vanilin|pyrag|keks")),
         (re.compile(r"^pien(as|o)$"), re.compile(r"sokolad|kunui|veid|plauk")),
         (re.compile(r"^zel(e|es)$"), re.compile(r"plauk|skalb|duso")),
         (re.compile(r"^sviest"), re.compile(r"kunui|kakav\w* sviest")),
-        (re.compile(r"^aliej"), re.compile(r"varikl|plauk|kunui")),
+        (re.compile(r"^aliej"), re.compile(r"varikl|plauk|kunui|ricin|duso|barzd|masaz|vonios|nagu|kvap|aromat")),
         (re.compile(r"^tofu$"), re.compile(r"kraik")),
-        (re.compile(r"^makaron"), re.compile(r"greit|momentin|mivina|instant"))]
+        (re.compile(r"^makaron"), re.compile(r"greit|momentin|mivina|instant")),
+        (re.compile(r"^(banan|brask|aviet|vysn|mang|apelsin|spanguol|slyv|obuol|citrin|datul)"), re.compile(r"sokolad|guminuk")),
+        (re.compile(r"^(grik|ryz)"), re.compile(r"\bsu (vist|jaut|kiaul|kalak|darz|gryb|mes)")),
+        (re.compile(r"^med(us|aus)$"), re.compile(r"dirbtin")),
+        (re.compile(r"^krevet"), re.compile(r"surimi|krabu")),
+        (re.compile(r"^vand(uo|ens)$"), re.compile(r"tualetin|parfum|perfum|kvap|veid|burnos|micel|odekolon")),
+        (re.compile(r"^baterij"), re.compile(r"fejerverk|romen|petard|maisytuv|suvi|pyro")),
+        (re.compile(r"^paprik"), re.compile(r"idar|\bmalt|prieskon"))]
 IVD = {"asis": "as", "ysis": "ys", "usis": "us", "ioji": "ia", "oji": "a", "ieji": "i", "iosios": "ios", "osios": "os"}
 QFIX = [(r"\b([a-z]{3,}?)(asis|ysis|usis|ioji|oji|ieji|iosios|osios)\b", lambda m: m.group(1) + IVD[m.group(2)]), (r"([a-ząčęėįšųūžł]{2,})-(?=[a-ząčęėįšųūžł]{2,})", r"\1 "), (r"\briesutu sviest\w*", "riesutu kremas"), (r"\bavizini\w* dribsn\w*|\bdribsn\w* avizini\w*", "aviz dribsniai"), (r"\b(riesut\w* )?kesju( riesut\w*)?\b", "anakardziai"),
         (r"^kola$|\bkoka kola\b", "cola"), (r"\bdus(o|ui) (gel(is|io|iai|i)|zel(e|es))\b", "duso gelzele"), (r"\benergetin", "energin"), (r"\bparmezan\w*", "parmigiano")]

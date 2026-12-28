@@ -56,19 +56,14 @@ Grupinės nuolaidos be konkrečios kainos („-30 % visiems šampūnams“) rodo
 - 💪 Pigiausi baltymai: gramai baltymų už 1 € (liesi šaltiniai, be kiaulienos ir žuvies) – juosta, filtras ir rūšiavimas.
 - 💰 Sutaupymai: pažymėjus ✓ „nupirkta“ krepšelyje – kiek sutaupyta šį mėnesį ir per 6 mėn. (saugoma telefone).
 - 💳 Mano lojalumo kortelės (Nustatymai): kainos su kortele, kurios neturi, nerodomos.
-- 👫 Bendras sąrašas dviem telefonams: krepšelis ir pirkinių sąrašas sinchronizuojami per ntfy.sh temą (suspausta,
-  ≤ 4 KB, ntfy laiko 12 val.; kol programėlė atidaryta – iškart). Kviečiama nuoroda `?pair=…`.
 - 🚗 „Ar apsimoka važiuoti į Lenkiją?“ (Krepšelis, kai yra pirkinių sąrašas): pigiausiai kiekviena prekė LT ir PL + kuras.
-- 🏠 Home Assistant: `ha_lt.json` / `ha_pl.json` (kuria `scraper/notify.py --ha` po rinkimo) – REST jutiklis su stebimais
-  žodžiais akcijose, 5 geriausiomis maisto akcijomis ir sakiniu balso pranešimui; YAML – Nustatymuose.
+- 🏠 Home Assistant: `ha_lt.json` / `ha_pl.json` (kuria `scraper/ha.py` po rinkimo) – REST jutiklis su stebimais
+  žodžiais akcijose, 5 geriausiomis maisto akcijomis ir sakiniu balso pranešimui; YAML – Nustatymuose. Stebimi žodžiai – `watch.json`
+  (viešame repo), jį įrašo darbas `ha-cfg`, kurį programėlė paleidžia tuo pačiu raktu kaip ir atnaujinimą.
 - Programėlės ikona: ilgai paspaudus – Paieška / Krepšelis / Meniu; „Dalintis → Kainos“ įdeda receptą ar sąrašą į pirkinių sąrašą.
 - 🔔 Pranešimai apie stebimas prekes be jokios kitos programėlės (Nustatymai → Pranešimai): įdiegta programėlė fone patikrina kainas
   (Periodic Background Sync, `sw.js`) ir praneša, kai stebima prekė atsiranda akcijoje ar atpinga. Kada tikrinti, sprendžia Android
   (ne dažniau kaip kas 12 val., priklauso nuo to, kaip dažnai programėlė naudojama); reikia Chrome ir įdiegtos programėlės.
-- 🔔 Pranešimai per ntfy (ateina iškart po rinkimo): po kasdienio rinkimo `scraper/notify.py` siunčia į ntfy.sh temą
-  naujai atsiradusias ar atpigusias stebimas prekes (tik pačias prekes, ne tas, kuriose žodis paminėtas). Tema ir stebimi žodžiai –
-  `notify.json`, jį įrašo darbas `notify-cfg` (programėlė jį paleidžia tuo pačiu raktu, kaip ir atnaujinimą).
-  Nuoroda iš pranešimo `?q=žodis&cc=LT` atidaro paiešką.
 - Greitieji filtrai: 🆕 Nauji (atsirado paskutinio rinkimo metu), ⏳ Baigiasi (šiandien ar rytoj), 🔥 Retai pigiau, ⭐ Stebimos (paieškoje ☆).
 - Kaina už kg / l, o kai svorio nėra – už vienetą (kiaušinį, ritinį, skalbimą, tabletę); rikiavimas ir palyginimai pagal ją.
 - „Ar verta skubėti“ (iš kainų istorijos): 🔥 Retai pigiau – bent 3 % pigiau nei bet kada per istoriją;
@@ -97,13 +92,12 @@ Grupinės nuolaidos be konkrečios kainos („-30 % visiems šampūnams“) rodo
 - Prekės stebėjimas: ☆ prekės lango apačioje įdeda prekę (pavadinimo pradžią be dydžio, pvz. „pilos sviestas“) į stebimus
   žodžius – ji rodoma juostoje „Stebimos“, o įjungus pranešimus apie ją pranešama, kai vėl bus akcijoje.
 - Paieškoje surasti žodžiai paryškinami pavadinimuose (ir lietuviškame PL prekių vertime).
-- Pirmą kartą atidarius naujame telefone – trumpas pasisveikinimas (kas čia ir kaip naudotis gestais); nuoroda su `?q=` ar
-  pakvietimu jo nerodo.
+- Pirmą kartą atidarius naujame telefone – trumpas pasisveikinimas (kas čia ir kaip naudotis gestais); nuoroda su `?q=` jo nerodo.
 - Rinkimo sveikata: po kiekvieno rinkimo `scraper/health.py` patikrina kiekvieną parduotuvę – ar šįkart atnaujinta, ar prekių
   nesumažėjo daugiau nei perpus (palyginti su paskutinių dienų mediana), ar veikia PL vertimas – ir įrašo `health_lt.json` /
   `health_pl.json`. Programėlė problemas rodo nustatymuose (parduotuvės būsena „Įspėjimas“ / „Nėra duomenų“ su priežastimi) ir
-  geltona juostele pasiūlymų viršuje (galima paslėpti, kol neatsiras nauja problema). Įjungus pranešimus telefone, apie naują
-  problemą ar visai nepavykusį rinkimą (darbas `alert`) pranešama per tą pačią ntfy temą.
+  geltona juostele pasiūlymų viršuje (galima paslėpti, kol neatsiras nauja problema). Juosta dėl sumažėjusio kiekio rodoma tik kai
+  liko mažiau nei ketvirtadalis įprasto – per šventes leidiniai tiesiog plonesni. Apie visai nepavykusį rinkimą el. paštu praneša GitHub.
 - Duomenų tikslumas (`scrape.py`, po kiekvieno rinkimo): Rimi savaitinio leidinio tekste kaina ir pavadinimas poruojami tik tada, kai
   sutampa su šalia parašyta vieneto kaina (`parse_ipaper`); Lidl PDF kainos sutikrinamos su leidinio paveikslėlio duomenimis
   (`lidl_agree`: „2 vnt. už …“, svetima ar įprasta kaina), o sąlygos „su Lidl Plus“ ir senos kainos perimamos iš antrojo šaltinio
@@ -146,12 +140,11 @@ Biedronkos prekių leidinio iškarpos saugomos šakoje `img` (leidinio paveiksl�
   `prices.json` (~10–15 min.) ir `prices_pl.json` (~25 min.), pritaiko istoriją ir įrašo. Šaka `hist` atnaujinama `hist_push.sh`.
 - Bandomasis paleidimas: Run workflow su `dry = true` – rezultatai į šakas `partest-lt`, `partest-pl`, `hist-test`, `img-test`.
 - Prieš įrašant `tests/validate_data.py --fix` patikrina failo struktūrą (parduotuvė, pavadinimas, kaina, datos, kategorija):
-  pavienės netinkamos prekės išmetamos, o iš esmės sugadintas failas neįrašomas – programėlė toliau rodo ankstesnius duomenis
-  (ir, jei įjungti pranešimai, apie tai pranešama).
+  pavienės netinkamos prekės išmetamos, o iš esmės sugadintas failas neįrašomas – programėlė toliau rodo ankstesnius duomenis.
 - Testai (`.github/workflows/test.yml`, paleidžiami pasikeitus programėlei, rinkimo kodui ar testams):
   `tests/test_scraper.py` – PL žodynas ir vertimo pasirinkimas, Biedronkos OCR taisymai, dublikatai, rinkimo sveikata, duomenų patikra;
   `tests/test_app.py` – programėlė naršyklėje be interneto su saugyklos duomenimis (paieška, prekės langas, „Atgal“, krepšelio kainos,
-  kita diena, bendras sąrašas, pirkinių sąrašo parinkimas, meniu, LT/PL, tema, pasisveikinimas, atsarginė kopija, darbas be ryšio ir
+  kita diena, pirkinių sąrašo parinkimas, meniu, LT/PL, tema, pasisveikinimas, atsarginė kopija, darbas be ryšio ir
   nauja versija, pranešimai, jokių JavaScript klaidų). Vietoje: `python -m unittest discover -s tests -v` (reikia `pip install playwright`).
 - Programėlėje: mygtukas ↻ (reikia GitHub rakto su teise „Actions: Read and write“ tik šiam repo; raktas saugomas tik telefone).
 - Ranka: **Actions → scrape → Run workflow** (galima nurodyti tik kai kurias parduotuves, pvz. `Šilas`).

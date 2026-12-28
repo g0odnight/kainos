@@ -1,9 +1,18 @@
-import json, pathlib, re
+import datetime, json, pathlib, re
 HERE = pathlib.Path(__file__).resolve().parent
 UA = "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0 Safari/537.36"
 NAME_KEYS = ("name", "title", "productName", "product_name", "displayName")
 PRICE_KEYS = ("price", "currentPrice", "salePrice", "finalPrice", "regularPrice", "priceValue")
 PRICE_RE = re.compile(r"(?<!\d)(\d{1,3}[.,]\d{2})(?!\d)")
+
+def near_date(mo, d, today=None):
+    """Data be metų („iki 01.03“, „OD 28.12 DO 02.01“) – ta, kuri arčiausiai šiandienos: gruodį sausis yra kitų metų, sausį gruodis – praėjusių."""
+    today = today or datetime.date.today(); L = []
+    for y in (today.year - 1, today.year, today.year + 1):
+        try: L.append(datetime.date(y, mo, d))
+        except ValueError: pass      # vasario 29 d. ar neįmanoma data
+    if not L: raise ValueError(f"bloga data: {mo}-{d}")
+    return min(L, key=lambda x: abs((x - today).days))
 
 def num(v):
     try:
