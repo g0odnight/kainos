@@ -71,7 +71,7 @@
   "Kiaušinius suplak su druska ir pipirais. Ugnį sumažink iki mažos, ištirpink sviestą ir supilk kiaušinius.",
   "Nuolat maišyk mentele 3 min., kol masė taps kreminė, bet dar drėgna.",
   "Nukaitink, įmaišyk grietinę ir grybus. Dėk ant skrudintos duonos ir užtarkuok sūrio."],
- "x":"Kiaušinienę nukelk truputį anksčiau, nei atrodo reikia – ji dar kepa savo karščiu."},
+ "x":"Kiaušinienę nukelk truputį anksčiau, nei atrodo, kad reikia, – karštoje keptuvėje ji dar kepa."},
 {"id":"turkiski-kiausiniai","n":"Turkiški kiaušiniai su česnakiniu jogurtu","t":"p","s":2,"m":15,"kc":460,"p":26,"e":"egg-fried",
  "i":["vištų kiaušiniai|4 vnt.|220", "graikiškas jogurtas|300 g", "česnakai|1 skilt.|4", "krapai|10 g", "duona|2 riek.|80", "~sviestas|20 g", "~saldžioji ir aitrioji paprika, actas, druska"],
  "h":[
@@ -382,7 +382,7 @@
  "h":[
   "Orkaitę įkaitink iki 210 °C. Bulves supjaustyk lazdelėmis, nusausink, apmaišyk su puse aliejaus ir maltąja paprika, kepk 30 min.",
   "Kalakutieną pasūdyk, užberk pipirų ir suformuok plokščius paplotėlius, šiek tiek didesnius už bandeles. Viduryje įspausk duobutę.",
-  "Kepk su likusiu aliejumi po 4 min. iš abiejų pusių. Pabaigoje uždėk sūrį ir uždenk, kad išsilydytų.",
+  "Kepk su likusiu aliejumi po 5 min. iš abiejų pusių, kol viduje neliks rausvos mėsos. Pabaigoje uždėk sūrį ir uždenk, kad išsilydytų.",
   "Bandeles perpjauk ir paskrudink. Sudėk salotas, paplotėlį, pomidorą, agurkus ir padažus."],
  "x":"Mėsos per daug neminkyk – paplotėliai liks purūs."},
 {"id":"idarytos-paprikos","n":"Įdarytos paprikos su kalakutiena ir ryžiais","t":"vt","s":4,"m":75,"kc":530,"p":32,"e":"beef",
@@ -393,7 +393,7 @@
   "Kalakutieną sumaišyk su ryžiais, puse daržovių, druska, pipirais ir maltąja paprika. Prikimšk paprikas.",
   "Sustatyk į puodą, sudėk likusias daržoves, lauro lapą, supilk pomidorus ir vandenį. Uždengęs ant mažos ugnies troškink 45 min.",
   "Patiek su padažu ir grietine."],
- "x":"Žalias įdarytas paprikas gali užšaldyti ir troškinti tiesiai iš šaldiklio."},
+ "x":"Įdarytas, bet dar netroškintas paprikas gali užšaldyti. Troškink tiesiai iš šaldiklio, tik 15 min. ilgiau."},
 {"id":"tinginiu-balandeliai","n":"Tinginių balandėliai su kalakutiena","t":"vt","s":4,"m":55,"kc":550,"p":31,"e":"beef",
  "i":["baltagūžiai kopūstai|700 g", "smulkinta kalakutiena|500 g", "ryžiai|150 g", "morkos|2 vnt.|200", "svogūnai|1 vnt.|100", "konservuoti pomidorai|1 sk.|400", "grietinė|120 g", "krapai|10 g", "~vanduo|400 ml", "~aliejus|2 v. š.|24", "~lauro lapas, druska, pipirai"],
  "h":[
@@ -595,5 +595,5 @@
  "i":["mandarinai|4 vnt.|320", "graikiniai riešutai|30 g"],
  "h":[
   "Mandarinus nulupk, riešutus išgliaudyk ar pakapok – užkandis paruoštas."],
- "x":"Neblogai derinti su stikline kefyro."}
+ "x":"Su stikline kefyro užkandis bus sotesnis."}
 ]
