@@ -14,7 +14,7 @@ Serverio nėra: GitHub Actions kasdien ~09:00 (Vilniaus laiku) surenka pasiūlym
 | Lidl | lidl.lt leidinių PDF + ne maisto ir kiti leidiniai iš akcijuseklys.lt |
 | Norfa | norfa.lt leidinių PDF + kalėdinis katalogas iš akcijuseklys.lt |
 | IKI, Promo, Šilas, Vynoteka | akcijuseklys.lt (atsarginis variantas IKI, Promo, Šilui – leidinio paveikslėlių OCR) |
-| Aibė, Express Market, Čia, Kubas, Grūstė, Gulbelė, Koops, Tau | akcijuseklys.lt (atskiras rinkimo darbas „maistas“) |
+| Aibė, Express Market, Čia, Kubas, Koops | akcijuseklys.lt (atskiras rinkimo darbas „maistas“) |
 
 Ta pati prekė iš kelių šaltinių rodoma vieną kartą (ta pati kaina ir panašus pavadinimas).
 Grupinės nuolaidos be konkrečios kainos („-30 % visiems šampūnams“) rodomos kaip „−30 % grupei“.

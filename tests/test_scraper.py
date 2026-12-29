@@ -115,6 +115,12 @@ class PlDict(unittest.TestCase):
         self.assertEqual([pl_dict.inflect("saldus", g) for g in ("f", "mp", "fp")], ["saldi", "saldūs", "saldžios"])
         self.assertEqual([pl_dict.decline("ekranas", "m", c) for c in "ig"], ["ekranu", "ekrano"])
 
+    def test_planas_atitinka_parduotuviu_sarasa(self):
+        """Kiekviena stores.json parduotuvė renkama lygiai viename darbe (ir nelieka pašalintų)."""
+        import plan
+        cfg = json.loads((pathlib.Path(plan.__file__).parent / "stores.json").read_text(encoding="utf-8"))
+        self.assertEqual(sorted(s for g in plan.LT for s in g["stores"].split(",")), sorted(k for k in cfg if not k.startswith("_")))
+
     def test_sauktukas_nevirsta_o_dieve(self):
         """„! pomadka“ automatinis vertimas versdavo „O, Dieve!“, „nr 160“ – „No 160“."""
         names = ["! pomadka do ust, nr 100"]

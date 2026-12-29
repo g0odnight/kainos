@@ -142,7 +142,7 @@ class App(unittest.TestCase):
     def test_sveriamos_prekes_kaina_uz_kg(self):
         """„8,5kg luz“, „max. 2kg“, „~2,5 kg“ – dėžės ar gabalo svoris, kaina yra už 1 kg (ir menu_check.py)."""
         L = [("Cukierki Zozole Cola 8,5kg luz", 11.9, "saldumynai", "A", 11.9), ("Ser Królewski max. 5kg", 32.9, "pienas", "A", 32.9), ("Mocarelos sūris HOCHLAND, ~2,5 kg", 6.2, "pienas", "Promo", 6.2),
-             ("Avienos kumpis, Apie 1,8-2,5 kg", 16.99, "mesa", "Lidl", 16.99), ("IŠKYLOS užkandžių rinkinys, ~1,2 kg", 12, "uzkandziai", "Grūstė", 10), ("Sultys GRANINI,75 l", 1.5, "gerimai", "A", 2),
+             ("Avienos kumpis, Apie 1,8-2,5 kg", 16.99, "mesa", "Lidl", 16.99), ("IŠKYLOS užkandžių rinkinys, ~1,2 kg", 12, "uzkandziai", "Koops", 10), ("Sultys GRANINI,75 l", 1.5, "gerimai", "A", 2),
              ("Jūrgaidžio filė, 100–150 g, 1 kg", 7.99, "saldyta", "Promo", 7.99), ("Rowerek max 25 kg", 199, "vaikai", "A", None), ("Miltai, 2 kg", 1.5, "bakaleja", "A", .75), ("Napój Pepsi Max 330ml", 3.3, "gerimai", "A", 10),
              ("Grikiai WELL DONE, 1 dėž. (8 pak. × 100 g)", 2.4, "bakaleja", "A", 3), ("Arbata LADY GREY, 25 vnt. x 2 g", 5, "kava", "A", 100), ("Cukrus, pakeliais, 50 vnt. po 5 g", 1.5, "bakaleja", "A", 6),
              ("Krevetės RIMI, ASC,31/40,400g", 6, "saldyta", "A", 15), ("Planšetė BO LCD 8021ML", 8.75, "vaikai", "A", None)]

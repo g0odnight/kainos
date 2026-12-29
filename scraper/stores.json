@@ -207,22 +207,6 @@
     },
     "info": "Kubas leidiniai iš akcijuseklys.lt."
   },
-  "Grūstė": {
-    "leaflets": {
-      "enabled": true,
-      "akcijuseklys": "gruste",
-      "ak_primary": true
-    },
-    "info": "Grūstė leidiniai iš akcijuseklys.lt."
-  },
-  "Gulbelė": {
-    "leaflets": {
-      "enabled": true,
-      "akcijuseklys": "gulbele",
-      "ak_primary": true
-    },
-    "info": "Gulbelė leidiniai iš akcijuseklys.lt."
-  },
   "Koops": {
     "leaflets": {
       "enabled": true,
@@ -230,13 +214,5 @@
       "ak_primary": true
     },
     "info": "Koops leidiniai iš akcijuseklys.lt."
-  },
-  "Tau": {
-    "leaflets": {
-      "enabled": true,
-      "akcijuseklys": "tau",
-      "ak_primary": true
-    },
-    "info": "Tau leidiniai iš akcijuseklys.lt."
   }
 }

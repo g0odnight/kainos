@@ -258,7 +258,7 @@ AGR = [(re.compile(a), re.compile(b)) for a, b in ((r"(as|is|ys|us)$", r"(as|is|
 
 
 # parduotuvės vardas frazėje („pienas rimi“) tik atrenka parduotuvę
-STW = re.compile(r"(maxima|rimi|lidl|iki|norfa|promo|silas|vynoteka|aibe|kubas|koops|gulbele|gruste|biedronka|kaufland|dino|polomarket|aldi|rossmann|action)$")
+STW = re.compile(r"(maxima|rimi|lidl|iki|norfa|promo|silas|vynoteka|aibe|kubas|koops|biedronka|kaufland|dino|polomarket|aldi|rossmann|action)$")
 
 
 def headw(W, h):

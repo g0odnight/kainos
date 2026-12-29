@@ -440,7 +440,7 @@ const EMRE=new RegExp(Object.keys(EMO).sort((a,b)=>b.length-a.length).join("|"),
 const E=h=>typeof h!="string"||!EMT.test(h)?h:h.replace(/\uFE0F/g,"").split(/(<[^>]*>)/).map((p,i)=>i%2?p:p.replace(EMRE,m=>{const v=EMO[m];return v[0]=="#"?`<span class="flg">${v.slice(1)}</span>`:IC(v,"e"+(m=="⭐"?" gold":""))})).join("");
 // pagrindiniai konteineriai emoji paverčia ikonomis automatiškai (kad nė viena eilutė jų nepraleistų)
 {const d=Object.getOwnPropertyDescriptor(Element.prototype,"innerHTML");["#res","#cart","#info","#menuv","#sheetc","#cats","#stores","#sum"].forEach(q=>{const el=document.querySelector(q);if(el)Object.defineProperty(el,"innerHTML",{get(){return d.get.call(this)},set(v){d.set.call(this,E(v))},configurable:true})})}
-const COL={Maxima:"#e11d2e",Rimi:"#ea6a00",Lidl:"#0b5ed7",IKI:"#7c3aed",Norfa:"#0d9488",Promo:"#475569","Šilas":"#15803d",Vynoteka:"#9f1239","Aibė":"#65a30d","Express Market":"#db2777","Čia":"#f59e0b",Kubas:"#0891b2","Grūstė":"#92400e","Gulbelė":"#0ea5e9",Koops:"#4d7c0f",Tau:"#6366f1",Biedronka:"#d6001c",Kaufland:"#b8001f","Lidl PL":"#0b5ed7",Dino:"#16a34a",POLOmarket:"#c2410c",Aldi:"#1e3a8a",Rossmann:"#be123c",Action:"#0369a1"};
+const COL={Maxima:"#e11d2e",Rimi:"#ea6a00",Lidl:"#0b5ed7",IKI:"#7c3aed",Norfa:"#0d9488",Promo:"#475569","Šilas":"#15803d",Vynoteka:"#9f1239","Aibė":"#65a30d","Express Market":"#db2777","Čia":"#f59e0b",Kubas:"#0891b2",Koops:"#4d7c0f",Biedronka:"#d6001c",Kaufland:"#b8001f","Lidl PL":"#0b5ed7",Dino:"#16a34a",POLOmarket:"#c2410c",Aldi:"#1e3a8a",Rossmann:"#be123c",Action:"#0369a1"};
 const FALLBACK_CATS=[{id:"kita",name:"Kita",icon:"🛒"}];
 let DB={stores:[],rows:[],cats:FALLBACK_CATS,updated:null,status:{}},sel=new Set(),cats=new Set(),cart=[],sortBy="price",Q="",lim=60,demo=false,qf="";
 const $=s=>document.querySelector(s);
@@ -1226,7 +1226,7 @@ const gen=L=>L.slice(0,-1).some(w=>/(u|o)$/.test(w)||/(os|es)$/.test(w)&&!/(os|e
 // „kremas veidui“, „jautiena troškinti“ – sultys, kava, kremas, jautiena („ėdalas katėms“ – ne: katėms čia svarbiausia)
 const ADJQ=/(isk|uot|[iyu]nt|yt|aut|irt|elt|ept|upt|ust)(as|a|i|os)$|[^a]in(is|e|iai|es)$|^(raudon|balt|juod|gelton|zali?|rud|tamsi?|sviesi?|saldz?i?|rugs(ci)?|karc?t?i?|astri?|sviezi?|didel|didzi|maz|stambi?|smulki?|jaun|lies|riebi?|kiet|minkst|malt|aitri?)(as|a|i|os|us|iai|es|e|is)$/,
  NOUNIN=/^(krutin|sonin|sprandin|nugarin|mentin|kepsnin|lazdin|paplotin)/,AGR=[[/(as|is|ys|us)$/,/(as|is|us)$/],[/(ai|us|ys)$/,/(i|us)$/],[/(a|e)$/,/(a|e)$/],[/(os|es|ys)$/,/(os|es)$/]];
-const STW=/^(maxima|rimi|lidl|iki|norfa|promo|silas|vynoteka|aibe|kubas|koops|gulbele|gruste|biedronka|kaufland|dino|polomarket|aldi|rossmann|action)$/;
+const STW=/^(maxima|rimi|lidl|iki|norfa|promo|silas|vynoteka|aibe|kubas|koops|biedronka|kaufland|dino|polomarket|aldi|rossmann|action)$/;
 function headW(W,h){while(h>0&&!W[h])h--;while(h>0){const w=W[h];let j=h-1;while(j>0&&!W[j])j--;const p=W[j];if(!p||p.length<3||/^(kat|kac|sun|gyvun|pauks|papug|ziurken)/.test(w))break;const adj=x=>ADJQ.test(x)&&!NOUNIN.test(x);
   if(/ti$/.test(w)||w.length>4&&/(ui|[aeio]ms)$/.test(w)||adj(w)&&AGR.some(([a,b])=>a.test(p)&&b.test(w))||w.length>3&&!adj(p)&&(/[^fu]u$/.test(w)&&!/(u|o|os|es|aus)$/.test(p)||/ienos$/.test(w)&&!/(u|io)$/.test(p)))h=j;else break}
  return h}
@@ -1486,7 +1486,7 @@ function haHtml(){const on=!!ls("ha3");
   ${watch.length&&tok()?(h=>h.st=="wait"?`<p style="margin:4px 0 0">Stebimi žodžiai siunčiami jutikliui…</p>`:h.st=="err"?`<p style="margin:4px 0 0">Stebimų žodžių išsiųsti nepavyko: ${esc(h.err||"")}</p>`:h.t?`<p style="margin:4px 0 0">Stebimi žodžiai jutikliui išsiųsti ${fd(isoD(new Date(h.t)))}, ${hm(new Date(h.t))}. Jie matomi viešoje repozitorijoje.</p>`:"")(HAS()):""}
   <div class="row"><button class="btn sm" data-ha="copy">${IC("copy")}Kopijuoti</button></div></div>`}
 // ---------- 🔔 pranešimai telefone : programėlė pati fone patikrina kainas ----------
-const VER="2026-12-28b";let NEWV=false,HIDT=0,BIP=null;
+const VER="2026-12-29";let NEWV=false,HIDT=0,BIP=null;
 // „Kainos“ kaip programėlė: naršyklė pasiūlo įdiegti – mygtukas rodomas nustatymuose
 const isApp=()=>matchMedia("(display-mode: standalone)").matches||navigator.standalone===true;
 addEventListener("beforeinstallprompt",e=>{e.preventDefault();BIP=e;if(!$("#v3").hidden)drawInfo()});addEventListener("appinstalled",()=>{BIP=null;if(!$("#v3").hidden)drawInfo()});
