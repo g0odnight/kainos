@@ -1,54 +1,54 @@
 {
- "updated": "2026-12-28T22:18:28.110819+00:00",
+ "updated": "2026-12-29T06:32:03.525337+00:00",
  "cc": "LT",
  "watch_count": 0,
  "watch": [],
  "top": [
   {
-   "s": "IKI",
-   "name": "Įrankiai desertams, aukso spalvos, 6 vnt./rink",
-   "price": 6.99,
-   "eur": 6.99,
-   "old": 19.99,
-   "off": 65,
-   "until": "2027-01-03"
-  },
-  {
-   "s": "IKI",
-   "name": "IKI šviežias viščiukas broileris, 1 kg",
-   "price": 2.49,
-   "eur": 2.49,
-   "old": 5.99,
-   "off": 58,
-   "until": "2026-12-31"
-  },
-  {
-   "s": "Lidl",
-   "name": "Spurga su baltu glaistu, 83 g",
-   "price": 0.99,
-   "eur": 0.99,
-   "old": 2.38,
-   "off": 58,
-   "until": "2027-01-03"
-  },
-  {
    "s": "Rimi",
-   "name": "Kavos pupelės MERRILD BARISTA CREMOSO, 1 kg",
-   "price": 14.29,
-   "eur": 14.29,
-   "old": 33.99,
-   "off": 58,
+   "name": "Valg. kar. ledai PASAKA GELATO, 102 ml / 82 g",
+   "price": 1.09,
+   "eur": 1.09,
+   "old": 2.29,
+   "off": 52,
    "until": "2027-01-04"
   },
   {
    "s": "Rimi",
-   "name": "Kavos pupelės MERRILD BARISTA ESPRESSO, 1 kg",
-   "price": 14.29,
-   "eur": 14.29,
-   "old": 33.99,
-   "off": 58,
+   "name": "Valg. van. ledai PASAKA GELATO, 102 ml / 82 g",
+   "price": 1.09,
+   "eur": 1.09,
+   "old": 2.29,
+   "off": 52,
+   "until": "2027-01-04"
+  },
+  {
+   "s": "Rimi",
+   "name": "Fasuoti svogūnų laiškai, 50 g",
+   "price": 0.59,
+   "eur": 0.59,
+   "old": 0.89,
+   "off": 34,
+   "until": "2027-01-04"
+  },
+  {
+   "s": "Rimi",
+   "name": "Fasuoti avokadai RIMI, 750 g",
+   "price": 2.39,
+   "eur": 2.39,
+   "old": 3.49,
+   "off": 32,
+   "until": "2027-01-04"
+  },
+  {
+   "s": "Rimi",
+   "name": "Pjaust. raudonas kopūstas FIT & EASY, 300 g",
+   "price": 0.75,
+   "eur": 0.75,
+   "old": 0.99,
+   "off": 24,
    "until": "2027-01-04"
   }
  ],
- "say": "Stebimų prekių akcijose nėra. Geriausia šiandien: Įrankiai desertams – IKI, 6,99 €; IKI šviežias viščiukas broileris – IKI, 2,49 €."
+ "say": "Stebimų prekių akcijose nėra. Geriausia šiandien: Valg. kar. ledai PASAKA GELATO – Rimi, 1,09 €; Valg. van. ledai PASAKA GELATO – Rimi, 1,09 €."
 }
