@@ -45,7 +45,7 @@ class App(unittest.TestCase):
 
     def ctx(self, seen=True, sw="block", ls=None, **kw):
         c = self.br.new_context(viewport={"width": 390, "height": 844}, service_workers=sw, locale="lt-LT", timezone_id="Europe/Vilnius", **kw)
-        d = {"onb3": 1, "menuw": "x"} if seen else {}
+        d = {"onb3": 1} if seen else {}
         d.update(ls or {})
         c.add_init_script("try{if(!localStorage.getItem('__i')){localStorage.setItem('__i','1');const d=" + json.dumps(d) + ";for(const k in d)localStorage.setItem(k,JSON.stringify(d[k]))}}catch(e){}")
         # be interneto: tik pačios programėlės failai (nuotraukos ir kt. – nepasiekiami, turi būti rodomos atsarginės ikonos)
@@ -221,8 +221,7 @@ class App(unittest.TestCase):
     # ---------- pirkinių sąrašas ----------
     def test_pirkiniu_sarasas(self):
         pg = self.open(ls={"cseg3": "list"})
-        pg.wait_for_function("MENU"); pg.wait_for_timeout(200)   # savaitės meniu prekės įdedamos pačios – šiam testui išimamos
-        pg.evaluate("shopDel(shop.slice());saveShop();tab(2)"); pg.fill("#shq", "2 pienas, sviestas, duona"); pg.press("#shq", "Enter"); pg.wait_for_timeout(500)
+        pg.evaluate("tab(2)"); pg.fill("#shq", "2 pienas, sviestas, duona"); pg.press("#shq", "Enter"); pg.wait_for_timeout(500)
         self.assertEqual(pg.evaluate("shop.map(x=>x.n+x.q)"), ["2pienas", "1sviestas", "1duona"])
         self.assertGreater(pg.locator(".pln").count(), 0, "nėra „Kur pirkti“"); self.assertGreater(pg.locator("[data-alt]").count(), 0)
         # parinktos tik galiojančios ir tau prieinamos kainos
@@ -253,7 +252,7 @@ class App(unittest.TestCase):
                      "sultys apelsinų": "Apelsinų sultys", "kava malta": "Malta kava", "kremas veidui": "Maitinamasis", "kačių maistas": "Konservuotas ėdalas"}.items():
             got = pick(q)
             self.assertTrue(got.startswith(r) and (r or not got), f"{q}: {got}")
-            # menu_check.py (savaitės meniu sudarymui) turi parinkti tą patį
+            # menu_check.py turi parinkti tą patį
             m = menu_check.shop_match(q, R)
             self.assertEqual(m[0]["A"]["name"] if m else "", "" if got.startswith("panašu") else got, f"menu_check: {q}")
 
@@ -268,22 +267,51 @@ class App(unittest.TestCase):
         self.assertEqual(got, [["PILOS Sviest"], ["Raudonasis s"], ["Gaz. gėrimas"], True])
 
     # ---------- meniu ----------
+    def test_receptai(self):
+        """Receptų knyga: be draudžiamų produktų, perkami ingredientai turi kiekį ir svorį, receptų užtenka visai savaitei."""
+        R = json.loads((ROOT / "recipes.json").read_text(encoding="utf-8")); app = (ROOT / "index.html").read_text(encoding="utf-8")
+        self.assertEqual(len({r["id"] for r in R}), len(R))
+        for t, n in {"p": 10, "t": 10, "v": 20, "u": 8}.items(): self.assertGreaterEqual(sum(t in r["t"] for r in R), n, t)
+        for r in R:
+            self.assertIsNone(menu_check.NO.search(" ".join([r["n"], r["x"], *r["i"], *r["h"]]).replace("kalakutienos kumpis", "")), r["id"])
+            self.assertTrue(100 < r["kc"] < 800 and 0 < 4 * r["p"] < r["kc"] and r["m"] > 0 and r["s"] > 0 and r["h"], r["id"])
+            self.assertIn(f'"{r["e"]}":"<', app, f"{r['id']}: nėra ikonos")
+            for x in r["i"]:
+                if x[0] != "~": self.assertRegex(x, r"^[^|]+\|[\d,]+ (g|ml|(vnt\.|sk\.|v\. š\.|skilt\.|riek\.)\|\d+)$", r["id"])
+
     def test_meniu(self):
+        """Planas iš akcijų: 7 dienos po 4 valgymus, vakarienės likutis – kitos dienos pietūs, pirkinių sąrašas visada atitinka planą."""
+        pg = self.open(); pg.evaluate("tab(4)"); pg.wait_for_function("RB&&MRDY==smKey()", timeout=60000); pg.click("[data-mnew]")
+        D = pg.evaluate("Object.keys(MPL.d).sort().map(d=>mMeals(d).map((_,i)=>{const m=mealAt(d,i);return{r:m.r.id,kc:m.r.kc,left:!!m.left,s:m.s}}))")
+        self.assertEqual([len(d) for d in D], [4] * 7); self.assertEqual(pg.locator(".wk button").count(), 7)
+        for d in D: self.assertTrue(1500 < sum(m["kc"] for m in d) < 2500, d)
+        for a, b in zip(D, D[1:]): self.assertEqual((a[2]["s"], b[1]["r"] == a[2]["r"]), (4, True) if b[1]["left"] else (2, False))
+        same = lambda w: self.assertTrue(pg.evaluate("()=>{const f=L=>JSON.stringify(L.map(x=>[x.q,Math.round(x.g)]).sort());return shop.length>0&&f(shop)==f(menuBuy())}"), w)
+        same("sudarius"); self.assertLessEqual(pg.evaluate("document.documentElement.scrollWidth"), 390, "meniu netelpa į plotį")
+        # kitas receptas, „Nevalgysim“ ir atgal
+        old = pg.evaluate("mealAt(mDay,2).r.id"); swap = lambda sel: (pg.locator("[data-msw]").nth(2).click(), pg.locator(sel).click(), pg.wait_for_timeout(350))
+        swap(f"#sheetc [data-mp={'guliasas' if old != 'guliasas' else 'plovas'}]"); self.assertNotEqual(pg.evaluate("mealAt(mDay,2).r.id"), old); same("pakeitus")
+        swap("#sheetc [data-mp=skip]"); self.assertIsNone(pg.evaluate("mealAt(mDay,2).r")); same("praleidus"); swap("#sheetc [data-mp=skip]"); same("grąžinus")
+        # bėgant dienoms praėjusių dienų produktai iš sąrašo dingsta, tavo įrašyti lieka; pasibaigęs planas
+        back = lambda n: (pg.evaluate("n=>{MPL.d=Object.fromEntries(Object.entries(MPL.d).map(([d,m])=>[dAdd(d,-n),m]));ls('mpl3',MPL)}", n), pg.reload(), pg.wait_for_function("typeof RB!='undefined'&&RB"))
+        n = pg.evaluate("shop.length"); back(4); same("po 4 dienų"); self.assertLess(pg.evaluate("shop.length"), n)
+        pg.evaluate("shopAdd([{q:'kava',n:1}]);saveShop()"); back(30); self.assertEqual(pg.evaluate("shop.map(x=>x.q)"), ["kava"])
+        pg.evaluate("tab(4)"); self.assertIn("Planas pasibaigė", pg.inner_text("#menuv")); self.assertEqual(pg.locator("[data-mnew]").count(), 1)
+
+    def test_receptas(self):
+        """Recepto langas: porcijos perskaičiuoja kiekius, laikmatis skaičiuoja atgal ir praneša, produktai – į pirkinių sąrašą."""
+        pg = self.open(); pg.wait_for_function("RB"); pg.evaluate("tab(4);MSEG='book';drawMenu()"); pg.fill("#rq", "vištienos fajitos"); pg.click("#rl [data-mr=fajitos]"); pg.wait_for_timeout(300)
+        q = pg.locator("#sheetc .qa"); self.assertEqual(q.first.inner_text(), "600 g"); pg.click("[data-ps='1']"); self.assertEqual(q.first.inner_text(), "750 g"); pg.click("[data-ps='-1']")
+        pg.locator("#sheetc .ckr").first.click(); self.assertEqual(pg.locator("#sheetc .ckr").first.get_attribute("aria-checked"), "true")
+        t = pg.locator("#sheetc .tmb").first; self.assertEqual(t.inner_text(), "6 min."); t.click(); self.assertRegex(t.inner_text(), r"^(6:00|5:5\d)$")
+        pg.evaluate("Object.values(TMR)[0].e=Date.now()"); pg.wait_for_function("/Laikas/.test($('#toast').textContent)&&!tmI", timeout=3000); self.assertEqual(t.inner_text(), "6 min.")
+        pg.click("#rok"); self.assertEqual(pg.evaluate("shop.find(x=>x.q=='vištienos filė').g"), 600)
+
+    def test_kiek_pirkti(self):
+        """Pagal recepto kiekį: 1,2 kg filė – 1,2 kg sveriamos arba 3 pakuotės po 500 g; 6 kiaušiniai – viena dėžutė; surašyta ranka – kaip surašyta."""
         pg = self.open()
-        pg.wait_for_function("MENU"); pg.evaluate("tab(4)"); pg.wait_for_timeout(300)
-        self.assertEqual(pg.locator(".wk button").count(), len(json.loads((ROOT / "menu.json").read_text(encoding="utf-8"))["days"]))
-        self.assertLessEqual(pg.evaluate("document.documentElement.scrollWidth"), 390, "meniu netelpa į plotį")
-        # savaitės viduryje – pirkiniai tik likusioms dienoms, savaitės pradžioje – visoms
-        n = pg.evaluate("()=>{const T=today,f=d=>{today=d;mFromSet();return menuBuy().reduce((s,x)=>s+x.n,0)},r=[f(MENU.week),f(MENU.days[MENU.days.length-1].date)];today=T;mFromSet();return r}")
-        self.assertGreater(n[0], n[1]); self.assertGreater(n[1], 0)
-        pg.evaluate("mDay=MENU.days[0].date;drawMenu()")
-        pg.locator("[data-mm]:not([disabled])").first.click(); pg.wait_for_timeout(200)
-        pg.locator("[data-mck]").first.click(); pg.wait_for_timeout(300)
-        self.assertGreater(pg.locator("#sheetc .ckr").count(), 0); pg.evaluate("closeSheet(true)"); pg.wait_for_timeout(200)
-        pg.locator("[data-msw]").first.click(); pg.wait_for_timeout(300)
-        if pg.locator("#sheetc [data-mpick]:not([data-mpick=skip]):not([data-mpick=orig])").count():
-            pg.locator("#sheetc [data-mpick]:not([data-mpick=skip]):not([data-mpick=orig])").first.click(); pg.wait_for_timeout(300)
-            self.assertEqual(pg.evaluate("Object.keys(MSW).length"), 1); self.assertGreater(pg.evaluate("shop.filter(x=>x.m).length"), 0)
+        self.assertEqual(pg.evaluate("""()=>{const R=mkRows({stores:['A'],cats:[{id:'mesa'},{id:'pienas'}],items:[['Broilerių filė, 1 kg',5,0],['Broilerių filė, 500 g',3,0],['Vištų kiaušiniai, 10 vnt.',2,1]].map(x=>[0,x[0],x[1],'l','','',null,x[2],''])}),m={packs:(r,n)=>n};
+          return[pkN(m,R[0],{g:1200}),pkN(m,R[1],{g:1200}),pkN(m,R[2],{g:330,c:6}),pkN(m,R[2],{n:3})]}"""), [1.2, 3, 1, 3])
 
     # ---------- Lenkija, tema, nustatymai ----------
     def test_lenkija(self):
@@ -322,7 +350,7 @@ class App(unittest.TestCase):
     def sw_page(self):
         c = self.ctx(sw="allow", ls={"watch3": ["pienas"]}); pg = self.open(ctx=c)
         pg.wait_for_function("navigator.serviceWorker.controller", timeout=20000)
-        pg.wait_for_function("caches.match('prices.json').then(m=>!!m)", timeout=20000); pg.wait_for_function("caches.match('menu.json').then(m=>!!m)", timeout=20000)
+        pg.wait_for_function("caches.match('prices.json').then(m=>!!m)", timeout=20000); pg.wait_for_function("caches.match('recipes.json').then(m=>!!m)", timeout=20000)
         return c, pg
 
     def test_be_rysio_ir_nauja_versija(self):
@@ -340,13 +368,6 @@ class App(unittest.TestCase):
         for t in (1, 2, 4, 3):
             pg.evaluate("t=>tab(t)", t); pg.wait_for_timeout(200)
             self.assertLessEqual(pg.evaluate("Math.max(document.documentElement.scrollWidth,$('#rf').getBoundingClientRect().right,$('nav>div').getBoundingClientRect().right)"), 320, t)
-
-    def test_pasibaiges_meniu(self):
-        """Praėjus šeštadieniui be naujo meniu nebežadama, kad jis „bus sudarytas“."""
-        pg = self.open()
-        f = "([to,now])=>{MENU={...MENU,to};today=now;drawMenu();return $('#menuv').textContent}"
-        self.assertIn("naujas bus sudarytas", pg.evaluate(f, ["2026-12-25", "2026-12-26"]))
-        self.assertIn("dar nesudarytas", pg.evaluate(f, ["2026-12-25", "2026-12-28"]))
 
     def test_pranesimu_kodas_savarankiskas(self):
         """sw.js taisyklę gauna tekstu (pnCode) – jame turi būti viskas, ko jai reikia (tikrinama tuščiame lange)."""

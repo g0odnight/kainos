@@ -3,7 +3,7 @@ name: test
 on:
   push:
     branches: [main]
-    paths: ["index.html", "sw.js", "manifest.webmanifest", "scraper/*.py", "tests/**", ".github/workflows/test.yml"]
+    paths: ["index.html", "recipes.json", "sw.js", "manifest.webmanifest", "scraper/*.py", "tests/**", ".github/workflows/test.yml"]
   pull_request:
   workflow_dispatch:
 permissions:

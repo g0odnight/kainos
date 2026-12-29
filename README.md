@@ -78,16 +78,18 @@ Grupinės nuolaidos be konkrečios kainos („-30 % visiems šampūnams“) rodo
   tikrina, kad sutaptų).
 - Krepšelyje kainos seka akcijas: jei prekė atpigo, pabrango ar jos akcija baigėsi, tai parodoma prie prekės ir sumoje.
   Kiekis skaičiuojamas pakuotėmis pagal reikiamą kiekį (4 × 125 g mocarelos = viena 500 g ar 1 kg pakuotė kitur).
-  Savaitės meniu pridėjus savaitės viduryje, perkama tik likusioms dienoms („Pirkiniai nuo … d.“).
+  Meniu prekės skaičiuojamos gramais ar vienetais tik likusioms plano dienoms; mėsa ir daržovės, kurių kaina už 1 kg, krepšelyje – kilogramais.
   Kiekvienoje parduotuvėje prekės išdėstytos skyrių eile (kaip krepšelyje).
 - 💾 Atsarginė kopija (Nustatymai → Tavo duomenys): krepšelis, sąrašai, stebimos prekės ir nustatymai – į failą ir atgal (GitHub raktas
   į kopiją nededamas).
-- 👩‍🍳 „Gaminti“ (Meniu): receptas dideliu šriftu su ingredientų varnelėmis ir sunumeruotais žingsniais, ekranas tuo metu neužgęsta.
+- 👩‍🍳 Receptas (Meniu): ingredientai su varnelėmis ir pigiausia akcija, porcijų keitimas, žingsniai stambiu šriftu, minutės juose –
+  laikmačiai (veikia, kol programėlė atidaryta); ekranas tuo metu neužgęsta.
 - Prekės lange: panašios prekės kitose parduotuvėse (bendri pavadinimo žodžiai, ta pati kategorija, palyginimas pagal €/kg).
 - Nuotraukos: Rimi ir Maxima – iš jų e. parduotuvių / pasiūlymų, kitos LT parduotuvės (ir Lidl) – leidinio iškarpos iš akcijuseklys.lt.
-- 🍽️ Savaitės meniu dviem (`menu.json`): kas šeštadienį jį sudaro suplanuota Claude užduotis iš tuo metu akcijose esančių produktų
-  (svorio metimui: ~2000 kcal ir ≥130 g baltymų per dieną vienam). Prekės pačios įdedamos į pirkinių sąrašą, patiekalą galima
-  pakeisti 🔄 kitu receptu arba pažymėti „Nevalgysim“. Eiga ir taisyklės – `scraper/MENU.md`.
+- 🍽️ Meniu: receptų knyga `recipes.json` (redaguojama ranka, formatas aprašytas `index.html` prie „meniu: receptų knyga“) ir 7 dienų planas
+  dviem, kurį telefonas mygtuku sudeda pats iš šios dienos akcijų: ~2000 kcal ir ~130 g baltymų per dieną vienam, be pasikartojimų,
+  vakarienė keturioms porcijoms – rytojaus pietūs. Tikslūs produktų kiekiai patys įdedami į pirkinių sąrašą; bet kurį valgymą galima
+  pakeisti kitu receptu arba pažymėti „Nevalgysim“. Serverio ar suplanuotos užduoties nereikia.
 - Kasdien 08:23 rinkimą paleidžia suplanuota Claude užduotis (GitHub suplanuoti paleidimai dažnai vėluoja kelias valandas).
 - Prekės stebėjimas: ☆ prekės lango apačioje įdeda prekę (pavadinimo pradžią be dydžio, pvz. „pilos sviestas“) į stebimus
   žodžius – ji rodoma juostoje „Stebimos“, o įjungus pranešimus apie ją pranešama, kai vėl bus akcijoje.
@@ -144,7 +146,7 @@ Biedronkos prekių leidinio iškarpos saugomos šakoje `img` (leidinio paveiksl�
 - Testai (`.github/workflows/test.yml`, paleidžiami pasikeitus programėlei, rinkimo kodui ar testams):
   `tests/test_scraper.py` – PL žodynas ir vertimo pasirinkimas, Biedronkos OCR taisymai, dublikatai, rinkimo sveikata, duomenų patikra;
   `tests/test_app.py` – programėlė naršyklėje be interneto su saugyklos duomenimis (paieška, prekės langas, „Atgal“, krepšelio kainos,
-  kita diena, pirkinių sąrašo parinkimas, meniu, LT/PL, tema, pasisveikinimas, atsarginė kopija, darbas be ryšio ir
+  kita diena, pirkinių sąrašo parinkimas, meniu ir receptai, LT/PL, tema, pasisveikinimas, atsarginė kopija, darbas be ryšio ir
   nauja versija, pranešimai, jokių JavaScript klaidų). Vietoje: `python -m unittest discover -s tests -v` (reikia `pip install playwright`).
 - Programėlėje: mygtukas ↻ (reikia GitHub rakto su teise „Actions: Read and write“ tik šiam repo; raktas saugomas tik telefone).
 - Ranka: **Actions → scrape → Run workflow** (galima nurodyti tik kai kurias parduotuves, pvz. `Šilas`).
@@ -153,7 +155,7 @@ Biedronkos prekių leidinio iškarpos saugomos šakoje `img` (leidinio paveiksl�
 
 - `index.html`, `manifest.webmanifest`, `icon.svg` – programėlė (PWA, galima „Įdiegti“ į telefono ekraną); `sw.js` – darbas be ryšio,
   naujos versijos ir pranešimai fone; `badge-96.png` – pranešimo ženkliukas.
-- `prices.json` – duomenys (generuojami automatiškai, ranka neredaguoti).
+- `prices.json` – duomenys (generuojami automatiškai, ranka neredaguoti); `recipes.json` – receptų knyga (redaguojama ranka).
 - `health_lt.json`, `health_pl.json` – rinkimo sveikata (kuria `scraper/health.py`; `hist` – prekių kiekis pagal dienas palyginimui).
 - `tests/` – testai ir duomenų failo patikra (`validate_data.py`).
 - `scraper/scrape.py` – rinkimas; `categories.py` – kategorijos; `stores.json` – parduotuvių nustatymai;
