@@ -1,43 +1,16 @@
 {
- "updated": "2026-12-29T06:36:38.526421+00:00",
+ "updated": "2026-12-30T06:39:01.345565+00:00",
  "cc": "PL",
  "watch_count": 0,
  "watch": [],
  "top": [
   {
-   "s": "Dino",
-   "name": "Kečupo traškučiai, 150g · Cheetos",
-   "price": 4.69,
-   "eur": 1.06,
-   "old": 7.49,
-   "off": 37,
-   "until": ""
-  },
-  {
-   "s": "Dino",
-   "name": "Traškučiai pica, 160g · Cheetos",
-   "price": 4.69,
-   "eur": 1.06,
-   "old": 7.49,
-   "off": 37,
-   "until": ""
-  },
-  {
-   "s": "Dino",
-   "name": "Traškučiai, 130g · Cheetos",
-   "price": 4.69,
-   "eur": 1.06,
-   "old": 7.49,
-   "off": 37,
-   "until": ""
-  },
-  {
-   "s": "Dino",
-   "name": "Braškės ir žemuogės sirupe 400, 160g · MK",
-   "price": 3.99,
-   "eur": 0.9,
-   "old": 5.49,
-   "off": 27,
+   "s": "Action",
+   "name": "Saldainiai golden, 150 g · Millenium Nuts",
+   "price": 8.95,
+   "eur": 2.02,
+   "old": 12.49,
+   "off": 28,
    "until": ""
   },
   {
@@ -48,7 +21,34 @@
    "old": 13.32,
    "off": 70,
    "until": "2027-01-02"
+  },
+  {
+   "s": "Kaufland",
+   "name": "Gold malta kava, 500 g · Jacobs",
+   "price": 17.99,
+   "eur": 4.06,
+   "old": 42.99,
+   "off": 58,
+   "until": "2026-12-30"
+  },
+  {
+   "s": "Dino",
+   "name": "Apelsinų sultys, 1l · Wosana",
+   "price": 1.99,
+   "eur": 0.45,
+   "old": 3.99,
+   "off": 50,
+   "until": ""
+  },
+  {
+   "s": "Dino",
+   "name": "Kabanosai, įvairių rūšių, 80, 105 g · Tarczyński",
+   "price": 3.39,
+   "eur": 0.76,
+   "old": 6.79,
+   "off": 50,
+   "until": "2027-01-05"
   }
  ],
- "say": "Stebimų prekių akcijose nėra. Geriausia šiandien: Kečupo traškučiai – Dino, 4,69 zlotų; Traškučiai pica – Dino, 4,69 zlotų."
+ "say": "Stebimų prekių akcijose nėra. Geriausia šiandien: Saldainiai golden – Action, 8,95 zlotų; Žarnokai (flaki) – Biedronka, 3,99 zlotų."
 }
