@@ -1,54 +1,54 @@
 {
- "updated": "2026-12-30T06:30:57.804489+00:00",
+ "updated": "2026-12-31T06:30:03.665687+00:00",
  "cc": "LT",
  "watch_count": 0,
  "watch": [],
  "top": [
   {
+   "s": "IKI",
+   "name": "Įrankiai desertams, aukso spalvos, 6 vnt./rink",
+   "price": 6.99,
+   "eur": 6.99,
+   "old": 19.99,
+   "off": 65,
+   "until": "2027-01-03"
+  },
+  {
+   "s": "IKI",
+   "name": "IKI šviežias viščiukas broileris, 1 kg",
+   "price": 2.49,
+   "eur": 2.49,
+   "old": 5.99,
+   "off": 58,
+   "until": "2026-12-31"
+  },
+  {
+   "s": "Lidl",
+   "name": "Spurga su baltu glaistu, 83 g",
+   "price": 0.99,
+   "eur": 0.99,
+   "old": 2.38,
+   "off": 58,
+   "until": "2027-01-03"
+  },
+  {
    "s": "Rimi",
-   "name": "Bulvės RIMI FIRM, 2 kg",
-   "price": 1.99,
-   "eur": 1.99,
-   "old": 3.99,
-   "off": 50,
+   "name": "Kavos pupelės MERRILD BARISTA CREMOSO, 1 kg",
+   "price": 14.29,
+   "eur": 14.29,
+   "old": 33.99,
+   "off": 58,
    "until": "2027-01-04"
   },
   {
    "s": "Rimi",
-   "name": "Antienos filė su prieskoniais KITCHEN ME, 170 g",
-   "price": 2.89,
-   "eur": 2.89,
-   "old": 4.99,
-   "off": 42,
-   "until": "2027-01-04"
-  },
-  {
-   "s": "Rimi",
-   "name": "Vytinta dešra ARGAL FUET, 90 g",
-   "price": 1.49,
-   "eur": 1.49,
-   "old": 2.49,
-   "off": 40,
-   "until": "2027-01-04"
-  },
-  {
-   "s": "Rimi",
-   "name": "Trijų prancūziškų sūrių rinkinys SAVEURS DE TERROIRS, 190 g",
-   "price": 4.99,
-   "eur": 4.99,
-   "old": 6.79,
-   "off": 27,
-   "until": "2027-01-04"
-  },
-  {
-   "s": "Rimi",
-   "name": "Mandarinai SINFONIA, 1,5 kg",
-   "price": 3.69,
-   "eur": 3.69,
-   "old": 4.99,
-   "off": 26,
+   "name": "Kavos pupelės MERRILD BARISTA ESPRESSO, 1 kg",
+   "price": 14.29,
+   "eur": 14.29,
+   "old": 33.99,
+   "off": 58,
    "until": "2027-01-04"
   }
  ],
- "say": "Stebimų prekių akcijose nėra. Geriausia šiandien: Bulvės RIMI FIRM – Rimi, 1,99 €; Antienos filė su prieskoniais KITCHEN ME – Rimi, 2,89 €."
+ "say": "Stebimų prekių akcijose nėra. Geriausia šiandien: Įrankiai desertams – IKI, 6,99 €; IKI šviežias viščiukas broileris – IKI, 2,49 €."
 }
