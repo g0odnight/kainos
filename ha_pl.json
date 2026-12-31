@@ -1,16 +1,16 @@
 {
- "updated": "2026-12-30T06:39:01.345565+00:00",
+ "updated": "2026-12-31T06:38:46.422719+00:00",
  "cc": "PL",
  "watch_count": 0,
  "watch": [],
  "top": [
   {
-   "s": "Action",
-   "name": "Saldainiai golden, 150 g · Millenium Nuts",
-   "price": 8.95,
-   "eur": 2.02,
-   "old": 12.49,
-   "off": 28,
+   "s": "Dino",
+   "name": "Gazuotas gėrimas, įvairių rūšių, 330 ml",
+   "price": 2.69,
+   "eur": 0.61,
+   "old": 3.99,
+   "off": 33,
    "until": ""
   },
   {
@@ -26,10 +26,10 @@
    "s": "Kaufland",
    "name": "Gold malta kava, 500 g · Jacobs",
    "price": 17.99,
-   "eur": 4.06,
+   "eur": 4.05,
    "old": 42.99,
    "off": 58,
-   "until": "2026-12-30"
+   "until": "2027-01-06"
   },
   {
    "s": "Dino",
@@ -50,5 +50,5 @@
    "until": "2027-01-05"
   }
  ],
- "say": "Stebimų prekių akcijose nėra. Geriausia šiandien: Saldainiai golden – Action, 8,95 zlotų; Žarnokai (flaki) – Biedronka, 3,99 zlotų."
+ "say": "Stebimų prekių akcijose nėra. Geriausia šiandien: Gazuotas gėrimas – Dino, 2,69 zlotų; Žarnokai (flaki) – Biedronka, 3,99 zlotų."
 }
