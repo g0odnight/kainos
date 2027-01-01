@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-31T06:30:03.665687+00:00",
+ "updated": "2027-01-01T06:30:12.546751+00:00",
  "cc": "LT",
  "watch_count": 0,
  "watch": [],
@@ -12,15 +12,6 @@
    "old": 19.99,
    "off": 65,
    "until": "2027-01-03"
-  },
-  {
-   "s": "IKI",
-   "name": "IKI šviežias viščiukas broileris, 1 kg",
-   "price": 2.49,
-   "eur": 2.49,
-   "old": 5.99,
-   "off": 58,
-   "until": "2026-12-31"
   },
   {
    "s": "Lidl",
@@ -41,14 +32,23 @@
    "until": "2027-01-04"
   },
   {
-   "s": "Rimi",
-   "name": "Kavos pupelės MERRILD BARISTA ESPRESSO, 1 kg",
-   "price": 14.29,
-   "eur": 14.29,
-   "old": 33.99,
-   "off": 58,
-   "until": "2027-01-04"
+   "s": "IKI",
+   "name": "Švieži RUMŠIŠKIŲ PAUKŠTYNO broilerių sparneliai, 500 g",
+   "price": 1.29,
+   "eur": 1.29,
+   "old": 2.89,
+   "off": 55,
+   "until": "2027-01-03"
+  },
+  {
+   "s": "IKI",
+   "name": "ŽEMAITIJOS saldžios grietinėlės sviestas, 82 % rieb, 200 g",
+   "price": 1.29,
+   "eur": 1.29,
+   "old": 2.89,
+   "off": 55,
+   "until": "2027-01-03"
   }
  ],
- "say": "Stebimų prekių akcijose nėra. Geriausia šiandien: Įrankiai desertams – IKI, 6,99 €; IKI šviežias viščiukas broileris – IKI, 2,49 €."
+ "say": "Stebimų prekių akcijose nėra. Geriausia šiandien: Įrankiai desertams – IKI, 6,99 €; Spurga su baltu glaistu – Lidl, 0,99 €."
 }
