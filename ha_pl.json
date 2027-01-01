@@ -1,54 +1,54 @@
 {
- "updated": "2026-12-31T06:38:46.422719+00:00",
+ "updated": "2027-01-01T06:38:56.638976+00:00",
  "cc": "PL",
  "watch_count": 0,
  "watch": [],
  "top": [
   {
    "s": "Dino",
-   "name": "Gazuotas gėrimas, įvairių rūšių, 330 ml",
-   "price": 2.69,
-   "eur": 0.61,
-   "old": 3.99,
-   "off": 33,
+   "name": "Spurga su kakavos glajumi, 54g · Stokson",
+   "price": 0.89,
+   "eur": 0.2,
+   "old": 1.59,
+   "off": 44,
    "until": ""
   },
   {
-   "s": "Biedronka",
-   "name": "Žarnokai (flaki), sultinyje, Zamoscio 2, 200 g · Nasze Smaki",
-   "price": 3.99,
-   "eur": 0.9,
-   "old": 13.32,
-   "off": 70,
-   "until": "2027-01-02"
+   "s": "Kaufland",
+   "name": "Auksinis sūris, 100 g · Mlekpol Mazur",
+   "price": 2.29,
+   "eur": 0.52,
+   "old": 3.79,
+   "off": 40,
+   "until": "2027-01-06"
   },
   {
    "s": "Kaufland",
-   "name": "Gold malta kava, 500 g · Jacobs",
-   "price": 17.99,
-   "eur": 4.05,
-   "old": 42.99,
-   "off": 58,
+   "name": "Rūkyta lašiša, 100 g · Connoisseur",
+   "price": 10.99,
+   "eur": 2.47,
+   "old": 15.79,
+   "off": 30,
    "until": "2027-01-06"
   },
   {
    "s": "Dino",
-   "name": "Apelsinų sultys, 1l · Wosana",
-   "price": 1.99,
-   "eur": 0.45,
-   "old": 3.99,
-   "off": 50,
+   "name": "Malta kava, 750 g · Finezja Prima",
+   "price": 29.99,
+   "eur": 6.74,
+   "old": 39.99,
+   "off": 25,
    "until": ""
   },
   {
    "s": "Dino",
-   "name": "Kabanosai, įvairių rūšių, 80, 105 g · Tarczyński",
-   "price": 3.39,
-   "eur": 0.76,
-   "old": 6.79,
-   "off": 50,
-   "until": "2027-01-05"
+   "name": "Graikinė žuvis, 500 g · Seko",
+   "price": 6.95,
+   "eur": 1.56,
+   "old": 8.99,
+   "off": 23,
+   "until": ""
   }
  ],
- "say": "Stebimų prekių akcijose nėra. Geriausia šiandien: Gazuotas gėrimas – Dino, 2,69 zlotų; Žarnokai (flaki) – Biedronka, 3,99 zlotų."
+ "say": "Stebimų prekių akcijose nėra. Geriausia šiandien: Spurga su kakavos glajumi – Dino, 0,89 zlotų; Auksinis sūris – Kaufland, 2,29 zlotų."
 }
