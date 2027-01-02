@@ -1,0 +1,2097 @@
+Masło ekstra 82% Mleczna Polana
+30% TANIEJ
+CENA Z POLOKARTĄ PRZY ZAKUPIE 3 SZT.
+349 /SZT.
+CENA REGULARNA: 4.99
+[ids] product_8603082 app __layout __nuxt
+
+----
+Mandarynka
+40% TANIEJ
+Z POLOKARTĄ
+599 /KG
+CENA REGULARNA: 9.99
+[ids] product_8603081 app __layout __nuxt
+
+----
+Pasta Colgate Total do zębów sort
+27% TANIEJ
+Z POLOKARTĄ
+799 /SZT.
+CENA REGULARNA: 10.99
+[ids] product_8603080 app __layout __nuxt
+
+----
+Chipsy Pringles Original
+27% TANIEJ
+Z POLOKARTĄ
+799 /SZT.
+CENA REGULARNA: 10.99
+[ids] product_8603079 app __layout __nuxt
+
+----
+Żel Old Spice pod prysznic sort
+25% TANIEJ
+Z POLOKARTĄ
+1499 /SZT.
+CENA REGULARNA: 19.99
+[ids] product_8603078 app __layout __nuxt
+
+----
+Mydło w płynie Luksja zapas
+29% TANIEJ
+Z POLOKARTĄ
+599 /SZT.
+CENA REGULARNA: 8.49
+[ids] product_8603077 app __layout __nuxt
+
+----
+Sałatka tuńczyk z kuskusem mix
+25% TANIEJ
+Z POLOKARTĄ
+599 /SZT.
+CENA REGULARNA: 7.99
+[ids] product_8603076 app __layout __nuxt
+
+----
+Zapiekanka Virtu z szynk./piecz.mix
+28% TANIEJ
+Z POLOKARTĄ
+499 /SZT.
+CENA REGULARNA: 6.99
+[ids] product_8603075 app __layout __nuxt
+
+----
+Zaczarowany Ogród miód wielokwiat.
+14% TANIEJ
+Z POLOKARTĄ
+1199 /SZT.
+CENA REGULARNA: 13.99
+[ids] product_8603074 app __layout __nuxt
+
+----
+Lanna ręcznik papierowy 3W 350list.
+25% TANIEJ
+Z POLOKARTĄ
+899 /SZT.
+CENA REGULARNA: 11.99
+[ids] product_8603073 app __layout __nuxt
+
+----
+Lanna Papier Toaletowy Rumiankowy 3w
+22% TANIEJ
+Z POLOKARTĄ
+699 /OPAK.
+CENA REGULARNA: 8.99
+[ids] product_8603072 app __layout __nuxt
+
+----
+Brzuszki z łososia Rybhand
+25% TANIEJ
+Z POLOKARTĄ
+2990 /KG
+CENA REGULARNA: 39.90
+[ids] product_8603071 app __layout __nuxt
+
+----
+Odplamiacz lub Wybielacz Pollena Nasza
+20% TANIEJ
+Z POLOKARTĄ
+799 /SZT.
+CENA REGULARNA: 9.99
+[ids] product_8603070 app __layout __nuxt
+
+----
+Płyn Domestos Zero kamienia sort
+36% TANIEJ
+Z POLOKARTĄ
+1199 /SZT.
+CENA REGULARNA: 18.99
+[ids] product_8603069 app __layout __nuxt
+
+----
+Na Szlaku Smaku Ketchup Łagodny lub Pikantny
+30% TANIEJ
+Z POLOKARTĄ
+349 /SZT.
+CENA REGULARNA: 4.99
+[ids] product_8603067 app __layout __nuxt
+
+----
+Oliwa MK Olio di Sansa di oliva
+20% TANIEJ
+Z POLOKARTĄ
+1999 /SZT.
+CENA REGULARNA: 24.99
+[ids] product_8603066 app __layout __nuxt
+
+----
+DTK karma dla psa sort
+36% TANIEJ
+Z POLOKARTĄ
+1149 /SZT.
+CENA REGULARNA: 17.99
+[ids] product_8603065 app __layout __nuxt
+
+----
+Udrażniacz Kret do rur sort
+25% TANIEJ
+Z POLOKARTĄ
+1299 /SZT.
+CENA REGULARNA: 17.49
+[ids] product_8603064 app __layout __nuxt
+
+----
+Pomidor malinowy
+21% TANIEJ
+1499 /KG
+[ids] product_8603044 app __layout __nuxt
+
+----
+Łopatka wieprzowa bez kości
+31% TANIEJ
+999 /KG
+[ids] product_8603043 app __layout __nuxt
+
+----
+Ćwiartka z kurcząt
+25% TANIEJ
+599 /KG
+[ids] product_8603042 app __layout __nuxt
+
+----
+Kawa mielona MK Cafe Premium
+40% TANIEJ
+1499 /SZT.
+[ids] product_8603040 app __layout __nuxt
+
+----
+Baleron
+33% TANIEJ
+1999 /KG
+[ids] product_8603039 app __layout __nuxt
+
+----
+Ogórek szklarniowy
+SUPERCENA
+349 /SZT.
+[ids] product_8603038 app __layout __nuxt
+
+----
+Napój gazowany Pepsi Cola
+2+1 GRATIS
+619 /SZT.
+[ids] product_8603037 app __layout __nuxt
+
+----
+Jaja M od kur z wolnego wybiegu Marysia
+27% TANIEJ
+PRZY ZAKUPIE 2 SZT.
+799 /OPAK.
+CENA REGULARNA: 10.99
+[ids] product_8603036 app __layout __nuxt
+
+----
+Płyn Softlan do płukania niebieski
+38% TANIEJ
+PRZY ZAKUPIE 2 SZT.
+799 /SZT.
+CENA REGULARNA: 12.99
+[ids] product_8603035 app __layout __nuxt
+
+----
+Spray Cillit Bang zero kamienia
+1+1 GRATIS
+1999 /SZT.
+[ids] product_8603034 app __layout __nuxt
+
+----
+Wafle Mega Grześki kakaowe w czek.
+2+1 GRATIS
+269 /SZT.
+[ids] product_8603033 app __layout __nuxt
+
+----
+Ziemniaki jadalne luz
+149 /KG
+[ids] product_8603031 app __layout __nuxt
+
+----
+Włoszczyzna pęczek
+999 /SZT.
+[ids] product_8603030 app __layout __nuxt
+
+----
+Sałata lodowa
+499 /SZT.
+[ids] product_8603029 app __layout __nuxt
+
+----
+Pomelo
+699 /SZT.
+[ids] product_8603028 app __layout __nuxt
+
+----
+Pomarańcze
+599 /KG
+[ids] product_8603027 app __layout __nuxt
+
+----
+Kiwi sztuka
+149 /SZT.
+[ids] product_8603026 app __layout __nuxt
+
+----
+Kapusta pekińska
+499 /KG
+[ids] product_8603025 app __layout __nuxt
+
+----
+Kapusta na gołąbki luz
+499 /KG
+[ids] product_8603024 app __layout __nuxt
+
+----
+Jabłko Gala +65 mm
+399 /KG
+[ids] product_8603023 app __layout __nuxt
+
+----
+Jabłko Jonagold + 70 mm
+399 /KG
+[ids] product_8603022 app __layout __nuxt
+
+----
+Jabłko Ligol +70 mm
+399 /KG
+[ids] product_8603021 app __layout __nuxt
+
+----
+Jabłko Szampion +70mm
+399 /KG
+[ids] product_8603020 app __layout __nuxt
+
+----
+Gruszka Konferencja luz
+699 /KG
+[ids] product_8603019 app __layout __nuxt
+
+----
+Czosnek sztuka
+199 /SZT.
+[ids] product_8603018 app __layout __nuxt
+
+----
+Cytryna
+699 /KG
+[ids] product_8603017 app __layout __nuxt
+
+----
+Borówka amerykańska 250g
+1499 /SZT.
+[ids] product_8603016 app __layout __nuxt
+
+----
+Bataty luz
+799 /KG
+[ids] product_8603015 app __layout __nuxt
+
+----
+Avocado sztuka
+399 /SZT.
+[ids] product_8603014 app __layout __nuxt
+
+----
+Golonka z indyka
+1499 /KG
+[ids] product_8603013 app __layout __nuxt
+
+----
+Skrzydła z kurcząt
+699 /KG
+[ids] product_8603012 app __layout __nuxt
+
+----
+Filet z piersi kurczaka
+1799 /KG
+[ids] product_8603011 app __layout __nuxt
+
+----
+Indyk z żurawiną 400g
+1699 /SZT.
+[ids] product_8603010 app __layout __nuxt
+
+----
+Rosół drobiowy wolno gotowany 600g
+1499 /SZT.
+[ids] product_8603009 app __layout __nuxt
+
+----
+Nogi z kurczaka zagrod. wolno gotowana
+1999 /SZT.
+[ids] product_8603008 app __layout __nuxt
+
+----
+Potrawka z indyka w sosie śmiet.400g
+1499 /SZT.
+[ids] product_8603007 app __layout __nuxt
+
+----
+Udziec wołowy
+5999 /KG
+[ids] product_8603006 app __layout __nuxt
+
+----
+Ligawa wołowa
+6999 /KG
+[ids] product_8603005 app __layout __nuxt
+
+----
+KWAD.FORMA Z UCHW.FRYT.BEZTŁ.22X21X7,5
+2999 /SZT.
+[ids] product_8602988 app __layout __nuxt
+
+----
+BRYTFANNA ZARO KWAD.20x17x6CM 1L
+1999 /SZT.
+[ids] product_8602987 app __layout __nuxt
+
+----
+Marysia papier do pieczenia 30 ark.
+DRUGI PRODUKT 50% TANIEJ
+669 /OPAK.
+[ids] product_8602986 app __layout __nuxt
+
+----
+Zupa pomidorowa Pan Pomidor 400g
+649 /SZT.
+[ids] product_8602985 app __layout __nuxt
+
+----
+Zupa ogórkowa Pan Pomidor 400g
+649 /SZT.
+[ids] product_8602984 app __layout __nuxt
+
+----
+Sał. Bracia Urbanek czerw kap 690g/420g
+PRZY ZAKUPIE 2 SZT.
+399 /SZT.
+CENA REGULARNA: 5.99
+[ids] product_8602981 app __layout __nuxt
+
+----
+Zaczarowany Ogród zupa kalafiorowa 450g
+DRUGI PRODUKT 40% TANIEJ
+349 /SZT.
+[ids] product_8602980 app __layout __nuxt
+
+----
+Kawa Tchibo Eduscho Family rozp. 200g
+2175 /SZT.
+[ids] product_8602978 app __layout __nuxt
+
+----
+Kawa Tchibo Eduscho Family mielona 500g
+2175 /SZT.
+[ids] product_8602977 app __layout __nuxt
+
+----
+Herbatka Zielnik Polski kwiat głogu20x2g
+DRUGI PRODUKT 50% TANIEJ
+599 /OPAK.
+[ids] product_8602976 app __layout __nuxt
+
+----
+Herbatka Zielnik Polski Lipa 20x1,2g
+DRUGI PRODUKT 50% TANIEJ
+599 /OPAK.
+[ids] product_8602975 app __layout __nuxt
+
+----
+Herbatka Zielnik Polski morwa 20x2g
+DRUGI PRODUKT 50% TANIEJ
+599 /OPAK.
+[ids] product_8602974 app __layout __nuxt
+
+----
+Herbatka Zielnik Polski czystek 20x2g
+DRUGI PRODUKT 50% TANIEJ
+699 /OPAK.
+[ids] product_8602973 app __layout __nuxt
+
+----
+Herbatka Zielnik Polski skrzyp 20x1,8g
+DRUGI PRODUKT 50% TANIEJ
+599 /OPAK.
+[ids] product_8602972 app __layout __nuxt
+
+----
+Herbatka Zielnik Polski dziuraw 20x1,5g
+DRUGI PRODUKT 50% TANIEJ
+599 /OPAK.
+[ids] product_8602971 app __layout __nuxt
+
+----
+Herbatka ZielnikPolski Mięta 20tbx2g
+DRUGI PRODUKT 50% TANIEJ
+499 /OPAK.
+[ids] product_8602970 app __layout __nuxt
+
+----
+Herb Zielnik Polski melisa z pigwą 20x2g
+DRUGI PRODUKT 50% TANIEJ
+599 /OPAK.
+[ids] product_8602968 app __layout __nuxt
+
+----
+Herbatka Zielnik Polski Pokrzywa 20x1,5g
+DRUGI PRODUKT 50% TANIEJ
+499 /OPAK.
+[ids] product_8602967 app __layout __nuxt
+
+----
+Herbatka ZielnikPolski Melisa 20tbx2g
+DRUGI PRODUKT 50% TANIEJ
+499 /OPAK.
+[ids] product_8602965 app __layout __nuxt
+
+----
+Herbatka ZielnikPolski Rumianek20tbx1,5g
+DRUGI PRODUKT 50% TANIEJ
+499 /OPAK.
+[ids] product_8602964 app __layout __nuxt
+
+----
+Herbatka Zielnik Polski Szałwia 20x1,2g
+DRUGI PRODUKT 50% TANIEJ
+499 /OPAK.
+[ids] product_8602963 app __layout __nuxt
+
+----
+Herbatka Zielnik Polski ostropest 20x2g
+DRUGI PRODUKT 50% TANIEJ
+599 /OPAK.
+[ids] product_8602962 app __layout __nuxt
+
+----
+Przekąska Bruschetta Maretti warzywa 70g
+PRZY ZAKUPIE 2 SZT.
+299 /SZT.
+CENA REGULARNA: 4.39
+[ids] product_8602961 app __layout __nuxt
+
+----
+Przekąska Bruschetta Maretti pizza 70g
+PRZY ZAKUPIE 2 SZT.
+299 /SZT.
+CENA REGULARNA: 4.39
+[ids] product_8602960 app __layout __nuxt
+
+----
+Przekąska Bruschetta Maretti śm-ceb 70g
+PRZY ZAKUPIE 2 SZT.
+299 /SZT.
+CENA REGULARNA: 4.39
+[ids] product_8602959 app __layout __nuxt
+
+----
+Kisiel Słodka Chwila sm.tru.z owoc.31,5g
+2+1 GRATIS
+189 /SZT.
+[ids] product_8602958 app __layout __nuxt
+
+----
+Kisiel Słodka Chwila sm. ow. leśne 31,5g
+2+1 GRATIS
+189 /SZT.
+[ids] product_8602957 app __layout __nuxt
+
+----
+Kisiel Słodka Chwila sm. poziomkowy31,5g
+2+1 GRATIS
+189 /SZT.
+[ids] product_8602956 app __layout __nuxt
+
+----
+Kisiel Słodka Chwila mango-ananas 32g
+2+1 GRATIS
+189 /SZT.
+[ids] product_8602955 app __layout __nuxt
+
+----
+Kisiel Słodka Chwila sm. morelowy 30g
+2+1 GRATIS
+189 /SZT.
+[ids] product_8602954 app __layout __nuxt
+
+----
+Kisiel Słodka Chwila sm. truskawkowy 30g
+2+1 GRATIS
+189 /SZT.
+[ids] product_8602953 app __layout __nuxt
+
+----
+Kisiel Słodka Chwila sm. jabłkowy 30g
+2+1 GRATIS
+189 /SZT.
+[ids] product_8602952 app __layout __nuxt
+
+----
+Kisiel Słodka Chwila cytrynowy 30g
+2+1 GRATIS
+189 /SZT.
+[ids] product_8602951 app __layout __nuxt
+
+----
+Kisiel Słodka Chwila malin.z owocam31,5g
+2+1 GRATIS
+189 /SZT.
+[ids] product_8602950 app __layout __nuxt
+
+----
+Kisiel Słodka Chwila żurawinowy 32,5g
+2+1 GRATIS
+189 /SZT.
+[ids] product_8602949 app __layout __nuxt
+
+----
+Kisiel Słodka Chwila trusk-kiwi z owo32g
+2+1 GRATIS
+189 /SZT.
+[ids] product_8602948 app __layout __nuxt
+
+----
+Kisiel Słodka Chwila malina-żurawina 32g
+2+1 GRATIS
+189 /SZT.
+[ids] product_8602947 app __layout __nuxt
+
+----
+Kisiel Słodka Chwila malinowy 30g
+2+1 GRATIS
+189 /SZT.
+[ids] product_8602945 app __layout __nuxt
+
+----
+Kisiel Słodka Chwila Gabi borówka 29g
+2+1 GRATIS
+189 /SZT.
+[ids] product_8602943 app __layout __nuxt
+
+----
+Kisiel Słodka Chwila Minionki jagoda 29g
+2+1 GRATIS
+179 /SZT.
+[ids] product_8602938 app __layout __nuxt
+
+----
+Kisiel Słodka Chwila Minionki banan 29g
+2+1 GRATIS
+179 /SZT.
+[ids] product_8602937 app __layout __nuxt
+
+----
+Pizza Feliciana Salame 320g
+999 /SZT.
+[ids] product_8602936 app __layout __nuxt
+
+----
+Pizza Feliciana Speciale 335g
+999 /SZT.
+[ids] product_8602935 app __layout __nuxt
+
+----
+Pizza Dr.Oetker Feliciana Quatt.For.325g
+999 /SZT.
+[ids] product_8602934 app __layout __nuxt
+
+----
+Balsam do mycia naczyń DIX sensit. 900ml
+PRZY ZAKUPIE 2 SZT.
+459 /SZT.
+CENA REGULARNA: 5.99
+[ids] product_8602933 app __layout __nuxt
+
+----
+Żel do mycia naczyń DIX wiśnia 900ml
+PRZY ZAKUPIE 2 SZT.
+459 /SZT.
+CENA REGULARNA: 5.99
+[ids] product_8602932 app __layout __nuxt
+
+----
+Tabletki do WC Tytan Power 16 x 20g
+899 /SZT.
+[ids] product_8602931 app __layout __nuxt
+
+----
+Sielanka miesz. ciastek kruchych 670g
+DRUGI PRODUKT 70% TANIEJ
+1599 /SZT.
+[ids] product_8602930 app __layout __nuxt
+
+----
+Sielanka Wafle Mini cytr.pol. Kakao.500g
+DRUGI PRODUKT 70% TANIEJ
+1499 /SZT.
+[ids] product_8602929 app __layout __nuxt
+
+----
+Sielanka Ciastka nadz.mal.z pol.kak.500g
+DRUGI PRODUKT 70% TANIEJ
+1299 /SZT.
+[ids] product_8602928 app __layout __nuxt
+
+----
+Sielanka kruche ciast.wanil.z cukrem500g
+DRUGI PRODUKT 70% TANIEJ
+999 /SZT.
+[ids] product_8602927 app __layout __nuxt
+
+----
+Sielanka ciast.nadz. szarlotki jabł.500g
+DRUGI PRODUKT 70% TANIEJ
+999 /SZT.
+[ids] product_8602926 app __layout __nuxt
+
+----
+Sielanka ciastka kruche maślane 500g
+DRUGI PRODUKT 70% TANIEJ
+999 /SZT.
+[ids] product_8602925 app __layout __nuxt
+
+----
+Sielanka Ciastka z nadz. wiśniowym 500g
+DRUGI PRODUKT 70% TANIEJ
+999 /SZT.
+[ids] product_8602924 app __layout __nuxt
+
+----
+Sielanka cias.maślane ringi 3%masła 500g
+DRUGI PRODUKT 70% TANIEJ
+999 /SZT.
+[ids] product_8602923 app __layout __nuxt
+
+----
+Sielanka ciast.nadziew. jagodzianki 500g
+DRUGI PRODUKT 70% TANIEJ
+999 /SZT.
+[ids] product_8602922 app __layout __nuxt
+
+----
+Sielanka ciast.kr.twist z nadz.czek.500g
+DRUGI PRODUKT 70% TANIEJ
+1299 /SZT.
+[ids] product_8602921 app __layout __nuxt
+
+----
+Sielanka ciastka owsiane z pol.toffi500g
+DRUGI PRODUKT 70% TANIEJ
+1199 /SZT.
+[ids] product_8602920 app __layout __nuxt
+
+----
+Żel Ziaja p/prysz.mięta/pigwa sort 500ml
+PRZY ZAKUPIE 2 SZT.
+799 /SZT.
+CENA REGULARNA: 11.49
+[ids] product_8602919 app __layout __nuxt
+
+----
+Wieprz.krucha550g wol.got.
+1499 /SZT.
+[ids] product_8602918 app __layout __nuxt
+
+----
+Krakersy Lajkonik Mini Solone 100g
+PRZY ZAKUPIE 2 SZT.
+399 /SZT.
+CENA REGULARNA: 5.99
+[ids] product_8602914 app __layout __nuxt
+
+----
+Mini krakersy ser cebulka 100g
+PRZY ZAKUPIE 2 SZT.
+399 /SZT.
+CENA REGULARNA: 5.99
+[ids] product_8602913 app __layout __nuxt
+
+----
+Wkłady do air fryer 23cm/ 50szt
+699 /OPAK.
+[ids] product_8602912 app __layout __nuxt
+
+----
+Wkłady air fryer 16cm/ 50szt
+499 /OPAK.
+[ids] product_8602911 app __layout __nuxt
+
+----
+Pasta La Vista Capelli d' Angelo 400 g
+DRUGI PRODUKT 50% TANIEJ
+499 /SZT.
+[ids] product_8602901 app __layout __nuxt
+
+----
+PastaLaVista Makaron Orzo jajeczny 250 g
+DRUGI PRODUKT 50% TANIEJ
+299 /SZT.
+[ids] product_8602900 app __layout __nuxt
+
+----
+Szampon do włosów Fructis sort 400ml
+1299 /SZT.
+[ids] product_8602899 app __layout __nuxt
+
+----
+Baton Knoppers Orzechowy 40g
+2+1 GRATIS
+339 /SZT.
+[ids] product_8602898 app __layout __nuxt
+
+----
+Baton Knoppers Kokosowy 40g
+2+1 GRATIS
+339 /SZT.
+[ids] product_8602897 app __layout __nuxt
+
+----
+Baton Knoppers orzechowy Dark 40g
+2+1 GRATIS
+339 /SZT.
+[ids] product_8602896 app __layout __nuxt
+
+----
+Baton Knoppers Orzeszki Ziemne 40g
+2+1 GRATIS
+339 /SZT.
+[ids] product_8602895 app __layout __nuxt
+
+----
+Cukierki Astra cytruski 9kg luz
+2590 /KG
+[ids] product_8602894 app __layout __nuxt
+
+----
+Maszynka Gillette 3 ostrza sort 1szt
+PRZY ZAKUPIE 2 SZT.
+599 /SZT.
+CENA REGULARNA: 7.49
+[ids] product_8602893 app __layout __nuxt
+
+----
+Ciastka Biscoff z kremem Biscoff 110g
+469 /SZT.
+[ids] product_8602892 app __layout __nuxt
+
+----
+Ciastka Biscoff z kremem waniliowym 110g
+469 /SZT.
+[ids] product_8602891 app __layout __nuxt
+
+----
+Herbata Dilmah czarna Premium 100x2g
+1499 /OPAK.
+[ids] product_8602890 app __layout __nuxt
+
+----
+Sękacz Wisła orzechowy 32g
+2+1 GRATIS
+229 /SZT.
+[ids] product_8602889 app __layout __nuxt
+
+----
+Sękacz Wisła kakaowy w czekoladzie 32g
+2+1 GRATIS
+229 /SZT.
+[ids] product_8602888 app __layout __nuxt
+
+----
+Baton Sękacz Wisła z adwokatem 32g
+2+1 GRATIS
+229 /SZT.
+[ids] product_8602887 app __layout __nuxt
+
+----
+Woda Cisowianka gazowana 1,5L
+8+4 GRATIS
+279 /SZT.
+[ids] product_8602883 app __layout __nuxt
+
+----
+Woda Cisowianka lekko gazowana 1,5L
+8+4 GRATIS
+279 /SZT.
+[ids] product_8602882 app __layout __nuxt
+
+----
+Woda Cisowianka niegazowana 1,5L
+8+4 GRATIS
+279 /SZT.
+[ids] product_8602881 app __layout __nuxt
+
+----
+Sielanka wafle z kremem kakaowym 450g
+DRUGI PRODUKT 70% TANIEJ
+799 /SZT.
+[ids] product_8602880 app __layout __nuxt
+
+----
+Sielanka wafle z kremem śmietankowym450g
+DRUGI PRODUKT 70% TANIEJ
+799 /SZT.
+[ids] product_8602879 app __layout __nuxt
+
+----
+Serek Piątnica wiej.wysokobiałkowy 200g
+PRZY ZAKUPIE 2 SZT.
+299 /SZT.
+CENA REGULARNA: 3.99
+[ids] product_8602878 app __layout __nuxt
+
+----
+Twaróg Wiejski półtłusty klinek 250g
+PRZY ZAKUPIE 2 SZT.
+499 /SZT.
+CENA REGULARNA: 5.99
+[ids] product_8602877 app __layout __nuxt
+
+----
+Jogurt Piątnica Skyr sort. 150g
+PRZY ZAKUPIE 4 SZT.
+249 /SZT.
+CENA REGULARNA: 3.79
+[ids] product_8602876 app __layout __nuxt
+
+----
+Jogurt Piątnica Skyr waniliowy 150g
+PRZY ZAKUPIE 4 SZT.
+249 /SZT.
+CENA REGULARNA: 3.79
+[ids] product_8602875 app __layout __nuxt
+
+----
+Serek Piątnica hom.trusk./wanil.mix 150g
+PRZY ZAKUPIE 2 SZT.
+259 /SZT.
+CENA REGULARNA: 3.39
+[ids] product_8602873 app __layout __nuxt
+
+----
+Serek Piątnica homogenizowany mix150g
+PRZY ZAKUPIE 2 SZT.
+259 /SZT.
+CENA REGULARNA: 3.39
+[ids] product_8602872 app __layout __nuxt
+
+----
+Pasta Seko jajeczna 80g
+PRZY ZAKUPIE 2 SZT.
+199 /SZT.
+CENA REGULARNA: 2.99
+[ids] product_8602871 app __layout __nuxt
+
+----
+Pasta Seko tuńczykowa 80g
+PRZY ZAKUPIE 2 SZT.
+199 /SZT.
+CENA REGULARNA: 2.99
+[ids] product_8602870 app __layout __nuxt
+
+----
+Pasta Seko łososiowa 80g
+PRZY ZAKUPIE 2 SZT.
+199 /SZT.
+CENA REGULARNA: 2.99
+[ids] product_8602869 app __layout __nuxt
+
+----
+Pasta Seko makrelowa 80g
+PRZY ZAKUPIE 2 SZT.
+199 /SZT.
+CENA REGULARNA: 2.99
+[ids] product_8602868 app __layout __nuxt
+
+----
+Mleczna Polana ser edamski kostka 250g
+PRZY ZAKUPIE 2 SZT.
+649 /SZT.
+CENA REGULARNA: 8.49
+[ids] product_8602867 app __layout __nuxt
+
+----
+Mleczna Polana ser gouda w kostce 250g
+PRZY ZAKUPIE 2 SZT.
+649 /SZT.
+CENA REGULARNA: 8.49
+[ids] product_8602866 app __layout __nuxt
+
+----
+Mix sałat Rześki 180g
+499 /OPAK.
+[ids] product_8602865 app __layout __nuxt
+
+----
+Mix sałat Popularny 200g
+499 /OPAK.
+[ids] product_8602864 app __layout __nuxt
+
+----
+Szynkowa extra max.1,5kg
+2299 /KG
+[ids] product_8602863 app __layout __nuxt
+
+----
+Ser Serenada Babumi Spolmlek 5kg
+2790 /KG
+[ids] product_8602862 app __layout __nuxt
+
+----
+Waniliowa rurka 75g
+PRZY ZAKUPIE 2 SZT.
+199 /SZT.
+CENA REGULARNA: 2.99
+[ids] product_8602861 app __layout __nuxt
+
+----
+Master Fish paluszki z dorsza 300g
+DRUGI PRODUKT 40% TANIEJ
+1999 /SZT.
+[ids] product_8602860 app __layout __nuxt
+
+----
+Go tove naleśniki z serem 400g
+PRZY ZAKUPIE 2 SZT.
+599 /SZT.
+CENA REGULARNA: 7.99
+[ids] product_8602859 app __layout __nuxt
+
+----
+Go tove naleśniki z jabłkiem 400g
+PRZY ZAKUPIE 2 SZT.
+599 /SZT.
+CENA REGULARNA: 7.99
+[ids] product_8602858 app __layout __nuxt
+
+----
+Jogurt Bakoma naturalny gęsty 370g
+PRZY ZAKUPIE 2 SZT.
+319 /SZT.
+CENA REGULARNA: 3.99
+[ids] product_8602857 app __layout __nuxt
+
+----
+Bułka twarogowa ze skyrem 90g
+139 /SZT.
+[ids] product_8602855 app __layout __nuxt
+
+----
+Mleko Wypasione UHT 2% 1L
+PRZY ZAKUPIE 3 SZT.
+299 /SZT.
+CENA REGULARNA: 4.29
+[ids] product_8602854 app __layout __nuxt
+
+----
+Serek Łaciaty mix 135g
+PRZY ZAKUPIE 3 SZT.
+299 /SZT.
+CENA REGULARNA: 3.99
+[ids] product_8602853 app __layout __nuxt
+
+----
+Ser Mlekpol z kolna plastry 400g
+PRZY ZAKUPIE 2 SZT.
+999 /SZT.
+CENA REGULARNA: 15.99
+[ids] product_8602852 app __layout __nuxt
+
+----
+Mleko świeże Łaciate 2% 1l
+PRZY ZAKUPIE 2 SZT.
+339 /SZT.
+CENA REGULARNA: 3.85
+[ids] product_8602851 app __layout __nuxt
+
+----
+Go Tove pielmieni 450g
+DRUGI PRODUKT 40% TANIEJ
+1099 /SZT.
+[ids] product_8602848 app __layout __nuxt
+
+----
+Frytki Aviko Zig Zag 0,75kg
+699 /SZT.
+[ids] product_8602842 app __layout __nuxt
+
+----
+Napój gazowany Pepsi Max 0,85l
+2+1 GRATIS
+619 /SZT.
+[ids] product_8602834 app __layout __nuxt
+
+----
+Napój gazowany Mirinda 0,85l
+2+1 GRATIS
+619 /SZT.
+[ids] product_8602832 app __layout __nuxt
+
+----
+Napój gazowany 7up 0,85l
+2+1 GRATIS
+619 /SZT.
+[ids] product_8602831 app __layout __nuxt
+
+----
+Napój gazowany Pepsi Max DRS 0,85l
+2+1 GRATIS
+619 /SZT.
+[ids] product_8602828 app __layout __nuxt
+
+----
+Marysia kasza grycz. prażona cała 4x100g
+DRUGI PRODUKT 50% TANIEJ
+299 /SZT.
+[ids] product_8602823 app __layout __nuxt
+
+----
+Marysia kasza wiejska gruba 4x100g
+DRUGI PRODUKT 50% TANIEJ
+189 /SZT.
+[ids] product_8602822 app __layout __nuxt
+
+----
+Marysia kasza bulgur 4x100g
+DRUGI PRODUKT 50% TANIEJ
+349 /SZT.
+[ids] product_8602821 app __layout __nuxt
+
+----
+Marysia kasza jęcz. perłowa gruba 4x100g
+DRUGI PRODUKT 50% TANIEJ
+249 /SZT.
+[ids] product_8602820 app __layout __nuxt
+
+----
+Marysia kasza jęczmienna wiejska 1kg
+DRUGI PRODUKT 50% TANIEJ
+299 /SZT.
+[ids] product_8602819 app __layout __nuxt
+
+----
+Rzeźnik Szym.Kiełb.par.z szyn.max.0,9kg
+2499 /KG
+[ids] product_8602814 app __layout __nuxt
+
+----
+Kiełbasa podwawelska, max.1,3kg
+1999 /KG
+[ids] product_8602813 app __layout __nuxt
+
+----
+Rzeź.Szym.polędwica łososiowa, max. 3kg
+2499 /KG
+[ids] product_8602812 app __layout __nuxt
+
+----
+Kiełbasa śląska kozacka, max.0,9kg
+1899 /KG
+[ids] product_8602811 app __layout __nuxt
+
+----
+Salceson włoski, max.1,4kg
+1999 /KG
+[ids] product_8602810 app __layout __nuxt
+
+----
+Rzeź.Szym.Kiełb.krakowska prem.max.1,5kg
+3999 /KG
+[ids] product_8602809 app __layout __nuxt
+
+----
+Boczek carski max. 2kg
+2699 /KG
+[ids] product_8602808 app __layout __nuxt
+
+----
+Żeberka wieprzowe trójkąty
+1199 /KG
+[ids] product_8602807 app __layout __nuxt
+
+----
+Wafle Grześki Mega toffi w czek.48g
+2+1 GRATIS
+269 /SZT.
+[ids] product_8602806 app __layout __nuxt
+
+----
+Wafle Grześki kakaowe w ml.czek 48g
+2+1 GRATIS
+269 /SZT.
+[ids] product_8602805 app __layout __nuxt
+
+----
+Wafle Grześki orzechowe w ml.czek 48g
+2+1 GRATIS
+269 /SZT.
+[ids] product_8602804 app __layout __nuxt
+
+----
+Go tove pyzy z mięsem 0,75kg
+DRUGI PRODUKT 40% TANIEJ
+799 /KG
+[ids] product_8602803 app __layout __nuxt
+
+----
+Zapiekanka ProsteHistorie Margherita190g
+PRZY ZAKUPIE 3 SZT.
+399 /SZT.
+CENA REGULARNA: 5.89
+[ids] product_8602802 app __layout __nuxt
+
+----
+Zapiekanka ProsteHistorie SzynkPiecz200g
+PRZY ZAKUPIE 3 SZT.
+399 /SZT.
+CENA REGULARNA: 5.89
+[ids] product_8602801 app __layout __nuxt
+
+----
+Zapiekanka Proste Historie kebab 200g
+PRZY ZAKUPIE 3 SZT.
+399 /SZT.
+CENA REGULARNA: 5.89
+[ids] product_8602800 app __layout __nuxt
+
+----
+Marysia kasza grycz. prażona cała 4x100g
+DRUGI PRODUKT 50% TANIEJ
+399 /SZT.
+[ids] product_8602797 app __layout __nuxt
+
+----
+Marysia kasza manna 500g
+DRUGI PRODUKT 50% TANIEJ
+249 /SZT.
+[ids] product_8602796 app __layout __nuxt
+
+----
+Pasta La Vista Tagliatelle 400g
+DRUGI PRODUKT 50% TANIEJ
+499 /SZT.
+[ids] product_8602795 app __layout __nuxt
+
+----
+Pasta La Vista Pappardelle 400g
+DRUGI PRODUKT 50% TANIEJ
+499 /SZT.
+[ids] product_8602794 app __layout __nuxt
+
+----
+Pasta La Vista Fidelini gniazda 400g
+DRUGI PRODUKT 50% TANIEJ
+499 /SZT.
+[ids] product_8602793 app __layout __nuxt
+
+----
+Mini burger z kotletem drobiowym 228 g
+899 /SZT.
+[ids] product_8602792 app __layout __nuxt
+
+----
+Filet panier. z piersi kurcz Drosed 400g
+1199 /SZT.
+[ids] product_8602791 app __layout __nuxt
+
+----
+Müllermilch sort2 400g
+PRZY ZAKUPIE 3 SZT.
+299 /SZT.
+CENA REGULARNA: 3.99
+[ids] product_8602790 app __layout __nuxt
+
+----
+Müllermilch sort1 400g
+PRZY ZAKUPIE 3 SZT.
+299 /SZT.
+CENA REGULARNA: 3.99
+[ids] product_8602789 app __layout __nuxt
+
+----
+Mleczna Pol.twaróg półtł.trzyk.miel.600g
+899 /SZT.
+[ids] product_8602788 app __layout __nuxt
+
+----
+Napój Kubuś Waterrr sort 0,5l
+PRZY ZAKUPIE 3 SZT.
+229 /SZT.
+CENA REGULARNA: 2.99
+[ids] product_8602787 app __layout __nuxt
+
+----
+Napój Tymbark jabłko-arbuz DRS 2l
+PRZY ZAKUPIE 3 SZT.
+339 /SZT.
+CENA REGULARNA: 4.99
+[ids] product_8602779 app __layout __nuxt
+
+----
+Napój Tymbark Aseptic sort 2l
+PRZY ZAKUPIE 3 SZT.
+339 /SZT.
+CENA REGULARNA: 4.99
+[ids] product_8602777 app __layout __nuxt
+
+----
+Napój Tymbark Jabłko-Brzoskwinia 2l
+PRZY ZAKUPIE 3 SZT.
+339 /SZT.
+CENA REGULARNA: 4.99
+[ids] product_8602775 app __layout __nuxt
+
+----
+Choco Charlie krem DUO 400g
+PRZY ZAKUPIE 2 SZT.
+799 /SZT.
+CENA REGULARNA: 9.99
+[ids] product_8602773 app __layout __nuxt
+
+----
+Choco Charlie krem o sm. orz.-kak. 400g
+PRZY ZAKUPIE 2 SZT.
+799 /SZT.
+CENA REGULARNA: 9.99
+[ids] product_8602772 app __layout __nuxt
+
+----
+Sos bolognese 400g
+1399 /SZT.
+[ids] product_8602771 app __layout __nuxt
+
+----
+Klopsiki w sosie marinara 400g
+1599 /SZT.
+[ids] product_8602770 app __layout __nuxt
+
+----
+Wieprzowina pulled pork bbg 400g
+1399 /SZT.
+[ids] product_8602769 app __layout __nuxt
+
+----
+Sielanka ciastka Advocat zpol.kakao.450g
+DRUGI PRODUKT 70% TANIEJ
+1199 /SZT.
+[ids] product_8602765 app __layout __nuxt
+
+----
+Sielanka herbatniki pod. polewą kak.450g
+DRUGI PRODUKT 70% TANIEJ
+999 /SZT.
+[ids] product_8602764 app __layout __nuxt
+
+----
+Kotlety rybne z koperkiem 2kg
+1790 /SZT.
+[ids] product_8602763 app __layout __nuxt
+
+----
+Ser Edamski max.4kg
+1990 /KG
+[ids] product_8602762 app __layout __nuxt
+
+----
+Szynka okopcona , max. 3kg
+3999 /KG
+[ids] product_8602761 app __layout __nuxt
+
+----
+Kiełbasa weselna, max1,2kg
+2999 /KG
+[ids] product_8602760 app __layout __nuxt
+
+----
+Frankfurterki 270g
+799 /SZT.
+[ids] product_8602759 app __layout __nuxt
+
+----
+Zacz.Ogród Buraczki zasmażane 460g sort
+PRZY ZAKUPIE 2 SZT.
+349 /SZT.
+CENA REGULARNA: 4.59
+[ids] product_8602758 app __layout __nuxt
+
+----
+Zacz. Ogród Warzywa zasmażane mix 460g
+PRZY ZAKUPIE 2 SZT.
+349 /SZT.
+CENA REGULARNA: 4.59
+[ids] product_8602757 app __layout __nuxt
+
+----
+Fasolka Unamel konserw zielona 440/245g
+PRZY ZAKUPIE 2 SZT.
+399 /SZT.
+CENA REGULARNA: 5.99
+[ids] product_8602756 app __layout __nuxt
+
+----
+Fasola Unamel konse żółta cięta 440/245g
+PRZY ZAKUPIE 2 SZT.
+399 /SZT.
+CENA REGULARNA: 5.99
+[ids] product_8602755 app __layout __nuxt
+
+----
+Kapusta Unamel kiszona zasmażana 460g
+PRZY ZAKUPIE 2 SZT.
+399 /SZT.
+CENA REGULARNA: 5.99
+[ids] product_8602754 app __layout __nuxt
+
+----
+Sałatka obiadowa Unamel 460/300g
+PRZY ZAKUPIE 2 SZT.
+399 /SZT.
+CENA REGULARNA: 5.99
+[ids] product_8602753 app __layout __nuxt
+
+----
+Sałatka Unamel z białej kapusty 460/214g
+PRZY ZAKUPIE 2 SZT.
+399 /SZT.
+CENA REGULARNA: 5.99
+[ids] product_8602752 app __layout __nuxt
+
+----
+MILKA Choco Snack 27g
+PRZY ZAKUPIE 3 SZT.
+199 /SZT.
+CENA REGULARNA: 2.49
+[ids] product_8602751 app __layout __nuxt
+
+----
+Sielanka maślane rurki waflowe 350g
+DRUGI PRODUKT 70% TANIEJ
+999 /SZT.
+[ids] product_8602750 app __layout __nuxt
+
+----
+Sielanka wafle z krem. o sm.śmie.500g
+DRUGI PRODUKT 70% TANIEJ
+1499 /SZT.
+[ids] product_8602749 app __layout __nuxt
+
+----
+Sielanka Palusz.waf. o sm..orzech 450g
+DRUGI PRODUKT 70% TANIEJ
+1299 /SZT.
+[ids] product_8602748 app __layout __nuxt
+
+----
+Sielanka Wafle z krem. o sm. Toffi 400g
+DRUGI PRODUKT 70% TANIEJ
+999 /SZT.
+[ids] product_8602747 app __layout __nuxt
+
+----
+Sielanka Wafle fant.z kremem kokos.500g
+DRUGI PRODUKT 70% TANIEJ
+1299 /SZT.
+[ids] product_8602746 app __layout __nuxt
+
+----
+Sielanka chrupkie wafle kakao.z krem450g
+DRUGI PRODUKT 70% TANIEJ
+999 /SZT.
+[ids] product_8602745 app __layout __nuxt
+
+----
+Sielanka Kuleczki waflowe 300g sort
+DRUGI PRODUKT 70% TANIEJ
+1399 /SZT.
+[ids] product_8602744 app __layout __nuxt
+
+----
+Prosz. do pra. Pollena Nasza Color 1,5kg
+PRZY ZAKUPIE 2 SZT.
+799 /SZT.
+CENA REGULARNA: 9.99
+[ids] product_8602742 app __layout __nuxt
+
+----
+Prosz. do pran.Pollena Nasza White 1,5kg
+PRZY ZAKUPIE 2 SZT.
+799 /SZT.
+CENA REGULARNA: 9.99
+[ids] product_8602741 app __layout __nuxt
+
+----
+Żel do prania Pollena Nasza Color 1,5l
+PRZY ZAKUPIE 2 SZT.
+799 /SZT.
+CENA REGULARNA: 9.99
+[ids] product_8602740 app __layout __nuxt
+
+----
+Żel do prania Pollena Nasza univer. 1,5l
+PRZY ZAKUPIE 2 SZT.
+799 /SZT.
+CENA REGULARNA: 9.99
+[ids] product_8602739 app __layout __nuxt
+
+----
+Zacz. Ogród Smoothie DRS 250ml sort
+PRZY ZAKUPIE 2 SZT.
+199 /SZT.
+CENA REGULARNA: 2.99
+[ids] product_8602738 app __layout __nuxt
+
+----
+Filety King Oscar śledzi.w so.pomid.160g
+PRZY ZAKUPIE 2 SZT.
+449 /SZT.
+CENA REGULARNA: 5.99
+[ids] product_8602736 app __layout __nuxt
+
+----
+Filety King Oscar śledziowe w oleju 160g
+PRZY ZAKUPIE 2 SZT.
+449 /SZT.
+CENA REGULARNA: 5.99
+[ids] product_8602735 app __layout __nuxt
+
+----
+Filety King Oscar z makreli w oleju 160g
+PRZY ZAKUPIE 2 SZT.
+449 /SZT.
+CENA REGULARNA: 5.99
+[ids] product_8602734 app __layout __nuxt
+
+----
+Filety KingOscar z makre.sos.pomido.160g
+PRZY ZAKUPIE 2 SZT.
+449 /SZT.
+CENA REGULARNA: 5.99
+[ids] product_8602733 app __layout __nuxt
+
+----
+Filety KingOscar z makreli pom.papr.160g
+PRZY ZAKUPIE 2 SZT.
+449 /SZT.
+CENA REGULARNA: 5.99
+[ids] product_8602732 app __layout __nuxt
+
+----
+Kawa Prima Gold/Intenso ziarno mix 900g
+4499 /SZT.
+[ids] product_8602729 app __layout __nuxt
+
+----
+Ciastka Dr.Gerard Tartalette 165g
+DRUGI PRODUKT 70% TANIEJ
+699 /SZT.
+[ids] product_8602726 app __layout __nuxt
+
+----
+Chrupki Tygryski Puffuleti SłodKukury85g
+299 /SZT.
+[ids] product_8602724 app __layout __nuxt
+
+----
+Chrupki Tygryski Puffuleti Papryka 85g
+299 /SZT.
+[ids] product_8602723 app __layout __nuxt
+
+----
+Zaczarowany Ogród zupa ogórkowa 450g
+DRUGI PRODUKT 40% TANIEJ
+449 /SZT.
+[ids] product_8602722 app __layout __nuxt
+
+----
+Go tove kartacze wileńskie z mięsem 450g
+DRUGI PRODUKT 40% TANIEJ
+899 /SZT.
+[ids] product_8602721 app __layout __nuxt
+
+----
+Go tove knedle ze śliwką 450g
+DRUGI PRODUKT 40% TANIEJ
+699 /SZT.
+[ids] product_8602720 app __layout __nuxt
+
+----
+Sztyft REXONA Cobalt Dry Men 50ml
+999 /SZT.
+[ids] product_8602718 app __layout __nuxt
+
+----
+Spray Cillit Bang zero tłuszczu 750ml
+1+1 GRATIS
+1999 /SZT.
+[ids] product_8602715 app __layout __nuxt
+
+----
+Płyn Softlan do płukania biały 1L
+PRZY ZAKUPIE 2 SZT.
+799 /SZT.
+CENA REGULARNA: 12.99
+[ids] product_8602714 app __layout __nuxt
+
+----
+Płyn Softlan do płukania zielony 1L
+PRZY ZAKUPIE 2 SZT.
+799 /SZT.
+CENA REGULARNA: 12.99
+[ids] product_8602713 app __layout __nuxt
+
+----
+Płyn Softlan do płukania fioletowy 1L
+PRZY ZAKUPIE 2 SZT.
+799 /SZT.
+CENA REGULARNA: 12.99
+[ids] product_8602712 app __layout __nuxt
+
+----
+Fruk. Napój jab.march.banan DRS 0,9L
+PRZY ZAKUPIE 2 SZT.
+249 /SZT.
+CENA REGULARNA: 2.99
+[ids] product_8602711 app __layout __nuxt
+
+----
+Fruk. Napój jab.march.malina DRS 0,9L
+PRZY ZAKUPIE 2 SZT.
+249 /SZT.
+CENA REGULARNA: 2.99
+[ids] product_8602710 app __layout __nuxt
+
+----
+Sielanka Czekolada mleczna 100g
+PRZY ZAKUPIE 2 SZT.
+299 /SZT.
+CENA REGULARNA: 3.99
+[ids] product_8602709 app __layout __nuxt
+
+----
+Sielanka Czekolada deserowa 90g
+PRZY ZAKUPIE 2 SZT.
+299 /SZT.
+CENA REGULARNA: 3.99
+[ids] product_8602708 app __layout __nuxt
+
+----
+Sielanka Czekolada mleczna arach.100g
+PRZY ZAKUPIE 2 SZT.
+299 /SZT.
+CENA REGULARNA: 3.99
+[ids] product_8602707 app __layout __nuxt
+
+----
+Sielanka Czekolada mleczna ban-toffi100g
+PRZY ZAKUPIE 2 SZT.
+299 /SZT.
+CENA REGULARNA: 3.99
+[ids] product_8602705 app __layout __nuxt
+
+----
+Sielanka Czekolada mleczna jogu-wiśn100g
+PRZY ZAKUPIE 2 SZT.
+299 /SZT.
+CENA REGULARNA: 3.99
+[ids] product_8602704 app __layout __nuxt
+
+----
+Sielanka Czekolada mleczna wiór.koko100g
+PRZY ZAKUPIE 2 SZT.
+299 /SZT.
+CENA REGULARNA: 3.99
+[ids] product_8602703 app __layout __nuxt
+
+----
+Sok Hortex jabłkowy 100% pet 1L
+DRUGI PRODUKT 50% TANIEJ
+399 /SZT.
+[ids] product_8602702 app __layout __nuxt
+
+----
+Sok Hortex jabłkowy 100% pet DRS 1L
+DRUGI PRODUKT 50% TANIEJ
+399 /SZT.
+[ids] product_8602701 app __layout __nuxt
+
+----
+Bułka z dynią na kamieniu 65/60g
+149 /SZT.
+[ids] product_8602700 app __layout __nuxt
+
+----
+Bułka grahamka 75/70g
+079 /SZT.
+[ids] product_8602699 app __layout __nuxt
+
+----
+Kalanchoe don.10,5cm
+1099 /SZT.
+[ids] product_8602698 app __layout __nuxt
+
+----
+Karkówka wieprzowa bez kości max.20kg
+1499 /KG
+[ids] product_8602697 app __layout __nuxt
+
+----
+Golonka wp wolgot max 800g
+1999 /KG
+[ids] product_8602695 app __layout __nuxt
+
+----
+Marysia folia aluminiowa 20m
+DRUGI PRODUKT 50% TANIEJ
+799 /SZT.
+[ids] product_8602694 app __layout __nuxt
+
+----
+Marysia folia spożywcza 50m
+DRUGI PRODUKT 50% TANIEJ
+499 /SZT.
+[ids] product_8602693 app __layout __nuxt
+
+----
+Marysia woreczki śniadaniowe 100szt.
+DRUGI PRODUKT 50% TANIEJ
+299 /SZT.
+[ids] product_8602692 app __layout __nuxt
+
+----
+Marysia rękaw do pieczenia 3m
+DRUGI PRODUKT 50% TANIEJ
+299 /SZT.
+[ids] product_8602691 app __layout __nuxt
+
+----
+Marysia torebki śniad. papierowe 50szt.
+DRUGI PRODUKT 50% TANIEJ
+499 /SZT.
+[ids] product_8602690 app __layout __nuxt
+
+----
+Płyn do szyb i luster MILL Umyje1l sort
+749 /SZT.
+[ids] product_8602689 app __layout __nuxt
+
+----
+Perfumy do tkanin 2w1 MILL BERLIN 480ml
+PRZY ZAKUPIE 2 SZT.
+699 /SZT.
+CENA REGULARNA: 8.99
+[ids] product_8602688 app __layout __nuxt
+
+----
+Perfumy do tkanin 2w1 MILL LONDON 480ml
+PRZY ZAKUPIE 2 SZT.
+699 /SZT.
+CENA REGULARNA: 8.99
+[ids] product_8602687 app __layout __nuxt
+
+----
+Pasztet Profi drob pieczar/papr sort131g
+PRZY ZAKUPIE 2 SZT.
+199 /SZT.
+CENA REGULARNA: 2.59
+[ids] product_8602686 app __layout __nuxt
+
+----
+Pasztet Profi firmowy 131g
+PRZY ZAKUPIE 2 SZT.
+199 /SZT.
+CENA REGULARNA: 2.59
+[ids] product_8602685 app __layout __nuxt
+
+----
+Pasztet Profi z pomidorami 131g
+PRZY ZAKUPIE 2 SZT.
+199 /SZT.
+CENA REGULARNA: 2.59
+[ids] product_8602684 app __layout __nuxt
+
+----
+UFO Żelowa zawieszka do WC sort 3x35g
+899 /OPAK.
+[ids] product_8602682 app __layout __nuxt
+
+----
+Zapiekanka cygańska 125/115g
+PRZY ZAKUPIE 2 SZT.
+399 /SZT.
+CENA REGULARNA: 4.99
+[ids] product_8602681 app __layout __nuxt
+
+----
+Kiełbasa krucha od szwagra, max.1,2kg
+3299 /KG
+[ids] product_8602674 app __layout __nuxt
+
+----
+Kiełbasa Morliny podwawelska 520g
+1299 /SZT.
+[ids] product_8602673 app __layout __nuxt
+
+----
+Kiełb. morlińska z piersią kurczaka 400g
+999 /SZT.
+[ids] product_8602670 app __layout __nuxt
+
+----
+Szynka od szwagra max.3kg
+3699 /KG
+[ids] product_8602669 app __layout __nuxt
+
+----
+Por
+399 /SZT.
+[ids] product_8602668 app __layout __nuxt
+
+----
+Filtr Classic Standard
+999 /SZT.
+[ids] product_8602667 app __layout __nuxt
+
+----
+Filtr Unimax Standard
+1199 /SZT.
+[ids] product_8602666 app __layout __nuxt
+
+----
+Dzbanek Filtrujący DAFI Start 3,3CL MUL
+1499 /SZT.
+[ids] product_8602665 app __layout __nuxt
+
+----
+Heros karma dla psa w batonie sort. 900g
+PRZY ZAKUPIE 3 SZT.
+299 /SZT.
+CENA REGULARNA: 4.29
+[ids] product_8602664 app __layout __nuxt
+
+----
+Saszetka dla kota adult łos-wołow 4x100g
+PRZY ZAKUPIE 2 SZT.
+449 /SZT.
+CENA REGULARNA: 5.99
+[ids] product_8602663 app __layout __nuxt
+
+----
+Saszetk. dla kota adult kur-cielę 4x100g
+PRZY ZAKUPIE 2 SZT.
+449 /SZT.
+CENA REGULARNA: 5.99
+[ids] product_8602662 app __layout __nuxt
+
+----
+Sasz d/kota tuńcz-ind PetRepublic 4x100g
+PRZY ZAKUPIE 2 SZT.
+449 /SZT.
+CENA REGULARNA: 5.99
+[ids] product_8602661 app __layout __nuxt
+
+----
+Goździk bukiet 7szt
+1899 /BUKIET
+[ids] product_8602660 app __layout __nuxt
+
+----
+Nap.ener. Dzik Sour Apple DRS 500ml pusz
+PRZY ZAKUPIE 3 SZT.
+395 /SZT.
+CENA REGULARNA: 5.99
+[ids] product_8602659 app __layout __nuxt
+
+----
+Napój energ Dzik PineappleZero DRS 500ml
+PRZY ZAKUPIE 3 SZT.
+395 /SZT.
+CENA REGULARNA: 5.99
+[ids] product_8602658 app __layout __nuxt
+
+----
+Napój energ. Dzik Grape Zero DRS 0,5l
+PRZY ZAKUPIE 3 SZT.
+395 /SZT.
+CENA REGULARNA: 5.99
+[ids] product_8602657 app __layout __nuxt
+
+----
+Napój energet.DzikENERGY Sour Apple500ml
+PRZY ZAKUPIE 3 SZT.
+395 /SZT.
+CENA REGULARNA: 5.99
+[ids] product_8602655 app __layout __nuxt
+
+----
+Marysia Kasza Jęczmienna Perłowa 4x100g
+DRUGI PRODUKT 50% TANIEJ
+249 /SZT.
+[ids] product_8602650 app __layout __nuxt
+
+----
+Marysia Kasza Jęczmienna Wiejska 1kg
+DRUGI PRODUKT 50% TANIEJ
+299 /SZT.
+[ids] product_8602649 app __layout __nuxt
+
+----
+Marysia Kasza Pęczak 4x100g
+DRUGI PRODUKT 50% TANIEJ
+249 /SZT.
+[ids] product_8602648 app __layout __nuxt
+
+----
+Marysia Kasza jęczmienna wiejska 4x100g
+DRUGI PRODUKT 50% TANIEJ
+189 /SZT.
+[ids] product_8602647 app __layout __nuxt
+
+----
+Marysia Kasza jaglana 4x100g
+DRUGI PRODUKT 50% TANIEJ
+299 /SZT.
+[ids] product_8602646 app __layout __nuxt
+
+----
+Marysia Kasza bulgur 4x100g
+DRUGI PRODUKT 50% TANIEJ
+349 /SZT.
+[ids] product_8602645 app __layout __nuxt
+
+----
+Marysia Kasza Kuskus 300g
+DRUGI PRODUKT 50% TANIEJ
+299 /SZT.
+[ids] product_8602644 app __layout __nuxt
+
+----
+Zestaw Pojemników Fresh&Go 3x0,8l
+DRUGI PRODUKT 50% TANIEJ
+999 /SZT.
+[ids] product_8602643 app __layout __nuxt
+
+----
+Zestaw Pojemników Fresh&Go 3x1,2l
+DRUGI PRODUKT 50% TANIEJ
+1199 /SZT.
+[ids] product_8602642 app __layout __nuxt
+
+----
+Zestaw Pojemników Fresh&Go 2l+1l+0,5l
+DRUGI PRODUKT 50% TANIEJ
+1199 /SZT.
+[ids] product_8602641 app __layout __nuxt
+
+----
+Pojemnik Na Żywność Lunch Kit 1,1l
+DRUGI PRODUKT 50% TANIEJ
+1799 /SZT.
+[ids] product_8602640 app __layout __nuxt
+
+----
+Pojemnik Na Żywność Sandwich 0,7l
+DRUGI PRODUKT 50% TANIEJ
+1299 /SZT.
+[ids] product_8602639 app __layout __nuxt
+
+----
+Pojemnik Na Żywność Dual 0,6l+0,3l
+DRUGI PRODUKT 50% TANIEJ
+1499 /SZT.
+[ids] product_8602638 app __layout __nuxt
+
+----
+Pojemnik Na Żywność Lunch Kit 1,2l
+DRUGI PRODUKT 50% TANIEJ
+1799 /SZT.
+[ids] product_8602637 app __layout __nuxt
+
+----
+Zupa mrożona Wiek-Pol Flaki/Gulasz 400g
+699 /SZT.
+[ids] product_8602633 app __layout __nuxt
+
+----
+Zupa mroż Wiek-Pol Groch/Kwaś/Barsz400g
+699 /SZT.
+[ids] product_8602632 app __layout __nuxt
+
+----
+Golonka zboj z kapustą wol got max 700g
+2599 /SZT.
+[ids] product_8602631 app __layout __nuxt
+
+----
+Rolady wołowe wolgot600g
+3799 /SZT.
+[ids] product_8602630 app __layout __nuxt
+
+----
+Kotlety z prażoną cebulką 600g
+699 /SZT.
+[ids] product_8602629 app __layout __nuxt
+
+----
+Schab Benedykta, max. 2,45kg
+2999 /KG
+[ids] product_8602628 app __layout __nuxt
+
+----
+Szynka drobiowa gotowana 100g
+349 /SZT.
+[ids] product_8602627 app __layout __nuxt
+
+----
+Zacz. Ogród barszcz ukraiński 450g
+DRUGI PRODUKT 40% TANIEJ
+399 /SZT.
+[ids] product_8602626 app __layout __nuxt
+
+----
+Sielanka miesz.cias.kruchych deluxe 800g
+DRUGI PRODUKT 70% TANIEJ
+1399 /SZT.
+[ids] product_8602625 app __layout __nuxt
+
+----
+Pasta La Vista makaron fusilli 500g
+DRUGI PRODUKT 50% TANIEJ
+349 /SZT.
+[ids] product_8602624 app __layout __nuxt
+
+----
+Filet indykiem faszerowany, max.2,3kg
+3399 /KG
+[ids] product_8602622 app __layout __nuxt
+
+----
+Schab po grecku, max. 2kg
+2999 /KG
+[ids] product_8602621 app __layout __nuxt
+
+----
+Kurczak z warz.w galarecie max2,6kg
+1699 /KG
+[ids] product_8602620 app __layout __nuxt
+
+----
+Słynne MR Roślinne Margaryna 500g
+PRZY ZAKUPIE 2 SZT.
+599 /SZT.
+CENA REGULARNA: 7.99
+[ids] product_8602617 app __layout __nuxt
+
+----
+Margaryna Smakowita de Luxe 400g
+PRZY ZAKUPIE 2 SZT.
+499 /SZT.
+CENA REGULARNA: 6.99
+[ids] product_8602616 app __layout __nuxt
+
+----
+Baristado cappuccino śmietankowe 130g
+PRZY ZAKUPIE 2 SZT.
+299 /SZT.
+CENA REGULARNA: 3.99
+[ids] product_8602615 app __layout __nuxt
+
+----
+Baristado Cappuccino z magnezem 130g
+PRZY ZAKUPIE 2 SZT.
+299 /SZT.
+CENA REGULARNA: 3.99
+[ids] product_8602614 app __layout __nuxt
+
+----
+Baristado cappuccino czekoladowe 130g
+PRZY ZAKUPIE 2 SZT.
+299 /SZT.
+CENA REGULARNA: 3.99
+[ids] product_8602613 app __layout __nuxt
+
+----
+FM kostka fitness mix kolorów
+DRUGI PRODUKT 70% TANIEJ
+1299 /SZT.
+[ids] product_8602612 app __layout __nuxt
+
+----
+FM podwójna piłka do masażu
+DRUGI PRODUKT 70% TANIEJ
+1499 /SZT.
+[ids] product_8602611 app __layout __nuxt
+
+----
+FM piłka do masażu
+DRUGI PRODUKT 70% TANIEJ
+1000 /SZT.
+[ids] product_8602610 app __layout __nuxt
+
+----
+FM roller z wypustkami
+DRUGI PRODUKT 70% TANIEJ
+1499 /SZT.
+[ids] product_8602609 app __layout __nuxt
+
+----
+FM wałek fitness
+DRUGI PRODUKT 70% TANIEJ
+1699 /SZT.
+[ids] product_8602608 app __layout __nuxt
+
+----
+FM mata do ćwiczeń 180x61x1,5 mix kolor.
+DRUGI PRODUKT 70% TANIEJ
+4000 /SZT.
+[ids] product_8602607 app __layout __nuxt
+
+----
+FM mata do ćwiczeń 180x61x1,5 szara
+DRUGI PRODUKT 70% TANIEJ
+4000 /SZT.
+[ids] product_8602606 app __layout __nuxt
+
+----
+Pasta La Vista makaron farfal. dur. 500g
+DRUGI PRODUKT 50% TANIEJ
+399 /SZT.
+[ids] product_8602605 app __layout __nuxt
+
+----
+Pasta La Vista makaron penne dur. 500g
+DRUGI PRODUKT 50% TANIEJ
+369 /SZT.
+[ids] product_8602604 app __layout __nuxt
+
+----
+Pasta La Vista makaron fusilli dur. 500g
+DRUGI PRODUKT 50% TANIEJ
+369 /SZT.
+[ids] product_8602603 app __layout __nuxt
+
+----
+Pasta La Vista makaron spagh. dur. 500g
+DRUGI PRODUKT 50% TANIEJ
+299 /SZT.
+[ids] product_8602602 app __layout __nuxt
+
+----
+Pasta La Vista mak.fusilli pełn. 500g
+DRUGI PRODUKT 50% TANIEJ
+479 /SZT.
+[ids] product_8602601 app __layout __nuxt
+
+----
+Pasta La Vista mak.spaghetti pełn. 500g
+DRUGI PRODUKT 50% TANIEJ
+249 /SZT.
+[ids] product_8602600 app __layout __nuxt

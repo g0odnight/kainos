@@ -1,0 +1,400 @@
+200 text/html; charset=utf-8 https://viewer.ipaper.io/rimi-baltic/alko-ziema-2026/
+200 text/css https://cdn.ipaper.io/Cache/509/509.76.0.0/Frontend-Desktop/desktop.bundle_gzip.css
+200 application/javascript https://cdn.ipaper.io/Cache/509/509.76.0.0/Frontend-Desktop/desktop_gzip.js
+200 image/png https://files.cdn.ipaper.io/iPaper/Files/d4a50152-3821-440a-a221-600d8d89f813.png
+200 application/json; charset=utf- https://viewer.ipaper.io/rimi-baltic/alko-ziema-2026/Modules/Statistics/Statistics.asmx/RegisterStatistics
+200 image/jpeg https://cdn.ipaper.io/iPaper/Papers/04aaa158-5ca5-4e31-9c8c-4b93983317ba/Pages/1/Zoom.jpg?token=HS256--tkS2iUfQ3eJWWzrZ1iX-BYierOmIl4gt2_DUbwc4_M&token_ignore_params=true&token_path=%2fiPaper%2fPapers%2f04aaa158-5ca5-4e3
+200 text/javascript https://embeds.ipaper.io/v2/1798871387978/MTYtMTkxMjg=.js?iper=https%3A%2F%2Fviewer.ipaper.io%2Frimi-baltic%2Falko-ziema-2026%2F
+200 image/jpeg https://cdn.ipaper.io/iPaper/Papers/04aaa158-5ca5-4e31-9c8c-4b93983317ba/Pages/2/Zoom.jpg?token=HS256--tkS2iUfQ3eJWWzrZ1iX-BYierOmIl4gt2_DUbwc4_M&token_ignore_params=true&token_path=%2fiPaper%2fPapers%2f04aaa158-5ca5-4e3
+200 image/jpeg https://cdn.ipaper.io/iPaper/Papers/04aaa158-5ca5-4e31-9c8c-4b93983317ba/Pages/3/Zoom.jpg?token=HS256--tkS2iUfQ3eJWWzrZ1iX-BYierOmIl4gt2_DUbwc4_M&token_ignore_params=true&token_path=%2fiPaper%2fPapers%2f04aaa158-5ca5-4e3
+200 application/json; charset=utf- https://cdn.ipaper.io/iPaper/Papers/04aaa158-5ca5-4e31-9c8c-4b93983317ba/Enrichments/v1/1796045555/GdxHV2ZLxsQ6tzCXGx2z~Es0xwXMmHcbkQYoJtmHRsUiSHwsesNBeWwIpva3OnyP/Page1-76.json?token=HS256-MeqhvrF88Q7Vz-wsI8rthlx-dBkbJN
+200 image/png https://files.cdn.ipaper.io/iPaper/Files/2158b069-10d3-4cd5-ae19-00b61dc7c0b5.png
+200 image/jpeg https://cdn.ipaper.io/iPaper/Papers/04aaa158-5ca5-4e31-9c8c-4b93983317ba/Pages/4/Zoom.jpg?token=HS256--tkS2iUfQ3eJWWzrZ1iX-BYierOmIl4gt2_DUbwc4_M&token_ignore_params=true&token_path=%2fiPaper%2fPapers%2f04aaa158-5ca5-4e3
+200 image/jpeg https://cdn.ipaper.io/iPaper/Papers/04aaa158-5ca5-4e31-9c8c-4b93983317ba/Pages/5/Zoom.jpg?token=HS256--tkS2iUfQ3eJWWzrZ1iX-BYierOmIl4gt2_DUbwc4_M&token_ignore_params=true&token_path=%2fiPaper%2fPapers%2f04aaa158-5ca5-4e3
+200 text/html; charset=utf-8 https://viewer.ipaper.io/rimi-baltic/alko-ziema-2026/?Page=2
+200 text/css https://cdn.ipaper.io/Cache/509/509.76.0.0/Frontend-Desktop/desktop.bundle_gzip.css
+200 image/png https://files.cdn.ipaper.io/iPaper/Files/d4a50152-3821-440a-a221-600d8d89f813.png
+200 application/javascript https://cdn.ipaper.io/Cache/509/509.76.0.0/Frontend-Desktop/desktop_gzip.js
+200 image/jpeg https://cdn.ipaper.io/iPaper/Papers/04aaa158-5ca5-4e31-9c8c-4b93983317ba/Pages/2/Zoom.jpg?token=HS256--tkS2iUfQ3eJWWzrZ1iX-BYierOmIl4gt2_DUbwc4_M&token_ignore_params=true&token_path=%2fiPaper%2fPapers%2f04aaa158-5ca5-4e3
+200 image/jpeg https://cdn.ipaper.io/iPaper/Papers/04aaa158-5ca5-4e31-9c8c-4b93983317ba/Pages/3/Zoom.jpg?token=HS256--tkS2iUfQ3eJWWzrZ1iX-BYierOmIl4gt2_DUbwc4_M&token_ignore_params=true&token_path=%2fiPaper%2fPapers%2f04aaa158-5ca5-4e3
+200 image/jpeg https://cdn.ipaper.io/iPaper/Papers/04aaa158-5ca5-4e31-9c8c-4b93983317ba/Pages/4/Zoom.jpg?token=HS256--tkS2iUfQ3eJWWzrZ1iX-BYierOmIl4gt2_DUbwc4_M&token_ignore_params=true&token_path=%2fiPaper%2fPapers%2f04aaa158-5ca5-4e3
+200 image/jpeg https://cdn.ipaper.io/iPaper/Papers/04aaa158-5ca5-4e31-9c8c-4b93983317ba/Pages/1/Zoom.jpg?token=HS256--tkS2iUfQ3eJWWzrZ1iX-BYierOmIl4gt2_DUbwc4_M&token_ignore_params=true&token_path=%2fiPaper%2fPapers%2f04aaa158-5ca5-4e3
+200 image/jpeg https://cdn.ipaper.io/iPaper/Papers/04aaa158-5ca5-4e31-9c8c-4b93983317ba/Pages/5/Zoom.jpg?token=HS256--tkS2iUfQ3eJWWzrZ1iX-BYierOmIl4gt2_DUbwc4_M&token_ignore_params=true&token_path=%2fiPaper%2fPapers%2f04aaa158-5ca5-4e3
+200 application/json; charset=utf- https://cdn.ipaper.io/iPaper/Papers/04aaa158-5ca5-4e31-9c8c-4b93983317ba/Enrichments/v1/1796045555/GdxHV2ZLxsQ6tzCXGx2z~Es0xwXMmHcbkQYoJtmHRsUiSHwsesNBeWwIpva3OnyP/Page1-76.json?token=HS256-MeqhvrF88Q7Vz-wsI8rthlx-dBkbJN
+200 image/png https://files.cdn.ipaper.io/iPaper/Files/2158b069-10d3-4cd5-ae19-00b61dc7c0b5.png
+200 application/json; charset=utf- https://viewer.ipaper.io/rimi-baltic/alko-ziema-2026/Modules/Statistics/Statistics.asmx/RegisterStatistics
+200 text/javascript https://embeds.ipaper.io/v2/1798871390156/MTYtMTkxMjg=.js?iper=https%3A%2F%2Fviewer.ipaper.io%2Frimi-baltic%2Falko-ziema-2026%2F%3FPage%3D2
+200 image/jpeg https://cdn.ipaper.io/iPaper/Papers/04aaa158-5ca5-4e31-9c8c-4b93983317ba/Pages/6/Zoom.jpg?token=HS256--tkS2iUfQ3eJWWzrZ1iX-BYierOmIl4gt2_DUbwc4_M&token_ignore_params=true&token_path=%2fiPaper%2fPapers%2f04aaa158-5ca5-4e3
+200 text/html; charset=utf-8 https://viewer.ipaper.io/rimi-baltic/alko-ziema-2026/?Page=3
+200 text/css https://cdn.ipaper.io/Cache/509/509.76.0.0/Frontend-Desktop/desktop.bundle_gzip.css
+200 image/png https://files.cdn.ipaper.io/iPaper/Files/d4a50152-3821-440a-a221-600d8d89f813.png
+200 application/javascript https://cdn.ipaper.io/Cache/509/509.76.0.0/Frontend-Desktop/desktop_gzip.js
+200 application/json; charset=utf- https://cdn.ipaper.io/iPaper/Papers/04aaa158-5ca5-4e31-9c8c-4b93983317ba/Enrichments/v1/1796045555/GdxHV2ZLxsQ6tzCXGx2z~Es0xwXMmHcbkQYoJtmHRsUiSHwsesNBeWwIpva3OnyP/Page1-76.json?token=HS256-swEE0Dg98j12E0WTP9KW00q4kEO8qf
+200 image/jpeg https://cdn.ipaper.io/iPaper/Papers/04aaa158-5ca5-4e31-9c8c-4b93983317ba/Pages/3/Zoom.jpg?token=HS256-iNwsewYQaQFK6mRLBVax4Rw0B3fjEnc6jBPzjS947rE&token_ignore_params=true&token_path=%2fiPaper%2fPapers%2f04aaa158-5ca5-4e3
+200 image/png https://files.cdn.ipaper.io/iPaper/Files/2158b069-10d3-4cd5-ae19-00b61dc7c0b5.png
+200 image/jpeg https://cdn.ipaper.io/iPaper/Papers/04aaa158-5ca5-4e31-9c8c-4b93983317ba/Pages/2/Zoom.jpg?token=HS256-iNwsewYQaQFK6mRLBVax4Rw0B3fjEnc6jBPzjS947rE&token_ignore_params=true&token_path=%2fiPaper%2fPapers%2f04aaa158-5ca5-4e3
+200 application/json; charset=utf- https://viewer.ipaper.io/rimi-baltic/alko-ziema-2026/Modules/Statistics/Statistics.asmx/RegisterStatistics
+200 text/html; charset=utf-8 https://viewer.ipaper.io/rimi-baltic/alko-ziema-2026/?Page=4
+200 text/css https://cdn.ipaper.io/Cache/509/509.76.0.0/Frontend-Desktop/desktop.bundle_gzip.css
+200 image/png https://files.cdn.ipaper.io/iPaper/Files/d4a50152-3821-440a-a221-600d8d89f813.png
+200 application/javascript https://cdn.ipaper.io/Cache/509/509.76.0.0/Frontend-Desktop/desktop_gzip.js
+200 image/jpeg https://cdn.ipaper.io/iPaper/Papers/04aaa158-5ca5-4e31-9c8c-4b93983317ba/Pages/4/Zoom.jpg?token=HS256-lBPBBm509_3GJE_ZANhDkDxfPeUl1Xu7BjIUCGgriIU&token_ignore_params=true&token_path=%2fiPaper%2fPapers%2f04aaa158-5ca5-4e3
+200 application/json; charset=utf- https://cdn.ipaper.io/iPaper/Papers/04aaa158-5ca5-4e31-9c8c-4b93983317ba/Enrichments/v1/1796045555/GdxHV2ZLxsQ6tzCXGx2z~Es0xwXMmHcbkQYoJtmHRsUiSHwsesNBeWwIpva3OnyP/Page1-76.json?token=HS256-_bZmomC66YB-LP4b3hjKLY9brDAybi
+200 image/png https://files.cdn.ipaper.io/iPaper/Files/2158b069-10d3-4cd5-ae19-00b61dc7c0b5.png
+200 image/jpeg https://cdn.ipaper.io/iPaper/Papers/04aaa158-5ca5-4e31-9c8c-4b93983317ba/Pages/5/Zoom.jpg?token=HS256-lBPBBm509_3GJE_ZANhDkDxfPeUl1Xu7BjIUCGgriIU&token_ignore_params=true&token_path=%2fiPaper%2fPapers%2f04aaa158-5ca5-4e3
+200 text/javascript https://embeds.ipaper.io/v2/1798871390754/MTYtMTkxMjg=.js?iper=https%3A%2F%2Fviewer.ipaper.io%2Frimi-baltic%2Falko-ziema-2026%2F%3FPage%3D4
+200 application/json; charset=utf- https://viewer.ipaper.io/rimi-baltic/alko-ziema-2026/Modules/Statistics/Statistics.asmx/RegisterStatistics
+200 text/html; charset=utf-8 https://viewer.ipaper.io/rimi-baltic/alko-ziema-2026/?Page=5
+200 text/css https://cdn.ipaper.io/Cache/509/509.76.0.0/Frontend-Desktop/desktop.bundle_gzip.css
+200 image/png https://files.cdn.ipaper.io/iPaper/Files/d4a50152-3821-440a-a221-600d8d89f813.png
+200 application/javascript https://cdn.ipaper.io/Cache/509/509.76.0.0/Frontend-Desktop/desktop_gzip.js
+200 image/jpeg https://cdn.ipaper.io/iPaper/Papers/04aaa158-5ca5-4e31-9c8c-4b93983317ba/Pages/5/Zoom.jpg?token=HS256-lBPBBm509_3GJE_ZANhDkDxfPeUl1Xu7BjIUCGgriIU&token_ignore_params=true&token_path=%2fiPaper%2fPapers%2f04aaa158-5ca5-4e3
+200 image/jpeg https://cdn.ipaper.io/iPaper/Papers/04aaa158-5ca5-4e31-9c8c-4b93983317ba/Pages/4/Zoom.jpg?token=HS256-lBPBBm509_3GJE_ZANhDkDxfPeUl1Xu7BjIUCGgriIU&token_ignore_params=true&token_path=%2fiPaper%2fPapers%2f04aaa158-5ca5-4e3
+200 application/json; charset=utf- https://cdn.ipaper.io/iPaper/Papers/04aaa158-5ca5-4e31-9c8c-4b93983317ba/Enrichments/v1/1796045555/GdxHV2ZLxsQ6tzCXGx2z~Es0xwXMmHcbkQYoJtmHRsUiSHwsesNBeWwIpva3OnyP/Page1-76.json?token=HS256-_bZmomC66YB-LP4b3hjKLY9brDAybi
+200 image/png https://files.cdn.ipaper.io/iPaper/Files/2158b069-10d3-4cd5-ae19-00b61dc7c0b5.png
+200 image/jpeg https://cdn.ipaper.io/iPaper/Papers/04aaa158-5ca5-4e31-9c8c-4b93983317ba/Pages/6/Zoom.jpg?token=HS256-lBPBBm509_3GJE_ZANhDkDxfPeUl1Xu7BjIUCGgriIU&token_ignore_params=true&token_path=%2fiPaper%2fPapers%2f04aaa158-5ca5-4e3
+200 image/jpeg https://cdn.ipaper.io/iPaper/Papers/04aaa158-5ca5-4e31-9c8c-4b93983317ba/Pages/3/Zoom.jpg?token=HS256-lBPBBm509_3GJE_ZANhDkDxfPeUl1Xu7BjIUCGgriIU&token_ignore_params=true&token_path=%2fiPaper%2fPapers%2f04aaa158-5ca5-4e3
+200 application/json; charset=utf- https://viewer.ipaper.io/rimi-baltic/alko-ziema-2026/Modules/Statistics/Statistics.asmx/RegisterStatistics
+200 text/javascript https://embeds.ipaper.io/v2/1798871390985/MTYtMTkxMjg=.js?iper=https%3A%2F%2Fviewer.ipaper.io%2Frimi-baltic%2Falko-ziema-2026%2F%3FPage%3D5
+200 text/html; charset=utf-8 https://viewer.ipaper.io/rimi-baltic/alko-ziema-2026/?Page=6
+200 text/css https://cdn.ipaper.io/Cache/509/509.76.0.0/Frontend-Desktop/desktop.bundle_gzip.css
+200 image/png https://files.cdn.ipaper.io/iPaper/Files/d4a50152-3821-440a-a221-600d8d89f813.png
+200 application/javascript https://cdn.ipaper.io/Cache/509/509.76.0.0/Frontend-Desktop/desktop_gzip.js
+200 image/jpeg https://cdn.ipaper.io/iPaper/Papers/04aaa158-5ca5-4e31-9c8c-4b93983317ba/Pages/6/Zoom.jpg?token=HS256-2NTEeV93a61FfdKlA6IRC4kgYXQN3jpLTSDVk3W3OQ8&token_ignore_params=true&token_path=%2fiPaper%2fPapers%2f04aaa158-5ca5-4e3
+200 application/json; charset=utf- https://cdn.ipaper.io/iPaper/Papers/04aaa158-5ca5-4e31-9c8c-4b93983317ba/Enrichments/v1/1796045555/GdxHV2ZLxsQ6tzCXGx2z~Es0xwXMmHcbkQYoJtmHRsUiSHwsesNBeWwIpva3OnyP/Page1-76.json?token=HS256-EB7rKjznX3K6PhWVT2Ek1e-r27-55H
+200 image/png https://files.cdn.ipaper.io/iPaper/Files/2158b069-10d3-4cd5-ae19-00b61dc7c0b5.png
+200 text/javascript https://embeds.ipaper.io/v2/1798871391271/MTYtMTkxMjg=.js?iper=https%3A%2F%2Fviewer.ipaper.io%2Frimi-baltic%2Falko-ziema-2026%2F%3FPage%3D6
+200 application/json; charset=utf- https://viewer.ipaper.io/rimi-baltic/alko-ziema-2026/Modules/Statistics/Statistics.asmx/RegisterStatistics
+200 text/html; charset=utf-8 https://viewer.ipaper.io/rimi-baltic/alko-ziema-2026/?Page=7
+200 text/css https://cdn.ipaper.io/Cache/509/509.76.0.0/Frontend-Desktop/desktop.bundle_gzip.css
+200 image/png https://files.cdn.ipaper.io/iPaper/Files/d4a50152-3821-440a-a221-600d8d89f813.png
+200 application/javascript https://cdn.ipaper.io/Cache/509/509.76.0.0/Frontend-Desktop/desktop_gzip.js
+200 application/json; charset=utf- https://cdn.ipaper.io/iPaper/Papers/04aaa158-5ca5-4e31-9c8c-4b93983317ba/Enrichments/v1/1796045555/GdxHV2ZLxsQ6tzCXGx2z~Es0xwXMmHcbkQYoJtmHRsUiSHwsesNBeWwIpva3OnyP/Page1-76.json?token=HS256-swEE0Dg98j12E0WTP9KW00q4kEO8qf
+200 image/png https://files.cdn.ipaper.io/iPaper/Files/2158b069-10d3-4cd5-ae19-00b61dc7c0b5.png
+200 text/javascript https://embeds.ipaper.io/v2/1798871391495/MTYtMTkxMjg=.js?iper=https%3A%2F%2Fviewer.ipaper.io%2Frimi-baltic%2Falko-ziema-2026%2F%3FPage%3D7
+200 application/json; charset=utf- https://viewer.ipaper.io/rimi-baltic/alko-ziema-2026/Modules/Statistics/Statistics.asmx/RegisterStatistics
+200 image/jpeg https://cdn.ipaper.io/iPaper/Papers/04aaa158-5ca5-4e31-9c8c-4b93983317ba/Pages/7/Zoom.jpg?token=HS256-iNwsewYQaQFK6mRLBVax4Rw0B3fjEnc6jBPzjS947rE&token_ignore_params=true&token_path=%2fiPaper%2fPapers%2f04aaa158-5ca5-4e3
+200 text/html; charset=utf-8 https://viewer.ipaper.io/rimi-baltic/alko-ziema-2026/?Page=8
+200 text/css https://cdn.ipaper.io/Cache/509/509.76.0.0/Frontend-Desktop/desktop.bundle_gzip.css
+200 image/png https://files.cdn.ipaper.io/iPaper/Files/d4a50152-3821-440a-a221-600d8d89f813.png
+200 application/javascript https://cdn.ipaper.io/Cache/509/509.76.0.0/Frontend-Desktop/desktop_gzip.js
+200 application/json; charset=utf- https://cdn.ipaper.io/iPaper/Papers/04aaa158-5ca5-4e31-9c8c-4b93983317ba/Enrichments/v1/1796045555/GdxHV2ZLxsQ6tzCXGx2z~Es0xwXMmHcbkQYoJtmHRsUiSHwsesNBeWwIpva3OnyP/Page1-76.json?token=HS256-_bZmomC66YB-LP4b3hjKLY9brDAybi
+200 image/png https://files.cdn.ipaper.io/iPaper/Files/2158b069-10d3-4cd5-ae19-00b61dc7c0b5.png
+200 text/javascript https://embeds.ipaper.io/v2/1798871391743/MTYtMTkxMjg=.js?iper=https%3A%2F%2Fviewer.ipaper.io%2Frimi-baltic%2Falko-ziema-2026%2F%3FPage%3D8
+200 application/json; charset=utf- https://viewer.ipaper.io/rimi-baltic/alko-ziema-2026/Modules/Statistics/Statistics.asmx/RegisterStatistics
+200 text/html; charset=utf-8 https://viewer.ipaper.io/rimi-baltic/alko-ziema-2026/?Page=9
+200 text/css https://cdn.ipaper.io/Cache/509/509.76.0.0/Frontend-Desktop/desktop.bundle_gzip.css
+200 image/png https://files.cdn.ipaper.io/iPaper/Files/d4a50152-3821-440a-a221-600d8d89f813.png
+200 application/javascript https://cdn.ipaper.io/Cache/509/509.76.0.0/Frontend-Desktop/desktop_gzip.js
+200 application/json; charset=utf- https://cdn.ipaper.io/iPaper/Papers/04aaa158-5ca5-4e31-9c8c-4b93983317ba/Enrichments/v1/1796045555/GdxHV2ZLxsQ6tzCXGx2z~Es0xwXMmHcbkQYoJtmHRsUiSHwsesNBeWwIpva3OnyP/Page1-76.json?token=HS256-_bZmomC66YB-LP4b3hjKLY9brDAybi
+200 image/png https://files.cdn.ipaper.io/iPaper/Files/2158b069-10d3-4cd5-ae19-00b61dc7c0b5.png
+200 application/json; charset=utf- https://viewer.ipaper.io/rimi-baltic/alko-ziema-2026/Modules/Statistics/Statistics.asmx/RegisterStatistics
+200 text/javascript https://embeds.ipaper.io/v2/1798871391991/MTYtMTkxMjg=.js?iper=https%3A%2F%2Fviewer.ipaper.io%2Frimi-baltic%2Falko-ziema-2026%2F%3FPage%3D9
+200 image/jpeg https://cdn.ipaper.io/iPaper/Papers/04aaa158-5ca5-4e31-9c8c-4b93983317ba/Pages/9/Zoom.jpg?token=HS256-lBPBBm509_3GJE_ZANhDkDxfPeUl1Xu7BjIUCGgriIU&token_ignore_params=true&token_path=%2fiPaper%2fPapers%2f04aaa158-5ca5-4e3
+200 text/html; charset=utf-8 https://viewer.ipaper.io/rimi-baltic/alko-ziema-2026/?Page=10
+200 text/css https://cdn.ipaper.io/Cache/509/509.76.0.0/Frontend-Desktop/desktop.bundle_gzip.css
+200 image/png https://files.cdn.ipaper.io/iPaper/Files/d4a50152-3821-440a-a221-600d8d89f813.png
+200 application/javascript https://cdn.ipaper.io/Cache/509/509.76.0.0/Frontend-Desktop/desktop_gzip.js
+200 application/json; charset=utf- https://cdn.ipaper.io/iPaper/Papers/04aaa158-5ca5-4e31-9c8c-4b93983317ba/Enrichments/v1/1796045555/GdxHV2ZLxsQ6tzCXGx2z~Es0xwXMmHcbkQYoJtmHRsUiSHwsesNBeWwIpva3OnyP/Page1-76.json?token=HS256-swEE0Dg98j12E0WTP9KW00q4kEO8qf
+200 image/png https://files.cdn.ipaper.io/iPaper/Files/2158b069-10d3-4cd5-ae19-00b61dc7c0b5.png
+200 text/javascript https://embeds.ipaper.io/v2/1798871392236/MTYtMTkxMjg=.js?iper=https%3A%2F%2Fviewer.ipaper.io%2Frimi-baltic%2Falko-ziema-2026%2F%3FPage%3D10
+200 application/json; charset=utf- https://viewer.ipaper.io/rimi-baltic/alko-ziema-2026/Modules/Statistics/Statistics.asmx/RegisterStatistics
+200 image/jpeg https://cdn.ipaper.io/iPaper/Papers/04aaa158-5ca5-4e31-9c8c-4b93983317ba/Pages/10/Zoom.jpg?token=HS256-iNwsewYQaQFK6mRLBVax4Rw0B3fjEnc6jBPzjS947rE&token_ignore_params=true&token_path=%2fiPaper%2fPapers%2f04aaa158-5ca5-4e
+200 text/html; charset=utf-8 https://viewer.ipaper.io/rimi-baltic/alko-ziema-2026/?Page=11
+200 text/css https://cdn.ipaper.io/Cache/509/509.76.0.0/Frontend-Desktop/desktop.bundle_gzip.css
+200 image/png https://files.cdn.ipaper.io/iPaper/Files/d4a50152-3821-440a-a221-600d8d89f813.png
+200 application/javascript https://cdn.ipaper.io/Cache/509/509.76.0.0/Frontend-Desktop/desktop_gzip.js
+200 application/json; charset=utf- https://cdn.ipaper.io/iPaper/Papers/04aaa158-5ca5-4e31-9c8c-4b93983317ba/Enrichments/v1/1796045555/GdxHV2ZLxsQ6tzCXGx2z~Es0xwXMmHcbkQYoJtmHRsUiSHwsesNBeWwIpva3OnyP/Page1-76.json?token=HS256-_bZmomC66YB-LP4b3hjKLY9brDAybi
+200 image/png https://files.cdn.ipaper.io/iPaper/Files/2158b069-10d3-4cd5-ae19-00b61dc7c0b5.png
+200 image/jpeg https://cdn.ipaper.io/iPaper/Papers/04aaa158-5ca5-4e31-9c8c-4b93983317ba/Pages/11/Zoom.jpg?token=HS256-lBPBBm509_3GJE_ZANhDkDxfPeUl1Xu7BjIUCGgriIU&token_ignore_params=true&token_path=%2fiPaper%2fPapers%2f04aaa158-5ca5-4e
+200 text/javascript https://embeds.ipaper.io/v2/1798871392486/MTYtMTkxMjg=.js?iper=https%3A%2F%2Fviewer.ipaper.io%2Frimi-baltic%2Falko-ziema-2026%2F%3FPage%3D11
+200 application/json; charset=utf- https://viewer.ipaper.io/rimi-baltic/alko-ziema-2026/Modules/Statistics/Statistics.asmx/RegisterStatistics
+200 image/jpeg https://cdn.ipaper.io/iPaper/Papers/04aaa158-5ca5-4e31-9c8c-4b93983317ba/Pages/10/Zoom.jpg?token=HS256-lBPBBm509_3GJE_ZANhDkDxfPeUl1Xu7BjIUCGgriIU&token_ignore_params=true&token_path=%2fiPaper%2fPapers%2f04aaa158-5ca5-4e
+200 text/html; charset=utf-8 https://viewer.ipaper.io/rimi-baltic/alko-ziema-2026/?Page=12
+200 text/css https://cdn.ipaper.io/Cache/509/509.76.0.0/Frontend-Desktop/desktop.bundle_gzip.css
+200 image/png https://files.cdn.ipaper.io/iPaper/Files/d4a50152-3821-440a-a221-600d8d89f813.png
+200 application/javascript https://cdn.ipaper.io/Cache/509/509.76.0.0/Frontend-Desktop/desktop_gzip.js
+200 application/json; charset=utf- https://cdn.ipaper.io/iPaper/Papers/04aaa158-5ca5-4e31-9c8c-4b93983317ba/Enrichments/v1/1796045555/GdxHV2ZLxsQ6tzCXGx2z~Es0xwXMmHcbkQYoJtmHRsUiSHwsesNBeWwIpva3OnyP/Page1-76.json?token=HS256-EB7rKjznX3K6PhWVT2Ek1e-r27-55H
+200 image/png https://files.cdn.ipaper.io/iPaper/Files/2158b069-10d3-4cd5-ae19-00b61dc7c0b5.png
+200 text/javascript https://embeds.ipaper.io/v2/1798871392734/MTYtMTkxMjg=.js?iper=https%3A%2F%2Fviewer.ipaper.io%2Frimi-baltic%2Falko-ziema-2026%2F%3FPage%3D12
+200 image/jpeg https://cdn.ipaper.io/iPaper/Papers/04aaa158-5ca5-4e31-9c8c-4b93983317ba/Pages/12/Zoom.jpg?token=HS256-2NTEeV93a61FfdKlA6IRC4kgYXQN3jpLTSDVk3W3OQ8&token_ignore_params=true&token_path=%2fiPaper%2fPapers%2f04aaa158-5ca5-4e
+200 application/json; charset=utf- https://viewer.ipaper.io/rimi-baltic/alko-ziema-2026/Modules/Statistics/Statistics.asmx/RegisterStatistics
+200 text/html; charset=utf-8 https://viewer.ipaper.io/rimi-baltic/alko-ziema-2026/?Page=13
+200 text/css https://cdn.ipaper.io/Cache/509/509.76.0.0/Frontend-Desktop/desktop.bundle_gzip.css
+200 image/png https://files.cdn.ipaper.io/iPaper/Files/d4a50152-3821-440a-a221-600d8d89f813.png
+200 application/javascript https://cdn.ipaper.io/Cache/509/509.76.0.0/Frontend-Desktop/desktop_gzip.js
+200 application/json; charset=utf- https://cdn.ipaper.io/iPaper/Papers/04aaa158-5ca5-4e31-9c8c-4b93983317ba/Enrichments/v1/1796045555/GdxHV2ZLxsQ6tzCXGx2z~Es0xwXMmHcbkQYoJtmHRsUiSHwsesNBeWwIpva3OnyP/Page1-76.json?token=HS256-_bZmomC66YB-LP4b3hjKLY9brDAybi
+200 image/png https://files.cdn.ipaper.io/iPaper/Files/2158b069-10d3-4cd5-ae19-00b61dc7c0b5.png
+200 image/jpeg https://cdn.ipaper.io/iPaper/Papers/04aaa158-5ca5-4e31-9c8c-4b93983317ba/Pages/13/Zoom.jpg?token=HS256-lBPBBm509_3GJE_ZANhDkDxfPeUl1Xu7BjIUCGgriIU&token_ignore_params=true&token_path=%2fiPaper%2fPapers%2f04aaa158-5ca5-4e
+200 text/javascript https://embeds.ipaper.io/v2/1798871392977/MTYtMTkxMjg=.js?iper=https%3A%2F%2Fviewer.ipaper.io%2Frimi-baltic%2Falko-ziema-2026%2F%3FPage%3D13
+200 image/jpeg https://cdn.ipaper.io/iPaper/Papers/04aaa158-5ca5-4e31-9c8c-4b93983317ba/Pages/12/Zoom.jpg?token=HS256-lBPBBm509_3GJE_ZANhDkDxfPeUl1Xu7BjIUCGgriIU&token_ignore_params=true&token_path=%2fiPaper%2fPapers%2f04aaa158-5ca5-4e
+200 application/json; charset=utf- https://viewer.ipaper.io/rimi-baltic/alko-ziema-2026/Modules/Statistics/Statistics.asmx/RegisterStatistics
+200 text/html; charset=utf-8 https://viewer.ipaper.io/rimi-baltic/alko-ziema-2026/?Page=14
+200 text/css https://cdn.ipaper.io/Cache/509/509.76.0.0/Frontend-Desktop/desktop.bundle_gzip.css
+200 image/png https://files.cdn.ipaper.io/iPaper/Files/d4a50152-3821-440a-a221-600d8d89f813.png
+200 application/javascript https://cdn.ipaper.io/Cache/509/509.76.0.0/Frontend-Desktop/desktop_gzip.js
+200 application/json; charset=utf- https://cdn.ipaper.io/iPaper/Papers/04aaa158-5ca5-4e31-9c8c-4b93983317ba/Enrichments/v1/1796045555/GdxHV2ZLxsQ6tzCXGx2z~Es0xwXMmHcbkQYoJtmHRsUiSHwsesNBeWwIpva3OnyP/Page1-76.json?token=HS256-_bZmomC66YB-LP4b3hjKLY9brDAybi
+200 image/png https://files.cdn.ipaper.io/iPaper/Files/2158b069-10d3-4cd5-ae19-00b61dc7c0b5.png
+200 image/jpeg https://cdn.ipaper.io/iPaper/Papers/04aaa158-5ca5-4e31-9c8c-4b93983317ba/Pages/14/Zoom.jpg?token=HS256-lBPBBm509_3GJE_ZANhDkDxfPeUl1Xu7BjIUCGgriIU&token_ignore_params=true&token_path=%2fiPaper%2fPapers%2f04aaa158-5ca5-4e
+200 text/javascript https://embeds.ipaper.io/v2/1798871393226/MTYtMTkxMjg=.js?iper=https%3A%2F%2Fviewer.ipaper.io%2Frimi-baltic%2Falko-ziema-2026%2F%3FPage%3D14
+200 application/json; charset=utf- https://viewer.ipaper.io/rimi-baltic/alko-ziema-2026/Modules/Statistics/Statistics.asmx/RegisterStatistics
+200 text/html; charset=utf-8 https://viewer.ipaper.io/rimi-baltic/alko-ziema-2026/?Page=15
+200 text/css https://cdn.ipaper.io/Cache/509/509.76.0.0/Frontend-Desktop/desktop.bundle_gzip.css
+200 image/png https://files.cdn.ipaper.io/iPaper/Files/d4a50152-3821-440a-a221-600d8d89f813.png
+200 application/javascript https://cdn.ipaper.io/Cache/509/509.76.0.0/Frontend-Desktop/desktop_gzip.js
+200 application/json; charset=utf- https://cdn.ipaper.io/iPaper/Papers/04aaa158-5ca5-4e31-9c8c-4b93983317ba/Enrichments/v1/1796045555/GdxHV2ZLxsQ6tzCXGx2z~Es0xwXMmHcbkQYoJtmHRsUiSHwsesNBeWwIpva3OnyP/Page1-76.json?token=HS256-EB7rKjznX3K6PhWVT2Ek1e-r27-55H
+200 image/png https://files.cdn.ipaper.io/iPaper/Files/2158b069-10d3-4cd5-ae19-00b61dc7c0b5.png
+200 image/jpeg https://cdn.ipaper.io/iPaper/Papers/04aaa158-5ca5-4e31-9c8c-4b93983317ba/Pages/15/Zoom.jpg?token=HS256-2NTEeV93a61FfdKlA6IRC4kgYXQN3jpLTSDVk3W3OQ8&token_ignore_params=true&token_path=%2fiPaper%2fPapers%2f04aaa158-5ca5-4e
+200 text/javascript https://embeds.ipaper.io/v2/1798871393482/MTYtMTkxMjg=.js?iper=https%3A%2F%2Fviewer.ipaper.io%2Frimi-baltic%2Falko-ziema-2026%2F%3FPage%3D15
+200 application/json; charset=utf- https://viewer.ipaper.io/rimi-baltic/alko-ziema-2026/Modules/Statistics/Statistics.asmx/RegisterStatistics
+200 image/jpeg https://cdn.ipaper.io/iPaper/Papers/04aaa158-5ca5-4e31-9c8c-4b93983317ba/Pages/14/Zoom.jpg?token=HS256-2NTEeV93a61FfdKlA6IRC4kgYXQN3jpLTSDVk3W3OQ8&token_ignore_params=true&token_path=%2fiPaper%2fPapers%2f04aaa158-5ca5-4e
+200 text/html; charset=utf-8 https://viewer.ipaper.io/rimi-baltic/alko-ziema-2026/?Page=16
+200 text/css https://cdn.ipaper.io/Cache/509/509.76.0.0/Frontend-Desktop/desktop.bundle_gzip.css
+200 image/png https://files.cdn.ipaper.io/iPaper/Files/d4a50152-3821-440a-a221-600d8d89f813.png
+200 application/javascript https://cdn.ipaper.io/Cache/509/509.76.0.0/Frontend-Desktop/desktop_gzip.js
+200 application/json; charset=utf- https://cdn.ipaper.io/iPaper/Papers/04aaa158-5ca5-4e31-9c8c-4b93983317ba/Enrichments/v1/1796045555/GdxHV2ZLxsQ6tzCXGx2z~Es0xwXMmHcbkQYoJtmHRsUiSHwsesNBeWwIpva3OnyP/Page1-76.json?token=HS256-swEE0Dg98j12E0WTP9KW00q4kEO8qf
+200 image/png https://files.cdn.ipaper.io/iPaper/Files/2158b069-10d3-4cd5-ae19-00b61dc7c0b5.png
+200 image/jpeg https://cdn.ipaper.io/iPaper/Papers/04aaa158-5ca5-4e31-9c8c-4b93983317ba/Pages/16/Zoom.jpg?token=HS256-iNwsewYQaQFK6mRLBVax4Rw0B3fjEnc6jBPzjS947rE&token_ignore_params=true&token_path=%2fiPaper%2fPapers%2f04aaa158-5ca5-4e
+200 text/javascript https://embeds.ipaper.io/v2/1798871393726/MTYtMTkxMjg=.js?iper=https%3A%2F%2Fviewer.ipaper.io%2Frimi-baltic%2Falko-ziema-2026%2F%3FPage%3D16
+200 application/json; charset=utf- https://viewer.ipaper.io/rimi-baltic/alko-ziema-2026/Modules/Statistics/Statistics.asmx/RegisterStatistics
+200 text/html; charset=utf-8 https://viewer.ipaper.io/rimi-baltic/alko-ziema-2026/?Page=17
+200 text/css https://cdn.ipaper.io/Cache/509/509.76.0.0/Frontend-Desktop/desktop.bundle_gzip.css
+200 image/png https://files.cdn.ipaper.io/iPaper/Files/d4a50152-3821-440a-a221-600d8d89f813.png
+200 application/javascript https://cdn.ipaper.io/Cache/509/509.76.0.0/Frontend-Desktop/desktop_gzip.js
+200 application/json; charset=utf- https://cdn.ipaper.io/iPaper/Papers/04aaa158-5ca5-4e31-9c8c-4b93983317ba/Enrichments/v1/1796045555/GdxHV2ZLxsQ6tzCXGx2z~Es0xwXMmHcbkQYoJtmHRsUiSHwsesNBeWwIpva3OnyP/Page1-76.json?token=HS256-MeqhvrF88Q7Vz-wsI8rthlx-dBkbJN
+200 image/png https://files.cdn.ipaper.io/iPaper/Files/2158b069-10d3-4cd5-ae19-00b61dc7c0b5.png
+200 text/javascript https://embeds.ipaper.io/v2/1798871393974/MTYtMTkxMjg=.js?iper=https%3A%2F%2Fviewer.ipaper.io%2Frimi-baltic%2Falko-ziema-2026%2F%3FPage%3D17
+200 application/json; charset=utf- https://viewer.ipaper.io/rimi-baltic/alko-ziema-2026/Modules/Statistics/Statistics.asmx/RegisterStatistics
+200 image/jpeg https://cdn.ipaper.io/iPaper/Papers/04aaa158-5ca5-4e31-9c8c-4b93983317ba/Pages/17/Zoom.jpg?token=HS256--tkS2iUfQ3eJWWzrZ1iX-BYierOmIl4gt2_DUbwc4_M&token_ignore_params=true&token_path=%2fiPaper%2fPapers%2f04aaa158-5ca5-4e
+200 text/html; charset=utf-8 https://viewer.ipaper.io/rimi-baltic/alko-ziema-2026/?Page=18
+200 text/css https://cdn.ipaper.io/Cache/509/509.76.0.0/Frontend-Desktop/desktop.bundle_gzip.css
+200 image/png https://files.cdn.ipaper.io/iPaper/Files/d4a50152-3821-440a-a221-600d8d89f813.png
+200 application/javascript https://cdn.ipaper.io/Cache/509/509.76.0.0/Frontend-Desktop/desktop_gzip.js
+200 application/json; charset=utf- https://cdn.ipaper.io/iPaper/Papers/04aaa158-5ca5-4e31-9c8c-4b93983317ba/Enrichments/v1/1796045555/GdxHV2ZLxsQ6tzCXGx2z~Es0xwXMmHcbkQYoJtmHRsUiSHwsesNBeWwIpva3OnyP/Page1-76.json?token=HS256-MeqhvrF88Q7Vz-wsI8rthlx-dBkbJN
+200 image/png https://files.cdn.ipaper.io/iPaper/Files/2158b069-10d3-4cd5-ae19-00b61dc7c0b5.png
+200 text/javascript https://embeds.ipaper.io/v2/1798871394213/MTYtMTkxMjg=.js?iper=https%3A%2F%2Fviewer.ipaper.io%2Frimi-baltic%2Falko-ziema-2026%2F%3FPage%3D18
+200 application/json; charset=utf- https://viewer.ipaper.io/rimi-baltic/alko-ziema-2026/Modules/Statistics/Statistics.asmx/RegisterStatistics
+200 text/html; charset=utf-8 https://viewer.ipaper.io/rimi-baltic/alko-ziema-2026/?Page=19
+200 text/css https://cdn.ipaper.io/Cache/509/509.76.0.0/Frontend-Desktop/desktop.bundle_gzip.css
+200 image/png https://files.cdn.ipaper.io/iPaper/Files/d4a50152-3821-440a-a221-600d8d89f813.png
+200 application/javascript https://cdn.ipaper.io/Cache/509/509.76.0.0/Frontend-Desktop/desktop_gzip.js
+200 application/json; charset=utf- https://cdn.ipaper.io/iPaper/Papers/04aaa158-5ca5-4e31-9c8c-4b93983317ba/Enrichments/v1/1796045555/GdxHV2ZLxsQ6tzCXGx2z~Es0xwXMmHcbkQYoJtmHRsUiSHwsesNBeWwIpva3OnyP/Page1-76.json?token=HS256-_bZmomC66YB-LP4b3hjKLY9brDAybi
+200 image/png https://files.cdn.ipaper.io/iPaper/Files/2158b069-10d3-4cd5-ae19-00b61dc7c0b5.png
+200 text/javascript https://embeds.ipaper.io/v2/1798871394456/MTYtMTkxMjg=.js?iper=https%3A%2F%2Fviewer.ipaper.io%2Frimi-baltic%2Falko-ziema-2026%2F%3FPage%3D19
+200 application/json; charset=utf- https://viewer.ipaper.io/rimi-baltic/alko-ziema-2026/Modules/Statistics/Statistics.asmx/RegisterStatistics
+200 image/jpeg https://cdn.ipaper.io/iPaper/Papers/04aaa158-5ca5-4e31-9c8c-4b93983317ba/Pages/19/Zoom.jpg?token=HS256-lBPBBm509_3GJE_ZANhDkDxfPeUl1Xu7BjIUCGgriIU&token_ignore_params=true&token_path=%2fiPaper%2fPapers%2f04aaa158-5ca5-4e
+200 text/html; charset=utf-8 https://viewer.ipaper.io/rimi-baltic/alko-ziema-2026/?Page=20
+200 text/css https://cdn.ipaper.io/Cache/509/509.76.0.0/Frontend-Desktop/desktop.bundle_gzip.css
+200 image/png https://files.cdn.ipaper.io/iPaper/Files/d4a50152-3821-440a-a221-600d8d89f813.png
+200 application/javascript https://cdn.ipaper.io/Cache/509/509.76.0.0/Frontend-Desktop/desktop_gzip.js
+200 application/json; charset=utf- https://cdn.ipaper.io/iPaper/Papers/04aaa158-5ca5-4e31-9c8c-4b93983317ba/Enrichments/v1/1796045555/GdxHV2ZLxsQ6tzCXGx2z~Es0xwXMmHcbkQYoJtmHRsUiSHwsesNBeWwIpva3OnyP/Page1-76.json?token=HS256-_bZmomC66YB-LP4b3hjKLY9brDAybi
+200 image/png https://files.cdn.ipaper.io/iPaper/Files/2158b069-10d3-4cd5-ae19-00b61dc7c0b5.png
+200 text/javascript https://embeds.ipaper.io/v2/1798871394744/MTYtMTkxMjg=.js?iper=https%3A%2F%2Fviewer.ipaper.io%2Frimi-baltic%2Falko-ziema-2026%2F%3FPage%3D20
+200 application/json; charset=utf- https://viewer.ipaper.io/rimi-baltic/alko-ziema-2026/Modules/Statistics/Statistics.asmx/RegisterStatistics
+200 image/jpeg https://cdn.ipaper.io/iPaper/Papers/04aaa158-5ca5-4e31-9c8c-4b93983317ba/Pages/20/Zoom.jpg?token=HS256-lBPBBm509_3GJE_ZANhDkDxfPeUl1Xu7BjIUCGgriIU&token_ignore_params=true&token_path=%2fiPaper%2fPapers%2f04aaa158-5ca5-4e
+200 text/html; charset=utf-8 https://viewer.ipaper.io/rimi-baltic/alko-ziema-2026/?Page=21
+200 text/css https://cdn.ipaper.io/Cache/509/509.76.0.0/Frontend-Desktop/desktop.bundle_gzip.css
+200 image/png https://files.cdn.ipaper.io/iPaper/Files/d4a50152-3821-440a-a221-600d8d89f813.png
+200 application/javascript https://cdn.ipaper.io/Cache/509/509.76.0.0/Frontend-Desktop/desktop_gzip.js
+200 application/json; charset=utf- https://cdn.ipaper.io/iPaper/Papers/04aaa158-5ca5-4e31-9c8c-4b93983317ba/Enrichments/v1/1796045555/GdxHV2ZLxsQ6tzCXGx2z~Es0xwXMmHcbkQYoJtmHRsUiSHwsesNBeWwIpva3OnyP/Page1-76.json?token=HS256-_bZmomC66YB-LP4b3hjKLY9brDAybi
+200 image/png https://files.cdn.ipaper.io/iPaper/Files/2158b069-10d3-4cd5-ae19-00b61dc7c0b5.png
+200 text/javascript https://embeds.ipaper.io/v2/1798871394986/MTYtMTkxMjg=.js?iper=https%3A%2F%2Fviewer.ipaper.io%2Frimi-baltic%2Falko-ziema-2026%2F%3FPage%3D21
+200 application/json; charset=utf- https://viewer.ipaper.io/rimi-baltic/alko-ziema-2026/Modules/Statistics/Statistics.asmx/RegisterStatistics
+200 image/jpeg https://cdn.ipaper.io/iPaper/Papers/04aaa158-5ca5-4e31-9c8c-4b93983317ba/Pages/21/Zoom.jpg?token=HS256-lBPBBm509_3GJE_ZANhDkDxfPeUl1Xu7BjIUCGgriIU&token_ignore_params=true&token_path=%2fiPaper%2fPapers%2f04aaa158-5ca5-4e
+200 text/html; charset=utf-8 https://viewer.ipaper.io/rimi-baltic/alko-ziema-2026/?Page=22
+200 text/css https://cdn.ipaper.io/Cache/509/509.76.0.0/Frontend-Desktop/desktop.bundle_gzip.css
+200 image/png https://files.cdn.ipaper.io/iPaper/Files/d4a50152-3821-440a-a221-600d8d89f813.png
+200 application/javascript https://cdn.ipaper.io/Cache/509/509.76.0.0/Frontend-Desktop/desktop_gzip.js
+200 application/json; charset=utf- https://cdn.ipaper.io/iPaper/Papers/04aaa158-5ca5-4e31-9c8c-4b93983317ba/Enrichments/v1/1796045555/GdxHV2ZLxsQ6tzCXGx2z~Es0xwXMmHcbkQYoJtmHRsUiSHwsesNBeWwIpva3OnyP/Page1-76.json?token=HS256-_bZmomC66YB-LP4b3hjKLY9brDAybi
+200 image/png https://files.cdn.ipaper.io/iPaper/Files/2158b069-10d3-4cd5-ae19-00b61dc7c0b5.png
+200 text/javascript https://embeds.ipaper.io/v2/1798871395226/MTYtMTkxMjg=.js?iper=https%3A%2F%2Fviewer.ipaper.io%2Frimi-baltic%2Falko-ziema-2026%2F%3FPage%3D22
+200 application/json; charset=utf- https://viewer.ipaper.io/rimi-baltic/alko-ziema-2026/Modules/Statistics/Statistics.asmx/RegisterStatistics
+200 image/jpeg https://cdn.ipaper.io/iPaper/Papers/04aaa158-5ca5-4e31-9c8c-4b93983317ba/Pages/22/Zoom.jpg?token=HS256-lBPBBm509_3GJE_ZANhDkDxfPeUl1Xu7BjIUCGgriIU&token_ignore_params=true&token_path=%2fiPaper%2fPapers%2f04aaa158-5ca5-4e
+200 text/html; charset=utf-8 https://viewer.ipaper.io/rimi-baltic/alko-ziema-2026/?Page=23
+200 text/css https://cdn.ipaper.io/Cache/509/509.76.0.0/Frontend-Desktop/desktop.bundle_gzip.css
+200 image/png https://files.cdn.ipaper.io/iPaper/Files/d4a50152-3821-440a-a221-600d8d89f813.png
+200 application/javascript https://cdn.ipaper.io/Cache/509/509.76.0.0/Frontend-Desktop/desktop_gzip.js
+200 application/json; charset=utf- https://cdn.ipaper.io/iPaper/Papers/04aaa158-5ca5-4e31-9c8c-4b93983317ba/Enrichments/v1/1796045555/GdxHV2ZLxsQ6tzCXGx2z~Es0xwXMmHcbkQYoJtmHRsUiSHwsesNBeWwIpva3OnyP/Page1-76.json?token=HS256-MeqhvrF88Q7Vz-wsI8rthlx-dBkbJN
+200 image/png https://files.cdn.ipaper.io/iPaper/Files/2158b069-10d3-4cd5-ae19-00b61dc7c0b5.png
+200 text/javascript https://embeds.ipaper.io/v2/1798871395470/MTYtMTkxMjg=.js?iper=https%3A%2F%2Fviewer.ipaper.io%2Frimi-baltic%2Falko-ziema-2026%2F%3FPage%3D23
+200 image/jpeg https://cdn.ipaper.io/iPaper/Papers/04aaa158-5ca5-4e31-9c8c-4b93983317ba/Pages/23/Zoom.jpg?token=HS256--tkS2iUfQ3eJWWzrZ1iX-BYierOmIl4gt2_DUbwc4_M&token_ignore_params=true&token_path=%2fiPaper%2fPapers%2f04aaa158-5ca5-4e
+200 application/json; charset=utf- https://viewer.ipaper.io/rimi-baltic/alko-ziema-2026/Modules/Statistics/Statistics.asmx/RegisterStatistics
+200 text/html; charset=utf-8 https://viewer.ipaper.io/rimi-baltic/alko-ziema-2026/?Page=24
+200 text/css https://cdn.ipaper.io/Cache/509/509.76.0.0/Frontend-Desktop/desktop.bundle_gzip.css
+200 image/png https://files.cdn.ipaper.io/iPaper/Files/d4a50152-3821-440a-a221-600d8d89f813.png
+200 application/javascript https://cdn.ipaper.io/Cache/509/509.76.0.0/Frontend-Desktop/desktop_gzip.js
+200 application/json; charset=utf- https://cdn.ipaper.io/iPaper/Papers/04aaa158-5ca5-4e31-9c8c-4b93983317ba/Enrichments/v1/1796045555/GdxHV2ZLxsQ6tzCXGx2z~Es0xwXMmHcbkQYoJtmHRsUiSHwsesNBeWwIpva3OnyP/Page1-76.json?token=HS256-swEE0Dg98j12E0WTP9KW00q4kEO8qf
+200 image/png https://files.cdn.ipaper.io/iPaper/Files/2158b069-10d3-4cd5-ae19-00b61dc7c0b5.png
+200 text/javascript https://embeds.ipaper.io/v2/1798871395712/MTYtMTkxMjg=.js?iper=https%3A%2F%2Fviewer.ipaper.io%2Frimi-baltic%2Falko-ziema-2026%2F%3FPage%3D24
+200 application/json; charset=utf- https://viewer.ipaper.io/rimi-baltic/alko-ziema-2026/Modules/Statistics/Statistics.asmx/RegisterStatistics
+200 image/jpeg https://cdn.ipaper.io/iPaper/Papers/04aaa158-5ca5-4e31-9c8c-4b93983317ba/Pages/24/Zoom.jpg?token=HS256-iNwsewYQaQFK6mRLBVax4Rw0B3fjEnc6jBPzjS947rE&token_ignore_params=true&token_path=%2fiPaper%2fPapers%2f04aaa158-5ca5-4e
+200 text/html; charset=utf-8 https://viewer.ipaper.io/rimi-baltic/alko-ziema-2026/?Page=25
+200 text/css https://cdn.ipaper.io/Cache/509/509.76.0.0/Frontend-Desktop/desktop.bundle_gzip.css
+200 image/png https://files.cdn.ipaper.io/iPaper/Files/d4a50152-3821-440a-a221-600d8d89f813.png
+200 application/javascript https://cdn.ipaper.io/Cache/509/509.76.0.0/Frontend-Desktop/desktop_gzip.js
+200 application/json; charset=utf- https://cdn.ipaper.io/iPaper/Papers/04aaa158-5ca5-4e31-9c8c-4b93983317ba/Enrichments/v1/1796045555/GdxHV2ZLxsQ6tzCXGx2z~Es0xwXMmHcbkQYoJtmHRsUiSHwsesNBeWwIpva3OnyP/Page1-76.json?token=HS256-swEE0Dg98j12E0WTP9KW00q4kEO8qf
+200 image/png https://files.cdn.ipaper.io/iPaper/Files/2158b069-10d3-4cd5-ae19-00b61dc7c0b5.png
+200 image/jpeg https://cdn.ipaper.io/iPaper/Papers/04aaa158-5ca5-4e31-9c8c-4b93983317ba/Pages/25/Zoom.jpg?token=HS256-iNwsewYQaQFK6mRLBVax4Rw0B3fjEnc6jBPzjS947rE&token_ignore_params=true&token_path=%2fiPaper%2fPapers%2f04aaa158-5ca5-4e
+200 text/javascript https://embeds.ipaper.io/v2/1798871395988/MTYtMTkxMjg=.js?iper=https%3A%2F%2Fviewer.ipaper.io%2Frimi-baltic%2Falko-ziema-2026%2F%3FPage%3D25
+200 image/jpeg https://cdn.ipaper.io/iPaper/Papers/04aaa158-5ca5-4e31-9c8c-4b93983317ba/Pages/24/Zoom.jpg?token=HS256-iNwsewYQaQFK6mRLBVax4Rw0B3fjEnc6jBPzjS947rE&token_ignore_params=true&token_path=%2fiPaper%2fPapers%2f04aaa158-5ca5-4e
+200 application/json; charset=utf- https://viewer.ipaper.io/rimi-baltic/alko-ziema-2026/Modules/Statistics/Statistics.asmx/RegisterStatistics
+200 text/html; charset=utf-8 https://viewer.ipaper.io/rimi-baltic/alko-ziema-2026/?Page=26
+200 text/css https://cdn.ipaper.io/Cache/509/509.76.0.0/Frontend-Desktop/desktop.bundle_gzip.css
+200 image/png https://files.cdn.ipaper.io/iPaper/Files/d4a50152-3821-440a-a221-600d8d89f813.png
+200 application/javascript https://cdn.ipaper.io/Cache/509/509.76.0.0/Frontend-Desktop/desktop_gzip.js
+200 application/json; charset=utf- https://cdn.ipaper.io/iPaper/Papers/04aaa158-5ca5-4e31-9c8c-4b93983317ba/Enrichments/v1/1796045555/GdxHV2ZLxsQ6tzCXGx2z~Es0xwXMmHcbkQYoJtmHRsUiSHwsesNBeWwIpva3OnyP/Page1-76.json?token=HS256-_bZmomC66YB-LP4b3hjKLY9brDAybi
+200 image/png https://files.cdn.ipaper.io/iPaper/Files/2158b069-10d3-4cd5-ae19-00b61dc7c0b5.png
+200 image/jpeg https://cdn.ipaper.io/iPaper/Papers/04aaa158-5ca5-4e31-9c8c-4b93983317ba/Pages/26/Zoom.jpg?token=HS256-lBPBBm509_3GJE_ZANhDkDxfPeUl1Xu7BjIUCGgriIU&token_ignore_params=true&token_path=%2fiPaper%2fPapers%2f04aaa158-5ca5-4e
+200 text/javascript https://embeds.ipaper.io/v2/1798871396231/MTYtMTkxMjg=.js?iper=https%3A%2F%2Fviewer.ipaper.io%2Frimi-baltic%2Falko-ziema-2026%2F%3FPage%3D26
+200 application/json; charset=utf- https://viewer.ipaper.io/rimi-baltic/alko-ziema-2026/Modules/Statistics/Statistics.asmx/RegisterStatistics
+200 text/html; charset=utf-8 https://viewer.ipaper.io/rimi-baltic/alko-ziema-2026/?Page=27
+200 text/css https://cdn.ipaper.io/Cache/509/509.76.0.0/Frontend-Desktop/desktop.bundle_gzip.css
+200 image/png https://files.cdn.ipaper.io/iPaper/Files/d4a50152-3821-440a-a221-600d8d89f813.png
+200 application/javascript https://cdn.ipaper.io/Cache/509/509.76.0.0/Frontend-Desktop/desktop_gzip.js
+200 application/json; charset=utf- https://cdn.ipaper.io/iPaper/Papers/04aaa158-5ca5-4e31-9c8c-4b93983317ba/Enrichments/v1/1796045555/GdxHV2ZLxsQ6tzCXGx2z~Es0xwXMmHcbkQYoJtmHRsUiSHwsesNBeWwIpva3OnyP/Page1-76.json?token=HS256-_bZmomC66YB-LP4b3hjKLY9brDAybi
+200 image/png https://files.cdn.ipaper.io/iPaper/Files/2158b069-10d3-4cd5-ae19-00b61dc7c0b5.png
+200 image/jpeg https://cdn.ipaper.io/iPaper/Papers/04aaa158-5ca5-4e31-9c8c-4b93983317ba/Pages/27/Zoom.jpg?token=HS256-lBPBBm509_3GJE_ZANhDkDxfPeUl1Xu7BjIUCGgriIU&token_ignore_params=true&token_path=%2fiPaper%2fPapers%2f04aaa158-5ca5-4e
+200 image/jpeg https://cdn.ipaper.io/iPaper/Papers/04aaa158-5ca5-4e31-9c8c-4b93983317ba/Pages/26/Zoom.jpg?token=HS256-lBPBBm509_3GJE_ZANhDkDxfPeUl1Xu7BjIUCGgriIU&token_ignore_params=true&token_path=%2fiPaper%2fPapers%2f04aaa158-5ca5-4e
+200 text/javascript https://embeds.ipaper.io/v2/1798871396478/MTYtMTkxMjg=.js?iper=https%3A%2F%2Fviewer.ipaper.io%2Frimi-baltic%2Falko-ziema-2026%2F%3FPage%3D27
+200 application/json; charset=utf- https://viewer.ipaper.io/rimi-baltic/alko-ziema-2026/Modules/Statistics/Statistics.asmx/RegisterStatistics
+200 text/html; charset=utf-8 https://viewer.ipaper.io/rimi-baltic/alko-ziema-2026/?Page=28
+200 text/css https://cdn.ipaper.io/Cache/509/509.76.0.0/Frontend-Desktop/desktop.bundle_gzip.css
+200 image/png https://files.cdn.ipaper.io/iPaper/Files/d4a50152-3821-440a-a221-600d8d89f813.png
+200 application/javascript https://cdn.ipaper.io/Cache/509/509.76.0.0/Frontend-Desktop/desktop_gzip.js
+200 application/json; charset=utf- https://cdn.ipaper.io/iPaper/Papers/04aaa158-5ca5-4e31-9c8c-4b93983317ba/Enrichments/v1/1796045555/GdxHV2ZLxsQ6tzCXGx2z~Es0xwXMmHcbkQYoJtmHRsUiSHwsesNBeWwIpva3OnyP/Page1-76.json?token=HS256-swEE0Dg98j12E0WTP9KW00q4kEO8qf
+200 image/png https://files.cdn.ipaper.io/iPaper/Files/2158b069-10d3-4cd5-ae19-00b61dc7c0b5.png
+200 text/javascript https://embeds.ipaper.io/v2/1798871396748/MTYtMTkxMjg=.js?iper=https%3A%2F%2Fviewer.ipaper.io%2Frimi-baltic%2Falko-ziema-2026%2F%3FPage%3D28
+200 application/json; charset=utf- https://viewer.ipaper.io/rimi-baltic/alko-ziema-2026/Modules/Statistics/Statistics.asmx/RegisterStatistics
+200 image/jpeg https://cdn.ipaper.io/iPaper/Papers/04aaa158-5ca5-4e31-9c8c-4b93983317ba/Pages/28/Zoom.jpg?token=HS256-iNwsewYQaQFK6mRLBVax4Rw0B3fjEnc6jBPzjS947rE&token_ignore_params=true&token_path=%2fiPaper%2fPapers%2f04aaa158-5ca5-4e
+200 text/html; charset=utf-8 https://viewer.ipaper.io/rimi-baltic/alko-ziema-2026/?Page=29
+200 text/css https://cdn.ipaper.io/Cache/509/509.76.0.0/Frontend-Desktop/desktop.bundle_gzip.css
+200 image/png https://files.cdn.ipaper.io/iPaper/Files/d4a50152-3821-440a-a221-600d8d89f813.png
+200 application/javascript https://cdn.ipaper.io/Cache/509/509.76.0.0/Frontend-Desktop/desktop_gzip.js
+200 application/json; charset=utf- https://cdn.ipaper.io/iPaper/Papers/04aaa158-5ca5-4e31-9c8c-4b93983317ba/Enrichments/v1/1796045555/GdxHV2ZLxsQ6tzCXGx2z~Es0xwXMmHcbkQYoJtmHRsUiSHwsesNBeWwIpva3OnyP/Page1-76.json?token=HS256-MeqhvrF88Q7Vz-wsI8rthlx-dBkbJN
+200 image/png https://files.cdn.ipaper.io/iPaper/Files/2158b069-10d3-4cd5-ae19-00b61dc7c0b5.png
+200 text/javascript https://embeds.ipaper.io/v2/1798871396981/MTYtMTkxMjg=.js?iper=https%3A%2F%2Fviewer.ipaper.io%2Frimi-baltic%2Falko-ziema-2026%2F%3FPage%3D29
+200 application/json; charset=utf- https://viewer.ipaper.io/rimi-baltic/alko-ziema-2026/Modules/Statistics/Statistics.asmx/RegisterStatistics
+200 text/html; charset=utf-8 https://viewer.ipaper.io/rimi-baltic/alko-ziema-2026/?Page=30
+200 text/css https://cdn.ipaper.io/Cache/509/509.76.0.0/Frontend-Desktop/desktop.bundle_gzip.css
+200 image/png https://files.cdn.ipaper.io/iPaper/Files/d4a50152-3821-440a-a221-600d8d89f813.png
+200 application/javascript https://cdn.ipaper.io/Cache/509/509.76.0.0/Frontend-Desktop/desktop_gzip.js
+200 application/json; charset=utf- https://cdn.ipaper.io/iPaper/Papers/04aaa158-5ca5-4e31-9c8c-4b93983317ba/Enrichments/v1/1796045555/GdxHV2ZLxsQ6tzCXGx2z~Es0xwXMmHcbkQYoJtmHRsUiSHwsesNBeWwIpva3OnyP/Page1-76.json?token=HS256-EB7rKjznX3K6PhWVT2Ek1e-r27-55H
+200 image/png https://files.cdn.ipaper.io/iPaper/Files/2158b069-10d3-4cd5-ae19-00b61dc7c0b5.png
+200 text/javascript https://embeds.ipaper.io/v2/1798871397227/MTYtMTkxMjg=.js?iper=https%3A%2F%2Fviewer.ipaper.io%2Frimi-baltic%2Falko-ziema-2026%2F%3FPage%3D30
+200 application/json; charset=utf- https://viewer.ipaper.io/rimi-baltic/alko-ziema-2026/Modules/Statistics/Statistics.asmx/RegisterStatistics
+200 image/jpeg https://cdn.ipaper.io/iPaper/Papers/04aaa158-5ca5-4e31-9c8c-4b93983317ba/Pages/30/Zoom.jpg?token=HS256-2NTEeV93a61FfdKlA6IRC4kgYXQN3jpLTSDVk3W3OQ8&token_ignore_params=true&token_path=%2fiPaper%2fPapers%2f04aaa158-5ca5-4e
+200 text/html; charset=utf-8 https://viewer.ipaper.io/rimi-baltic/alko-ziema-2026/?Page=31
+200 text/css https://cdn.ipaper.io/Cache/509/509.76.0.0/Frontend-Desktop/desktop.bundle_gzip.css
+200 image/png https://files.cdn.ipaper.io/iPaper/Files/d4a50152-3821-440a-a221-600d8d89f813.png
+200 application/javascript https://cdn.ipaper.io/Cache/509/509.76.0.0/Frontend-Desktop/desktop_gzip.js
+200 application/json; charset=utf- https://cdn.ipaper.io/iPaper/Papers/04aaa158-5ca5-4e31-9c8c-4b93983317ba/Enrichments/v1/1796045555/GdxHV2ZLxsQ6tzCXGx2z~Es0xwXMmHcbkQYoJtmHRsUiSHwsesNBeWwIpva3OnyP/Page1-76.json?token=HS256-MeqhvrF88Q7Vz-wsI8rthlx-dBkbJN
+200 image/png https://files.cdn.ipaper.io/iPaper/Files/2158b069-10d3-4cd5-ae19-00b61dc7c0b5.png
+200 text/javascript https://embeds.ipaper.io/v2/1798871397466/MTYtMTkxMjg=.js?iper=https%3A%2F%2Fviewer.ipaper.io%2Frimi-baltic%2Falko-ziema-2026%2F%3FPage%3D31
+200 application/json; charset=utf- https://viewer.ipaper.io/rimi-baltic/alko-ziema-2026/Modules/Statistics/Statistics.asmx/RegisterStatistics
+200 text/html; charset=utf-8 https://viewer.ipaper.io/rimi-baltic/alko-ziema-2026/?Page=32
+200 text/css https://cdn.ipaper.io/Cache/509/509.76.0.0/Frontend-Desktop/desktop.bundle_gzip.css
+200 image/png https://files.cdn.ipaper.io/iPaper/Files/d4a50152-3821-440a-a221-600d8d89f813.png
+200 application/javascript https://cdn.ipaper.io/Cache/509/509.76.0.0/Frontend-Desktop/desktop_gzip.js
+200 application/json; charset=utf- https://cdn.ipaper.io/iPaper/Papers/04aaa158-5ca5-4e31-9c8c-4b93983317ba/Enrichments/v1/1796045555/GdxHV2ZLxsQ6tzCXGx2z~Es0xwXMmHcbkQYoJtmHRsUiSHwsesNBeWwIpva3OnyP/Page1-76.json?token=HS256-_bZmomC66YB-LP4b3hjKLY9brDAybi
+200 image/png https://files.cdn.ipaper.io/iPaper/Files/2158b069-10d3-4cd5-ae19-00b61dc7c0b5.png
+200 text/javascript https://embeds.ipaper.io/v2/1798871397704/MTYtMTkxMjg=.js?iper=https%3A%2F%2Fviewer.ipaper.io%2Frimi-baltic%2Falko-ziema-2026%2F%3FPage%3D32
+200 application/json; charset=utf- https://viewer.ipaper.io/rimi-baltic/alko-ziema-2026/Modules/Statistics/Statistics.asmx/RegisterStatistics
+200 text/html; charset=utf-8 https://viewer.ipaper.io/rimi-baltic/alko-ziema-2026/?Page=33
+200 text/css https://cdn.ipaper.io/Cache/509/509.76.0.0/Frontend-Desktop/desktop.bundle_gzip.css
+200 image/png https://files.cdn.ipaper.io/iPaper/Files/d4a50152-3821-440a-a221-600d8d89f813.png
+200 application/javascript https://cdn.ipaper.io/Cache/509/509.76.0.0/Frontend-Desktop/desktop_gzip.js
+200 application/json; charset=utf- https://cdn.ipaper.io/iPaper/Papers/04aaa158-5ca5-4e31-9c8c-4b93983317ba/Enrichments/v1/1796045555/GdxHV2ZLxsQ6tzCXGx2z~Es0xwXMmHcbkQYoJtmHRsUiSHwsesNBeWwIpva3OnyP/Page1-76.json?token=HS256-MeqhvrF88Q7Vz-wsI8rthlx-dBkbJN
+200 image/png https://files.cdn.ipaper.io/iPaper/Files/2158b069-10d3-4cd5-ae19-00b61dc7c0b5.png
+200 text/javascript https://embeds.ipaper.io/v2/1798871397941/MTYtMTkxMjg=.js?iper=https%3A%2F%2Fviewer.ipaper.io%2Frimi-baltic%2Falko-ziema-2026%2F%3FPage%3D33
+200 application/json; charset=utf- https://viewer.ipaper.io/rimi-baltic/alko-ziema-2026/Modules/Statistics/Statistics.asmx/RegisterStatistics
+200 text/html; charset=utf-8 https://viewer.ipaper.io/rimi-baltic/alko-ziema-2026/?Page=34
+200 text/css https://cdn.ipaper.io/Cache/509/509.76.0.0/Frontend-Desktop/desktop.bundle_gzip.css
+200 image/png https://files.cdn.ipaper.io/iPaper/Files/d4a50152-3821-440a-a221-600d8d89f813.png
+200 application/javascript https://cdn.ipaper.io/Cache/509/509.76.0.0/Frontend-Desktop/desktop_gzip.js
+200 application/json; charset=utf- https://cdn.ipaper.io/iPaper/Papers/04aaa158-5ca5-4e31-9c8c-4b93983317ba/Enrichments/v1/1796045555/GdxHV2ZLxsQ6tzCXGx2z~Es0xwXMmHcbkQYoJtmHRsUiSHwsesNBeWwIpva3OnyP/Page1-76.json?token=HS256-_bZmomC66YB-LP4b3hjKLY9brDAybi
+200 image/png https://files.cdn.ipaper.io/iPaper/Files/2158b069-10d3-4cd5-ae19-00b61dc7c0b5.png
+200 text/javascript https://embeds.ipaper.io/v2/1798871398176/MTYtMTkxMjg=.js?iper=https%3A%2F%2Fviewer.ipaper.io%2Frimi-baltic%2Falko-ziema-2026%2F%3FPage%3D34
+200 application/json; charset=utf- https://viewer.ipaper.io/rimi-baltic/alko-ziema-2026/Modules/Statistics/Statistics.asmx/RegisterStatistics
+200 image/jpeg https://cdn.ipaper.io/iPaper/Papers/04aaa158-5ca5-4e31-9c8c-4b93983317ba/Pages/34/Zoom.jpg?token=HS256-lBPBBm509_3GJE_ZANhDkDxfPeUl1Xu7BjIUCGgriIU&token_ignore_params=true&token_path=%2fiPaper%2fPapers%2f04aaa158-5ca5-4e
+200 text/html; charset=utf-8 https://viewer.ipaper.io/rimi-baltic/alko-ziema-2026/?Page=35
+200 text/css https://cdn.ipaper.io/Cache/509/509.76.0.0/Frontend-Desktop/desktop.bundle_gzip.css
+200 image/png https://files.cdn.ipaper.io/iPaper/Files/d4a50152-3821-440a-a221-600d8d89f813.png
+200 application/javascript https://cdn.ipaper.io/Cache/509/509.76.0.0/Frontend-Desktop/desktop_gzip.js
+200 application/json; charset=utf- https://cdn.ipaper.io/iPaper/Papers/04aaa158-5ca5-4e31-9c8c-4b93983317ba/Enrichments/v1/1796045555/GdxHV2ZLxsQ6tzCXGx2z~Es0xwXMmHcbkQYoJtmHRsUiSHwsesNBeWwIpva3OnyP/Page1-76.json?token=HS256-_bZmomC66YB-LP4b3hjKLY9brDAybi
+200 image/png https://files.cdn.ipaper.io/iPaper/Files/2158b069-10d3-4cd5-ae19-00b61dc7c0b5.png
+200 text/javascript https://embeds.ipaper.io/v2/1798871398418/MTYtMTkxMjg=.js?iper=https%3A%2F%2Fviewer.ipaper.io%2Frimi-baltic%2Falko-ziema-2026%2F%3FPage%3D35
+200 application/json; charset=utf- https://viewer.ipaper.io/rimi-baltic/alko-ziema-2026/Modules/Statistics/Statistics.asmx/RegisterStatistics
+200 image/jpeg https://cdn.ipaper.io/iPaper/Papers/04aaa158-5ca5-4e31-9c8c-4b93983317ba/Pages/35/Zoom.jpg?token=HS256-lBPBBm509_3GJE_ZANhDkDxfPeUl1Xu7BjIUCGgriIU&token_ignore_params=true&token_path=%2fiPaper%2fPapers%2f04aaa158-5ca5-4e
+200 text/html; charset=utf-8 https://viewer.ipaper.io/rimi-baltic/alko-ziema-2026/?Page=36
+200 text/css https://cdn.ipaper.io/Cache/509/509.76.0.0/Frontend-Desktop/desktop.bundle_gzip.css
+200 image/png https://files.cdn.ipaper.io/iPaper/Files/d4a50152-3821-440a-a221-600d8d89f813.png
+200 application/javascript https://cdn.ipaper.io/Cache/509/509.76.0.0/Frontend-Desktop/desktop_gzip.js
+200 application/json; charset=utf- https://cdn.ipaper.io/iPaper/Papers/04aaa158-5ca5-4e31-9c8c-4b93983317ba/Enrichments/v1/1796045555/GdxHV2ZLxsQ6tzCXGx2z~Es0xwXMmHcbkQYoJtmHRsUiSHwsesNBeWwIpva3OnyP/Page1-76.json?token=HS256-MeqhvrF88Q7Vz-wsI8rthlx-dBkbJN
+200 image/png https://files.cdn.ipaper.io/iPaper/Files/2158b069-10d3-4cd5-ae19-00b61dc7c0b5.png
+200 text/javascript https://embeds.ipaper.io/v2/1798871398663/MTYtMTkxMjg=.js?iper=https%3A%2F%2Fviewer.ipaper.io%2Frimi-baltic%2Falko-ziema-2026%2F%3FPage%3D36
+200 application/json; charset=utf- https://viewer.ipaper.io/rimi-baltic/alko-ziema-2026/Modules/Statistics/Statistics.asmx/RegisterStatistics
+200 image/jpeg https://cdn.ipaper.io/iPaper/Papers/04aaa158-5ca5-4e31-9c8c-4b93983317ba/Pages/36/Zoom.jpg?token=HS256--tkS2iUfQ3eJWWzrZ1iX-BYierOmIl4gt2_DUbwc4_M&token_ignore_params=true&token_path=%2fiPaper%2fPapers%2f04aaa158-5ca5-4e
+200 text/html; charset=utf-8 https://viewer.ipaper.io/rimi-baltic/alko-ziema-2026/?Page=37
+200 text/css https://cdn.ipaper.io/Cache/509/509.76.0.0/Frontend-Desktop/desktop.bundle_gzip.css
+200 image/png https://files.cdn.ipaper.io/iPaper/Files/d4a50152-3821-440a-a221-600d8d89f813.png
+200 application/javascript https://cdn.ipaper.io/Cache/509/509.76.0.0/Frontend-Desktop/desktop_gzip.js
+200 application/json; charset=utf- https://cdn.ipaper.io/iPaper/Papers/04aaa158-5ca5-4e31-9c8c-4b93983317ba/Enrichments/v1/1796045555/GdxHV2ZLxsQ6tzCXGx2z~Es0xwXMmHcbkQYoJtmHRsUiSHwsesNBeWwIpva3OnyP/Page1-76.json?token=HS256-MeqhvrF88Q7Vz-wsI8rthlx-dBkbJN
+200 image/png https://files.cdn.ipaper.io/iPaper/Files/2158b069-10d3-4cd5-ae19-00b61dc7c0b5.png
+200 text/javascript https://embeds.ipaper.io/v2/1798871398905/MTYtMTkxMjg=.js?iper=https%3A%2F%2Fviewer.ipaper.io%2Frimi-baltic%2Falko-ziema-2026%2F%3FPage%3D37
+200 application/json; charset=utf- https://viewer.ipaper.io/rimi-baltic/alko-ziema-2026/Modules/Statistics/Statistics.asmx/RegisterStatistics
+200 image/jpeg https://cdn.ipaper.io/iPaper/Papers/04aaa158-5ca5-4e31-9c8c-4b93983317ba/Pages/37/Zoom.jpg?token=HS256--tkS2iUfQ3eJWWzrZ1iX-BYierOmIl4gt2_DUbwc4_M&token_ignore_params=true&token_path=%2fiPaper%2fPapers%2f04aaa158-5ca5-4e
+200 text/html; charset=utf-8 https://viewer.ipaper.io/rimi-baltic/alko-ziema-2026/?Page=38
+200 text/css https://cdn.ipaper.io/Cache/509/509.76.0.0/Frontend-Desktop/desktop.bundle_gzip.css
+200 image/png https://files.cdn.ipaper.io/iPaper/Files/d4a50152-3821-440a-a221-600d8d89f813.png
+200 application/javascript https://cdn.ipaper.io/Cache/509/509.76.0.0/Frontend-Desktop/desktop_gzip.js
+200 application/json; charset=utf- https://cdn.ipaper.io/iPaper/Papers/04aaa158-5ca5-4e31-9c8c-4b93983317ba/Enrichments/v1/1796045555/GdxHV2ZLxsQ6tzCXGx2z~Es0xwXMmHcbkQYoJtmHRsUiSHwsesNBeWwIpva3OnyP/Page1-76.json?token=HS256-EB7rKjznX3K6PhWVT2Ek1e-r27-55H
+200 image/png https://files.cdn.ipaper.io/iPaper/Files/2158b069-10d3-4cd5-ae19-00b61dc7c0b5.png
+200 text/javascript https://embeds.ipaper.io/v2/1798871399152/MTYtMTkxMjg=.js?iper=https%3A%2F%2Fviewer.ipaper.io%2Frimi-baltic%2Falko-ziema-2026%2F%3FPage%3D38
+200 application/json; charset=utf- https://viewer.ipaper.io/rimi-baltic/alko-ziema-2026/Modules/Statistics/Statistics.asmx/RegisterStatistics
+200 image/jpeg https://cdn.ipaper.io/iPaper/Papers/04aaa158-5ca5-4e31-9c8c-4b93983317ba/Pages/38/Zoom.jpg?token=HS256-2NTEeV93a61FfdKlA6IRC4kgYXQN3jpLTSDVk3W3OQ8&token_ignore_params=true&token_path=%2fiPaper%2fPapers%2f04aaa158-5ca5-4e
+200 text/html; charset=utf-8 https://viewer.ipaper.io/rimi-baltic/alko-ziema-2026/?Page=39
+200 text/css https://cdn.ipaper.io/Cache/509/509.76.0.0/Frontend-Desktop/desktop.bundle_gzip.css
+200 image/png https://files.cdn.ipaper.io/iPaper/Files/d4a50152-3821-440a-a221-600d8d89f813.png
+200 application/javascript https://cdn.ipaper.io/Cache/509/509.76.0.0/Frontend-Desktop/desktop_gzip.js
+200 application/json; charset=utf- https://cdn.ipaper.io/iPaper/Papers/04aaa158-5ca5-4e31-9c8c-4b93983317ba/Enrichments/v1/1796045555/GdxHV2ZLxsQ6tzCXGx2z~Es0xwXMmHcbkQYoJtmHRsUiSHwsesNBeWwIpva3OnyP/Page1-76.json?token=HS256-MeqhvrF88Q7Vz-wsI8rthlx-dBkbJN
+200 image/png https://files.cdn.ipaper.io/iPaper/Files/2158b069-10d3-4cd5-ae19-00b61dc7c0b5.png
+200 text/javascript https://embeds.ipaper.io/v2/1798871399397/MTYtMTkxMjg=.js?iper=https%3A%2F%2Fviewer.ipaper.io%2Frimi-baltic%2Falko-ziema-2026%2F%3FPage%3D39
+200 application/json; charset=utf- https://viewer.ipaper.io/rimi-baltic/alko-ziema-2026/Modules/Statistics/Statistics.asmx/RegisterStatistics
+200 image/jpeg https://cdn.ipaper.io/iPaper/Papers/04aaa158-5ca5-4e31-9c8c-4b93983317ba/Pages/39/Zoom.jpg?token=HS256--tkS2iUfQ3eJWWzrZ1iX-BYierOmIl4gt2_DUbwc4_M&token_ignore_params=true&token_path=%2fiPaper%2fPapers%2f04aaa158-5ca5-4e
+200 text/html; charset=utf-8 https://viewer.ipaper.io/rimi-baltic/alko-ziema-2026/?Page=40
+200 text/css https://cdn.ipaper.io/Cache/509/509.76.0.0/Frontend-Desktop/desktop.bundle_gzip.css
+200 image/png https://files.cdn.ipaper.io/iPaper/Files/d4a50152-3821-440a-a221-600d8d89f813.png
+200 application/javascript https://cdn.ipaper.io/Cache/509/509.76.0.0/Frontend-Desktop/desktop_gzip.js
+200 application/json; charset=utf- https://cdn.ipaper.io/iPaper/Papers/04aaa158-5ca5-4e31-9c8c-4b93983317ba/Enrichments/v1/1796045555/GdxHV2ZLxsQ6tzCXGx2z~Es0xwXMmHcbkQYoJtmHRsUiSHwsesNBeWwIpva3OnyP/Page1-76.json?token=HS256-swEE0Dg98j12E0WTP9KW00q4kEO8qf
+200 image/png https://files.cdn.ipaper.io/iPaper/Files/2158b069-10d3-4cd5-ae19-00b61dc7c0b5.png
+200 text/javascript https://embeds.ipaper.io/v2/1798871399636/MTYtMTkxMjg=.js?iper=https%3A%2F%2Fviewer.ipaper.io%2Frimi-baltic%2Falko-ziema-2026%2F%3FPage%3D40
+200 application/json; charset=utf- https://viewer.ipaper.io/rimi-baltic/alko-ziema-2026/Modules/Statistics/Statistics.asmx/RegisterStatistics
+200 text/html; charset=utf-8 https://viewer.ipaper.io/rimi-baltic/alko-ziema-2026/?Page=41
+200 text/css https://cdn.ipaper.io/Cache/509/509.76.0.0/Frontend-Desktop/desktop.bundle_gzip.css
+200 image/png https://files.cdn.ipaper.io/iPaper/Files/d4a50152-3821-440a-a221-600d8d89f813.png
+200 application/javascript https://cdn.ipaper.io/Cache/509/509.76.0.0/Frontend-Desktop/desktop_gzip.js
+200 application/json; charset=utf- https://cdn.ipaper.io/iPaper/Papers/04aaa158-5ca5-4e31-9c8c-4b93983317ba/Enrichments/v1/1796045555/GdxHV2ZLxsQ6tzCXGx2z~Es0xwXMmHcbkQYoJtmHRsUiSHwsesNBeWwIpva3OnyP/Page1-76.json?token=HS256-MeqhvrF88Q7Vz-wsI8rthlx-dBkbJN
+200 image/png https://files.cdn.ipaper.io/iPaper/Files/2158b069-10d3-4cd5-ae19-00b61dc7c0b5.png
+200 text/javascript https://embeds.ipaper.io/v2/1798871399884/MTYtMTkxMjg=.js?iper=https%3A%2F%2Fviewer.ipaper.io%2Frimi-baltic%2Falko-ziema-2026%2F%3FPage%3D41
+200 application/json; charset=utf- https://viewer.ipaper.io/rimi-baltic/alko-ziema-2026/Modules/Statistics/Statistics.asmx/RegisterStatistics
+200 image/jpeg https://cdn.ipaper.io/iPaper/Papers/04aaa158-5ca5-4e31-9c8c-4b93983317ba/Pages/41/Zoom.jpg?token=HS256--tkS2iUfQ3eJWWzrZ1iX-BYierOmIl4gt2_DUbwc4_M&token_ignore_params=true&token_path=%2fiPaper%2fPapers%2f04aaa158-5ca5-4e
+200 text/html; charset=utf-8 https://viewer.ipaper.io/rimi-baltic/alko-ziema-2026/?Page=42
+200 text/css https://cdn.ipaper.io/Cache/509/509.76.0.0/Frontend-Desktop/desktop.bundle_gzip.css
+200 image/png https://files.cdn.ipaper.io/iPaper/Files/d4a50152-3821-440a-a221-600d8d89f813.png
+200 application/javascript https://cdn.ipaper.io/Cache/509/509.76.0.0/Frontend-Desktop/desktop_gzip.js
+200 application/json; charset=utf- https://cdn.ipaper.io/iPaper/Papers/04aaa158-5ca5-4e31-9c8c-4b93983317ba/Enrichments/v1/1796045555/GdxHV2ZLxsQ6tzCXGx2z~Es0xwXMmHcbkQYoJtmHRsUiSHwsesNBeWwIpva3OnyP/Page1-76.json?token=HS256-swEE0Dg98j12E0WTP9KW00q4kEO8qf
+200 image/png https://files.cdn.ipaper.io/iPaper/Files/2158b069-10d3-4cd5-ae19-00b61dc7c0b5.png
+200 application/json; charset=utf- https://viewer.ipaper.io/rimi-baltic/alko-ziema-2026/Modules/Statistics/Statistics.asmx/RegisterStatistics
+200 image/jpeg https://cdn.ipaper.io/iPaper/Papers/04aaa158-5ca5-4e31-9c8c-4b93983317ba/Pages/42/Zoom.jpg?token=HS256-iNwsewYQaQFK6mRLBVax4Rw0B3fjEnc6jBPzjS947rE&token_ignore_params=true&token_path=%2fiPaper%2fPapers%2f04aaa158-5ca5-4e
+200 text/javascript https://embeds.ipaper.io/v2/1798871400248/MTYtMTkxMjg=.js?iper=https%3A%2F%2Fviewer.ipaper.io%2Frimi-baltic%2Falko-ziema-2026%2F%3FPage%3D42
+200 text/html; charset=utf-8 https://viewer.ipaper.io/rimi-baltic/alko-ziema-2026/?Page=43
+200 text/css https://cdn.ipaper.io/Cache/509/509.76.0.0/Frontend-Desktop/desktop.bundle_gzip.css
+200 image/png https://files.cdn.ipaper.io/iPaper/Files/d4a50152-3821-440a-a221-600d8d89f813.png
+200 application/javascript https://cdn.ipaper.io/Cache/509/509.76.0.0/Frontend-Desktop/desktop_gzip.js
+200 application/json; charset=utf- https://cdn.ipaper.io/iPaper/Papers/04aaa158-5ca5-4e31-9c8c-4b93983317ba/Enrichments/v1/1796045555/GdxHV2ZLxsQ6tzCXGx2z~Es0xwXMmHcbkQYoJtmHRsUiSHwsesNBeWwIpva3OnyP/Page1-76.json?token=HS256-_bZmomC66YB-LP4b3hjKLY9brDAybi
+200 image/png https://files.cdn.ipaper.io/iPaper/Files/2158b069-10d3-4cd5-ae19-00b61dc7c0b5.png
+200 image/jpeg https://cdn.ipaper.io/iPaper/Papers/04aaa158-5ca5-4e31-9c8c-4b93983317ba/Pages/43/Zoom.jpg?token=HS256-lBPBBm509_3GJE_ZANhDkDxfPeUl1Xu7BjIUCGgriIU&token_ignore_params=true&token_path=%2fiPaper%2fPapers%2f04aaa158-5ca5-4e
+200 text/javascript https://embeds.ipaper.io/v2/1798871400595/MTYtMTkxMjg=.js?iper=https%3A%2F%2Fviewer.ipaper.io%2Frimi-baltic%2Falko-ziema-2026%2F%3FPage%3D43
+200 application/json; charset=utf- https://viewer.ipaper.io/rimi-baltic/alko-ziema-2026/Modules/Statistics/Statistics.asmx/RegisterStatistics
+200 image/jpeg https://cdn.ipaper.io/iPaper/Papers/04aaa158-5ca5-4e31-9c8c-4b93983317ba/Pages/42/Zoom.jpg?token=HS256-lBPBBm509_3GJE_ZANhDkDxfPeUl1Xu7BjIUCGgriIU&token_ignore_params=true&token_path=%2fiPaper%2fPapers%2f04aaa158-5ca5-4e
+200 text/html; charset=utf-8 https://viewer.ipaper.io/rimi-baltic/alko-ziema-2026/?Page=44

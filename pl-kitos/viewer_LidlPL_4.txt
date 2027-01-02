@@ -1,0 +1,5 @@
+https://www.lidl.pl/l/pl/gazetki/katalog-alkoholi-mocnych-i-win-katalog-od-30-11/ar/0
+frames=['https://www.lidl.pl/l/pl/gazetki/katalog-alkoholi-mocnych-i-win-katalog-od-30-11/view/flyer/page/1', 'about:blank', 'about:blank']
+pdf=['https://assets.leaflets.schwarz/leaflets/pdfs/01a22b55-760c-7256-b512-dcfa4003555a/Katalog-alkoholi-mocnych-i-win-30-11-00.pdf']
+imgs=['https://imgproxy.leaflets.schwarz/mAYmPrmsN1Wv6c3dIfXPI423yLQPxrNS9TBMKwjzgK8/rs:fit:1200:1200:1/g:no/czM6Ly9sZWFmbGV0cy9pbWFnZXMvMDFhMjJiNTUtNzYwYy03MjU2LWI1MTItZGNmYTQwMDM1NTVhL3BhZ2UtMV9hMTA3N2EyMzM2MjZlOTViNTUzY2Q4ZDdmMDE3NzVmZC5wbmc.jpg']
+json_items=0

@@ -1,0 +1,5 @@
+https://www.lidl.pl/l/pl/gazetki/katalog-alkoholi-i-win-katalog-od-11-12/ar/0
+frames=['https://www.lidl.pl/l/pl/gazetki/katalog-alkoholi-i-win-katalog-od-11-12/view/flyer/page/1', 'about:blank', 'about:blank']
+pdf=['https://assets.leaflets.schwarz/leaflets/pdfs/01a2736a-247f-7ea5-8f03-ac427439b889/Selekcja-alkoholi-i-win-11-12-00.pdf']
+imgs=['https://imgproxy.leaflets.schwarz/CL8SXRQIGQggB9Gugvdx1MJBgaPHAW5Giou4rNHSD4c/rs:fit:1200:1200:1/g:no/czM6Ly9sZWFmbGV0cy9pbWFnZXMvMDFhMjczNmEtMjQ3Zi03ZWE1LThmMDMtYWM0Mjc0MzliODg5L3BhZ2UtMV83YjkyMjdkNDY1OTlhMWIxNzQ3YTcwMTM3YTJmODJmNi5wbmc.jpg']
+json_items=0

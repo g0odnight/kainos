@@ -1,0 +1,27 @@
+200 text/html; charset=utf-8 https://www.lidl.lt/l/lt/leidinys/nauja-parduotuve-kauno-g-53-prienai-kw01/ar/0?lf=HHZ+-+F
+200 text/css https://lidl.leaflets.schwarz/assets/index-28475274.css
+200 application/x-javascript https://lidl.leaflets.schwarz/assets/index-db1e7dc5.js
+200 application/json https://endpoints.leaflets.schwarz/v4/flyer?flyer_identifier=nauja-parduotuve-kauno-g-53-prienai-kw01&region_id=0&region_code=0
+200 application/json https://asset.schwarz/track/manifest.json
+200 application/javascript https://cdn.cookielaw.org/scripttemplates/otSDKStub.js
+200 application/json https://cdn.cookielaw.org/consent/93e6bfd4-61de-43d0-9412-03c488c2a254/93e6bfd4-61de-43d0-9412-03c488c2a254.json
+200 text/javascript https://asset.schwarz/track/index.3b37851c.min.js
+200 application/json https://geolocation.onetrust.com/cookieconsentpub/v1/geo/location
+200 application/json https://endpoints.leaflets.schwarz/v4/translations?domain_url=https%3A%2F%2Fwww.lidl.lt%2Fl%2Flt%2Fleidinys&client_locale=lidl%2Flt-LT
+200 image/svg+xml https://lidl.leaflets.schwarz/assets/brand_lidl-f71bd0e6.svg
+200 font/woff2 https://lidl.leaflets.schwarz/assets/LidlFontCondPro-Regular-486d086e.woff2
+200 font/woff2 https://lidl.leaflets.schwarz/assets/LidlFontCondPro-Bold-d7efa7aa.woff2
+200 application/javascript https://cdn.cookielaw.org/scripttemplates/202604.2.0/otBannerSdk.js
+200 image/webp https://imgproxy.leaflets.schwarz/-pD7SyowTFAeZxkt9v2f_yHMvTg22m3ewl5IeqU20uk/rs:fit:1200:1200:1/g:no/czM6Ly9sZWFmbGV0cy9pbWFnZXMvMDFhMmQyOGQtNGNlNC03NjcxLTlmN2EtZDRkMjcxYWViMTg4L3BhZ2UtMl8wZTRkZGYyNmE1Y2EyMmMxODkwOTBjYj
+200 image/webp https://imgproxy.leaflets.schwarz/qe7f3sxFI2OWWwCGHQby9pjkTUvxKIBUsqQ0_o79pkg/rs:fit:1200:1200:1/g:no/czM6Ly9sZWFmbGV0cy9pbWFnZXMvMDFhMmQyOGQtNGNlNC03NjcxLTlmN2EtZDRkMjcxYWViMTg4L3BhZ2UtM19jY2YwMDE1NjQ5ZGNmN2RjNTNlNDMyY2
+200 application/json https://cdn.cookielaw.org/consent/93e6bfd4-61de-43d0-9412-03c488c2a254/019dfc7d-f6b8-70c2-b451-4688ae801a03/lt-lt.json
+200 application/json https://cdn.cookielaw.org/consent/93e6bfd4-61de-43d0-9412-03c488c2a254/019dfc7d-f6b8-70c2-b451-4688ae801a03/bLayout-lt-lt.json
+200 application/json https://cdn.cookielaw.org/scripttemplates/202604.2.0/assets/v2/otPcCenter.json
+200 text/css https://cdn.cookielaw.org/scripttemplates/202604.2.0/assets/otCommonStyles.css
+200 font/woff2 https://lidl.leaflets.schwarz/assets/LidlFontCondPro-Semibold-6ffa1ebe.woff2
+200 image/png https://cdn.cookielaw.org/logos/static/ot_company_logo.png
+200 image/svg+xml https://cdn.cookielaw.org/logos/static/powered_by_logo.svg
+200 image/svg+xml https://cdn.cookielaw.org/logos/static/ot_guard_logo.svg
+200 image/webp https://imgproxy.leaflets.schwarz/vAaZQfeAKmTeZJ6nrHw4V3QYV9IFlNDy0-ws6u1dZnc/rs:fit:1200:1200:1/g:no/czM6Ly9sZWFmbGV0cy9pbWFnZXMvMDFhMmQyOGQtNGNlNC03NjcxLTlmN2EtZDRkMjcxYWViMTg4L3BhZ2UtMV8wNWYzOWI4NTNmMTE1ODQxZjJiNzMwNm
+200 image/webp https://imgproxy.leaflets.schwarz/R3Sa6yBRzNQSxS75zxIO-7lQjjHljx38kcVwNPT5p6k/rs:fit:400:400:1/g:no/czM6Ly9sZWFmbGV0cy9pbWFnZXMvMDFhMmM3NWYtZTAxMS03MzFkLWE2NDQtODljYmNjN2M1ZjIxL3BhZ2UtMDFfY2QzNTNlZGI1NzQ1ZmVkMWVjY2EyYjcw
+200 image/webp https://imgproxy.leaflets.schwarz/ItigdXpsebi_KMjjtFjlBpi78LFcpUxxyERqL7DGAww/rs:fit:1200:1200:1/g:no/czM6Ly9sZWFmbGV0cy9pbWFnZXMvMDFhMmQyOGQtNGNlNC03NjcxLTlmN2EtZDRkMjcxYWViMTg4L3BhZ2UtNF8xYjhkMDdmODRhNzZjNmVjMGJmYzhkY2

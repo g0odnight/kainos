@@ -1,0 +1,38 @@
+aibe	Aibė
+apotheka-vaistine	Apotheka Vaistinė
+benu	Benu Vaistinė
+bikuva	Bikuva
+camelia	Camelia Vaistinė
+cia	Čia
+drogas	Drogas
+ermitazas	Ermitažas
+eurokos	Eurokos
+eurovaistine	Eurovaistinė
+express-market	Express Market
+gintarine-vaistine	Gintarinė Vaistinė
+gruste	Grūstė
+gulbele	Gulbelė
+iki	IKI
+jupoja	Jupoja
+jysk	Jysk
+koops	Koops
+kubas	Kubas
+lidl	Lidl
+mano-vaistine	Mano Vaistinė
+maxima	Maxima
+moki-vezi	Moki Veži
+norfa	Norfa
+norfa-vaistine	Norfos Vaistinė
+pepco	Pepco
+petreon	Petreon
+promo	Promo
+ramuneles-vaistine	Ramunėlės Vaistinė
+rimi	Rimi
+senukai	Senukai
+silas	Šilas
+svaros-prekes	Švaros Prekės
+tau	Tau
+techasas	TECHasas
+thomas-philipps	Thomas Philipps
+topo-centras	Topo Centras
+vynoteka	Vynoteka
