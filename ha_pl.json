@@ -1,54 +1,54 @@
 {
- "updated": "2027-01-01T06:38:56.638976+00:00",
+ "updated": "2027-01-02T06:36:29.358852+00:00",
  "cc": "PL",
  "watch_count": 0,
  "watch": [],
  "top": [
   {
+   "s": "Biedronka",
+   "name": "Lazanija bolognese, 185 g · Donatello",
+   "price": 3.49,
+   "eur": 0.78,
+   "old": 10.49,
+   "off": 67,
+   "until": "2027-01-02"
+  },
+  {
    "s": "Dino",
-   "name": "Spurga su kakavos glajumi, 54g · Stokson",
-   "price": 0.89,
-   "eur": 0.2,
-   "old": 1.59,
-   "off": 44,
+   "name": "Aguonų vyniotinis premium su džiovinti vaisiai ir riešutais, 500g · Dakri",
+   "price": 4.99,
+   "eur": 1.12,
+   "old": 14.99,
+   "off": 67,
    "until": ""
   },
   {
    "s": "Kaufland",
-   "name": "Auksinis sūris, 100 g · Mlekpol Mazur",
-   "price": 2.29,
-   "eur": 0.52,
-   "old": 3.79,
-   "off": 40,
+   "name": "Citrinos, 1 kg",
+   "price": 4.99,
+   "eur": 1.12,
+   "old": 11.99,
+   "off": 58,
    "until": "2027-01-06"
   },
   {
    "s": "Kaufland",
-   "name": "Rūkyta lašiša, 100 g · Connoisseur",
-   "price": 10.99,
-   "eur": 2.47,
-   "old": 15.79,
-   "off": 30,
+   "name": "Lenkinės morkos, 1 kg",
+   "price": 1.99,
+   "eur": 0.45,
+   "old": 3.99,
+   "off": 50,
    "until": "2027-01-06"
   },
   {
    "s": "Dino",
-   "name": "Malta kava, 750 g · Finezja Prima",
-   "price": 29.99,
-   "eur": 6.74,
-   "old": 39.99,
-   "off": 25,
-   "until": ""
-  },
-  {
-   "s": "Dino",
-   "name": "Graikinė žuvis, 500 g · Seko",
-   "price": 6.95,
-   "eur": 1.56,
-   "old": 8.99,
-   "off": 23,
-   "until": ""
+   "name": "Kabanosai, įvairių rūšių, 80, 105 g · Tarczyński",
+   "price": 3.39,
+   "eur": 0.76,
+   "old": 6.79,
+   "off": 50,
+   "until": "2027-01-05"
   }
  ],
- "say": "Stebimų prekių akcijose nėra. Geriausia šiandien: Spurga su kakavos glajumi – Dino, 0,89 zlotų; Auksinis sūris – Kaufland, 2,29 zlotų."
+ "say": "Stebimų prekių akcijose nėra. Geriausia šiandien: Lazanija bolognese – Biedronka, 3,49 zlotų; Aguonų vyniotinis premium su džiovinti vaisiai ir riešutais – Dino, 4,99 zlotų."
 }
