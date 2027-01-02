@@ -1,9 +1,45 @@
 {
- "updated": "2027-01-01T06:30:12.546751+00:00",
+ "updated": "2027-01-02T06:30:49.438614+00:00",
  "cc": "LT",
  "watch_count": 0,
  "watch": [],
  "top": [
+  {
+   "s": "Lidl",
+   "name": "PILOS Varškės desertas, 150 g",
+   "price": 0.85,
+   "eur": 0.85,
+   "old": 1.19,
+   "off": 29,
+   "until": "2027-01-10"
+  },
+  {
+   "s": "Lidl",
+   "name": "BELBAKE Natūrali kakava, 200 g",
+   "price": 2.39,
+   "eur": 2.39,
+   "old": 3.29,
+   "off": 27,
+   "until": "2027-01-10"
+  },
+  {
+   "s": "Lidl",
+   "name": "BARONI Karštai rūkyta kiaulienos šoninė, 1 kg",
+   "price": 4.39,
+   "eur": 4.39,
+   "old": 5.99,
+   "off": 27,
+   "until": "2027-01-10"
+  },
+  {
+   "s": "Lidl",
+   "name": "Ispaninių šalavijų sėklos, 300 g",
+   "price": 2.39,
+   "eur": 2.39,
+   "old": 2.99,
+   "off": 20,
+   "until": "2027-01-10"
+  },
   {
    "s": "IKI",
    "name": "Įrankiai desertams, aukso spalvos, 6 vnt./rink",
@@ -12,43 +48,7 @@
    "old": 19.99,
    "off": 65,
    "until": "2027-01-03"
-  },
-  {
-   "s": "Lidl",
-   "name": "Spurga su baltu glaistu, 83 g",
-   "price": 0.99,
-   "eur": 0.99,
-   "old": 2.38,
-   "off": 58,
-   "until": "2027-01-03"
-  },
-  {
-   "s": "Rimi",
-   "name": "Kavos pupelės MERRILD BARISTA CREMOSO, 1 kg",
-   "price": 14.29,
-   "eur": 14.29,
-   "old": 33.99,
-   "off": 58,
-   "until": "2027-01-04"
-  },
-  {
-   "s": "IKI",
-   "name": "Švieži RUMŠIŠKIŲ PAUKŠTYNO broilerių sparneliai, 500 g",
-   "price": 1.29,
-   "eur": 1.29,
-   "old": 2.89,
-   "off": 55,
-   "until": "2027-01-03"
-  },
-  {
-   "s": "IKI",
-   "name": "ŽEMAITIJOS saldžios grietinėlės sviestas, 82 % rieb, 200 g",
-   "price": 1.29,
-   "eur": 1.29,
-   "old": 2.89,
-   "off": 55,
-   "until": "2027-01-03"
   }
  ],
- "say": "Stebimų prekių akcijose nėra. Geriausia šiandien: Įrankiai desertams – IKI, 6,99 €; Spurga su baltu glaistu – Lidl, 0,99 €."
+ "say": "Stebimų prekių akcijose nėra. Geriausia šiandien: PILOS Varškės desertas – Lidl, 0,85 €; BELBAKE Natūrali kakava – Lidl, 2,39 €."
 }
